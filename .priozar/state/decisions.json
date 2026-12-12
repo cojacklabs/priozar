@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 214,
-  "updatedAt": "2026-12-12T16:34:47.723Z",
+  "revision": 216,
+  "updatedAt": "2026-12-12T16:58:07.510Z",
   "data": {
     "decisions": [
       {
@@ -5214,6 +5214,50 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T16:34:47.693Z",
         "updatedAt": "2026-12-12T16:34:47.693Z"
+      },
+      {
+        "id": "decision.bundled-agent-instruction-text-is-captured-by-running-each-real-adapter-setup-aj",
+        "statement": "Bundled agent instruction text is captured by running each real adapter setup; ajv validates inputs",
+        "reasoning": "Running adapter setup in a throwaway project records exactly what the CLI writes for .priozar and .autoforge projects, without exporting private block builders. ajv 8 with the 2020-12 build validates the bundled schemas; it was already a transitive dependency of the MCP SDK and is now declared.",
+        "consequences": [
+          "An adapter instruction change requires regenerating the bundle, which the drift check enforces."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "content"
+        ],
+        "relatedWork": [
+          "task.bundle-agent-instruction-files-and-add-the-schema-validator-dependency"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:52:27.129Z",
+        "updatedAt": "2026-12-12T16:52:27.129Z"
+      },
+      {
+        "id": "decision.validate-input-checks-structure-only-against-bundled-schemas-with-fixed-input-li",
+        "statement": "validate_input checks structure only, against bundled schemas, with fixed input limits",
+        "reasoning": "The CLI's schemas carry cross-field refinements that JSON Schema cannot express and it also checks project state, so the tool says it checks structure only. ajv runs with allErrors off and formats not validated, callers cannot supply schemas or patterns, and input is bounded to 64 KiB, 32 KiB per string and 16 levels, checked without recursion before validation.",
+        "consequences": [
+          "A structurally valid payload can still be rejected by the CLI. Only the first failing path is reported."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "validation"
+        ],
+        "relatedWork": [
+          "task.add-validate-and-agent-instruction-generation-tools"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:58:07.481Z",
+        "updatedAt": "2026-12-12T16:58:07.481Z"
       }
     ]
   }

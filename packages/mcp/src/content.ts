@@ -25,6 +25,13 @@ const bundleSchema = z.object({
     z.object({ id: z.string(), title: z.string(), text: z.string() }),
   ),
   guides: z.array(z.object({ agent: z.string(), text: z.string() })),
+  instructions: z.array(
+    z.object({
+      agent: z.string(),
+      stateDirectory: z.enum([".priozar", ".autoforge"]),
+      files: z.array(z.object({ path: z.string(), content: z.string() })),
+    }),
+  ),
 });
 
 export type ContentBundle = z.infer<typeof bundleSchema>;
@@ -41,7 +48,7 @@ export function loadContentBundle(): ContentBundle {
   return bundleSchema.parse(JSON.parse(readFileSync(location, "utf8")));
 }
 
-function names(values: string[]): [string, ...string[]] {
+export function names(values: string[]): [string, ...string[]] {
   const [first, ...rest] = values;
   if (first === undefined) throw new Error("The content bundle is incomplete.");
   return [first, ...rest];

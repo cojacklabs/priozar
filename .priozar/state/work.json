@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 618,
-  "updatedAt": "2026-12-12T16:34:48.691Z",
+  "revision": 623,
+  "updatedAt": "2026-12-12T16:58:08.180Z",
   "data": {
     "features": [
       {
@@ -2774,10 +2774,10 @@
       {
         "name": "Add validate and agent-instruction generation tools",
         "description": "Pure tools that validate caller-supplied JSON against bundled schemas and generate agent instruction blocks, with size, depth and time limits.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T16:03:05.535Z",
-        "updatedAt": "2026-12-12T16:03:05.535Z",
+        "updatedAt": "2026-12-12T16:58:08.047Z",
         "id": "task.add-validate-and-agent-instruction-generation-tools",
         "phaseId": "phase.shared-mcp-server-package",
         "scope": {
@@ -2831,6 +2831,25 @@
         "scope": {
           "include": [
             "test/mcp-content-drift.test.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Bundle agent instruction files and add the schema validator dependency",
+        "description": "Extend the content generator to record the exact instruction files each agent setup writes, for both state directory names, and add ajv to the MCP package (changes the lockfile). Needed by the validate and generate tools.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:51:49.391Z",
+        "updatedAt": "2026-12-12T16:52:27.711Z",
+        "id": "task.bundle-agent-instruction-files-and-add-the-schema-validator-dependency",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "scripts/mcp_content_entry.ts",
+            "scripts/build_mcp_content.mjs",
+            "pnpm-lock.yaml",
+            "packages/mcp/**"
           ],
           "exclude": []
         }

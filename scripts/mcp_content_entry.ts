@@ -2,7 +2,12 @@
  * Entry point bundled by scripts/build_mcp_content.mjs. It reads the CLI's own
  * sources so the public MCP content cannot drift from what the CLI does.
  */
+import { mkdir, mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+
 import { createDefaultAgentRegistry } from "../src/agents/registry.js";
+import { initializeProject } from "../src/commands/init.js";
 import { createInitialDoctrineRegistry } from "../src/doctrine/builtins.js";
 import {
   inputSchemaJson,
@@ -17,6 +22,56 @@ export const AGENT_IDS = [
   "grok",
   "generic",
 ] as const;
+
+/** The instruction files each automatic setup writes, relative to the root. */
+const INSTRUCTION_FILES: Record<string, string[]> = {
+  claude: ["CLAUDE.md"],
+  codex: ["AGENTS.md"],
+  cursor: [".cursor/rules/autoforge-context.mdc"],
+  gemini: ["GEMINI.md", ".agents/rules/autoforge.md"],
+  grok: ["AGENTS.md"],
+};
+
+const STATE_DIRECTORIES = [".priozar", ".autoforge"] as const;
+
+/**
+ * Runs the real adapter setup in a throwaway project and reads back what it
+ * wrote, so the public text is exactly what the CLI would install.
+ */
+async function instructionFiles() {
+  const result = [];
+  for (const [agent, files] of Object.entries(INSTRUCTION_FILES)) {
+    for (const stateDirectory of STATE_DIRECTORIES) {
+      const root = await mkdtemp(path.join(os.tmpdir(), "priozar-mcp-gen-"));
+      try {
+        await mkdir(path.join(root, ".git"));
+        await initializeProject({ projectRoot: root });
+        if (stateDirectory !== ".priozar") {
+          await rename(
+            path.join(root, ".priozar"),
+            path.join(root, stateDirectory),
+          );
+        }
+        const adapter = createDefaultAgentRegistry().get(agent);
+        if (!adapter) throw new Error(`Unknown agent ${agent}`);
+        await adapter.setup({ projectRoot: root });
+        result.push({
+          agent,
+          stateDirectory,
+          files: await Promise.all(
+            files.map(async (file) => ({
+              path: file,
+              content: await readFile(path.join(root, file), "utf8"),
+            })),
+          ),
+        });
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    }
+  }
+  return result;
+}
 
 export interface Section {
   id: string;
@@ -86,7 +141,7 @@ function setupGuide(agentId: string, setupGuideDocument: string): string {
   ].join("\n");
 }
 
-export function buildContent(documents: {
+export async function buildContent(documents: {
   cliReference: string;
   setupGuide: string;
 }) {
@@ -107,5 +162,6 @@ export function buildContent(documents: {
       agent,
       text: setupGuide(agent, documents.setupGuide),
     })),
+    instructions: await instructionFiles(),
   };
 }

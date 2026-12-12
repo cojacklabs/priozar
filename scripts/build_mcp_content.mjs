@@ -35,7 +35,7 @@ const { buildContent } = await import(
 await rm(workDirectory, { recursive: true, force: true });
 
 const read = (file) => readFile(path.join(root, file), "utf8");
-const content = buildContent({
+const content = await buildContent({
   cliReference: await read("docs/PRIOZAR_CLI_REFERENCE.md"),
   setupGuide: await read("docs/PRIOZAR_AGENT_SETUP_GUIDE.md"),
 });

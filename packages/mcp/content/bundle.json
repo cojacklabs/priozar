@@ -1,5 +1,5 @@
 {
-  "hash": "427396cc6ad22a161e266d59b6da3d27021e0b5cfae9e57647aed27026856402",
+  "hash": "afb03b4d873a3d3a50a808409ced121a4265f2f4d963d127d9d9cc3936885bba",
   "doctrines": [
     {
       "name": "router",
@@ -1609,6 +1609,116 @@
     {
       "agent": "generic",
       "text": "# Priozar setup for generic\n\nGuardrail enforcement for this agent: none.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar contract generate generic\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    }
+  ],
+  "instructions": [
+    {
+      "agent": "claude",
+      "stateDirectory": ".priozar",
+      "files": [
+        {
+          "path": "CLAUDE.md",
+          "content": "<!-- priozar:claude:start -->\n## Priozar Context\n\nBefore starting implementation, read `.priozar/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Priozar's managed Claude hook blocks native file edits without active, in-scope, current context.\n<!-- priozar:claude:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "claude",
+      "stateDirectory": ".autoforge",
+      "files": [
+        {
+          "path": "CLAUDE.md",
+          "content": "<!-- priozar:claude:start -->\n## Priozar Context\n\nBefore starting implementation, read `.autoforge/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Priozar's managed Claude hook blocks native file edits without active, in-scope, current context.\n<!-- priozar:claude:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "stateDirectory": ".priozar",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "content": "<!-- priozar:codex:start -->\n## Priozar Context\n\nBefore starting implementation, read `.priozar/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run `priozar check --agent codex` before implementation and `priozar check --path <file> --agent codex` before edits.\n<!-- priozar:codex:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "stateDirectory": ".autoforge",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "content": "<!-- priozar:codex:start -->\n## Priozar Context\n\nBefore starting implementation, read `.autoforge/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run `priozar check --agent codex` before implementation and `priozar check --path <file> --agent codex` before edits.\n<!-- priozar:codex:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "cursor",
+      "stateDirectory": ".priozar",
+      "files": [
+        {
+          "path": ".cursor/rules/autoforge-context.mdc",
+          "content": "---\ndescription: \"Loads the current Priozar orchestration context.\"\nalwaysApply: true\n---\n<!-- priozar:cursor:start -->\n# Priozar Context\n\n@.priozar/context/current.md\n\nFollow the active work, doctrine, decision, scope, and validation guidance in the referenced context. Run `priozar check --agent cursor` before implementation and `priozar check --path <file> --agent cursor` before edits.\n<!-- priozar:cursor:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "cursor",
+      "stateDirectory": ".autoforge",
+      "files": [
+        {
+          "path": ".cursor/rules/autoforge-context.mdc",
+          "content": "---\ndescription: \"Loads the current Priozar orchestration context.\"\nalwaysApply: true\n---\n<!-- priozar:cursor:start -->\n# Priozar Context\n\n@.autoforge/context/current.md\n\nFollow the active work, doctrine, decision, scope, and validation guidance in the referenced context. Run `priozar check --agent cursor` before implementation and `priozar check --path <file> --agent cursor` before edits.\n<!-- priozar:cursor:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "gemini",
+      "stateDirectory": ".priozar",
+      "files": [
+        {
+          "path": "GEMINI.md",
+          "content": "<!-- priozar:gemini:start -->\n## Priozar Context\n\n@./.priozar/context/current.md\n\nBefore edits, run `priozar check --path <file> --agent gemini` and follow advisory diagnostics.\n<!-- priozar:gemini:end -->\n"
+        },
+        {
+          "path": ".agents/rules/autoforge.md",
+          "content": "<!-- priozar:antigravity:start -->\n## Priozar Context\n\nBefore starting implementation, read `.priozar/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run `priozar check --agent gemini` before implementation and `priozar check --path <file> --agent gemini` before edits.\n<!-- priozar:antigravity:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "gemini",
+      "stateDirectory": ".autoforge",
+      "files": [
+        {
+          "path": "GEMINI.md",
+          "content": "<!-- priozar:gemini:start -->\n## Priozar Context\n\n@./.autoforge/context/current.md\n\nBefore edits, run `priozar check --path <file> --agent gemini` and follow advisory diagnostics.\n<!-- priozar:gemini:end -->\n"
+        },
+        {
+          "path": ".agents/rules/autoforge.md",
+          "content": "<!-- priozar:antigravity:start -->\n## Priozar Context\n\nBefore starting implementation, read `.autoforge/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run `priozar check --agent gemini` before implementation and `priozar check --path <file> --agent gemini` before edits.\n<!-- priozar:antigravity:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "grok",
+      "stateDirectory": ".priozar",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "content": "<!-- priozar:grok:start -->\n## Priozar Context for Grok Build\n\nBefore starting implementation, read `.priozar/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run `priozar check --agent grok` before implementation and `priozar check --path <file> --agent grok` before edits.\n<!-- priozar:grok:end -->\n"
+        }
+      ]
+    },
+    {
+      "agent": "grok",
+      "stateDirectory": ".autoforge",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "content": "<!-- priozar:grok:start -->\n## Priozar Context for Grok Build\n\nBefore starting implementation, read `.autoforge/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run `priozar check --agent grok` before implementation and `priozar check --path <file> --agent grok` before edits.\n<!-- priozar:grok:end -->\n"
+        }
+      ]
     }
   ]
 }

@@ -5,12 +5,16 @@ It builds a transport-neutral MCP server whose tools are all read-only, so the
 same code can run on a developer's machine over stdio and as the hosted,
 anonymous service at `mcp.priozar.sh`.
 
-Status: the server factory and the content tools exist: `priozar_about`,
-`list_doctrines`, `get_doctrine`, `list_schemas`, `get_schema`,
-`get_cli_reference`, `get_setup_guide` and `search_docs`, plus the same
-documents as resources. Validation and generation tools, the stdio executable
-and the Streamable HTTP handler follow. The design is in
+Status: the server factory, content tools and input tools exist:
+`priozar_about`, `list_doctrines`, `get_doctrine`, `list_schemas`, `get_schema`,
+`get_cli_reference`, `get_setup_guide`, `search_docs`, `validate_input` and
+`generate_agent_instructions`, plus the documents as resources. The stdio
+executable and the Streamable HTTP handler follow. The design is in
 `docs/planning/0.26/MCP_SERVER_DESIGN.md`.
+
+`validate_input` checks structure only: the CLI also applies cross-field rules
+and checks against project state. Input is limited to 64 KiB, 32 KiB per string
+and 16 levels of nesting, and callers cannot supply a schema.
 
 ## Content
 
