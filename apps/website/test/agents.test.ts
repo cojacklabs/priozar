@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { CLIENTS } from "../src/data/clients.js";
+import { SETUP_COMMANDS } from "../src/data/site.js";
+import { DOCS } from "../src/lib/docs.js";
+import { distFiles, file, page, rootPackage } from "./dist.js";
+
+describe("agent-readable files", () => {
+  it("serves Markdown beside every guide and doc", () => {
+    for (const client of CLIENTS)
+      expect(file(`connect/${client.id}.md`)).toContain(
+        client.settings[0]!.code,
+      );
+    for (const doc of DOCS)
+      expect(file(`docs/${doc.slug}.md`)).toBe(doc.markdown);
+    expect(file("connect.md")).toContain("does not remember your project");
+  });
+
+  it("lists only files that exist in llms.txt, with the version", () => {
+    const text = file("llms.txt");
+    expect(text).toContain(`v${rootPackage.version}`);
+    const paths = [...text.matchAll(/\(https:\/\/priozar\.sh\/([^)]+)\)/g)].map(
+      (match) => match[1]!,
+    );
+    expect(paths.length).toBeGreaterThanOrEqual(CLIENTS.length + DOCS.length);
+    for (const path of paths) expect(distFiles()).toContain(path);
+  });
+
+  it("tells an agent how to set up, and what to ask first", () => {
+    const markdown = file("agents.md");
+    for (const command of SETUP_COMMANDS) expect(markdown).toContain(command);
+    expect(markdown).toContain("Ask the user before installing");
+    expect(markdown).toContain("does not remember projects");
+    expect(page("/agents").text).toContain("Ask the user before installing");
+  });
+
+  it("says what is recorded", () => {
+    const text = page("/privacy").text.replace(/\s+/g, " ");
+    expect(text).toContain(
+      "time, route, status, duration, method and tool name",
+    );
+    expect(text).toContain("not log request bodies, headers or addresses");
+    expect(text).toContain("may record addresses");
+    expect(text).toContain("sets no cookies and has no analytics");
+  });
+});
