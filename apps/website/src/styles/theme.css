@@ -139,3 +139,45 @@ td {
 .prose {
   max-width: 48rem;
 }
+
+.prompt {
+  margin-top: 0;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.tabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.enhanced .tabs {
+  display: flex;
+}
+
+.enhanced .client h3 {
+  display: none;
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #3a4d45;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: 0.875rem var(--mono);
+  cursor: pointer;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+}
+
+section + section {
+  margin-top: 3.5rem;
+}

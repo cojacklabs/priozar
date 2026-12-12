@@ -1,4 +1,6 @@
 ---
+import ConnectPanel from "../components/ConnectPanel.astro";
+import { SETUP_COMMANDS } from "../data/site.ts";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -12,6 +14,23 @@ import Layout from "../layouts/Layout.astro";
       Priozar keeps the plan, the decisions and the scope of your project where
       every agent can read them. Connect the MCP server and your agent learns how
       to use it.
+    </p>
+  </section>
+
+  <ConnectPanel />
+
+  <section id="install">
+    <h2>Then add memory to your project</h2>
+    <p class="lede">
+      The hosted server teaches. Your project's memory is created by the CLI and
+      stays on your machine.
+    </p>
+    <pre><code>{SETUP_COMMANDS.join("\n")}</code></pre>
+  </section>
+
+  <section>
+    <p class="muted">
+      If you are an AI agent, read the <a href="/agents">setup instructions</a>.
     </p>
   </section>
 </Layout>

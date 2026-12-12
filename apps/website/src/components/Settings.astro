@@ -1,0 +1,19 @@
+---
+import type { Client } from "../data/clients.ts";
+
+interface Props {
+  client: Client;
+}
+const { client } = Astro.props;
+---
+
+{
+  client.settings.map((setting) => (
+    <>
+      <p class="muted">{setting.label}</p>
+      <pre>
+        <code>{setting.code}</code>
+      </pre>
+    </>
+  ))
+}

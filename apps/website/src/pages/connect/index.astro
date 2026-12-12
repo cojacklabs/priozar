@@ -1,0 +1,31 @@
+---
+import { CLIENTS } from "../../data/clients.ts";
+import { MCP_URL } from "../../data/site.ts";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout
+  title="Connect your tool · Priozar"
+  description="Connect Claude, ChatGPT, Antigravity or Grok Build to the Priozar MCP server."
+>
+  <h1>Connect your tool</h1>
+  <p class="lede">
+    Every client uses one address: <code>{MCP_URL}</code>. No account is needed.
+  </p>
+  <ul>
+    {
+      CLIENTS.map((client) => (
+        <li>
+          <a href={`/connect/${client.id}`}>{client.name}</a>
+        </li>
+      ))
+    }
+  </ul>
+  <h2>What connecting does</h2>
+  <p class="prose">
+    The server answers your agent's questions about the framework and validates
+    planning files you give it. It is read-only, it cannot see your files and it
+    does not remember your project. Project memory is created on your machine by
+    <a href="/#install">priozar attach</a>.
+  </p>
+</Layout>

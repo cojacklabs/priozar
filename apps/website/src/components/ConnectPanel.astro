@@ -1,0 +1,51 @@
+---
+import { CLIENTS } from "../data/clients.ts";
+import Settings from "./Settings.astro";
+---
+
+<section id="connect" class="panel">
+  <h2 class="prompt">$ connect your tool</h2>
+  <div class="tabs">
+    {
+      CLIENTS.map((client, index) => (
+        <button
+          type="button"
+          data-client={client.id}
+          aria-pressed={index === 0 ? "true" : "false"}
+        >
+          {client.name}
+        </button>
+      ))
+    }
+  </div>
+  {
+    CLIENTS.map((client) => (
+      <div class="client" data-panel={client.id}>
+        <h3>{client.name}</h3>
+        <Settings client={client} />
+        <p>
+          <a href={`/connect/${client.id}`}>{client.name} setup guide</a>
+        </p>
+      </div>
+    ))
+  }
+  <p class="muted">No account. Read-only: it never touches your files.</p>
+</section>
+
+<script>
+  // Without this script every client stays visible and the tabs stay hidden.
+  const panel = document.querySelector<HTMLElement>("#connect");
+  if (panel) {
+    const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-client]");
+    const show = (id: string) => {
+      for (const button of buttons)
+        button.setAttribute("aria-pressed", String(button.dataset.client === id));
+      for (const block of panel.querySelectorAll<HTMLElement>("[data-panel]"))
+        block.hidden = block.dataset.panel !== id;
+    };
+    for (const button of buttons)
+      button.addEventListener("click", () => show(button.dataset.client!));
+    panel.classList.add("enhanced");
+    show(buttons[0]!.dataset.client!);
+  }
+</script>
