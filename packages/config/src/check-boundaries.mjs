@@ -22,6 +22,7 @@ const packagePolicy = new Map([
       allow: [`${INTERNAL_PREFIX}-core`, `${INTERNAL_PREFIX}-protocol`],
     },
   ],
+  ["packages/mcp", { name: `${INTERNAL_PREFIX}-mcp`, allow: [] }],
   [
     "packages/providers",
     {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 211,
-  "updatedAt": "2026-12-12T16:03:46.927Z",
+  "revision": 212,
+  "updatedAt": "2026-12-12T16:08:17.678Z",
   "data": {
     "decisions": [
       {
@@ -5148,6 +5148,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T16:03:46.900Z",
         "updatedAt": "2026-12-12T16:03:46.900Z"
+      },
+      {
+        "id": "decision.packages-mcp-starts-at-version-0-0-0-with-a-minor-changeset-and-enforces-read-on",
+        "statement": "packages/mcp starts at version 0.0.0 with a minor changeset and enforces read-only, strict tools in the factory",
+        "reasoning": "The factory sets the read-only annotations itself so a tool definition cannot opt out, and passes strict input schemas so unknown arguments are rejected (a test found that passing only the shape silently dropped strictness). 0.0.0 plus a minor changeset publishes as 0.1.0, and a test fails if PACKAGE_VERSION drifts from the manifest.",
+        "consequences": [
+          "Releasing updates PACKAGE_VERSION with release:version. Write tools need a new design. The boundary policy allows the package no internal dependencies."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "package"
+        ],
+        "relatedWork": [
+          "task.scaffold-the-mcp-package-with-a-transport-neutral-server-factory"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:08:17.650Z",
+        "updatedAt": "2026-12-12T16:08:17.650Z"
       }
     ]
   }

@@ -1,0 +1,72 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+
+import { aboutTool } from "./about.js";
+import { SERVER_INSTRUCTIONS } from "./instructions.js";
+import type { McpTier, ToolDefinition } from "./tools.js";
+
+export const PACKAGE_VERSION = "0.0.0";
+
+export interface PriozarMcpServerOptions {
+  tier: McpTier;
+  tools?: readonly ToolDefinition[];
+  version?: string;
+  bundleHash?: string | null;
+}
+
+/**
+ * Builds a transport-neutral MCP server. The caller connects a transport
+ * (stdio, or a stateless Streamable HTTP request handler). Every tool is
+ * registered read-only; the hosted service must also enforce request limits.
+ */
+export function createPriozarMcpServer(
+  options: PriozarMcpServerOptions,
+): McpServer {
+  const version = options.version ?? PACKAGE_VERSION;
+  const tools: ToolDefinition[] = [...(options.tools ?? [])];
+  const about = aboutTool({
+    version,
+    tier: options.tier,
+    bundleHash: options.bundleHash ?? null,
+    toolNames: () => [about.name, ...tools.map((tool) => tool.name)].sort(),
+  });
+  const all = [about, ...tools];
+  const names = new Set<string>();
+  for (const tool of all) {
+    if (names.has(tool.name)) {
+      throw new Error(`Duplicate MCP tool name: ${tool.name}`);
+    }
+    names.add(tool.name);
+  }
+
+  const server = new McpServer(
+    { name: "priozar-mcp", version },
+    { instructions: SERVER_INSTRUCTIONS },
+  );
+  for (const tool of all) {
+    server.registerTool(
+      tool.name,
+      {
+        title: tool.title,
+        description: tool.description,
+        inputSchema: z.object(tool.inputShape).strict(),
+        annotations: {
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+      },
+      async (input: Record<string, unknown>) => {
+        try {
+          return { content: [{ type: "text", text: await tool.run(input) }] };
+        } catch (error) {
+          const message =
+            error instanceof Error ? error.message : "Tool failed.";
+          return { isError: true, content: [{ type: "text", text: message }] };
+        }
+      },
+    );
+  }
+  return server;
+}

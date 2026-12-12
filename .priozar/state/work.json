@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 611,
-  "updatedAt": "2026-12-12T16:03:47.473Z",
+  "revision": 613,
+  "updatedAt": "2026-12-12T16:08:18.290Z",
   "data": {
     "features": [
       {
@@ -2737,10 +2737,10 @@
       {
         "name": "Scaffold the MCP package with a transport-neutral server factory",
         "description": "Create packages/mcp (@cojacklabs/priozar-mcp) with build, tests, boundary policy and a changeset, a server factory that registers tools with read-only annotations, and an about tool.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T16:03:04.604Z",
-        "updatedAt": "2026-12-12T16:03:04.604Z",
+        "updatedAt": "2026-12-12T16:08:18.171Z",
         "id": "task.scaffold-the-mcp-package-with-a-transport-neutral-server-factory",
         "phaseId": "phase.shared-mcp-server-package",
         "scope": {

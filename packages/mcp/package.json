@@ -1,0 +1,54 @@
+{
+  "name": "@cojacklabs/priozar-mcp",
+  "version": "0.0.0",
+  "description": "Priozar Model Context Protocol server: read-only tools over Priozar doctrines, schemas and guides, over stdio or stateless Streamable HTTP.",
+  "keywords": [
+    "priozar",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"*.{json,md}\"",
+    "boundaries": "node ../config/src/check-boundaries.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "tsup": "^8.5.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "turbo": {
+    "tags": [
+      "public",
+      "library"
+    ]
+  }
+}
