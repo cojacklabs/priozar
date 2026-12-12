@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 591,
-  "updatedAt": "2026-12-12T15:30:47.060Z",
+  "revision": 598,
+  "updatedAt": "2026-12-12T15:47:40.636Z",
   "data": {
     "features": [
       {
@@ -2650,6 +2650,54 @@
           "include": [
             "CHANGELOG.md",
             "docs/PRIOZAR_RELEASE_CHECKLIST.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Research remote MCP requirements for each target client",
+        "description": "For ChatGPT, Claude, Antigravity, Grok Build and other common clients, record whether they support remote MCP, which transport and auth modes they accept (no auth, OAuth), URL and TLS rules, tool-count and size limits, and how a user adds a connector. Cite sources and the date checked.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:46:04.766Z",
+        "updatedAt": "2026-12-12T15:47:09.265Z",
+        "id": "task.research-remote-mcp-requirements-for-each-target-client",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/research/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Write the threat model and abuse limits for the anonymous tier",
+        "description": "Enumerate abuse cases for an unauthenticated stateless MCP service (scraping, request flooding, oversized inputs, prompt injection through returned content, SSRF, cost amplification) and set rate limits, size caps, logging rules and what is never stored.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:46:05.120Z",
+        "updatedAt": "2026-12-12T15:47:40.517Z",
+        "id": "task.write-the-threat-model-and-abuse-limits-for-the-anonymous-tier",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Decide hosting, sign-in provider and priozar.sh layout",
+        "description": "Choose where the service runs, the sign-in provider and OAuth flow for the memory tier, the subdomain layout under priozar.sh, and data location; record each as a decision with the alternatives rejected.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:46:05.466Z",
+        "updatedAt": "2026-12-12T15:46:05.466Z",
+        "id": "task.decide-hosting-sign-in-provider-and-priozar-sh-layout",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
           ],
           "exclude": []
         }

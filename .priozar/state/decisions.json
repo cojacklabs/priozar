@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 204,
-  "updatedAt": "2026-12-12T15:30:47.442Z",
+  "revision": 206,
+  "updatedAt": "2026-12-12T15:47:40.056Z",
   "data": {
     "decisions": [
       {
@@ -4993,6 +4993,50 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T15:30:47.417Z",
         "updatedAt": "2026-12-12T15:30:47.417Z"
+      },
+      {
+        "id": "decision.one-public-https-streamable-http-endpoint-serves-chatgpt-claude-grok-build-and-a",
+        "statement": "One public HTTPS Streamable HTTP endpoint serves ChatGPT, Claude, Grok Build and Antigravity; anonymous tools are read-only annotated",
+        "reasoning": "Vendor docs read 2026-12-12 show all four clients accept a remote server with no authentication. ChatGPT treats tools without readOnlyHint as write actions needing confirmation, Claude caps results at 25,000 tokens and 300 seconds, and Antigravity caps tool calls at 3 minutes by default. Details and sources are in docs/planning/0.26/research/mcp-client-requirements.md.",
+        "consequences": [
+          "Anonymous tier needs no sign-in. Rate limits cannot assume one IP per user because Anthropic and OpenAI call from their clouds. ChatGPT availability is limited to web and Business or Enterprise/Edu as documented; Plus and Pro are unconfirmed."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "clients"
+        ],
+        "relatedWork": [
+          "task.research-remote-mcp-requirements-for-each-target-client"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:47:08.850Z",
+        "updatedAt": "2026-12-12T15:47:08.850Z"
+      },
+      {
+        "id": "decision.anonymous-tier-is-stateless-read-only-fetch-free-model-free-and-logs-no-bodies",
+        "statement": "Anonymous tier is stateless, read-only, fetch-free, model-free and logs no bodies",
+        "reasoning": "Ten abuse cases were enumerated in docs/planning/0.26/MCP_ANONYMOUS_TIER_THREAT_MODEL.md. The controls that matter most are: no tool accepts a URL, nothing from callers is stored or logged, every tool is read-only annotated, and cost is bounded by edge and global limits because Anthropic and OpenAI call from shared cloud addresses.",
+        "consequences": [
+          "Initial limits are a 64 KiB body, depth 16, 32 KiB per string, 20,000 token responses, 5 second execution and 60 requests per minute per key. They are tuned from load tests. Anything that stores data or calls a model moves to the signed-in tier."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "threat-model"
+        ],
+        "relatedWork": [
+          "task.write-the-threat-model-and-abuse-limits-for-the-anonymous-tier"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:47:39.975Z",
+        "updatedAt": "2026-12-12T15:47:39.975Z"
       }
     ]
   }
