@@ -5,12 +5,24 @@ It builds a transport-neutral MCP server whose tools are all read-only, so the
 same code can run on a developer's machine over stdio and as the hosted,
 anonymous service at `mcp.priozar.sh`.
 
-Status: the server factory, content tools and input tools exist:
-`priozar_about`, `list_doctrines`, `get_doctrine`, `list_schemas`, `get_schema`,
-`get_cli_reference`, `get_setup_guide`, `search_docs`, `validate_input` and
-`generate_agent_instructions`, plus the documents as resources. The stdio
-executable and the Streamable HTTP handler follow. The design is in
-`docs/planning/0.26/MCP_SERVER_DESIGN.md`.
+Status: the server, content tools, input tools and the `priozar-mcp` stdio
+command exist. The Streamable HTTP handler for the hosted service follows. The
+design is in `docs/planning/0.26/MCP_SERVER_DESIGN.md`.
+
+## Use it locally
+
+`priozar-mcp` runs the server over stdio and adds four read-only tools about one
+project: `project_status`, `project_recap`, `project_context` and `check_path`.
+It calls the installed `priozar` CLI. Until the package is published, build it
+here and point a client at the built file. For Claude Code:
+
+```bash
+pnpm --filter @cojacklabs/priozar-mcp build
+claude mcp add priozar -- node "$PWD/packages/mcp/dist/stdio.js" --project "$PWD"
+```
+
+`project_context` returns the packet that `priozar context` last wrote; it does
+not regenerate it, because that writes files.
 
 `validate_input` checks structure only: the CLI also applies cross-field rules
 and checks against project state. Input is limited to 64 KiB, 32 KiB per string

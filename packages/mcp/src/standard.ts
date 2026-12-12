@@ -1,0 +1,34 @@
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+
+import {
+  createContentResources,
+  createContentTools,
+  loadContentBundle,
+  type ContentBundle,
+} from "./content.js";
+import { createInputTools } from "./input-tools.js";
+import { createLocalTools, type LocalToolOptions } from "./local-tools.js";
+import { createPriozarMcpServer } from "./server.js";
+
+/**
+ * The full Priozar server. Without `local` it is the anonymous server that the
+ * hosted service exposes: content only, with no view of any project.
+ */
+export function createStandardServer(
+  options: {
+    local?: LocalToolOptions;
+    bundle?: ContentBundle;
+  } = {},
+): McpServer {
+  const bundle = options.bundle ?? loadContentBundle();
+  return createPriozarMcpServer({
+    tier: options.local ? "local" : "anonymous",
+    bundleHash: bundle.hash,
+    resources: createContentResources(bundle),
+    tools: [
+      ...createContentTools(bundle),
+      ...createInputTools(bundle),
+      ...(options.local ? createLocalTools(options.local) : []),
+    ],
+  });
+}

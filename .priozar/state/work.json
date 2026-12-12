@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 623,
-  "updatedAt": "2026-12-12T16:58:08.180Z",
+  "revision": 625,
+  "updatedAt": "2026-12-12T17:03:01.675Z",
   "data": {
     "features": [
       {
@@ -2790,10 +2790,10 @@
       {
         "name": "Add the stdio entry point and read-only local project tools",
         "description": "A priozar-mcp executable over stdio exposing the content tools plus read-only project tools (status, recap, context, check) that call the installed priozar CLI without a shell.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T16:03:05.988Z",
-        "updatedAt": "2026-12-12T16:03:05.988Z",
+        "updatedAt": "2026-12-12T17:03:01.569Z",
         "id": "task.add-the-stdio-entry-point-and-read-only-local-project-tools",
         "phaseId": "phase.shared-mcp-server-package",
         "scope": {

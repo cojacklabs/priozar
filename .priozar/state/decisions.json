@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 216,
-  "updatedAt": "2026-12-12T16:58:07.510Z",
+  "revision": 217,
+  "updatedAt": "2026-12-12T17:03:01.133Z",
   "data": {
     "decisions": [
       {
@@ -5258,6 +5258,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T16:58:07.481Z",
         "updatedAt": "2026-12-12T16:58:07.481Z"
+      },
+      {
+        "id": "decision.priozar-mcp-s-project-tools-are-truly-read-only-context-is-read-from-current-md",
+        "statement": "priozar-mcp's project tools are truly read-only: context is read from current.md, not regenerated",
+        "reasoning": "Measured in a scratch project: status, recap and check --path write nothing, while priozar context always writes a new packet. project_context therefore reads the existing current.md, with symlink containment and a size cap. check_path accepts only a relative path without '..', control characters or a leading dash, passed as one argument without a shell. The package build ignores the root tsup config, whose banner duplicated the executable's shebang.",
+        "consequences": [
+          "The context returned can be stale until priozar context is run. A test runs the real CLI and requires every file to be unchanged; it needs the root CLI built."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "stdio"
+        ],
+        "relatedWork": [
+          "task.add-the-stdio-entry-point-and-read-only-local-project-tools"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:03:01.102Z",
+        "updatedAt": "2026-12-12T17:03:01.102Z"
       }
     ]
   }
