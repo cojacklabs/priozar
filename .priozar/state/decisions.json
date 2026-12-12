@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 232,
-  "updatedAt": "2026-12-12T21:12:32.735Z",
+  "revision": 233,
+  "updatedAt": "2026-12-12T23:36:29.264Z",
   "data": {
     "decisions": [
       {
@@ -5606,6 +5606,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T21:12:32.665Z",
         "updatedAt": "2026-12-12T21:12:32.665Z"
+      },
+      {
+        "id": "decision.0-26-0-ships-a-local-mcp-server-as-the-priozar-mcp-command-in-the-main-package",
+        "statement": "0.26.0 ships a local MCP server as the priozar mcp command in the main package",
+        "reasoning": "The CLI entry point already runs any command against a directory, so no engine refactor is needed; the owner wants it in 0.26.0.",
+        "consequences": [
+          "The CLI package gains the MCP SDK and Ajv and bundles packages/mcp. Hosted project memory waits for sign-in."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "local"
+        ],
+        "relatedWork": [
+          "task.design-and-plan-the-local-mcp-server"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T23:36:29.232Z",
+        "updatedAt": "2026-12-12T23:36:29.232Z"
       }
     ]
   }

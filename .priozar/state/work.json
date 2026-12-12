@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 661,
-  "updatedAt": "2026-12-12T21:12:33.697Z",
+  "revision": 664,
+  "updatedAt": "2026-12-12T23:36:30.309Z",
   "data": {
     "features": [
       {
@@ -3057,6 +3057,23 @@
         "scope": {
           "include": [
             "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design and plan the local MCP server",
+        "description": "Design document and implementation plan for priozar mcp in 0.26.0.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T23:36:24.870Z",
+        "updatedAt": "2026-12-12T23:36:30.181Z",
+        "id": "task.design-and-plan-the-local-mcp-server",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/LOCAL_MCP_DESIGN.md",
+            "docs/superpowers/plans/**"
           ],
           "exclude": []
         }
