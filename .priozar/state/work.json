@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 615,
-  "updatedAt": "2026-12-12T16:31:27.290Z",
+  "revision": 618,
+  "updatedAt": "2026-12-12T16:34:48.691Z",
   "data": {
     "features": [
       {
@@ -2815,6 +2815,22 @@
         "scope": {
           "include": [
             "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Run the MCP content drift check in the root test suite",
+        "description": "Turbo's affected filter does not mark packages/mcp when only docs or CLI sources change, so the package's drift test would be skipped exactly when the bundle goes stale. Add a root test that runs the generator in check mode.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:31:27.853Z",
+        "updatedAt": "2026-12-12T16:34:48.508Z",
+        "id": "task.run-the-mcp-content-drift-check-in-the-root-test-suite",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "test/mcp-content-drift.test.ts"
           ],
           "exclude": []
         }

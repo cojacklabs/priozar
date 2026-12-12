@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 213,
-  "updatedAt": "2026-12-12T16:31:26.798Z",
+  "revision": 214,
+  "updatedAt": "2026-12-12T16:34:47.723Z",
   "data": {
     "decisions": [
       {
@@ -5192,6 +5192,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T16:31:26.772Z",
         "updatedAt": "2026-12-12T16:31:26.772Z"
+      },
+      {
+        "id": "decision.the-mcp-drift-check-also-runs-in-the-root-test-suite",
+        "statement": "The MCP drift check also runs in the root test suite",
+        "reasoning": "Turbo's --affected selection does not mark packages/mcp when only docs or CLI sources change. A root test runs the generator in check mode; it was verified to fail when the CLI reference changes and to pass after restoring it.",
+        "consequences": [
+          "The quality gate and the workspace test job catch a stale bundle. Editing the CLI reference or setup guide requires regenerating it."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "drift"
+        ],
+        "relatedWork": [
+          "task.run-the-mcp-content-drift-check-in-the-root-test-suite"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:34:47.693Z",
+        "updatedAt": "2026-12-12T16:34:47.693Z"
       }
     ]
   }
