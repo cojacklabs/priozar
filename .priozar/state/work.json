@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 600,
-  "updatedAt": "2026-12-12T15:52:46.325Z",
+  "revision": 603,
+  "updatedAt": "2026-12-12T15:59:47.823Z",
   "data": {
     "features": [
       {
@@ -2694,6 +2694,22 @@
         "createdAt": "2026-12-12T15:46:05.466Z",
         "updatedAt": "2026-12-12T15:52:46.214Z",
         "id": "task.decide-hosting-sign-in-provider-and-priozar-sh-layout",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Switch the sign-in provider decision from Clerk to WorkOS AuthKit",
+        "description": "Supersede the Clerk decision, update the hosting and identity document, and note the open checks (Facebook, per-application user view, environment choice relative to Ryni, CIMD enablement).",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:59:28.305Z",
+        "updatedAt": "2026-12-12T15:59:47.710Z",
+        "id": "task.switch-the-sign-in-provider-decision-from-clerk-to-workos-authkit",
         "phaseId": "phase.decisions-threat-model-and-client-requirements",
         "scope": {
           "include": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 209,
-  "updatedAt": "2026-12-12T15:52:45.839Z",
+  "revision": 210,
+  "updatedAt": "2026-12-12T15:59:47.246Z",
   "data": {
     "decisions": [
       {
@@ -5077,10 +5077,10 @@
           "task.decide-hosting-sign-in-provider-and-priozar-sh-layout"
         ],
         "supersedes": null,
-        "status": "active",
+        "status": "superseded",
         "kind": "feature-note",
         "createdAt": "2026-12-12T15:52:45.443Z",
-        "updatedAt": "2026-12-12T15:52:45.443Z"
+        "updatedAt": "2026-12-12T15:59:47.207Z"
       },
       {
         "id": "decision.use-mcp-priozar-sh-for-the-anonymous-endpoint-memory-priozar-sh-for-the-signed-i",
@@ -5103,6 +5103,29 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T15:52:45.814Z",
         "updatedAt": "2026-12-12T15:52:45.814Z"
+      },
+      {
+        "id": "decision.workos-authkit-is-the-sign-in-platform-for-priozar-s-memory-tier-and-the-owner-s",
+        "statement": "WorkOS AuthKit is the sign-in platform for Priozar's memory tier and the owner's other applications",
+        "reasoning": "You want one directory of users across several products, with Google, Microsoft, GitHub and Apple sign-in. WorkOS supports multiple applications in one environment sharing users and organizations, covers MCP OAuth with client metadata documents, dynamic registration and resource metadata, has a free tier of 1 million monthly active users, and Ryni already uses it. Clerk treats each application as its own user pool.",
+        "consequences": [
+          "Phase 5 begins with five checks: Facebook sign-in, a per-application user view, whether Priozar gets its own environment separate from Ryni, ChatGPT's OAuth details, and per-application branding. Enable client metadata documents and dynamic registration under Connect in the WorkOS dashboard."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "sign-in",
+          "workos"
+        ],
+        "relatedWork": [
+          "task.switch-the-sign-in-provider-decision-from-clerk-to-workos-authkit"
+        ],
+        "supersedes": "decision.clerk-is-the-oauth-authorization-server-for-the-signed-in-memory-tier",
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:59:47.207Z",
+        "updatedAt": "2026-12-12T15:59:47.207Z"
       }
     ]
   }
