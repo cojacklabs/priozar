@@ -5,9 +5,18 @@ It builds a transport-neutral MCP server whose tools are all read-only, so the
 same code can run on a developer's machine over stdio and as the hosted,
 anonymous service at `mcp.priozar.sh`.
 
-Status: the server, content tools, input tools and the `priozar-mcp` stdio
-command exist. The Streamable HTTP handler for the hosted service follows. The
-design is in `docs/planning/0.26/MCP_SERVER_DESIGN.md`.
+Status: the server, content and input tools, the `priozar-mcp` stdio command
+and the stateless Streamable HTTP handler exist. The hosted service that mounts
+the handler is the next phase. The design is in
+`docs/planning/0.26/MCP_SERVER_DESIGN.md`.
+
+## Host it
+
+`createStreamableHttpHandler({ allowedOrigins })` returns a Node request handler
+for the anonymous server. Each request gets a fresh server, there are no
+sessions, only `POST` is accepted, bodies over 64 KiB and batched requests are
+refused, and a project can never be attached. It does not rate limit, time out
+or log: the service that mounts it must.
 
 ## Use it locally
 

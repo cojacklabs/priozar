@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 219,
-  "updatedAt": "2026-12-12T17:15:06.352Z",
+  "revision": 220,
+  "updatedAt": "2026-12-12T17:19:05.259Z",
   "data": {
     "decisions": [
       {
@@ -5322,6 +5322,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T17:15:06.320Z",
         "updatedAt": "2026-12-12T17:15:06.320Z"
+      },
+      {
+        "id": "decision.the-http-handler-is-stateless-post-only-content-only-and-refuses-batched-and-ove",
+        "statement": "The HTTP handler is stateless, POST-only, content-only, and refuses batched and oversized requests",
+        "reasoning": "Each request gets a fresh server and transport with no session id. The handler has no option to attach a project. Batches are refused because one request could carry hundreds of calls past a per-request rate limit. Bodies are capped at 64 KiB without buffering the excess, and the deployment must state which browser origins are allowed because the MCP specification requires checking Origin.",
+        "consequences": [
+          "Phase 3 must add rate limiting, timeouts, logging without bodies, and decide the allowed origins after testing which origins ChatGPT and Claude send."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "http"
+        ],
+        "relatedWork": [
+          "task.add-the-stateless-streamable-http-handler"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:19:05.225Z",
+        "updatedAt": "2026-12-12T17:19:05.225Z"
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 630,
-  "updatedAt": "2026-12-12T17:15:05.524Z",
+  "revision": 632,
+  "updatedAt": "2026-12-12T17:19:05.790Z",
   "data": {
     "features": [
       {
@@ -2806,10 +2806,10 @@
       {
         "name": "Add the stateless Streamable HTTP handler",
         "description": "A transport adapter in the package that serves the content tools over Streamable HTTP in stateless mode with no sessions, for the hosted service in the next phase.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T16:03:06.423Z",
-        "updatedAt": "2026-12-12T16:03:06.423Z",
+        "updatedAt": "2026-12-12T17:19:05.674Z",
         "id": "task.add-the-stateless-streamable-http-handler",
         "phaseId": "phase.shared-mcp-server-package",
         "scope": {
