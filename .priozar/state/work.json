@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 603,
-  "updatedAt": "2026-12-12T15:59:47.823Z",
+  "revision": 611,
+  "updatedAt": "2026-12-12T16:03:47.473Z",
   "data": {
     "features": [
       {
@@ -2714,6 +2714,107 @@
         "scope": {
           "include": [
             "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design the MCP package, tool list and content bundle",
+        "description": "Decide the package layout, which tools are anonymous and which are local-only, how static content reaches a package that may not import the CLI, and the transport approach. Record as a design document and decisions.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:04.107Z",
+        "updatedAt": "2026-12-12T16:03:47.354Z",
+        "id": "task.design-the-mcp-package-tool-list-and-content-bundle",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Scaffold the MCP package with a transport-neutral server factory",
+        "description": "Create packages/mcp (@cojacklabs/priozar-mcp) with build, tests, boundary policy and a changeset, a server factory that registers tools with read-only annotations, and an about tool.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:04.604Z",
+        "updatedAt": "2026-12-12T16:03:04.604Z",
+        "id": "task.scaffold-the-mcp-package-with-a-transport-neutral-server-factory",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**",
+            "packages/config/src/check-boundaries.mjs",
+            ".changeset/**",
+            "pnpm-lock.yaml",
+            "package.json"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the generated content bundle and the content tools",
+        "description": "A generator that bundles doctrines, templates, input schemas, CLI reference and setup guides into JSON with a hash, a drift test against the source, and the list/get/search tools over it.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:05.102Z",
+        "updatedAt": "2026-12-12T16:03:05.102Z",
+        "id": "task.add-the-generated-content-bundle-and-the-content-tools",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**",
+            "scripts/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add validate and agent-instruction generation tools",
+        "description": "Pure tools that validate caller-supplied JSON against bundled schemas and generate agent instruction blocks, with size, depth and time limits.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:05.535Z",
+        "updatedAt": "2026-12-12T16:03:05.535Z",
+        "id": "task.add-validate-and-agent-instruction-generation-tools",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the stdio entry point and read-only local project tools",
+        "description": "A priozar-mcp executable over stdio exposing the content tools plus read-only project tools (status, recap, context, check) that call the installed priozar CLI without a shell.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:05.988Z",
+        "updatedAt": "2026-12-12T16:03:05.988Z",
+        "id": "task.add-the-stdio-entry-point-and-read-only-local-project-tools",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the stateless Streamable HTTP handler",
+        "description": "A transport adapter in the package that serves the content tools over Streamable HTTP in stateless mode with no sessions, for the hosted service in the next phase.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:06.423Z",
+        "updatedAt": "2026-12-12T16:03:06.423Z",
+        "id": "task.add-the-stateless-streamable-http-handler",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**"
           ],
           "exclude": []
         }

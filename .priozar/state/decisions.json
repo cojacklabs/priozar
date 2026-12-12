@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 210,
-  "updatedAt": "2026-12-12T15:59:47.246Z",
+  "revision": 211,
+  "updatedAt": "2026-12-12T16:03:46.927Z",
   "data": {
     "decisions": [
       {
@@ -5126,6 +5126,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T15:59:47.207Z",
         "updatedAt": "2026-12-12T15:59:47.207Z"
+      },
+      {
+        "id": "decision.one-transport-neutral-mcp-library-packages-mcp-serves-a-hosted-anonymous-tier-an",
+        "statement": "One transport-neutral MCP library, packages/mcp, serves a hosted anonymous tier and a local stdio tier",
+        "reasoning": "The repo's boundary policy already plans apps/service and apps/web as private apps. The library holds the server factory, a generated content bundle with a drift test, stdio and stateless Streamable HTTP entry points, and eleven read-only content tools. Local-only tools call the installed priozar CLI with fixed arguments and no shell. Rate limits and logging live in the hosted service.",
+        "consequences": [
+          "Add packages/mcp to the boundary policy. No write tools in this release. Templates are not served because none are built in. The bundle hash lets anyone compare the running service with a release."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "package"
+        ],
+        "relatedWork": [
+          "task.design-the-mcp-package-tool-list-and-content-bundle"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:03:46.900Z",
+        "updatedAt": "2026-12-12T16:03:46.900Z"
       }
     ]
   }
