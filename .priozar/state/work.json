@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 637,
-  "updatedAt": "2026-12-12T17:27:08.034Z",
+  "revision": 639,
+  "updatedAt": "2026-12-12T17:33:16.792Z",
   "data": {
     "features": [
       {
@@ -2921,10 +2921,10 @@
       {
         "name": "Build the hosted MCP service with limits, logging and health",
         "description": "apps/service mounts the handler with per-source, per-tool and global rate limits, a concurrency cap, socket timeouts, logs without bodies, a health route with version and bundle hash, and the threat model acceptance tests.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T17:26:46.275Z",
-        "updatedAt": "2026-12-12T17:26:46.275Z",
+        "updatedAt": "2026-12-12T17:33:16.627Z",
         "id": "task.build-the-hosted-mcp-service-with-limits-logging-and-health",
         "phaseId": "phase.hosted-anonymous-service",
         "scope": {

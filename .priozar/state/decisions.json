@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 222,
-  "updatedAt": "2026-12-12T17:27:07.236Z",
+  "revision": 223,
+  "updatedAt": "2026-12-12T17:33:15.780Z",
   "data": {
     "decisions": [
       {
@@ -5386,6 +5386,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T17:27:07.208Z",
         "updatedAt": "2026-12-12T17:27:07.208Z"
+      },
+      {
+        "id": "decision.the-hosted-service-limits-by-source-at-600-a-minute-with-per-tool-and-global-cei",
+        "statement": "The hosted service limits by source at 600 a minute, with per-tool and global ceilings, and logs no caller data",
+        "reasoning": "The threat model's starting value of 60 a minute per key assumed a key identifying a user. The server is stateless and Claude and ChatGPT call from shared addresses, so 60 would let one user throttle all of them. Limits are 600 per source, 1200 per tool, 3000 global, 50 concurrent and 20 per source, with a 5 second request timeout. X-Forwarded-For is ignored unless a proxy hop count is set. The outbound-connection, size, leak and replay acceptance tests pass, and the outbound guard was confirmed to intercept fetch.",
+        "consequences": [
+          "Limits are per instance and in memory. Before deployment, set the proxy hop count and allowed origins from real traffic and tune limits by load test. Synchronous tool work cannot be interrupted and is bounded by input limits."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "service"
+        ],
+        "relatedWork": [
+          "task.build-the-hosted-mcp-service-with-limits-logging-and-health"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:33:15.739Z",
+        "updatedAt": "2026-12-12T17:33:15.739Z"
       }
     ]
   }

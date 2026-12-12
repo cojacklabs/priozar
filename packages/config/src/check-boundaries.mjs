@@ -86,6 +86,7 @@ const packagePolicy = new Map([
         `${INTERNAL_PREFIX}-protocol`,
         `${INTERNAL_PREFIX}-core`,
         `${INTERNAL_PREFIX}-sdk`,
+        `${INTERNAL_PREFIX}-mcp`,
         `${INTERNAL_PREFIX}-providers`,
         `${INTERNAL_PREFIX}-config`,
       ],

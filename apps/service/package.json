@@ -1,0 +1,38 @@
+{
+  "name": "@cojacklabs/priozar-service",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/main.ts --no-config --format esm --platform node --target node20 --clean && tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"*.{json,md}\"",
+    "boundaries": "node ../../packages/config/src/check-boundaries.mjs"
+  },
+  "dependencies": {
+    "@cojacklabs/priozar-mcp": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "prettier": "^3.3.3",
+    "tsup": "^8.5.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "turbo": {
+    "tags": [
+      "app"
+    ]
+  }
+}
