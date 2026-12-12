@@ -4,15 +4,15 @@ import type { ZodRawShape } from "zod";
 export type McpTier = "anonymous" | "local";
 
 /**
- * A read-only tool. The library registers every tool with read-only
- * annotations, so a definition cannot opt out: write tools need their own
- * design (see docs/planning/0.26/MCP_SERVER_DESIGN.md).
+ * A tool is read-only unless it declares `writes`. Only the local server has
+ * writing tools (see docs/planning/0.26/LOCAL_MCP_DESIGN.md).
  */
 export interface ToolDefinition<Shape extends ZodRawShape = ZodRawShape> {
   name: string;
   title: string;
   description: string;
   inputShape: Shape;
+  writes?: boolean;
   run(input: Record<string, unknown>): string | Promise<string>;
 }
 

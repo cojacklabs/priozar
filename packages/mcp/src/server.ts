@@ -17,8 +17,8 @@ export interface PriozarMcpServerOptions {
 
 /**
  * Builds a transport-neutral MCP server. The caller connects a transport
- * (stdio, or a stateless Streamable HTTP request handler). Every tool is
- * registered read-only; the hosted service must also enforce request limits.
+ * (stdio, or a stateless Streamable HTTP request handler). The hosted service
+ * must offer only read-only tools and enforce request limits.
  */
 export function createPriozarMcpServer(
   options: PriozarMcpServerOptions,
@@ -52,9 +52,9 @@ export function createPriozarMcpServer(
         description: tool.description,
         inputSchema: z.object(tool.inputShape).strict(),
         annotations: {
-          readOnlyHint: true,
+          readOnlyHint: !tool.writes,
           destructiveHint: false,
-          idempotentHint: true,
+          idempotentHint: !tool.writes,
           openWorldHint: false,
         },
       },

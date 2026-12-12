@@ -56,6 +56,16 @@ describe("createPriozarMcpServer", () => {
     }
   });
 
+  it("lets only a tool that declares it change files", async () => {
+    const save = defineTool({ ...echo, name: "save_word", writes: true });
+    const { client } = await connect({ tier: "local", tools: [echo, save] });
+    const { tools } = await client.listTools();
+    const readOnly = Object.fromEntries(
+      tools.map((tool) => [tool.name, tool.annotations?.readOnlyHint]),
+    );
+    expect(readOnly).toMatchObject({ echo_word: true, save_word: false });
+  });
+
   it("describes itself through priozar_about", async () => {
     const { client } = await connect({
       tier: "anonymous",
