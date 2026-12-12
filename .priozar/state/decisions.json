@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 217,
-  "updatedAt": "2026-12-12T17:03:01.133Z",
+  "revision": 218,
+  "updatedAt": "2026-12-12T17:03:05.016Z",
   "data": {
     "decisions": [
       {
@@ -5280,6 +5280,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T17:03:01.102Z",
         "updatedAt": "2026-12-12T17:03:01.102Z"
+      },
+      {
+        "id": "decision.the-mcp-design-records-that-local-context-is-read-not-regenerated",
+        "statement": "The MCP design records that local context is read, not regenerated",
+        "reasoning": "The design said project_context runs priozar context, which writes files and would have broken the read-only rule.",
+        "consequences": [
+          "Design and implementation agree."
+        ],
+        "scope": [
+          "docs"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.correct-the-mcp-design-for-how-local-context-is-read"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:03:04.989Z",
+        "updatedAt": "2026-12-12T17:03:04.989Z"
       }
     ]
   }

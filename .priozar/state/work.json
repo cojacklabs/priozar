@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 625,
-  "updatedAt": "2026-12-12T17:03:01.675Z",
+  "revision": 628,
+  "updatedAt": "2026-12-12T17:03:05.601Z",
   "data": {
     "features": [
       {
@@ -2850,6 +2850,22 @@
             "scripts/build_mcp_content.mjs",
             "pnpm-lock.yaml",
             "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Correct the MCP design for how local context is read",
+        "description": "project_context reads current.md and does not run priozar context, which writes files.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:03:02.288Z",
+        "updatedAt": "2026-12-12T17:03:05.487Z",
+        "id": "task.correct-the-mcp-design-for-how-local-context-is-read",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_SERVER_DESIGN.md"
           ],
           "exclude": []
         }

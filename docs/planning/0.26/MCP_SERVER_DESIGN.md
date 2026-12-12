@@ -79,15 +79,19 @@ anything outside the bundle.
 
 ### Local only (stdio)
 
-Read-only, run against the working directory the server is started in, and call
-the installed `priozar` executable with fixed arguments and no shell:
+Read-only, run against the directory given by `--project` or the working
+directory. All but `project_context` call the installed `priozar` executable
+with fixed arguments and no shell:
 
 | Tool              | Runs                          |
 | ----------------- | ----------------------------- |
 | `project_status`  | `priozar status`              |
 | `project_recap`   | `priozar recap`               |
-| `project_context` | `priozar context`             |
+| `project_context` | reads `context/current.md`    |
 | `check_path`      | `priozar check --path <path>` |
+
+`priozar context` is not run because it writes a new packet on every call; the
+tool returns the last one generated, which can be stale.
 
 `check_path` is the one tool with a path argument. The path is passed as a
 single argv element after `--path`, must be relative, must not contain `..` or
