@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 225,
-  "updatedAt": "2026-12-12T18:42:18.932Z",
+  "revision": 226,
+  "updatedAt": "2026-12-12T18:59:46.885Z",
   "data": {
     "decisions": [
       {
@@ -5452,6 +5452,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T18:42:18.903Z",
         "updatedAt": "2026-12-12T18:42:18.903Z"
+      },
+      {
+        "id": "decision.website-pages-and-their-markdown-versions-come-from-shared-data-and-the-reposito",
+        "statement": "Website pages and their Markdown versions come from shared data and the repository docs",
+        "reasoning": "Client settings, site constants and the three published docs have one source each, so HTML, Markdown and llms.txt cannot disagree. The footer version is read from the root package.json.",
+        "consequences": [
+          "Changing a published doc or releasing a version requires rebuilding and redeploying the site."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "website"
+        ],
+        "relatedWork": [
+          "task.build-the-website-shell-connect-guides-docs-and-agent-pages"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T18:59:46.849Z",
+        "updatedAt": "2026-12-12T18:59:46.849Z"
       }
     ]
   }
