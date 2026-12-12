@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 206,
-  "updatedAt": "2026-12-12T15:47:40.056Z",
+  "revision": 209,
+  "updatedAt": "2026-12-12T15:52:45.839Z",
   "data": {
     "decisions": [
       {
@@ -5037,6 +5037,72 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T15:47:39.975Z",
         "updatedAt": "2026-12-12T15:47:39.975Z"
+      },
+      {
+        "id": "decision.the-website-and-mcp-service-run-on-railway-with-the-apps-rate-limiting-themselve",
+        "statement": "The website and MCP service run on Railway, with the apps rate-limiting themselves",
+        "reasoning": "You chose Railway. Railway has no edge rate limiting or WAF of its own and gives no static IPs for custom domains, so application-level limits are the guarantee and an edge in front is an addition.",
+        "consequences": [
+          "Phase 3 implements limits in the app. A Cloudflare edge in front is recommended but needs your approval before phase 6."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "hosting"
+        ],
+        "relatedWork": [
+          "task.decide-hosting-sign-in-provider-and-priozar-sh-layout"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:52:45.053Z",
+        "updatedAt": "2026-12-12T15:52:45.053Z"
+      },
+      {
+        "id": "decision.clerk-is-the-oauth-authorization-server-for-the-signed-in-memory-tier",
+        "statement": "Clerk is the OAuth authorization server for the signed-in memory tier",
+        "reasoning": "You chose Clerk. Its MCP guide supports dynamic client registration and Protected Resource Metadata for Node servers. One source says the newest MCP specification prefers Client ID Metadata Documents over DCR, which is unconfirmed.",
+        "consequences": [
+          "Phase 5 starts by reading the current MCP authorization spec and confirming Clerk covers DCR and CIMD."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "sign-in"
+        ],
+        "relatedWork": [
+          "task.decide-hosting-sign-in-provider-and-priozar-sh-layout"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:52:45.443Z",
+        "updatedAt": "2026-12-12T15:52:45.443Z"
+      },
+      {
+        "id": "decision.use-mcp-priozar-sh-for-the-anonymous-endpoint-memory-priozar-sh-for-the-signed-i",
+        "statement": "Use mcp.priozar.sh for the anonymous endpoint, memory.priozar.sh for the signed-in endpoint, and priozar.sh for the website",
+        "reasoning": "Separate hostnames keep the anonymous tier's limits, logs and tool list free of memory-tier content, which the threat model requires. Mixed authentication on one connector remains an option.",
+        "consequences": [
+          "Users add two connectors for both tiers. The apex needs CNAME flattening or an ALIAS record, otherwise it redirects to www."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "hostnames"
+        ],
+        "relatedWork": [
+          "task.decide-hosting-sign-in-provider-and-priozar-sh-layout"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:52:45.814Z",
+        "updatedAt": "2026-12-12T15:52:45.814Z"
       }
     ]
   }

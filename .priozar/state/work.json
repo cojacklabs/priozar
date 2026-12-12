@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 598,
-  "updatedAt": "2026-12-12T15:47:40.636Z",
+  "revision": 600,
+  "updatedAt": "2026-12-12T15:52:46.325Z",
   "data": {
     "features": [
       {
@@ -2689,10 +2689,10 @@
       {
         "name": "Decide hosting, sign-in provider and priozar.sh layout",
         "description": "Choose where the service runs, the sign-in provider and OAuth flow for the memory tier, the subdomain layout under priozar.sh, and data location; record each as a decision with the alternatives rejected.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T15:46:05.466Z",
-        "updatedAt": "2026-12-12T15:46:05.466Z",
+        "updatedAt": "2026-12-12T15:52:46.214Z",
         "id": "task.decide-hosting-sign-in-provider-and-priozar-sh-layout",
         "phaseId": "phase.decisions-threat-model-and-client-requirements",
         "scope": {
