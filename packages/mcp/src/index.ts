@@ -5,4 +5,15 @@ export {
   createPriozarMcpServer,
   type PriozarMcpServerOptions,
 } from "./server.js";
-export { defineTool, type McpTier, type ToolDefinition } from "./tools.js";
+export {
+  defineTool,
+  type McpTier,
+  type ResourceDefinition,
+  type ToolDefinition,
+} from "./tools.js";
+export {
+  createContentResources,
+  createContentTools,
+  loadContentBundle,
+  type ContentBundle,
+} from "./content.js";

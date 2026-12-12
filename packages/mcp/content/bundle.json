@@ -1,0 +1,1614 @@
+{
+  "hash": "427396cc6ad22a161e266d59b6da3d27021e0b5cfae9e57647aed27026856402",
+  "doctrines": [
+    {
+      "name": "router",
+      "title": "Doctrine Router",
+      "summary": "Select only the behavior guidance relevant to current work.",
+      "content": "# Router\n\n- Load the smallest useful doctrine set.\n- Prefer explicit work, scope, and path signals.\n- Explain every selected doctrine."
+    },
+    {
+      "name": "planning",
+      "title": "Planning",
+      "summary": "Decompose work into bounded, verifiable implementation steps.",
+      "content": "# Planning\n\n- Clarify the objective and acceptance criteria.\n- Sequence dependencies before implementation.\n- Keep each task narrow enough to review and test."
+    },
+    {
+      "name": "decisions",
+      "title": "Decisions",
+      "summary": "Record durable choices with rationale and consequences.",
+      "content": "# Decisions\n\n- Record choices that constrain future work.\n- State reasoning and consequences explicitly.\n- Supersede obsolete guidance instead of deleting history."
+    },
+    {
+      "name": "scope",
+      "title": "Scope Control",
+      "summary": "Keep implementation inside declared work boundaries.",
+      "content": "# Scope\n\n- Modify only files required by active work.\n- Treat excluded paths as hard boundaries.\n- Stop and report when necessary work exceeds scope."
+    },
+    {
+      "name": "questions",
+      "title": "Questions",
+      "summary": "Resolve material ambiguity without blocking routine progress.",
+      "content": "# Questions\n\n- Discover answers from local context first.\n- State safe assumptions when risk is low.\n- Ask concise questions when ambiguity could cause harmful rework."
+    },
+    {
+      "name": "testing",
+      "title": "Testing",
+      "summary": "Verify observable behavior with focused automated evidence.",
+      "content": "# Testing\n\n- Test behavior and failure paths, not implementation trivia.\n- Run focused tests before broader suites.\n- Do not hide unrelated failures."
+    },
+    {
+      "name": "frontend",
+      "title": "Frontend",
+      "summary": "Build accessible interfaces consistent with project patterns.",
+      "content": "# Frontend\n\n- Reuse established components and tokens.\n- Preserve responsive and accessible behavior.\n- Validate loading, empty, error, and interactive states."
+    },
+    {
+      "name": "backend",
+      "title": "Backend",
+      "summary": "Implement reliable server behavior with explicit boundaries.",
+      "content": "# Backend\n\n- Validate inputs at trust boundaries.\n- Keep domain logic independent from transport code.\n- Make failures explicit, typed, and observable."
+    },
+    {
+      "name": "design",
+      "title": "Design",
+      "summary": "Preserve visual hierarchy, consistency, and usability.",
+      "content": "# Design\n\n- Use the established design system before inventing values.\n- Preserve hierarchy, rhythm, and interaction clarity.\n- Treat accessibility as a design requirement."
+    },
+    {
+      "name": "security",
+      "title": "Security",
+      "summary": "Protect trust boundaries, credentials, and sensitive data.",
+      "content": "# Security\n\n- Validate untrusted input and enforce authorization server-side.\n- Never expose secrets in code, output, or logs.\n- Prefer least privilege and fail-closed behavior."
+    },
+    {
+      "name": "commenting",
+      "title": "Code Commentary",
+      "summary": "Preserve non-obvious intent with durable comments without creating noise.",
+      "content": "# Code Commentary\n\n- Explain why at public contracts, architectural boundaries, invariants, security or compatibility constraints, non-obvious algorithms, and intentional tradeoffs when types and tests are insufficient.\n- Do not restate syntax, preserve prompt transcripts, or leave stale narrative comments; prefer clear names, typed APIs, tests, and linked decisions.\n- Link TODO/FIXME follow-ups to a Priozar task or issue when practical, and reject unactionable markers during review."
+    }
+  ],
+  "schemas": [
+    {
+      "id": "bootstrap-discover",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "approved": { "type": "boolean", "const": true },
+          "vision": { "type": "string", "minLength": 1 },
+          "problem": { "type": "string", "minLength": 1 },
+          "users": {
+            "minItems": 1,
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "useCases": {
+            "minItems": 1,
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "required": ["approved", "vision", "problem", "users", "useCases"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "bootstrap-discovery-questions",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "approved": { "type": "boolean" },
+          "vision": { "type": "string" },
+          "problem": { "type": "string" },
+          "users": { "type": "array", "items": { "type": "string" } },
+          "useCases": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": {}
+      }
+    },
+    {
+      "id": "intent-assess",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "raw": { "type": "string", "minLength": 1, "maxLength": 20000 },
+          "objective": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "requirements": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          },
+          "assumptions": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          },
+          "unknowns": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          },
+          "constraints": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          },
+          "acceptanceCriteria": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          }
+        },
+        "required": ["raw"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "intent-register",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200,
+            "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "architecture",
+              "screen",
+              "component",
+              "flow",
+              "design",
+              "token",
+              "state",
+              "responsive",
+              "product",
+              "domain",
+              "api",
+              "research",
+              "intent"
+            ]
+          },
+          "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "relationships": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200,
+                "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[a-z0-9][a-z0-9._/-]*$"
+            }
+          },
+          "source": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "sourceKind": {
+                "type": "string",
+                "enum": ["manual", "import", "generated", "external"]
+              },
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            },
+            "required": ["sourceKind", "capturedAt"],
+            "additionalProperties": false
+          },
+          "design": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "screen" },
+                  "route": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "regions": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "entryState": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200,
+                    "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "required": ["kind", "regions"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "component" },
+                  "variants": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "properties": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "required": { "type": "boolean" },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        }
+                      },
+                      "required": ["name", "type", "required"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "slots": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  }
+                },
+                "required": ["kind"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "token" },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "color",
+                      "typography",
+                      "spacing",
+                      "sizing",
+                      "radius",
+                      "shadow",
+                      "motion",
+                      "breakpoint",
+                      "other"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "modes": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                },
+                "required": ["kind", "category", "value"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "flow" },
+                  "steps": {
+                    "minItems": 2,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "screen": {
+                          "type": "string",
+                          "minLength": 3,
+                          "maxLength": 200,
+                          "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "action": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        },
+                        "next": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        }
+                      },
+                      "required": ["id", "action"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["kind", "steps"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "state" },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200,
+                    "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "conditions": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    }
+                  },
+                  "changes": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                },
+                "required": ["kind", "subject", "name", "changes"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "responsive" },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200,
+                    "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "rules": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "minWidth": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "maxWidth": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "behavior": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        }
+                      },
+                      "required": ["name", "minWidth", "behavior"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["kind", "subject", "rules"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "knowledge": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "intent" },
+                  "raw": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000
+                  },
+                  "objective": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "requirements": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "assumptions": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "unknowns": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "constraints": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "acceptanceCriteria": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                },
+                "required": ["kind", "raw"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "research" },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "sources": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": ["file", "url", "agent", "human", "other"]
+                        },
+                        "locator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        },
+                        "capturedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "confidence": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "explanation": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        }
+                      },
+                      "required": ["type", "capturedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "findings": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  },
+                  "alternatives": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "recommendation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                },
+                "required": ["kind", "question", "sources", "findings"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["product", "architecture", "domain", "api"]
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "status": {
+                    "default": "draft",
+                    "type": "string",
+                    "enum": ["draft", "active", "deprecated"]
+                  }
+                },
+                "required": ["kind", "summary"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "content": { "type": "string", "minLength": 1, "maxLength": 100000 }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "description",
+          "relationships",
+          "tags",
+          "source",
+          "updatedAt",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "orchestrate-handoff",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "completedWork": {
+            "minItems": 1,
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "decisions": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "openQuestions": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "validation": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "sourceArtifacts": {
+            "default": [],
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "required": ["completedWork"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "orchestrate-plan",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "workId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^task\\.[a-z0-9][a-z0-9._-]*$"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^issue\\.[a-z0-9][a-z0-9._-]*$"
+                    }
+                  ]
+                },
+                "objective": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10000
+                },
+                "acceptanceCriteria": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": [
+                    "bootstrap",
+                    "research",
+                    "planning",
+                    "design",
+                    "implementation",
+                    "test",
+                    "validation",
+                    "release"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "product",
+                    "architecture",
+                    "design",
+                    "frontend",
+                    "backend",
+                    "security",
+                    "qa",
+                    "research",
+                    "general"
+                  ]
+                },
+                "dependencies": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^task\\.[a-z0-9][a-z0-9._-]*$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^issue\\.[a-z0-9][a-z0-9._-]*$"
+                      }
+                    ]
+                  }
+                },
+                "priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "releaseCritical": { "type": "boolean" },
+                "risk": {
+                  "type": "string",
+                  "enum": ["low", "normal", "high", "critical"]
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "include": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                      }
+                    },
+                    "exclude": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                      }
+                    }
+                  },
+                  "required": ["include"],
+                  "additionalProperties": false
+                },
+                "requiredCapabilities": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              },
+              "required": [
+                "workId",
+                "objective",
+                "acceptanceCriteria",
+                "stage",
+                "role",
+                "dependencies",
+                "priority",
+                "releaseCritical",
+                "risk",
+                "scope",
+                "requiredCapabilities"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["nodes"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "projects-global-import",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schemaVersion": { "type": "number", "const": 1 },
+          "manifest": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": { "type": "number", "const": 1 },
+              "projectId": {
+                "type": "string",
+                "pattern": "^project\\.[a-f0-9]{16}$"
+              },
+              "canonicalPath": { "type": "string", "minLength": 1 },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "projectId",
+              "canonicalPath",
+              "createdAt",
+              "updatedAt"
+            ],
+            "additionalProperties": false
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tier": {
+                  "type": "string",
+                  "enum": [
+                    "metadata",
+                    "active",
+                    "history",
+                    "artifacts",
+                    "cache"
+                  ]
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "files": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["tier", "bytes", "files"]
+            }
+          }
+        },
+        "required": ["schemaVersion", "manifest", "tiers"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "research-register",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200,
+            "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "architecture",
+              "screen",
+              "component",
+              "flow",
+              "design",
+              "token",
+              "state",
+              "responsive",
+              "product",
+              "domain",
+              "api",
+              "research",
+              "intent"
+            ]
+          },
+          "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "relationships": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200,
+                "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[a-z0-9][a-z0-9._/-]*$"
+            }
+          },
+          "source": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "sourceKind": {
+                "type": "string",
+                "enum": ["manual", "import", "generated", "external"]
+              },
+              "sourcePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            },
+            "required": ["sourceKind", "capturedAt"],
+            "additionalProperties": false
+          },
+          "design": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "screen" },
+                  "route": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "regions": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "entryState": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200,
+                    "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "required": ["kind", "regions"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "component" },
+                  "variants": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "properties": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "required": { "type": "boolean" },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        }
+                      },
+                      "required": ["name", "type", "required"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "slots": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  }
+                },
+                "required": ["kind"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "token" },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "color",
+                      "typography",
+                      "spacing",
+                      "sizing",
+                      "radius",
+                      "shadow",
+                      "motion",
+                      "breakpoint",
+                      "other"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "modes": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                },
+                "required": ["kind", "category", "value"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "flow" },
+                  "steps": {
+                    "minItems": 2,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "screen": {
+                          "type": "string",
+                          "minLength": 3,
+                          "maxLength": 200,
+                          "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "action": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        },
+                        "next": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        }
+                      },
+                      "required": ["id", "action"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["kind", "steps"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "state" },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200,
+                    "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "conditions": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    }
+                  },
+                  "changes": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                },
+                "required": ["kind", "subject", "name", "changes"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "responsive" },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200,
+                    "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "rules": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        },
+                        "minWidth": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "maxWidth": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "behavior": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        }
+                      },
+                      "required": ["name", "minWidth", "behavior"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["kind", "subject", "rules"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "knowledge": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "intent" },
+                  "raw": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000
+                  },
+                  "objective": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "requirements": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "assumptions": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "unknowns": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "constraints": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "acceptanceCriteria": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  }
+                },
+                "required": ["kind", "raw"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "string", "const": "research" },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "sources": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": ["file", "url", "agent", "human", "other"]
+                        },
+                        "locator": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        },
+                        "capturedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "confidence": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "explanation": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        }
+                      },
+                      "required": ["type", "capturedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "findings": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  },
+                  "alternatives": {
+                    "default": [],
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    }
+                  },
+                  "recommendation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                },
+                "required": ["kind", "question", "sources", "findings"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["product", "architecture", "domain", "api"]
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "status": {
+                    "default": "draft",
+                    "type": "string",
+                    "enum": ["draft", "active", "deprecated"]
+                  }
+                },
+                "required": ["kind", "summary"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "content": { "type": "string", "minLength": 1, "maxLength": 100000 }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "description",
+          "relationships",
+          "tags",
+          "source",
+          "updatedAt",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "workflow-handoff",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "protocolVersion": { "default": "1", "type": "string", "const": "1" },
+          "workflowId": { "type": "string", "minLength": 1 },
+          "workflowKind": { "type": "string", "minLength": 1 },
+          "fromStage": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "toStage": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "objective": { "type": "string", "minLength": 1 },
+          "completedWork": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "decisions": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "openQuestions": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "validation": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "sourceArtifacts": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "workflowId",
+          "workflowKind",
+          "fromStage",
+          "toStage",
+          "objective",
+          "completedWork",
+          "decisions",
+          "openQuestions",
+          "validation",
+          "sourceArtifacts",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "cliReference": [
+    {
+      "id": "project-targeting",
+      "title": "Project Targeting",
+      "text": "## Project Targeting\n\n```bash\npriozar doctor\npriozar --project \"$PWD\" doctor\npriozar use <project-name> doctor\n```\n\nUse `use` when operating on a named project from outside its directory."
+    },
+    {
+      "id": "lifecycle",
+      "title": "Lifecycle",
+      "text": "## Lifecycle\n\n```bash\npriozar attach \"$PWD\"\npriozar doctor\npriozar status\npriozar status --json\npriozar status --view <summary|work|next>\npriozar add task --phase <phase-id> --name \"Task\" --description \"...\" --include \"src/**\"\npriozar start task <task-id>\npriozar context --explain\npriozar check --path src/file.ts\npriozar gate check\npriozar done\npriozar recap\n```\n\nUse `attach` for a persistent project because it initializes local state and\nregisters the repository globally. Use `init` only for a deliberately local-only\ninstallation that should not appear in `priozar projects list`.\n\nBare `priozar` delegates to the separately installed `priozar-agent` only\nin an eligible interactive terminal. CI, pipes, redirected output, recursive\nlaunches, an explicit `PRIOZAR_NO_AGENT=1` (the deprecated `AUTOFORGE_NO_AGENT=1`\nis still honoured), and missing or incompatible Agent\ninstallations retain the concise deterministic status fallback. `priozar\nstatus`, `status --json`, and every explicit Core subcommand remain\ndeterministic. Status views are fixed, bounded projections; `--json` returns the\nprotocol-versioned structured status envelope.\n\nWith active work, `priozar gate check` automatically inspects tracked and\nuntracked Git changes that match the task or issue scope. Use `--path <file>`\nor `--files <file,file>` to validate explicit unchanged files or paths in a\nnon-Git project. Selected source files also receive objective comment-governance\nvalidation: every `TODO` or `FIXME` marker must include a same-line Priozar\n`task.*` or `issue.*` reference. See the\n[Code Commenting Standard](CODE_COMMENTING_STANDARD.md) for the human-review\nrules that intentionally cannot be reduced to a comment-density check.\n\nCore also proxies the explicitly allowlisted Agent-owned credential namespace:\n\n```bash\npriozar credentials set openai\npriozar credentials status openai\npriozar credentials delete openai\n```\n\nThese commands negotiate the Agent launcher protocol and spawn\n`priozar-agent credentials ...`; Core never imports credential or provider\ncode. Unlike bare invocation, a missing or incompatible Agent produces\nactionable guidance rather than status fallback."
+    },
+    {
+      "id": "memory-and-planning",
+      "title": "Memory and Planning",
+      "text": "## Memory and Planning\n\n```bash\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope project --keyword architecture\npriozar why --query \"...\"\npriozar doctrine\npriozar changelog compile [--since <git-tag>]\npriozar intent assess <json-file> --kind implementation\npriozar intent register <json-file>\npriozar research register <json-file>\npriozar knowledge list\npriozar planning list --source <intent.json>\npriozar planning handoff <kind> --phase <phase-id> --include \"docs/**\"\npriozar artifact register <json-file>\npriozar artifact import <file> --id <artifact-id> --kind <kind> --title <title> --agent <agent-id> --work <work-id>\npriozar artifact list\npriozar artifact show <artifact-id>\npriozar artifact approve <artifact-id> --by <actor>\npriozar artifact supersede <artifact-id> <json-file>\n```\n\nUse `artifact import` to register an existing repository document by reference.\nThe command records its project-relative path and current Git revision without\nmoving, rewriting, or copying the document. Agent-produced planning belongs in\nthe canonical artifact registry by default; product documentation such as\n`README.md` and `docs/` may remain in place and be registered by reference.\nApproved artifacts are immutable and must be replaced through `artifact\nsupersede` so approval provenance remains auditable."
+    },
+    {
+      "id": "strategy-and-prioritization",
+      "title": "Strategy and Prioritization",
+      "text": "## Strategy and Prioritization\n\n```bash\npriozar strategy assess <work-id> --alignment <low|medium|high|uncertain> --value <low|medium|high|uncertain> --risk <low|medium|high|uncertain> --cost <low|medium|high|uncertain> --evidence-strength <low|medium|high|uncertain> --dependency-pressure <low|medium|high|uncertain> --complexity <low|medium|high|uncertain> --release-constraint <low|medium|high|uncertain> --decision <now|next|later|backlog> --rationale <text> [--evidence <evidence-id>] [--supersedes <strategy-id>]\npriozar strategy list [--decision <now|next|later|backlog>] [--work <work-id>]\npriozar strategy show <id>\npriozar strategy history <work-id>\n```\n\n`strategy assess` records an explainable, multi-factor judgment on any\nfeature, phase, task, or issue — no blended numeric score, only\ncategorical factors and a human-assigned `now`/`next`/`later`/`backlog`\ndecision label. Every assessment writes a linked decision record via\n`priozar decide`'s underlying service, so `priozar why` also\nsurfaces strategy calls. `strategy assess` is independent from\n`priozar orchestrate prioritize`, which remains a narrow 0-100\nscheduling tiebreaker for work already inside an active orchestration\nplan."
+    },
+    {
+      "id": "learning-and-evidence",
+      "title": "Learning and Evidence",
+      "text": "## Learning and Evidence\n\n```bash\npriozar learning hypothesis add --statement <text> --expected-outcome <text> --metric <text> --target <text> [--work <work-id>]\npriozar learning hypothesis list [--status <proposed|testing|confirmed|refuted>]\npriozar learning hypothesis show <id>\npriozar learning hypothesis status <id> --status <proposed|testing|confirmed|refuted>\npriozar learning experiment add --hypothesis <id> [--hypothesis <id> ...] --method <text>\npriozar learning experiment list [--status <planned|running|completed|abandoned>]\npriozar learning experiment show <id>\npriozar learning experiment complete <id>\npriozar learning evidence add --kind <kind> --summary <text> --source <text> [--experiment <id>] [--hypothesis <id>] [--work <work-id>]\npriozar learning evidence list [--kind <kind>]\npriozar learning evidence show <id>\npriozar decide --evidence <evidence-id> ...\n```\n\n`learning hypothesis` records a testable belief with a free-text `--metric`\nand `--target`. `learning experiment` may test multiple hypotheses at once\nvia repeated `--hypothesis` flags. `learning evidence` accepts nine kinds\n(`analytics`, `beta-feedback`, `support-ticket`, `bug-report`,\n`usability-study`, `experiment-result`, `performance-metric`, `interview`,\n`ai-evaluation`) and links to an experiment, a hypothesis, and/or a work item\nsimultaneously — the links are not mutually exclusive. Passing `--evidence\n<id>` to `priozar decide` closes the loop: it stamps that decision back\nonto every referenced evidence record."
+    },
+    {
+      "id": "governance-and-domain-intelligence",
+      "title": "Governance and Domain Intelligence",
+      "text": "## Governance and Domain Intelligence\n\n```bash\npriozar constitution init\npriozar constitution list\npriozar constitution show <rule-id>\npriozar constitution check \"<objective>\"\npriozar domain init\npriozar domain list\npriozar domain show <concept-id>\npriozar domain check\n```\n\nDomain checks preserve unknown invariant evidence instead of treating it as verified."
+    },
+    {
+      "id": "agent-contracts",
+      "title": "Agent Contracts",
+      "text": "## Agent Contracts\n\n```bash\npriozar agents list\npriozar contract generate <agent-id>\npriozar contract show\npriozar contract validate\n```\n\nCanonical agent IDs are `codex`, `claude`, `cursor`, `gemini`, `grok`, and `generic`. `antigravity` and `agy` normalize to `gemini`."
+    },
+    {
+      "id": "design-and-workflows",
+      "title": "Design and Workflows",
+      "text": "## Design and Workflows\n\n```bash\npriozar design validate <file>\npriozar design import <file>\npriozar design update <file>\npriozar design list\npriozar design search <query>\npriozar design check [--json]\npriozar design show <id>\npriozar workflow start <id> <kind>\npriozar workflow list\npriozar workflow show <id>\npriozar workflow advance <id> [--skip-optional]\npriozar workflow handoff <json-file>\npriozar workflow handoff --schema\n```\n\nIntent aliases are accepted by `workflow start`: `architecture` maps to\n`architecture-change`, `design` to `design-create`, and `implementation` or\n`planning` to `feature-development`. Invalid values print every canonical kind\nand supported alias."
+    },
+    {
+      "id": "multi-agent-orchestration",
+      "title": "Multi-Agent Orchestration",
+      "text": "## Multi-Agent Orchestration\n\n```bash\npriozar orchestrate plan [json-file]\npriozar orchestrate status\npriozar orchestrate ready\npriozar orchestrate claim <work-id> --agent <id> [--role <role>] [--read-only] [--ttl <minutes>]\npriozar orchestrate handoff <assignment-id> <json-file>\npriozar orchestrate release <assignment-id>\npriozar orchestrate approve <gate-id> [--by <actor>]\npriozar orchestrate prioritize <work-id> <0-100>\npriozar orchestrate explain <work-id>\n```\n\n`plan` imports an explicit dependency graph when a JSON file is supplied. With\nno file, it compiles the current incomplete Priozar tasks and issues into a\ndefault implementation queue. `ready` is deterministically ordered by human\npinning, release impact, downstream unlocks, risk, explicit priority, and age.\n\nWrite claims receive exclusive scope leases and isolated Git worktrees.\nRead-only claims do not block writers. Assignment packets and handoffs persist\nunder `.priozar/orchestration/` and are generated runtime state rather than\nsource documentation.\n\nClaims require a matching canonical task or issue. Their assignment packets\ncontain role-aware, budgeted context plus selection reasons and a source\nfingerprint. `orchestrate explain` returns `contextFreshness` as `fresh`,\n`stale`, or `unavailable` for active assignments.\n\nApplicable constitution rules are embedded in canonical context. Required and\nprohibited actions derive from governance plus the selected agent contract, and\nvalidation requirements derive from configured project quality gates.\n\nWorkflow-stage and orchestration handoff commands retain their existing\ncontracts. Provider-neutral cross-agent continuity uses the supported SDK\nhandoff contract and canonical `.priozar/handoffs/*.json` records; see\n[`CROSS_AGENT_HANDOFFS.md`](./CROSS_AGENT_HANDOFFS.md). Raw transcripts are not\npart of that contract and remain disabled by default."
+    },
+    {
+      "id": "global-workspace",
+      "title": "Global Workspace",
+      "text": "## Global Workspace\n\n```bash\npriozar projects list [--json]\npriozar projects list --json\npriozar projects show <path|project_name> [--json]\npriozar projects relocate <path|project_name> <new-path> [--planned]\npriozar projects move <path|project_name> <new-path> [--planned]\npriozar projects storage <path> [--json]\npriozar projects global-storage <path> [--json]\npriozar projects global-export <path> [--json]\npriozar projects global-import <path> <bundle> [--json]\npriozar projects archive <path>\npriozar projects restore <path>\npriozar projects update <path> [--name <name>] [--alias <alias>] [--lifecycle <state>] [--retention-days <n>]\npriozar projects register <path>\npriozar projects prune [--dry-run]\npriozar attach <path>\npriozar attach <path> --dry-run\npriozar attach <path> --dry-run --json\npriozar detach <path>\npriozar assets list templates\npriozar assets list doctrines\n```\n\nAttachment resolves any path inside a Git repository to the repository root.\nSubmodules remain independent projects, while linked worktrees resolve to their\nowning project. Non-Git directories use the exact supplied path. `--dry-run`\nperforms local Git and Priozar inspection and previews initialization,\nregistration, and conflicts without writing project or global state.\n\n`relocate` updates a registered project's canonical path after the directory has\nbeen moved and migrates path-derived global storage. The destination must be an\ninitialized Priozar project with the same project identity. Use `--planned`\nbefore moving the directory to record the intended destination without changing\nthe active registry path. When an Agent contract exists, completed relocation\nalso repairs its absolute `projectRoot`; a missing contract is valid optional\nstate, while a malformed contract produces regeneration guidance without\nrolling back the successful registry relocation. `move` is an alias for\n`relocate`."
+    },
+    {
+      "id": "bootstrap-migration-and-updates",
+      "title": "Bootstrap, Migration, and Updates",
+      "text": "## Bootstrap, Migration, and Updates\n\n```bash\npriozar bootstrap inspect\npriozar bootstrap status\npriozar bootstrap scaffold\npriozar bootstrap approve <artifact-id> [--evidence <path|workflow-id>]\npriozar migrate --dry-run\npriozar migrate brand --dry-run\npriozar migrate brand\npriozar update\npriozar trace add <source> <relationship> <target>\npriozar trace list\npriozar trace check\npriozar trace impact <artifact> [--depth <n>] [--direction <forward|reverse|both>]\npriozar evidence list [--json]\npriozar evidence summary [--json]\npriozar twin generate [--json]\npriozar twin show [--json]\npriozar twin query [--type <type>] [--relationship <name>] [--depth <n>] [--limit <n>] [--json]\npriozar version\n```\n\n`evidence list` preserves every recorded gate result as audit history.\n`evidence summary` reports both historical counts and the authoritative\nrequired results used for current readiness. Its JSON response includes\n`effectiveTotal`, effective status counts, blockers, and\n`authoritativeEvidence`; each authority identifies the evidence it supersedes.\n\nReadiness uses the latest conclusive required result for each gate and\napplicable scope. A work-scoped result can supersede earlier results for the\nsame work, but cannot clear another work item's failure. A later project-wide\nresult can supersede earlier work-scoped results for that gate; newer scoped\nresults remain visible after that baseline. Skipped checks do not erase an\nearlier pass or failure, advisory evidence remains historical and nonblocking,\nand timestamp ties resolve by evidence ID for deterministic output.\n\nBootstrap approvals update `.priozar/bootstrap/manifest.json` atomically and\nrecord approval time and evidence. Completed workflow IDs are accepted as\nevidence; active workflow runs are rejected.\n\n`bootstrap status` treats the manifest as optional. Before scaffolding, it exits\nsuccessfully with `status: \"not-scaffolded\"` and the `priozar bootstrap\nscaffold` next action. Commands that require a manifest return the same\nactionable initialization guidance instead of a filesystem error.\n\nThe digital twin includes governance, domain, design, strategy, and\ntraceability data alongside work, decisions, and evidence — `twin query\n--type constitution`, `--type domain`, `--type strategy`, and `--type\nvalidation-evidence` are all queryable once the corresponding domain has\ndata. Specification types with a direct twin counterpart (`architecture`,\n`screen`, `component`, `flow`, `api`, `domain`) project as that node type;\nthe remaining specification types (`design`, `token`, `state`, `responsive`,\n`product`, `research`, `intent`) project as the generic `--type\nspecification` node. Traceability links project as edges only (their\nrelationship name is the link's `relationship`, e.g. `implements`,\n`verifies`) — there is no separate `trace-link` node to query by type;\nfind them with `twin query --relationship <name>` or `twin show`."
+    },
+    {
+      "id": "json-input-schemas",
+      "title": "JSON Input Schemas",
+      "text": "## JSON Input Schemas\n\n```bash\npriozar schemas list\npriozar schemas show <id>\npriozar bootstrap discover --schema\npriozar intent assess --schema\npriozar research register --schema\npriozar workflow handoff --schema\npriozar orchestrate plan --schema\npriozar orchestrate handoff --schema\n```\n\nSchema output uses JSON Schema Draft 2020-12 generated from the same Zod\ncontracts that validate runtime input.\n\nThe command installs the exact version returned by npm and uses `--global` for global installations. Verify with `priozar version` and `priozar doctor`."
+    },
+    {
+      "id": "help-and-deprecated-tui-alias",
+      "title": "Help and Deprecated TUI Alias",
+      "text": "## Help and Deprecated TUI Alias\n\n```bash\npriozar help\npriozar tui\npriozar tui --snapshot --no-color\n```\n\n`priozar tui` no longer starts an interactive loop. It is a temporary\ncompatibility alias for deterministic `priozar status` output. Bare `tui`\nemits deprecation guidance directing interactive users to the separate\nPriozar Agent; snapshot output retains its legacy heading with a deprecation\nmarker so existing automation is not broken by a new stderr stream.\nLegacy TUI views map onto the bounded `summary`, `work`, or `next` status views.\n\nLegacy commands not shown by `priozar help` are not part of the supported workflow."
+    }
+  ],
+  "guides": [
+    {
+      "agent": "claude",
+      "text": "# Priozar setup for claude\n\nGuardrail enforcement for this agent: hard.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar check --install --agent claude\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    },
+    {
+      "agent": "codex",
+      "text": "# Priozar setup for codex\n\nGuardrail enforcement for this agent: advisory.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar check --install --agent codex\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    },
+    {
+      "agent": "cursor",
+      "text": "# Priozar setup for cursor\n\nGuardrail enforcement for this agent: advisory.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar check --install --agent cursor\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    },
+    {
+      "agent": "gemini",
+      "text": "# Priozar setup for gemini\n\nGuardrail enforcement for this agent: advisory.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar check --install --agent gemini\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    },
+    {
+      "agent": "grok",
+      "text": "# Priozar setup for grok\n\nGuardrail enforcement for this agent: advisory.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar check --install --agent grok\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    },
+    {
+      "agent": "generic",
+      "text": "# Priozar setup for generic\n\nGuardrail enforcement for this agent: none.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar contract generate generic\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 212,
-  "updatedAt": "2026-12-12T16:08:17.678Z",
+  "revision": 213,
+  "updatedAt": "2026-12-12T16:31:26.798Z",
   "data": {
     "decisions": [
       {
@@ -5170,6 +5170,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T16:08:17.650Z",
         "updatedAt": "2026-12-12T16:08:17.650Z"
+      },
+      {
+        "id": "decision.mcp-content-is-a-generated-committed-bundle-json-built-from-the-cli-sources-and",
+        "statement": "MCP content is a generated, committed bundle.json built from the CLI sources and docs",
+        "reasoning": "Published packages may not import the CLI. scripts/build_mcp_content.mjs bundles the doctrine builtins, input schema catalog and agent registry with tsup, reads the CLI reference and agent setup guide, and writes packages/mcp/content/bundle.json with a SHA-256 hash. Eight read-only tools and matching resources serve it, and every name argument is an enum from the bundle.",
+        "consequences": [
+          "Changing doctrines, input schemas, the CLI reference or the setup guide requires regenerating the bundle. A drift check in the package tests fails until then."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "content"
+        ],
+        "relatedWork": [
+          "task.add-the-generated-content-bundle-and-the-content-tools"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:31:26.772Z",
+        "updatedAt": "2026-12-12T16:31:26.772Z"
       }
     ]
   }

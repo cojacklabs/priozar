@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 613,
-  "updatedAt": "2026-12-12T16:08:18.290Z",
+  "revision": 615,
+  "updatedAt": "2026-12-12T16:31:27.290Z",
   "data": {
     "features": [
       {
@@ -2757,10 +2757,10 @@
       {
         "name": "Add the generated content bundle and the content tools",
         "description": "A generator that bundles doctrines, templates, input schemas, CLI reference and setup guides into JSON with a hash, a drift test against the source, and the list/get/search tools over it.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T16:03:05.102Z",
-        "updatedAt": "2026-12-12T16:03:05.102Z",
+        "updatedAt": "2026-12-12T16:31:27.171Z",
         "id": "task.add-the-generated-content-bundle-and-the-content-tools",
         "phaseId": "phase.shared-mcp-server-package",
         "scope": {

@@ -24,3 +24,12 @@ export function defineTool<Shape extends ZodRawShape>(
   }
   return definition;
 }
+
+/** A static document also offered as an MCP resource. */
+export interface ResourceDefinition {
+  name: string;
+  uri: string;
+  title: string;
+  mimeType: "text/markdown" | "application/schema+json";
+  text: string;
+}

@@ -3,13 +3,14 @@ import { z } from "zod";
 
 import { aboutTool } from "./about.js";
 import { SERVER_INSTRUCTIONS } from "./instructions.js";
-import type { McpTier, ToolDefinition } from "./tools.js";
+import type { McpTier, ResourceDefinition, ToolDefinition } from "./tools.js";
 
 export const PACKAGE_VERSION = "0.0.0";
 
 export interface PriozarMcpServerOptions {
   tier: McpTier;
   tools?: readonly ToolDefinition[];
+  resources?: readonly ResourceDefinition[];
   version?: string;
   bundleHash?: string | null;
 }
@@ -66,6 +67,18 @@ export function createPriozarMcpServer(
           return { isError: true, content: [{ type: "text", text: message }] };
         }
       },
+    );
+  }
+  for (const resource of options.resources ?? []) {
+    server.registerResource(
+      resource.name,
+      resource.uri,
+      { title: resource.title, mimeType: resource.mimeType },
+      (uri) => ({
+        contents: [
+          { uri: uri.href, mimeType: resource.mimeType, text: resource.text },
+        ],
+      }),
     );
   }
   return server;

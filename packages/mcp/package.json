@@ -21,6 +21,7 @@
     }
   },
   "files": [
+    "content",
     "dist",
     "README.md",
     "LICENSE"
