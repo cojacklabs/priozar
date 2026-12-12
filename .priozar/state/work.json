@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 639,
-  "updatedAt": "2026-12-12T17:33:16.792Z",
+  "revision": 641,
+  "updatedAt": "2026-12-12T17:43:12.094Z",
   "data": {
     "features": [
       {
@@ -2939,10 +2939,10 @@
       {
         "name": "Add the Railway container build for the service",
         "description": "A reproducible container build and Railway configuration for apps/service, verified by building and running the image locally. No deployment.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T17:26:47.226Z",
-        "updatedAt": "2026-12-12T17:26:47.226Z",
+        "updatedAt": "2026-12-12T17:43:11.979Z",
         "id": "task.add-the-railway-container-build-for-the-service",
         "phaseId": "phase.hosted-anonymous-service",
         "scope": {

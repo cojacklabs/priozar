@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 223,
-  "updatedAt": "2026-12-12T17:33:15.780Z",
+  "revision": 224,
+  "updatedAt": "2026-12-12T17:43:11.605Z",
   "data": {
     "decisions": [
       {
@@ -5408,6 +5408,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T17:33:15.739Z",
         "updatedAt": "2026-12-12T17:33:15.739Z"
+      },
+      {
+        "id": "decision.the-service-ships-as-a-two-stage-container-built-from-the-repository-root-for-ra",
+        "statement": "The service ships as a two-stage container built from the repository root for Railway",
+        "reasoning": "The build installs and builds only the service and its workspace dependencies, then pnpm deploy copies production files into a node:24-alpine image running as the node user. All of packages/ is copied because deploy also resolves the root manifest, whose workspace dependencies are not published. Verified locally: built, run with a read-only filesystem and no capabilities, health and tool listing answered, and it stopped cleanly.",
+        "consequences": [
+          "railway.json applies to the MCP service; the website needs its own. Not deployed, and the Railway configuration has not been exercised on Railway."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "container"
+        ],
+        "relatedWork": [
+          "task.add-the-railway-container-build-for-the-service"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:43:11.576Z",
+        "updatedAt": "2026-12-12T17:43:11.576Z"
       }
     ]
   }

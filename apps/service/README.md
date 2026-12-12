@@ -39,3 +39,17 @@ tool name. No bodies, headers or addresses are logged.
 - Find which `Origin` values ChatGPT and Claude send, if any, and set
   `ALLOWED_ORIGINS`.
 - Tune the limits from load tests.
+
+## Container
+
+The repository root has the `Dockerfile` for this service and a `railway.json`
+that builds it and health-checks `/healthz`. The website will need its own
+Railway service and configuration.
+
+```bash
+docker build -t priozar-service .
+docker run --rm --read-only -p 8080:8080 priozar-service
+```
+
+The image runs as the unprivileged `node` user and needs no writable
+filesystem. Nothing has been deployed yet.
