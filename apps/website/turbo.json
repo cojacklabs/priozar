@@ -11,6 +11,7 @@
         "$TURBO_ROOT$/docs/PRIOZAR_CLI_REFERENCE.md",
         "$TURBO_ROOT$/docs/PRIOZAR_AGENT_SETUP_GUIDE.md"
       ],
+      "env": ["MCP_PUBLIC_URL"],
       "outputs": ["dist/**"]
     }
   }

@@ -10,6 +10,9 @@ COPY docs docs
 COPY apps/website apps/website
 
 RUN pnpm install --frozen-lockfile --filter "@cojacklabs/priozar-website"
+# Optional: the MCP address shown on the site. Railway passes service variables
+# to declared build arguments.
+ARG MCP_PUBLIC_URL
 RUN pnpm --filter "@cojacklabs/priozar-website" build
 
 FROM caddy:2-alpine

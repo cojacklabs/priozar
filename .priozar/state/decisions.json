@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 231,
-  "updatedAt": "2026-12-12T20:55:23.484Z",
+  "revision": 232,
+  "updatedAt": "2026-12-12T21:12:32.735Z",
   "data": {
     "decisions": [
       {
@@ -5584,6 +5584,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T20:55:23.454Z",
         "updatedAt": "2026-12-12T20:55:23.454Z"
+      },
+      {
+        "id": "decision.staging-serves-the-mcp-service-at-mcp-on-the-website-s-address-through-caddy-for",
+        "statement": "Staging serves the MCP service at /mcp on the website's address through Caddy forwarding",
+        "reasoning": "The owner wants one beta address; Railway cannot split a domain between services by path.",
+        "consequences": [
+          "Set MCP_UPSTREAM and MCP_PUBLIC_URL on staging only. The extra hop means TRUSTED_PROXY_HOPS must be measured separately for production."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.forward-mcp-from-the-beta-website-to-the-mcp-service"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T21:12:32.665Z",
+        "updatedAt": "2026-12-12T21:12:32.665Z"
       }
     ]
   }

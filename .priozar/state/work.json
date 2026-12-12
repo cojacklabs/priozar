@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 658,
-  "updatedAt": "2026-12-12T20:55:24.021Z",
+  "revision": 661,
+  "updatedAt": "2026-12-12T21:12:33.697Z",
   "data": {
     "features": [
       {
@@ -3041,6 +3041,22 @@
             "apps/service/**",
             "apps/website/**",
             "docs/planning/0.26/WEB_SITE_DESIGN.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Forward /mcp from the beta website to the MCP service",
+        "description": "Optional Caddy forwarding and a build-time MCP address for staging.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T21:03:18.715Z",
+        "updatedAt": "2026-12-12T21:12:33.533Z",
+        "id": "task.forward-mcp-from-the-beta-website-to-the-mcp-service",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
           ],
           "exclude": []
         }

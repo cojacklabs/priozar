@@ -37,6 +37,16 @@ Railway's config files are deprecated, so these are service settings.
 4. Set the healthcheck path to `/`.
 5. Add the domain under Networking. Railway sets `PORT`.
 
+## Staging: MCP on the same address
+
+To serve the MCP service at `/mcp` on a staging website, set these variables on
+the website service. Leave both unset in production.
+
+- `MCP_UPSTREAM`: the MCP service's private address, for example
+  `${{mcp.RAILWAY_PRIVATE_DOMAIN}}:8080`.
+- `MCP_PUBLIC_URL`: the address the site should show, for example
+  `https://beta.priozar.sh/mcp`. It takes effect on the next build.
+
 ## Logo
 
 `brand/logo-source.png` is the supplied artwork. `brand/render-icons.mjs`

@@ -1,7 +1,9 @@
 import rootPackage from "../../../../package.json";
 
 export const SITE_URL = "https://priozar.sh";
-export const MCP_URL = "https://mcp.priozar.sh/mcp";
+/** A staging build sets MCP_PUBLIC_URL; production uses the default. */
+export const MCP_URL: string =
+  process.env["MCP_PUBLIC_URL"] || "https://mcp.priozar.sh/mcp";
 export const REPO_URL = "https://github.com/cojacklabs/priozar";
 
 /** The version published to npm as @cojacklabs/priozar. */
