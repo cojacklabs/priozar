@@ -1,3 +1,5 @@
+# Build from the repository root:
+#   docker build -f apps/service/Dockerfile .
 # The hosted anonymous MCP service (apps/service). The website gets its own.
 FROM node:24-alpine AS build
 WORKDIR /app

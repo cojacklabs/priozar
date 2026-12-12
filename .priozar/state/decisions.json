@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 230,
-  "updatedAt": "2026-12-12T19:52:07.652Z",
+  "revision": 231,
+  "updatedAt": "2026-12-12T20:55:23.484Z",
   "data": {
     "decisions": [
       {
@@ -5562,6 +5562,28 @@
         "kind": "skip-reason",
         "createdAt": "2026-12-12T19:52:07.621Z",
         "updatedAt": "2026-12-12T19:52:07.621Z"
+      },
+      {
+        "id": "decision.each-railway-service-selects-its-own-dockerfile-and-nothing-deployable-sits-at-t",
+        "statement": "Each Railway service selects its own Dockerfile and nothing deployable sits at the repository root",
+        "reasoning": "A root Dockerfile was built for the website service even after its Dockerfile path was set, and new services cannot use railway.json.",
+        "consequences": [
+          "The MCP service must set apps/service/Dockerfile and healthcheck /healthz; the website sets apps/website/Dockerfile and /."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "railway"
+        ],
+        "relatedWork": [
+          "task.give-each-railway-service-its-own-dockerfile-path"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T20:55:23.454Z",
+        "updatedAt": "2026-12-12T20:55:23.454Z"
       }
     ]
   }

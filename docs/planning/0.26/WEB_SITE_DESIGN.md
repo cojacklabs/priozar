@@ -110,8 +110,8 @@ whether it extends this site or is a separate app is decided there.
   page, the guides and the Markdown versions.
 - The MCP address, `https://mcp.priozar.sh/mcp`, is defined once.
 - Fonts are served by the site. Pages make no third-party requests.
-- Its own Dockerfile and Railway configuration, as a second Railway service.
-  The root `Dockerfile` stays the MCP service's and must still build afterwards.
+- Its own Dockerfile, as a second Railway service. The MCP service's is
+  `apps/service/Dockerfile`; there is none at the repository root.
 - Added to the workspace boundary policy; it imports no other workspace package.
 
 ## Checks

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 655,
-  "updatedAt": "2026-12-12T19:52:07.840Z",
+  "revision": 658,
+  "updatedAt": "2026-12-12T20:55:24.021Z",
   "data": {
     "features": [
       {
@@ -3021,6 +3021,26 @@
           "include": [
             "apps/website/**",
             "CONTRIBUTING.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Give each Railway service its own Dockerfile path",
+        "description": "Move the MCP Dockerfile to apps/service and drop the ignored railway.json files so no root file can be auto-built.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T20:46:45.428Z",
+        "updatedAt": "2026-12-12T20:55:23.911Z",
+        "id": "task.give-each-railway-service-its-own-dockerfile-path",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "Dockerfile",
+            "railway.json",
+            "apps/service/**",
+            "apps/website/**",
+            "docs/planning/0.26/WEB_SITE_DESIGN.md"
           ],
           "exclude": []
         }
