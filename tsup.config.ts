@@ -10,6 +10,8 @@ export default defineConfig({
   external: ["yaml"],
   clean: true,
   dts: false,
+  // One file: the entry module checks whether it was run directly.
+  splitting: false,
   minify: false,
   sourcemap: true,
   banner: {

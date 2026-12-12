@@ -20,12 +20,14 @@ export function createStandardServer(
     local?: LocalToolOptions;
     bundle?: ContentBundle;
     projectTools?: readonly ToolDefinition[];
+    version?: string;
   } = {},
 ): McpServer {
   const bundle = options.bundle ?? loadContentBundle();
   return createPriozarMcpServer({
     tier: options.local || options.projectTools ? "local" : "anonymous",
     bundleHash: bundle.hash,
+    ...(options.version ? { version: options.version } : {}),
     resources: createContentResources(bundle),
     tools: [
       ...createContentTools(bundle),

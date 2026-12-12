@@ -37,6 +37,7 @@ Commands:
   attach     Initialize and register a project
   detach     Remove a project from the global registry
   use        Run a command against a registered project name
+  mcp        Run the local MCP server for this project over stdio
   agents     List supported agent adapters and capabilities
   assets     List global templates and doctrines
   bootstrap  Inspect project readiness for structured initialization

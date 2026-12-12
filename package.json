@@ -58,6 +58,8 @@
     "@cojacklabs/priozar-core": "^0.2.0",
     "@cojacklabs/priozar-protocol": "^0.2.0",
     "@cojacklabs/priozar-sdk": "^0.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ajv": "^8.17.1",
     "yaml": "^2.9.0",
     "zod": "^4.4.3"
   },
