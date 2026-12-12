@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 642,
-  "updatedAt": "2026-12-12T18:01:48.203Z",
+  "revision": 643,
+  "updatedAt": "2026-12-12T18:49:59.615Z",
   "data": {
     "features": [
       {
@@ -2873,10 +2873,10 @@
       {
         "name": "Design priozar.sh as the central entry point for people and AI agents",
         "description": "Owner requirement (2026-12-12): priozar.sh is available to all users and is the focal point for people and AI agents. Cover installing the MCP per client, agent-readable install instructions (for example llms.txt and a plain Markdown install page), and where progress tracking lives in the site.",
-        "status": "active",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T17:15:04.398Z",
-        "updatedAt": "2026-12-12T18:01:48.075Z",
+        "updatedAt": "2026-12-12T18:49:59.431Z",
         "id": "task.design-priozar-sh-as-the-central-entry-point-for-people-and-ai-agents",
         "phaseId": "phase.website-and-connect-guides",
         "scope": {
@@ -4179,10 +4179,6 @@
         }
       }
     ],
-    "activeWork": {
-      "kind": "task",
-      "id": "task.design-priozar-sh-as-the-central-entry-point-for-people-and-ai-agents",
-      "startedAt": "2026-12-12T18:01:48.075Z"
-    }
+    "activeWork": null
   }
 }

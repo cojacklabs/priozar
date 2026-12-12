@@ -1,6 +1,6 @@
 # priozar.sh Website Design
 
-Status: DRAFT, awaiting owner approval. Date: 2026-12-12.
+Status: approved by the owner on 2026-12-12.
 Work item: `task.design-priozar-sh-as-the-central-entry-point-for-people-and-ai-agents`
 in `phase.website-and-connect-guides`. Related:
 [`MCP_HOSTING_AND_IDENTITY_DECISIONS.md`](MCP_HOSTING_AND_IDENTITY_DECISIONS.md),
@@ -84,6 +84,17 @@ Under the connect panel: "No account. Read-only: it never touches your files."
 - Every page is complete HTML without JavaScript. The only script switches the
   client tabs, and without it all four settings are shown.
 
+## Version in the footer
+
+Every page's footer shows the Priozar version, for example `v0.26.0`. The owner
+requires that it match `@cojacklabs/priozar` on npm. The build reads it from the
+root `package.json`, the manifest that package is published from; it is never
+typed into a page. `/llms.txt` states the same version.
+
+The site is deployed from the released commit, after the package is published,
+and redeployed with each release. `@cojacklabs/priozar-mcp` keeps its own
+version number and does not appear in the footer.
+
 ## Progress tracking
 
 Version one has no dashboard and no link to one. The project setup section
@@ -108,6 +119,7 @@ whether it extends this site or is a separate app is decided there.
 - The build produces every page and Markdown version in the table.
 - No broken internal links, including those rewritten from `docs/`.
 - No request to another origin from any page.
+- The footer version equals the root `package.json` version.
 - Usable at 390 px width, keyboard reachable tabs, text contrast of 4.5:1.
 
 ## Before launch
@@ -117,7 +129,8 @@ In this order, each needing the owner's approval:
 1. Publish `@cojacklabs/priozar` 0.26.0, which the install commands depend on.
 2. Deploy the MCP service so `mcp.priozar.sh` answers.
 3. Check every connect guide in the real client.
-4. Deploy the site and point `priozar.sh` at it.
+4. Deploy the site, confirm its footer matches `npm view`, and point
+   `priozar.sh` at it.
 
 Cloudflare in front of Railway is recommended and not yet approved. The Claude
 Code command has not been checked against vendor documentation yet; Codex,
