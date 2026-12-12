@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 226,
-  "updatedAt": "2026-12-12T18:59:46.885Z",
+  "revision": 227,
+  "updatedAt": "2026-12-12T19:33:39.696Z",
   "data": {
     "decisions": [
       {
@@ -5474,6 +5474,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T18:59:46.849Z",
         "updatedAt": "2026-12-12T18:59:46.849Z"
+      },
+      {
+        "id": "decision.the-website-ships-as-its-own-caddy-container-with-a-strict-same-origin-policy",
+        "statement": "The website ships as its own Caddy container with a strict same-origin policy",
+        "reasoning": "Static files need no application server. Verified locally with a read-only filesystem, no capabilities and a non-root user: pages, Markdown and text types, 404s, trailing-slash redirects and all four tabs, at 1280 and 390 px with no off-site requests.",
+        "consequences": [
+          "Redirects are limited to the site's own path characters to avoid an open redirect. apps/website/railway.json configures a second Railway service. Not deployed, and not exercised on Railway."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "container"
+        ],
+        "relatedWork": [
+          "task.add-the-website-container-and-railway-configuration"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T19:33:39.666Z",
+        "updatedAt": "2026-12-12T19:33:39.666Z"
       }
     ]
   }

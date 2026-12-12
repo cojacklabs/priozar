@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 646,
-  "updatedAt": "2026-12-12T18:51:55.843Z",
+  "revision": 649,
+  "updatedAt": "2026-12-12T19:33:40.444Z",
   "data": {
     "features": [
       {
@@ -2958,10 +2958,10 @@
       {
         "name": "Build the website shell, connect guides, docs and agent pages",
         "description": "apps/website per docs/superpowers/plans/2026-12-12-priozar-website.md tasks 1-4",
-        "status": "active",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T18:51:35.655Z",
-        "updatedAt": "2026-12-12T18:51:55.633Z",
+        "updatedAt": "2026-12-12T19:07:19.772Z",
         "id": "task.build-the-website-shell-connect-guides-docs-and-agent-pages",
         "phaseId": "phase.website-and-connect-guides",
         "scope": {
@@ -2979,10 +2979,10 @@
       {
         "name": "Add the website container and Railway configuration",
         "description": "Plan task 5: build and verify the site image locally. No deployment.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T18:51:36.421Z",
-        "updatedAt": "2026-12-12T18:51:36.421Z",
+        "updatedAt": "2026-12-12T19:33:40.202Z",
         "id": "task.add-the-website-container-and-railway-configuration",
         "phaseId": "phase.website-and-connect-guides",
         "scope": {
@@ -4216,10 +4216,6 @@
         }
       }
     ],
-    "activeWork": {
-      "kind": "task",
-      "id": "task.build-the-website-shell-connect-guides-docs-and-agent-pages",
-      "startedAt": "2026-12-12T18:51:55.633Z"
-    }
+    "activeWork": null
   }
 }

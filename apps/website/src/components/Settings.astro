@@ -5,15 +5,17 @@ interface Props {
   client: Client;
 }
 const { client } = Astro.props;
+
+// Set as HTML so no indentation from this template ends up in the block.
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 ---
 
 {
   client.settings.map((setting) => (
     <>
       <p class="muted">{setting.label}</p>
-      <pre>
-        <code>{setting.code}</code>
-      </pre>
+      <pre set:html={`<code>${escapeHtml(setting.code)}</code>`} />
     </>
   ))
 }

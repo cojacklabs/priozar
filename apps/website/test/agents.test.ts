@@ -39,6 +39,9 @@ describe("agent-readable files", () => {
       "time, route, status, duration, method and tool name",
     );
     expect(text).toContain("not log request bodies, headers or addresses");
+    expect(text).toContain(
+      "briefly keeps the caller's address in memory to limit request rates",
+    );
     expect(text).toContain("may record addresses");
     expect(text).toContain("sets no cookies and has no analytics");
   });

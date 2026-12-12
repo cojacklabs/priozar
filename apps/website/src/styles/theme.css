@@ -178,7 +178,7 @@ td {
   font-weight: 600;
 }
 
-section + section {
+main > section ~ section {
   margin-top: 3.5rem;
 }
 

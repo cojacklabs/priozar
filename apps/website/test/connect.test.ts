@@ -15,6 +15,15 @@ describe("connect", () => {
     );
   });
 
+  it("copies each setting without stray spaces or blank lines", () => {
+    for (const client of CLIENTS) {
+      const blocks = page(`/connect/${client.id}`)
+        .querySelectorAll("pre")
+        .map((block) => block.text);
+      expect(blocks).toEqual(client.settings.map((setting) => setting.code));
+    }
+  });
+
   it("offers each client as a button", () => {
     expect(page("/").querySelectorAll("#connect button")).toHaveLength(4);
   });

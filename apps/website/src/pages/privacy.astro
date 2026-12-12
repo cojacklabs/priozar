@@ -14,6 +14,10 @@ import Layout from "../layouts/Layout.astro";
       and tool name. It does not log request bodies, headers or addresses, and it
       stores nothing you send.
     </p>
+    <p>
+      It briefly keeps the caller's address in memory to limit request rates. It
+      is never written to disk by the service.
+    </p>
     <h2>This website</h2>
     <p>
       The site sets no cookies and has no analytics. Its pages load nothing from

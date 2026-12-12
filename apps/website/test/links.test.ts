@@ -22,6 +22,14 @@ describe("built site", () => {
     expect(broken).toEqual([]);
   });
 
+  it("has an icon on every page, so browsers do not request a missing one", () => {
+    for (const route of pages())
+      expect(
+        page(route).querySelector('link[rel="icon"]')?.getAttribute("href"),
+      ).toBe("/favicon.svg");
+    expect(distFiles()).toContain("favicon.svg");
+  });
+
   it("loads nothing from another origin", () => {
     const local = /^\/(?!\/)/;
     for (const route of pages())
