@@ -181,3 +181,15 @@ td {
 section + section {
   margin-top: 3.5rem;
 }
+
+.doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.doc-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
