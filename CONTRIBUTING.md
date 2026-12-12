@@ -11,7 +11,7 @@ Thanks for your interest in contributing! Priozar (formerly AutoForge) is an emb
 ```bash
 git clone https://github.com/<you>/autoforge.git
 cd autoforge
-git remote add upstream https://github.com/cojacklabs/autoforge.git
+git remote add upstream https://github.com/cojacklabs/priozar.git
 git checkout -b feat/<short-topic>
 ```
 

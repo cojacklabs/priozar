@@ -193,3 +193,10 @@ main > section ~ section {
   color: var(--text);
   font-weight: 600;
 }
+
+.wordmark img {
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+}

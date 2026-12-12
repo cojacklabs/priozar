@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 649,
-  "updatedAt": "2026-12-12T19:33:40.444Z",
+  "revision": 655,
+  "updatedAt": "2026-12-12T19:52:07.840Z",
   "data": {
     "features": [
       {
@@ -2988,6 +2988,39 @@
         "scope": {
           "include": [
             "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the Priozar app logo and favicon",
+        "description": "Owner-supplied logo as favicon, touch icon and header mark; Railway setup notes.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T19:50:55.200Z",
+        "updatedAt": "2026-12-12T19:52:03.255Z",
+        "id": "task.add-the-priozar-app-logo-and-favicon",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Point current links at the renamed repository",
+        "description": "Repo renamed to cojacklabs/priozar.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T19:52:06.281Z",
+        "updatedAt": "2026-12-12T19:52:07.707Z",
+        "id": "task.point-current-links-at-the-renamed-repository",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CONTRIBUTING.md"
           ],
           "exclude": []
         }

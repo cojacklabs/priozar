@@ -22,12 +22,24 @@ describe("built site", () => {
     expect(broken).toEqual([]);
   });
 
-  it("has an icon on every page, so browsers do not request a missing one", () => {
-    for (const route of pages())
-      expect(
-        page(route).querySelector('link[rel="icon"]')?.getAttribute("href"),
-      ).toBe("/favicon.svg");
-    expect(distFiles()).toContain("favicon.svg");
+  it("uses the supplied logo for the icons and the header", () => {
+    for (const route of pages()) {
+      const html = page(route);
+      const href = (rel: string) =>
+        html.querySelector(`link[rel="${rel}"]`)?.getAttribute("href");
+      expect(href("icon")).toBe("/favicon.png");
+      expect(href("apple-touch-icon")).toBe("/apple-touch-icon.png");
+      expect(html.querySelector("header img")?.getAttribute("src")).toBe(
+        "/logo.png",
+      );
+    }
+    for (const name of [
+      "favicon.ico",
+      "favicon.png",
+      "apple-touch-icon.png",
+      "logo.png",
+    ])
+      expect(distFiles()).toContain(name);
   });
 
   it("loads nothing from another origin", () => {

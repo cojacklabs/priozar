@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 227,
-  "updatedAt": "2026-12-12T19:33:39.696Z",
+  "revision": 230,
+  "updatedAt": "2026-12-12T19:52:07.652Z",
   "data": {
     "decisions": [
       {
@@ -5496,6 +5496,72 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T19:33:39.666Z",
         "updatedAt": "2026-12-12T19:33:39.666Z"
+      },
+      {
+        "id": "decision.the-priozar-logo-is-the-owner-supplied-p-tile-cut-from-the-source-artwork",
+        "statement": "The Priozar logo is the owner-supplied p_ tile, cut from the source artwork",
+        "reasoning": "The owner attached the artwork. The icons are cropped from it rather than redrawn, with a rounded mask that removes the green fringe.",
+        "consequences": [
+          "A vector original would be sharper at large sizes; icons are regenerated with apps/website/brand/render-icons.mjs."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "logo"
+        ],
+        "relatedWork": [
+          "task.add-the-priozar-app-logo-and-favicon"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T19:52:01.612Z",
+        "updatedAt": "2026-12-12T19:52:01.612Z"
+      },
+      {
+        "id": "decision.keep-the-name-priozar-despite-the-existing-priozar-app-at-priozar-com",
+        "statement": "Keep the name Priozar despite the existing Priozar app at priozar.com",
+        "reasoning": "The owner, told that VisaAtlas Ltd publishes an app blocker under the same name, chose to keep it on the view that the products do not compete. Claude advised that this does not remove trademark risk and no registers were searched or legal advice taken.",
+        "consequences": [
+          "Release proceeds under Priozar; revisit if a registration or complaint appears."
+        ],
+        "scope": [
+          "brand"
+        ],
+        "keywords": [
+          "trademark"
+        ],
+        "relatedWork": [
+          "task.add-the-priozar-app-logo-and-favicon"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T19:52:02.621Z",
+        "updatedAt": "2026-12-12T19:52:02.621Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-point-current-links-at-the-renamed-repository",
+        "statement": "Skipped documentation for task.point-current-links-at-the-renamed-repository",
+        "reasoning": "Link update following the repository rename",
+        "consequences": [
+          "task.point-current-links-at-the-renamed-repository was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.point-current-links-at-the-renamed-repository"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-12T19:52:07.621Z",
+        "updatedAt": "2026-12-12T19:52:07.621Z"
       }
     ]
   }

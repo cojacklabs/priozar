@@ -3,7 +3,12 @@
   "build": {
     "builder": "DOCKERFILE",
     "dockerfilePath": "apps/website/Dockerfile",
-    "watchPatterns": ["apps/website/**", "docs/**", "package.json"]
+    "watchPatterns": [
+      "apps/website/**",
+      "docs/**",
+      "package.json",
+      "pnpm-lock.yaml"
+    ]
   },
   "deploy": {
     "healthcheckPath": "/",
