@@ -1,6 +1,6 @@
 ---
 import { CLIENTS } from "../../data/clients.ts";
-import { MCP_URL } from "../../data/site.ts";
+import { LOCAL_MCP_COMMAND, MCP_URL } from "../../data/site.ts";
 import Layout from "../../layouts/Layout.astro";
 ---
 
@@ -10,7 +10,9 @@ import Layout from "../../layouts/Layout.astro";
 >
   <h1>Connect your tool</h1>
   <p class="lede">
-    Every client uses one address: <code>{MCP_URL}</code>. No account is needed.
+    Coding tools can run Priozar on your machine with
+    <code>{LOCAL_MCP_COMMAND}</code>. Web chat uses the hosted address,
+    <code>{MCP_URL}</code>. No account is needed.
   </p>
   <ul>
     {
@@ -23,9 +25,12 @@ import Layout from "../../layouts/Layout.astro";
   </ul>
   <h2>What connecting does</h2>
   <p class="prose">
-    The server answers your agent's questions about the framework and validates
-    planning files you give it. It is read-only, it cannot see your files and it
-    does not remember your project. Project memory is created on your machine by
-    <a href="/#install">priozar attach</a>.
+    The local server runs your project: it keeps the plan and decisions in your
+    repository, and your client can ask you before a tool changes anything.
+  </p>
+  <p class="prose">
+    The hosted server answers your agent's questions about the framework and
+    validates planning files you give it. It is read-only, cannot see your files
+    and does not remember your project.
   </p>
 </Layout>

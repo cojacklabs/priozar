@@ -66,6 +66,15 @@ describe("createPriozarMcpServer", () => {
     expect(readOnly).toMatchObject({ echo_word: true, save_word: false });
   });
 
+  it("does not call itself read-only when a tool changes files", async () => {
+    const save = defineTool({ ...echo, name: "save_word", writes: true });
+    const { client } = await connect({ tier: "local", tools: [save] });
+    expect(client.getInstructions()).not.toContain("read-only");
+    expect(client.getInstructions()).toContain("project_attach");
+    const about = await client.callTool({ name: "priozar_about" });
+    expect(JSON.stringify(about.content)).toContain('readOnly\\": false');
+  });
+
   it("describes itself through priozar_about", async () => {
     const { client } = await connect({
       tier: "anonymous",

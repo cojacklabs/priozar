@@ -25,6 +25,17 @@ npm install --save-dev @cojacklabs/priozar
 Every command below assumes a global install (bare `priozar`). Prefix each
 one with `npx` instead if you installed locally.
 
+## Without installing anything
+
+A coding agent can run Priozar through MCP instead:
+
+```bash
+claude mcp add priozar -- npx -y @cojacklabs/priozar mcp
+```
+
+Then ask it to attach the project. See the
+[CLI reference](PRIOZAR_CLI_REFERENCE.md#local-mcp-server).
+
 ## New project
 
 ```bash

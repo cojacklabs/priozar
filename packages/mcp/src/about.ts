@@ -3,6 +3,7 @@ import { defineTool, type McpTier, type ToolDefinition } from "./tools.js";
 export interface AboutContext {
   version: string;
   tier: McpTier;
+  readOnly: boolean;
   /** Hash of the content bundle, when the server has one. */
   bundleHash: string | null;
   toolNames: () => string[];
@@ -13,7 +14,7 @@ export function aboutTool(context: AboutContext): ToolDefinition {
     name: "priozar_about",
     title: "About this Priozar server",
     description:
-      "Describe this read-only Priozar MCP server: version, tier, content hash and the tools it offers.",
+      "Describe this Priozar MCP server: version, tier, content hash and the tools it offers.",
     inputShape: {},
     run() {
       return JSON.stringify(
@@ -21,7 +22,7 @@ export function aboutTool(context: AboutContext): ToolDefinition {
           name: "priozar-mcp",
           version: context.version,
           tier: context.tier,
-          readOnly: true,
+          readOnly: context.readOnly,
           bundleHash: context.bundleHash,
           tools: context.toolNames(),
         },

@@ -37,14 +37,33 @@ describe("connect", () => {
   });
 
   it("has JSON settings that parse", () => {
-    const json = CLIENTS.flatMap((c) => c.settings).filter(
-      (s) => s.language === "json",
+    const servers = CLIENTS.flatMap((c) => c.settings)
+      .filter((s) => s.language === "json")
+      .map((s) => JSON.parse(s.code).mcpServers.priozar);
+    expect(servers).toEqual([
+      {
+        command: "npx",
+        args: [
+          "-y",
+          "@cojacklabs/priozar",
+          "mcp",
+          "--project",
+          "/path/to/your/project",
+        ],
+      },
+      { serverUrl: MCP_URL },
+    ]);
+  });
+
+  it("offers the local server first to clients that can run one", () => {
+    const first = Object.fromEntries(
+      CLIENTS.map((client) => [client.id, client.settings[0]!.code]),
     );
-    expect(json.length).toBeGreaterThan(0);
-    for (const setting of json)
-      expect(JSON.parse(setting.code).mcpServers.priozar.serverUrl).toBe(
-        MCP_URL,
-      );
+    const local = "priozar -- npx -y @cojacklabs/priozar mcp";
+    expect(first["claude"]).toBe(`claude mcp add ${local}`);
+    expect(first["grok-build"]).toBe(`grok mcp add ${local}`);
+    expect(first["antigravity"]).toContain('"command": "npx"');
+    expect(first["chatgpt"]).toBe(MCP_URL);
   });
 
   it("gives each client a guide with settings, limits and its source", () => {

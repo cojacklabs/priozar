@@ -1,4 +1,6 @@
-import { MCP_URL } from "./site.js";
+import { LOCAL_MCP_COMMAND, MCP_URL } from "./site.js";
+
+const [command, ...args] = LOCAL_MCP_COMMAND.split(" ");
 
 export interface Client {
   id: "claude" | "chatgpt" | "antigravity" | "grok-build";
@@ -21,19 +23,25 @@ export const CLIENTS: readonly Client[] = [
     name: "Claude",
     settings: [
       {
+        label: "Claude Code: run your project (local server)",
+        code: `claude mcp add priozar -- ${LOCAL_MCP_COMMAND}`,
+        language: "bash",
+      },
+      {
         label: "claude.ai and Claude Desktop: connector address",
         code: MCP_URL,
         language: "text",
       },
       {
-        label: "Claude Code",
+        label: "Claude Code: hosted, read-only",
         code: `claude mcp add --transport http priozar ${MCP_URL}`,
         language: "bash",
       },
     ],
     steps: [
       "In claude.ai or Claude Desktop, add a custom connector and paste the address. No sign-in is needed.",
-      "In Claude Code, run the command, then check the connection with /mcp.",
+      "In Claude Code, run the local command in your project folder, then check the connection with /mcp.",
+      "Use the hosted address where nothing can run on your machine. It only answers questions and checks files you give it.",
     ],
     limits: [
       "Custom connectors are documented for Free (one connector), Pro, Max, Ultra, Team and Enterprise plans.",
@@ -63,7 +71,23 @@ export const CLIENTS: readonly Client[] = [
     name: "Antigravity",
     settings: [
       {
-        label: "mcp_config.json",
+        label: "mcp_config.json: run your project (local server)",
+        code: JSON.stringify(
+          {
+            mcpServers: {
+              priozar: {
+                command,
+                args: [...args, "--project", "/path/to/your/project"],
+              },
+            },
+          },
+          null,
+          2,
+        ),
+        language: "json",
+      },
+      {
+        label: "mcp_config.json: hosted, read-only",
         code: JSON.stringify(
           { mcpServers: { priozar: { serverUrl: MCP_URL } } },
           null,
@@ -74,7 +98,8 @@ export const CLIENTS: readonly Client[] = [
     ],
     steps: [
       "Add this to ~/.gemini/config/mcp_config.json, or to .agents/mcp_config.json for one workspace.",
-      "Use the serverUrl field. Antigravity's documentation is inconsistent about the older url field.",
+      "For the local server, replace /path/to/your/project with your project folder.",
+      "For the hosted server, use the serverUrl field. Antigravity's documentation is inconsistent about the older url field.",
     ],
     limits: ["Tool calls time out after 3 minutes by default."],
     source: "https://antigravity.google/docs/mcp",
@@ -85,13 +110,18 @@ export const CLIENTS: readonly Client[] = [
     name: "Grok Build",
     settings: [
       {
-        label: "Terminal",
+        label: "Terminal: run your project (local server)",
+        code: `grok mcp add priozar -- ${LOCAL_MCP_COMMAND}`,
+        language: "bash",
+      },
+      {
+        label: "Terminal: hosted, read-only",
         code: `grok mcp add --transport http priozar ${MCP_URL}`,
         language: "bash",
       },
     ],
     steps: [
-      "Run the command in your terminal.",
+      "Run the local command in your project folder, or the hosted one where nothing can run on your machine.",
       "Check the connection with grok mcp list or grok mcp doctor.",
     ],
     limits: [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 666,
-  "updatedAt": "2026-12-12T23:38:12.191Z",
+  "revision": 667,
+  "updatedAt": "2026-12-12T23:52:30.840Z",
   "data": {
     "features": [
       {
@@ -3081,10 +3081,10 @@
       {
         "name": "Build the local priozar mcp server",
         "description": "Implement docs/superpowers/plans/2026-12-12-priozar-local-mcp.md.",
-        "status": "active",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-12T23:38:10.840Z",
-        "updatedAt": "2026-12-12T23:38:11.930Z",
+        "updatedAt": "2026-12-12T23:52:30.685Z",
         "id": "task.build-the-local-priozar-mcp-server",
         "phaseId": "phase.website-and-connect-guides",
         "scope": {
@@ -4332,10 +4332,6 @@
         }
       }
     ],
-    "activeWork": {
-      "kind": "task",
-      "id": "task.build-the-local-priozar-mcp-server",
-      "startedAt": "2026-12-12T23:38:11.930Z"
-    }
+    "activeWork": null
   }
 }

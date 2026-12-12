@@ -75,6 +75,15 @@ Upgrading from AutoForge? Read the
 from v0.24? The [v0.25 migration guide](docs/planning/0.25/MIGRATION_GUIDE.md)
 still applies first.
 
+### Or connect your agent over MCP
+
+```bash
+claude mcp add priozar -- npx -y @cojacklabs/priozar mcp
+```
+
+The agent can then attach the project and run the loop below with no separate
+install.
+
 ## The Continuous Priozar Loop
 
 Priozar is most effective when it stays involved throughout the product

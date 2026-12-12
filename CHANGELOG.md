@@ -17,6 +17,12 @@ All notable changes to this project will be documented in this file.
 AutoForge is now Priozar. The `autoforge` command, `.autoforge/` state and
 `AUTOFORGE_*` variables keep working through a compatibility window.
 
+### Added
+
+- `priozar mcp` runs a local MCP server, so an agent can run a project with no
+  prior install: `claude mcp add priozar -- npx -y @cojacklabs/priozar mcp`.
+  It adds 13 project tools to the framework and validation tools.
+
 ### Changed
 
 - The Core CLI is published as `@cojacklabs/priozar` and provides the

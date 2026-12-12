@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 233,
-  "updatedAt": "2026-12-12T23:36:29.264Z",
+  "revision": 234,
+  "updatedAt": "2026-12-12T23:52:29.893Z",
   "data": {
     "decisions": [
       {
@@ -5628,6 +5628,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T23:36:29.232Z",
         "updatedAt": "2026-12-12T23:36:29.232Z"
+      },
+      {
+        "id": "decision.the-local-mcp-server-has-its-own-instructions-and-does-not-report-itself-read-on",
+        "statement": "The local MCP server has its own instructions and does not report itself read-only",
+        "reasoning": "The hosted text told agents nothing is ever changed, which is false once writing tools exist.",
+        "consequences": [
+          "Instructions and priozar_about follow whether any tool writes."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "instructions"
+        ],
+        "relatedWork": [
+          "task.build-the-local-priozar-mcp-server"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T23:52:29.855Z",
+        "updatedAt": "2026-12-12T23:52:29.855Z"
       }
     ]
   }

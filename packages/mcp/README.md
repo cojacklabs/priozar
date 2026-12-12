@@ -20,6 +20,10 @@ or log: the service that mounts it must.
 
 ## Use it locally
 
+To run a project from an MCP client, use `priozar mcp` from the main package
+(see `docs/planning/0.26/LOCAL_MCP_DESIGN.md`). It bundles this library and adds
+tools that change files. The command below is the read-only server alone.
+
 `priozar-mcp` runs the server over stdio and adds four read-only tools about one
 project: `project_status`, `project_recap`, `project_context` and `check_path`.
 It calls the installed `priozar` CLI. Until the package is published, build it

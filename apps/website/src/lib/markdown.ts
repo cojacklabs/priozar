@@ -1,5 +1,11 @@
 import { CLIENTS, type Client } from "../data/clients.js";
-import { MCP_URL, SETUP_COMMANDS, SITE_URL, VERSION } from "../data/site.js";
+import {
+  LOCAL_MCP_COMMAND,
+  MCP_URL,
+  SETUP_COMMANDS,
+  SITE_URL,
+  VERSION,
+} from "../data/site.js";
 import { DOCS } from "./docs.js";
 
 const fence = (code: string, language: string) =>
@@ -23,12 +29,13 @@ export function clientMarkdown(client: Client): string {
 export function connectMarkdown(): string {
   return [
     "# Connect your tool to Priozar",
-    `Every client uses one address: ${MCP_URL}. No account is needed.`,
+    `Coding tools can run Priozar on your machine with \`${LOCAL_MCP_COMMAND}\`. Web chat uses the hosted address, ${MCP_URL}. No account is needed.`,
     CLIENTS.map(
       (client) => `- [${client.name}](${SITE_URL}/connect/${client.id}.md)`,
     ).join("\n"),
     "## What connecting does",
-    "The server answers questions about the framework and validates planning files you give it. It is read-only, it cannot see your files and it does not remember your project. Project memory is created on your machine by `priozar attach`.",
+    "The local server runs your project: it keeps the plan and decisions in your repository and changes files only through tools your client can ask you to approve.",
+    "The hosted server answers questions about the framework and validates planning files you give it. It is read-only, cannot see your files and does not remember your project.",
     "",
   ].join("\n\n");
 }
@@ -38,8 +45,10 @@ export function agentsMarkdown(): string {
     "# Setting up Priozar (for AI agents)",
     "Priozar keeps a project's plan, decisions and scope in its repository.",
     "## 1. Connect the MCP server",
-    `Address: ${MCP_URL} (Streamable HTTP, no authentication). Guides for each client: ${SITE_URL}/connect.md`,
-    "## 2. Set up memory in the project",
+    "If you can run programs on the user's machine, add the local server. It includes everything below, and `project_attach` sets up memory without installing the CLI:",
+    fence(LOCAL_MCP_COMMAND, "bash"),
+    `Otherwise use the hosted address: ${MCP_URL} (Streamable HTTP, no authentication). Guides for each client: ${SITE_URL}/connect.md`,
+    "## 2. Or set up memory with the CLI",
     "Ask the user before installing anything or changing their project. Then, at the root of the repository, run:",
     fence(SETUP_COMMANDS.join("\n"), "bash"),
     "## What to expect",

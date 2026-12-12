@@ -116,6 +116,7 @@ describe("project tools", () => {
     expect(await call("explain_why", { query: "tokens" })).toContain(
       "Split on spaces",
     );
+    expect(await call("quality_gate")).toEqual(expect.any(String));
     expect(await call("finish_work")).toContain("Completed task");
     expect(await call("project_recap")).not.toContain("exit code");
     expect(await call("project_status")).toContain("completed=1");

@@ -10,6 +10,25 @@ priozar use <project-name> doctor
 
 Use `use` when operating on a named project from outside its directory.
 
+## Local MCP Server
+
+```bash
+priozar mcp [--project <directory>]
+```
+
+Serves the project over stdio for MCP clients. To use it without installing the
+CLI first:
+
+```bash
+claude mcp add priozar -- npx -y @cojacklabs/priozar mcp
+```
+
+The server works on the folder it starts in. Some desktop apps start servers
+elsewhere, so give them `--project`. Project tools: `project_attach`,
+`add_work`, `project_status`, `start_work`, `pause_work`, `resume_work`,
+`finish_work`, `check_path`, `quality_gate`, `record_decision`, `project_recap`,
+`explain_why` and `build_context`.
+
 ## Lifecycle
 
 ```bash

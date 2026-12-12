@@ -2,7 +2,10 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
 import { aboutTool } from "./about.js";
-import { SERVER_INSTRUCTIONS } from "./instructions.js";
+import {
+  LOCAL_SERVER_INSTRUCTIONS,
+  SERVER_INSTRUCTIONS,
+} from "./instructions.js";
 import type { McpTier, ResourceDefinition, ToolDefinition } from "./tools.js";
 
 export const PACKAGE_VERSION = "0.0.0";
@@ -25,7 +28,9 @@ export function createPriozarMcpServer(
 ): McpServer {
   const version = options.version ?? PACKAGE_VERSION;
   const tools: ToolDefinition[] = [...(options.tools ?? [])];
+  const readOnly = tools.every((tool) => !tool.writes);
   const about = aboutTool({
+    readOnly,
     version,
     tier: options.tier,
     bundleHash: options.bundleHash ?? null,
@@ -42,7 +47,9 @@ export function createPriozarMcpServer(
 
   const server = new McpServer(
     { name: "priozar-mcp", version },
-    { instructions: SERVER_INSTRUCTIONS },
+    {
+      instructions: readOnly ? SERVER_INSTRUCTIONS : LOCAL_SERVER_INSTRUCTIONS,
+    },
   );
   for (const tool of all) {
     server.registerTool(

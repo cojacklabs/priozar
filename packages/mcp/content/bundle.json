@@ -1,5 +1,5 @@
 {
-  "hash": "afb03b4d873a3d3a50a808409ced121a4265f2f4d963d127d9d9cc3936885bba",
+  "hash": "2209fa11612cbcb98a060cfdbea9690ac9329c12f11b41f0f3c643cb97b0b25a",
   "doctrines": [
     {
       "name": "router",
@@ -1523,6 +1523,11 @@
       "id": "project-targeting",
       "title": "Project Targeting",
       "text": "## Project Targeting\n\n```bash\npriozar doctor\npriozar --project \"$PWD\" doctor\npriozar use <project-name> doctor\n```\n\nUse `use` when operating on a named project from outside its directory."
+    },
+    {
+      "id": "local-mcp-server",
+      "title": "Local MCP Server",
+      "text": "## Local MCP Server\n\n```bash\npriozar mcp [--project <directory>]\n```\n\nServes the project over stdio for MCP clients. To use it without installing the\nCLI first:\n\n```bash\nclaude mcp add priozar -- npx -y @cojacklabs/priozar mcp\n```\n\nThe server works on the folder it starts in. Some desktop apps start servers\nelsewhere, so give them `--project`. Project tools: `project_attach`,\n`add_work`, `project_status`, `start_work`, `pause_work`, `resume_work`,\n`finish_work`, `check_path`, `quality_gate`, `record_decision`, `project_recap`,\n`explain_why` and `build_context`."
     },
     {
       "id": "lifecycle",
