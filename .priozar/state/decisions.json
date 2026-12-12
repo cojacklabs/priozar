@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 203,
-  "updatedAt": "2026-12-12T04:51:34.703Z",
+  "revision": 204,
+  "updatedAt": "2026-12-12T15:30:47.442Z",
   "data": {
     "decisions": [
       {
@@ -4973,6 +4973,26 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T04:51:34.663Z",
         "updatedAt": "2026-12-12T04:51:34.663Z"
+      },
+      {
+        "id": "decision.the-mcp-service-is-a-two-tier-product-and-gates-the-official-0-26-0-release",
+        "statement": "The MCP service is a two-tier product and gates the official 0.26.0 release",
+        "reasoning": "You asked for priozar.sh to host a no-login MCP for ChatGPT, Claude, Antigravity and Grok Build. Anonymous use is stateless and read-only, because a hosted server with no authentication cannot hold per-user project state safely. Hosted project memory requires sign-in, with secret links reduced to an optional read-only sharing mechanism. You chose to hold 0.26.0 until the service is ready.",
+        "consequences": [
+          "New feature with six phases. The rename tasks stay open. The pushed v0.26.0 tag and the 2026-12-11 changelog date no longer describe a release and must be redone at the end."
+        ],
+        "scope": [
+          "plan"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:30:47.417Z",
+        "updatedAt": "2026-12-12T15:30:47.417Z"
       }
     ]
   }
