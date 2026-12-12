@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 224,
-  "updatedAt": "2026-12-12T17:43:11.605Z",
+  "revision": 225,
+  "updatedAt": "2026-12-12T18:42:18.932Z",
   "data": {
     "decisions": [
       {
@@ -5430,6 +5430,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T17:43:11.576Z",
         "updatedAt": "2026-12-12T17:43:11.576Z"
+      },
+      {
+        "id": "decision.priozar-sh-is-an-astro-static-site-in-the-terminal-look",
+        "statement": "priozar.sh is an Astro static site in the Terminal look",
+        "reasoning": "The owner chose direction A from three mockups and Astro over Next.js and hand-written HTML: a quick, simple front end with no dynamic routing or web application.",
+        "consequences": [
+          "New app apps/website with its own Railway service. The signed-in dashboard is designed separately in phase 5. The written design still awaits approval."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "website"
+        ],
+        "relatedWork": [
+          "task.design-priozar-sh-as-the-central-entry-point-for-people-and-ai-agents"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T18:42:18.903Z",
+        "updatedAt": "2026-12-12T18:42:18.903Z"
       }
     ]
   }
