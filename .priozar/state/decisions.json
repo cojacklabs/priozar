@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 218,
-  "updatedAt": "2026-12-12T17:03:05.016Z",
+  "revision": 219,
+  "updatedAt": "2026-12-12T17:15:06.352Z",
   "data": {
     "decisions": [
       {
@@ -5302,6 +5302,26 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T17:03:04.989Z",
         "updatedAt": "2026-12-12T17:03:04.989Z"
+      },
+      {
+        "id": "decision.priozar-sh-is-the-central-entry-point-for-people-and-ai-agents-including-install",
+        "statement": "priozar.sh is the central entry point for people and AI agents, including install help and project progress tracking",
+        "reasoning": "You stated that the website should be available to all users, help them and their agents install the MCP, and let them follow progress of their own development projects.",
+        "consequences": [
+          "The website needs public pages that agents can read, and a signed-in dashboard. The dashboard depends on the signed-in memory tier and on syncing progress from local environments, which must be opt-in because project data would leave the user's machine."
+        ],
+        "scope": [
+          "plan"
+        ],
+        "keywords": [
+          "website"
+        ],
+        "relatedWork": [],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:15:06.320Z",
+        "updatedAt": "2026-12-12T17:15:06.320Z"
       }
     ]
   }

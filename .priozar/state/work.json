@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 628,
-  "updatedAt": "2026-12-12T17:03:05.601Z",
+  "revision": 630,
+  "updatedAt": "2026-12-12T17:15:05.524Z",
   "data": {
     "features": [
       {
@@ -2866,6 +2866,38 @@
         "scope": {
           "include": [
             "docs/planning/0.26/MCP_SERVER_DESIGN.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design priozar.sh as the central entry point for people and AI agents",
+        "description": "Owner requirement (2026-12-12): priozar.sh is available to all users and is the focal point for people and AI agents. Cover installing the MCP per client, agent-readable install instructions (for example llms.txt and a plain Markdown install page), and where progress tracking lives in the site.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:15:04.398Z",
+        "updatedAt": "2026-12-12T17:15:04.398Z",
+        "id": "task.design-priozar-sh-as-the-central-entry-point-for-people-and-ai-agents",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/WEB_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design opt-in progress sync and the project dashboard on priozar.sh",
+        "description": "Owner requirement (2026-12-12): signed-in users see the progress of their own development projects on priozar.sh. Decide what leaves the machine (progress metadata only by default), explicit opt-in per project, how local environments send updates, access control, export and deletion.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:15:05.434Z",
+        "updatedAt": "2026-12-12T17:15:05.434Z",
+        "id": "task.design-opt-in-progress-sync-and-the-project-dashboard-on-priozar-sh",
+        "phaseId": "phase.signed-in-hosted-project-memory",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/WEB_*.md"
           ],
           "exclude": []
         }
