@@ -19,9 +19,10 @@ export {
 } from "./content.js";
 export { INPUT_LIMITS, createInputTools } from "./input-tools.js";
 export { createLocalTools, type LocalToolOptions } from "./local-tools.js";
-export { createStandardServer } from "./standard.js";
+export { anonymousToolNames, createStandardServer } from "./standard.js";
 export {
   DEFAULT_MAX_BODY_BYTES,
   createStreamableHttpHandler,
   type HttpHandlerOptions,
+  type McpCall,
 } from "./http.js";

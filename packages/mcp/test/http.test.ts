@@ -5,7 +5,15 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createStreamableHttpHandler } from "../src/index.js";
+import {
+  anonymousToolNames,
+  createStreamableHttpHandler,
+  loadContentBundle,
+  type McpCall,
+} from "../src/index.js";
+
+const seen: McpCall[] = [];
+let admitting = true;
 
 let server: Server;
 let url: URL;
@@ -13,6 +21,10 @@ let url: URL;
 beforeAll(async () => {
   const handle = createStreamableHttpHandler({
     allowedOrigins: ["https://priozar.sh"],
+    admit: (call) => {
+      seen.push(call);
+      return admitting;
+    },
   });
   server = createServer((request, response) => void handle(request, response));
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -94,6 +106,46 @@ describe("Streamable HTTP handler", () => {
     );
     expect((await post(body, { origin: "https://priozar.sh" })).status).toBe(
       200,
+    );
+  });
+
+  it("tells the deployment only names it defines", async () => {
+    seen.length = 0;
+    await post(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name: "secret-marker", arguments: { a: "secret-marker" } },
+      }),
+    );
+    await post(
+      JSON.stringify({ jsonrpc: "2.0", id: 2, method: "secret-marker" }),
+    );
+    expect(seen).toEqual([
+      { method: "tools/call", tool: "unknown" },
+      { method: "other", tool: null },
+    ]);
+  });
+
+  it("answers 429 when the deployment refuses a call", async () => {
+    admitting = false;
+    try {
+      const response = await post(JSON.stringify(listTools));
+      expect(response.status).toBe(429);
+      expect(response.headers.get("retry-after")).toBe("60");
+    } finally {
+      admitting = true;
+    }
+  });
+
+  it("lists exactly the tools the anonymous server offers", async () => {
+    const response = await post(JSON.stringify(listTools));
+    const body = (await response.json()) as {
+      result: { tools: { name: string }[] };
+    };
+    expect(body.result.tools.map((tool) => tool.name).sort()).toEqual(
+      anonymousToolNames(loadContentBundle()).sort(),
     );
   });
 });

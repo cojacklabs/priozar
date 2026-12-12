@@ -32,3 +32,12 @@ export function createStandardServer(
     ],
   });
 }
+
+/** Names of every tool the anonymous server offers. */
+export function anonymousToolNames(bundle: ContentBundle): string[] {
+  return [
+    "priozar_about",
+    ...createContentTools(bundle).map((tool) => tool.name),
+    ...createInputTools(bundle).map((tool) => tool.name),
+  ];
+}

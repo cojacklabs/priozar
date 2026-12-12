@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 
 import { loadContentBundle, type ContentBundle } from "./content.js";
-import { createStandardServer } from "./standard.js";
+import { anonymousToolNames, createStandardServer } from "./standard.js";
 
 export const DEFAULT_MAX_BODY_BYTES = 64 * 1024;
 
@@ -16,7 +16,32 @@ export interface HttpHandlerOptions {
   allowedOrigins: readonly string[] | "any";
   maxBodyBytes?: number;
   bundle?: ContentBundle;
+  /**
+   * Called for every well-formed request before it is served. Return false to
+   * answer 429. The value holds only names this server defines, never
+   * arguments or other client text, so it is safe to log.
+   */
+  admit?: (call: McpCall) => boolean;
 }
+
+export interface McpCall {
+  /** A known MCP method, or "other". */
+  method: string;
+  /** For tools/call: a tool this server offers, or "unknown". */
+  tool: string | null;
+}
+
+const METHODS = new Set([
+  "initialize",
+  "notifications/initialized",
+  "ping",
+  "tools/list",
+  "tools/call",
+  "resources/list",
+  "resources/read",
+  "resources/templates/list",
+  "prompts/list",
+]);
 
 function reject(
   response: ServerResponse,
@@ -57,6 +82,24 @@ function readBody(
   });
 }
 
+/** Reduces a request body to names that are safe to count and log. */
+function describeCall(body: unknown, tools: ReadonlySet<string>): McpCall {
+  const request = (body ?? {}) as {
+    method?: unknown;
+    params?: { name?: unknown };
+  };
+  const method =
+    typeof request.method === "string" && METHODS.has(request.method)
+      ? request.method
+      : "other";
+  if (method !== "tools/call") return { method, tool: null };
+  const name = request.params?.name;
+  return {
+    method,
+    tool: typeof name === "string" && tools.has(name) ? name : "unknown",
+  };
+}
+
 /**
  * A stateless Streamable HTTP handler for the anonymous server. Each request
  * gets a fresh server and transport, so nothing is shared between callers. It
@@ -67,6 +110,7 @@ function readBody(
 export function createStreamableHttpHandler(options: HttpHandlerOptions) {
   const bundle = options.bundle ?? loadContentBundle();
   const limit = options.maxBodyBytes ?? DEFAULT_MAX_BODY_BYTES;
+  const tools = new Set(anonymousToolNames(bundle));
 
   return async function handle(
     request: IncomingMessage,
@@ -98,6 +142,12 @@ export function createStreamableHttpHandler(options: HttpHandlerOptions) {
     // A batch would let one request carry hundreds of calls past a rate limit.
     if (Array.isArray(body)) {
       return reject(response, 400, "Batched requests are not accepted.");
+    }
+
+    if (options.admit && !options.admit(describeCall(body, tools))) {
+      return reject(response, 429, "Too many requests. Try again shortly.", {
+        "retry-after": "60",
+      });
     }
 
     const server = createStandardServer({ bundle });

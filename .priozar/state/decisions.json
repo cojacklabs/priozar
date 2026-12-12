@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 220,
-  "updatedAt": "2026-12-12T17:19:05.259Z",
+  "revision": 222,
+  "updatedAt": "2026-12-12T17:27:07.236Z",
   "data": {
     "decisions": [
       {
@@ -5344,6 +5344,48 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T17:19:05.225Z",
         "updatedAt": "2026-12-12T17:19:05.225Z"
+      },
+      {
+        "id": "decision.0-26-0-launches-without-the-project-progress-dashboard",
+        "statement": "0.26.0 launches without the project progress dashboard",
+        "reasoning": "You confirmed the launch includes the website's install pages and the anonymous MCP service. The dashboard needs accounts, hosted memory and opt-in sync, which would delay the release by the whole signed-in phase.",
+        "consequences": [
+          "Phase 5 and the dashboard task follow 0.26.0. Website v1 is information and connect guides."
+        ],
+        "scope": [
+          "plan"
+        ],
+        "keywords": [
+          "release"
+        ],
+        "relatedWork": [],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:26:44.056Z",
+        "updatedAt": "2026-12-12T17:26:44.056Z"
+      },
+      {
+        "id": "decision.the-http-handler-exposes-admit-call-with-only-server-defined-names",
+        "statement": "The HTTP handler exposes admit(call) with only server-defined names",
+        "reasoning": "Per-tool limits and useful logs need the method and tool, which only the handler sees. Both are reduced to known names or placeholders, so client text never reaches the deployment's logs or limit keys.",
+        "consequences": [
+          "A refused call gets 429 with retry-after."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "hooks"
+        ],
+        "relatedWork": [
+          "task.add-admission-and-observation-hooks-to-the-http-handler"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:27:07.208Z",
+        "updatedAt": "2026-12-12T17:27:07.208Z"
       }
     ]
   }
