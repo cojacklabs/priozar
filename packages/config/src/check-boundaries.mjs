@@ -79,6 +79,10 @@ const packagePolicy = new Map([
     },
   ],
   [
+    "apps/website",
+    { name: `${INTERNAL_PREFIX}-website`, allow: [], private: true },
+  ],
+  [
     "apps/service",
     {
       name: `${INTERNAL_PREFIX}-service`,
