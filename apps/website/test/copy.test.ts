@@ -8,6 +8,8 @@ function fakeDocument(text: string) {
     const listeners: Record<string, () => unknown> = {};
     return {
       textContent: "",
+      innerHTML: "",
+      title: "",
       className: "",
       type: "",
       children: [] as unknown[],
@@ -43,16 +45,31 @@ function setUp(writeText: (text: string) => Promise<void>) {
   return { block, kept, button };
 }
 
+/** What a sighted reader sees, and what the button is called. */
+const shown = (button: { innerHTML: string; title: string }) => ({
+  icon: /data-icon="(\w+)"/.exec(button.innerHTML)?.[1],
+  name: /<span class="sr-only">([^<]*)<\/span>/.exec(button.innerHTML)?.[1],
+  title: button.title,
+});
+
 describe("copy buttons", () => {
   it("puts a button beside each block and copies its text", async () => {
     const writeText = vi.fn(async () => {});
     const { block, kept, button } = setUp(writeText);
     expect(kept).toBe(block);
-    expect(button.textContent).toBe("Copy");
+    expect(shown(button)).toEqual({
+      icon: "copy",
+      name: "Copy",
+      title: "Copy",
+    });
     expect(button.type).toBe("button");
     await button.click();
     expect(writeText).toHaveBeenCalledWith("priozar recap");
-    expect(button.textContent).toBe("Copied");
+    expect(shown(button)).toEqual({
+      icon: "check",
+      name: "Copied",
+      title: "Copied",
+    });
   });
 
   it("says so when the browser refuses to copy", async () => {
@@ -60,7 +77,10 @@ describe("copy buttons", () => {
       throw new Error("denied");
     });
     await button.click();
-    expect(button.textContent).toBe("Copy failed");
+    expect(shown(button)).toMatchObject({
+      icon: "cross",
+      name: "Copy failed",
+    });
   });
 
   it("is loaded on every page as a file the security policy allows", () => {
