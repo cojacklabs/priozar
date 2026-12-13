@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 240,
-  "updatedAt": "2026-12-13T03:46:54.885Z",
+  "revision": 242,
+  "updatedAt": "2026-12-13T04:36:52.602Z",
   "data": {
     "decisions": [
       {
@@ -5786,6 +5786,50 @@
         "kind": "architecture",
         "createdAt": "2026-12-13T03:46:54.853Z",
         "updatedAt": "2026-12-13T03:46:54.853Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-fix-the-release-workflow-dependency-check",
+        "statement": "Skipped documentation for task.fix-the-release-workflow-dependency-check",
+        "reasoning": "Release workflow bug fixes: dependency check and step order.",
+        "consequences": [
+          "task.fix-the-release-workflow-dependency-check was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.fix-the-release-workflow-dependency-check"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T04:29:32.882Z",
+        "updatedAt": "2026-12-13T04:29:32.882Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-date-the-0-1-0-changelog-and-document-npm-publish",
+        "statement": "Skipped documentation for task.date-the-0-1-0-changelog-and-document-npm-publishing",
+        "reasoning": "Release date and publishing instructions.",
+        "consequences": [
+          "task.date-the-0-1-0-changelog-and-document-npm-publishing was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.date-the-0-1-0-changelog-and-document-npm-publishing"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T04:36:52.546Z",
+        "updatedAt": "2026-12-13T04:36:52.546Z"
       }
     ]
   }

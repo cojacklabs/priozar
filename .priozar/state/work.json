@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 685,
-  "updatedAt": "2026-12-13T03:46:55.495Z",
+  "revision": 691,
+  "updatedAt": "2026-12-13T04:36:52.845Z",
   "data": {
     "features": [
       {
@@ -3220,6 +3220,41 @@
             "README.md",
             "docs/**",
             "test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Fix the release workflow dependency check",
+        "description": "Accept published version ranges and build before checking, so priozar-v0.1.0 passes.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T04:25:52.837Z",
+        "updatedAt": "2026-12-13T04:29:32.981Z",
+        "id": "task.fix-the-release-workflow-dependency-check",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            ".github/**",
+            "docs/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Date the 0.1.0 changelog and document npm publishing",
+        "description": "Set the release date and describe publishing the packed files with npm.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T04:36:20.002Z",
+        "updatedAt": "2026-12-13T04:36:52.684Z",
+        "id": "task.date-the-0-1-0-changelog-and-document-npm-publishing",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "CHANGELOG.md",
+            "docs/**",
+            "packages/mcp/content/**"
           ],
           "exclude": []
         }

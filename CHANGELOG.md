@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-12
 
 The first release of Priozar, the successor to AutoForge. Versioning starts
 again at 0.1.0, so commands and project files may still change between minor

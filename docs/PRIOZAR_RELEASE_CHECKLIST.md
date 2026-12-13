@@ -16,22 +16,30 @@ are `priozar-v<version>`, because plain `v0.1.0` belongs to AutoForge.
 - [ ] `dev` is merged into `main` through a pull request with CI passing.
 - [ ] Name, trademark and domain review are complete. Do not announce the name
       until they are.
-- [ ] "Unreleased" in the `## [0.1.0]` heading of `CHANGELOG.md` is replaced
-      with the release date.
+- [x] `CHANGELOG.md` dates 0.1.0 (2026-12-12).
 
 ## 1. npm
 
-Sign in as a member of the `@cojacklabs` scope with publish rights and 2FA. Use
-`pnpm publish`, which turns workspace ranges into real ones. From the
-repository root, on the release commit:
+Sign in as a member of the `@cojacklabs` scope with publish rights and 2FA.
+On the release commit, build the five package files and test-install them:
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm --filter @cojacklabs/priozar-protocol publish
-pnpm --filter @cojacklabs/priozar-core publish
-pnpm --filter @cojacklabs/priozar-sdk publish
-pnpm publish                                      # @cojacklabs/priozar
-pnpm --filter @cojacklabs/priozar-mcp publish
+for name in protocol core sdk mcp; do
+  pnpm --filter "@cojacklabs/priozar-$name" build
+  pnpm --dir "packages/$name" pack --pack-destination "$PWD/release"
+done
+pnpm pack --pack-destination "$PWD/release"      # @cojacklabs/priozar
+```
+
+Publish exactly those files, in this order:
+
+```bash
+for name in protocol core sdk; do
+  npm publish "release/cojacklabs-priozar-$name-0.1.0.tgz" --access public
+done
+npm publish release/cojacklabs-priozar-0.1.0.tgz --access public
+npm publish release/cojacklabs-priozar-mcp-0.1.0.tgz --access public
 ```
 
 `changeset publish` is not enough: the root CLI package is not a workspace
