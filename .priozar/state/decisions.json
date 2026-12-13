@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 240,
-  "updatedAt": "2026-12-13T03:46:54.885Z",
+  "revision": 241,
+  "updatedAt": "2026-12-13T04:29:32.921Z",
   "data": {
     "decisions": [
       {
@@ -5786,6 +5786,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-13T03:46:54.853Z",
         "updatedAt": "2026-12-13T03:46:54.853Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-fix-the-release-workflow-dependency-check",
+        "statement": "Skipped documentation for task.fix-the-release-workflow-dependency-check",
+        "reasoning": "Release workflow bug fixes: dependency check and step order.",
+        "consequences": [
+          "task.fix-the-release-workflow-dependency-check was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.fix-the-release-workflow-dependency-check"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T04:29:32.882Z",
+        "updatedAt": "2026-12-13T04:29:32.882Z"
       }
     ]
   }

@@ -62,25 +62,27 @@ jobs:
           for (const [actual, name] of expected) {
             if (actual !== name) throw new Error(`Expected ${name}, found ${actual}`);
           }
-          if (core.dependencies[protocol.name] !== "workspace:^")
-            throw new Error("Core must track Protocol through workspace:^");
-          if (
-            sdk.dependencies[protocol.name] !== "workspace:^" ||
-            sdk.dependencies[core.name] !== "workspace:^"
-          ) throw new Error("SDK must track Protocol and Core through workspace:^");
-          for (const dependency of [protocol.name, core.name, sdk.name]) {
-            if (!root.dependencies[dependency]?.startsWith("^"))
-              throw new Error(`Core CLI must publish a compatible range for ${dependency}`);
+          // Real ranges, so that `npm publish` works, and they must accept the
+          // versions in this commit.
+          const needs = [
+            [core, protocol],
+            [sdk, protocol],
+            [sdk, core],
+            [root, protocol],
+            [root, core],
+            [root, sdk],
+          ];
+          for (const [pkg, dependency] of needs) {
+            const range = pkg.dependencies?.[dependency.name];
+            if (range !== `^${dependency.version}`)
+              throw new Error(
+                `${pkg.name} needs ${dependency.name}@^${dependency.version}, found ${range}`,
+              );
           }
           console.log("Publication order: Protocol -> Core -> SDK -> Core CLI -> MCP");
           NODE
 
-      - name: Run release gates
-        run: |
-          pnpm run format:check
-          pnpm run typecheck
-          pnpm test
-
+      # Built first: the checks below import the built packages.
       - name: Build public packages in dependency order
         run: |
           pnpm --filter @cojacklabs/priozar-protocol build
@@ -88,6 +90,12 @@ jobs:
           pnpm --filter @cojacklabs/priozar-sdk build
           pnpm --filter @cojacklabs/priozar-mcp build
           pnpm build
+
+      - name: Run release gates
+        run: |
+          pnpm run format:check
+          pnpm run typecheck
+          pnpm test
 
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/')
