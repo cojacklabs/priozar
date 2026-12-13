@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 238,
-  "updatedAt": "2026-12-13T02:59:10.592Z",
+  "revision": 239,
+  "updatedAt": "2026-12-13T03:00:15.964Z",
   "data": {
     "decisions": [
       {
@@ -5741,6 +5741,28 @@
         "kind": "skip-reason",
         "createdAt": "2026-12-13T02:59:10.531Z",
         "updatedAt": "2026-12-13T02:59:10.531Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-center-the-website-copy-buttons",
+        "statement": "Skipped documentation for task.center-the-website-copy-buttons",
+        "reasoning": "Spacing adjustment requested by the user.",
+        "consequences": [
+          "task.center-the-website-copy-buttons was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.center-the-website-copy-buttons"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T03:00:15.933Z",
+        "updatedAt": "2026-12-13T03:00:15.933Z"
       }
     ]
   }

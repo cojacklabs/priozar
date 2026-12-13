@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 679,
-  "updatedAt": "2026-12-13T02:59:10.940Z",
+  "revision": 682,
+  "updatedAt": "2026-12-13T03:00:16.128Z",
   "data": {
     "features": [
       {
@@ -3175,6 +3175,22 @@
         "createdAt": "2026-12-13T02:58:50.640Z",
         "updatedAt": "2026-12-13T02:59:10.709Z",
         "id": "task.use-icons-on-the-website-copy-buttons",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Center the website copy buttons",
+        "description": "Larger copy buttons, centred in one-line blocks with the same top margin in taller ones.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T03:00:14.926Z",
+        "updatedAt": "2026-12-13T03:00:16.015Z",
+        "id": "task.center-the-website-copy-buttons",
         "phaseId": "phase.website-and-connect-guides",
         "scope": {
           "include": [
