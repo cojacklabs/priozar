@@ -133,6 +133,6 @@ jobs:
           {
             echo "### Release verification passed"
             echo "Publication order: Protocol → Core → SDK → Core CLI → MCP"
-            echo "Core CLI: $(node -p \"require('./package.json').name + '@' + require('./package.json').version\")"
+            echo "Core CLI: $(node -p "require('./package.json').name + '@' + require('./package.json').version")"
             echo "Publishing remains an explicit, credentialed npm operation."
           } >> "$GITHUB_STEP_SUMMARY"
