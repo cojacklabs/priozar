@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 670,
-  "updatedAt": "2026-12-13T01:51:16.998Z",
+  "revision": 673,
+  "updatedAt": "2026-12-13T02:24:51.276Z",
   "data": {
     "features": [
       {
@@ -3128,6 +3128,25 @@
             "docs/**",
             "CHANGELOG.md",
             "README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Explain the CLI and MCP setup choices",
+        "description": "Rewrite user messaging around a full setup with the CLI and a no-install setup with the MCP server.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T02:20:30.077Z",
+        "updatedAt": "2026-12-13T02:24:51.181Z",
+        "id": "task.explain-the-cli-and-mcp-setup-choices",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "README.md",
+            "docs/**",
+            "packages/mcp/**"
           ],
           "exclude": []
         }

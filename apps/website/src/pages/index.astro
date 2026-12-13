@@ -1,32 +1,25 @@
 ---
+import Choices from "../components/Choices.astro";
 import ConnectPanel from "../components/ConnectPanel.astro";
-import { SETUP_COMMANDS } from "../data/site.ts";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
   title="Priozar: project memory for coding agents"
-  description="Connect the Priozar MCP server to your agent and keep your plan, decisions and scope in your repository."
+  description="Set up Priozar with its CLI or its MCP server and keep your plan, decisions and scope in your repository."
 >
   <section>
     <h1>Give your coding agents a memory that stays in your repo.</h1>
     <p class="lede">
       Priozar keeps the plan, the decisions and the scope of your project where
-      every agent can read them. Connect the MCP server and your agent learns how
-      to use it.
+      every agent can read them. Install the CLI for the full setup, or add the MCP
+      server and install nothing.
     </p>
   </section>
+
+  <Choices />
 
   <ConnectPanel />
-
-  <section id="install">
-    <h2>Then add memory to your project</h2>
-    <p class="lede">
-      The hosted server teaches. Your project's memory is created by the CLI and
-      stays on your machine.
-    </p>
-    <pre><code>{SETUP_COMMANDS.join("\n")}</code></pre>
-  </section>
 
   <section>
     <p class="muted">

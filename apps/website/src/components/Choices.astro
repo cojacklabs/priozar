@@ -1,0 +1,27 @@
+---
+import { CHOICES, HOSTED_NOTE, TRACKING_PROMPT } from "../data/site.ts";
+import { escapeHtml } from "../lib/html.ts";
+---
+
+<section id="setup">
+  <h2>Choose one way to set up</h2>
+  {
+    CHOICES.map((choice) => (
+      <div class="panel">
+        <h3>{choice.title}</h3>
+        <p>{choice.gets}</p>
+        {choice.steps.map((step) => (
+          <>
+            <p class="muted">{step.label}</p>
+            <pre set:html={`<code>${escapeHtml(step.command)}</code>`} />
+          </>
+        ))}
+        {choice.note && <p class="muted">{choice.note}</p>}
+      </div>
+    ))
+  }
+  <h2>Then tell your agent to keep track</h2>
+  <p>Add this to CLAUDE.md, AGENTS.md or your tool's instruction file.</p>
+  <pre set:html={`<code>${TRACKING_PROMPT}</code>`} />
+  <p class="muted">{HOSTED_NOTE}</p>
+</section>

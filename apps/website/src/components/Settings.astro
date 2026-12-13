@@ -1,5 +1,7 @@
 ---
 import type { Client } from "../data/clients.ts";
+import { CLI_SWAP_NOTE } from "../data/site.ts";
+import { escapeHtml } from "../lib/html.ts";
 
 interface Props {
   client: Client;
@@ -7,8 +9,6 @@ interface Props {
 const { client } = Astro.props;
 
 // Set as HTML so no indentation from this template ends up in the block.
-const escapeHtml = (value: string) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 ---
 
 {
@@ -18,4 +18,9 @@ const escapeHtml = (value: string) =>
       <pre set:html={`<code>${escapeHtml(setting.code)}</code>`} />
     </>
   ))
+}
+{
+  client.settings.some((setting) => setting.code.includes("npx")) && (
+    <p class="muted">{CLI_SWAP_NOTE}</p>
+  )
 }

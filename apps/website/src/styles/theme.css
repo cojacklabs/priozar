@@ -200,3 +200,7 @@ main > section ~ section {
   margin-right: 0.6rem;
   vertical-align: middle;
 }
+
+.panel + .panel {
+  margin-top: 1rem;
+}

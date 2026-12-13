@@ -1,8 +1,10 @@
 import { CLIENTS, type Client } from "../data/clients.js";
 import {
-  LOCAL_MCP_COMMAND,
+  CHOICES,
+  CLI_SWAP_NOTE,
+  HOSTED_NOTE,
   MCP_URL,
-  SETUP_COMMANDS,
+  TRACKING_PROMPT,
   SITE_URL,
   VERSION,
 } from "../data/site.js";
@@ -10,6 +12,22 @@ import { DOCS } from "./docs.js";
 
 const fence = (code: string, language: string) =>
   ["```" + language, code, "```"].join("\n");
+
+function choicesMarkdown(): string[] {
+  return [
+    ...CHOICES.flatMap((choice) => [
+      `## ${choice.title}`,
+      choice.gets,
+      ...choice.steps.map(
+        (step) => `${step.label}:\n\n${fence(step.command, "bash")}`,
+      ),
+      ...(choice.note ? [choice.note] : []),
+    ]),
+    "## Then tell your agent to keep track",
+    "Add this to CLAUDE.md, AGENTS.md or the tool instruction file:",
+    fence(TRACKING_PROMPT, "markdown"),
+  ];
+}
 
 export function clientMarkdown(client: Client): string {
   return [
@@ -19,6 +37,9 @@ export function clientMarkdown(client: Client): string {
       (setting) =>
         `${setting.label}:\n\n${fence(setting.code, setting.language)}`,
     ),
+    ...(client.settings.some((setting) => setting.code.includes("npx"))
+      ? [CLI_SWAP_NOTE]
+      : []),
     "## Limits",
     client.limits.map((limit) => `- ${limit}`).join("\n"),
     `From the vendor's documentation (${client.source}), read on ${client.checked}.`,
@@ -29,13 +50,14 @@ export function clientMarkdown(client: Client): string {
 export function connectMarkdown(): string {
   return [
     "# Connect your tool to Priozar",
-    `Coding tools can run Priozar on your machine with \`${LOCAL_MCP_COMMAND}\`. Web chat uses the hosted address, ${MCP_URL}. No account is needed.`,
+    "Set Priozar up one of two ways, then pick your tool for its settings. No account is needed.",
+    ...choicesMarkdown(),
+    "## Settings for your tool",
     CLIENTS.map(
       (client) => `- [${client.name}](${SITE_URL}/connect/${client.id}.md)`,
     ).join("\n"),
-    "## What connecting does",
-    "The local server runs your project: it keeps the plan and decisions in your repository and changes files only through tools your client can ask you to approve.",
-    "The hosted server answers questions about the framework and validates planning files you give it. It is read-only, cannot see your files and does not remember your project.",
+    "## The hosted address",
+    `${MCP_URL}: ${HOSTED_NOTE} The hosted server is read-only and does not remember your project.`,
     "",
   ].join("\n\n");
 }
@@ -44,16 +66,13 @@ export function agentsMarkdown(): string {
   return [
     "# Setting up Priozar (for AI agents)",
     "Priozar keeps a project's plan, decisions and scope in its repository.",
-    "## 1. Connect the MCP server",
-    "If you can run programs on the user's machine, add the local server. It includes everything below, and `project_attach` sets up memory without installing the CLI:",
-    fence(LOCAL_MCP_COMMAND, "bash"),
-    `Otherwise use the hosted address: ${MCP_URL} (Streamable HTTP, no authentication). Guides for each client: ${SITE_URL}/connect.md`,
-    "## 2. Or set up memory with the CLI",
-    "Ask the user before installing anything or changing their project. Then, at the root of the repository, run:",
-    fence(SETUP_COMMANDS.join("\n"), "bash"),
+    "Ask the user before installing anything or changing their project. Use one of the two setups below, from the root of the repository. Prefer the full setup when you can run terminal commands.",
+    ...choicesMarkdown(),
     "## What to expect",
-    "- The hosted server is read-only. It does not remember projects and cannot see files.",
-    "- Project memory exists only after `priozar attach` has run in that repository.",
+    "- With the MCP server, call project_attach first.",
+    `- The hosted server (${MCP_URL}, Streamable HTTP, no authentication) is read-only. It does not remember projects and cannot see files.`,
+    "- Project memory exists only after the project has been attached.",
+    `- Settings for each client: ${SITE_URL}/connect.md`,
     `- Full instructions: ${SITE_URL}/docs/agent-setup.md`,
     "",
   ].join("\n\n");
@@ -68,7 +87,7 @@ export function llmsText(): string {
     "## Set up",
     [
       link("Instructions for agents", "agents.md", "start here"),
-      link("Connect your tool", "connect.md", "the MCP server address"),
+      link("Connect your tool", "connect.md", "setup choices and settings"),
       ...CLIENTS.map((client) =>
         link(client.name, `connect/${client.id}.md`, "connection settings"),
       ),

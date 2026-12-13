@@ -16,8 +16,13 @@ Use `use` when operating on a named project from outside its directory.
 priozar mcp [--project <directory>]
 ```
 
-Serves the project over stdio for MCP clients. To use it without installing the
-CLI first:
+Serves the project over stdio for MCP clients. With the CLI installed:
+
+```bash
+claude mcp add priozar -- priozar mcp
+```
+
+Without installing it first:
 
 ```bash
 claude mcp add priozar -- npx -y @cojacklabs/priozar mcp

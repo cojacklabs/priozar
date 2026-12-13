@@ -3,6 +3,13 @@
 Use this procedure whenever a repository-aware coding agent joins a project,
 resumes after a handoff, or continues after Priozar is updated.
 
+## Choose a Setup
+
+This guide covers the full setup with the installed CLI. If the CLI is not
+installed and the human does not want it installed, add the MCP server instead:
+`claude mcp add priozar -- npx -y @cojacklabs/priozar mcp`, then call
+`project_attach`. It tracks plans, tasks and decisions, but does not block edits.
+
 ## Canonical Startup Prompt
 
 > Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.

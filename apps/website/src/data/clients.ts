@@ -23,17 +23,18 @@ export const CLIENTS: readonly Client[] = [
     name: "Claude",
     settings: [
       {
-        label: "Claude Code: run your project (local server)",
+        label: "Claude Code: no install, tracks your project",
         code: `claude mcp add priozar -- ${LOCAL_MCP_COMMAND}`,
         language: "bash",
       },
       {
-        label: "claude.ai and Claude Desktop: connector address",
+        label:
+          "claude.ai and Claude Desktop connector: framework help only, tracks nothing",
         code: MCP_URL,
         language: "text",
       },
       {
-        label: "Claude Code: hosted, read-only",
+        label: "Claude Code: framework help only, tracks nothing",
         code: `claude mcp add --transport http priozar ${MCP_URL}`,
         language: "bash",
       },
@@ -52,7 +53,13 @@ export const CLIENTS: readonly Client[] = [
   {
     id: "chatgpt",
     name: "ChatGPT",
-    settings: [{ label: "Server address", code: MCP_URL, language: "text" }],
+    settings: [
+      {
+        label: "Server address: framework help only, tracks nothing",
+        code: MCP_URL,
+        language: "text",
+      },
+    ],
     steps: [
       "On ChatGPT web, open Settings and add a custom MCP server.",
       "Choose No authentication and paste the address.",
@@ -71,7 +78,7 @@ export const CLIENTS: readonly Client[] = [
     name: "Antigravity",
     settings: [
       {
-        label: "mcp_config.json: run your project (local server)",
+        label: "mcp_config.json: no install, tracks your project",
         code: JSON.stringify(
           {
             mcpServers: {
@@ -87,7 +94,7 @@ export const CLIENTS: readonly Client[] = [
         language: "json",
       },
       {
-        label: "mcp_config.json: hosted, read-only",
+        label: "mcp_config.json: framework help only, tracks nothing",
         code: JSON.stringify(
           { mcpServers: { priozar: { serverUrl: MCP_URL } } },
           null,
@@ -110,12 +117,12 @@ export const CLIENTS: readonly Client[] = [
     name: "Grok Build",
     settings: [
       {
-        label: "Terminal: run your project (local server)",
+        label: "Terminal: no install, tracks your project",
         code: `grok mcp add priozar -- ${LOCAL_MCP_COMMAND}`,
         language: "bash",
       },
       {
-        label: "Terminal: hosted, read-only",
+        label: "Terminal: framework help only, tracks nothing",
         code: `grok mcp add --transport http priozar ${MCP_URL}`,
         language: "bash",
       },

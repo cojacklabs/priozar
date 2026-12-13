@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 235,
-  "updatedAt": "2026-12-13T01:51:16.409Z",
+  "revision": 236,
+  "updatedAt": "2026-12-13T02:24:50.783Z",
   "data": {
     "decisions": [
       {
@@ -5674,6 +5674,29 @@
         "kind": "architecture",
         "createdAt": "2026-12-13T01:51:16.382Z",
         "updatedAt": "2026-12-13T01:51:16.382Z"
+      },
+      {
+        "id": "decision.user-messaging-offers-two-setups-install-the-cli-or-add-the-mcp-server-with-npx",
+        "statement": "User messaging offers two setups: install the CLI, or add the MCP server with npx",
+        "reasoning": "Listing the CLI and the local and hosted MCP servers without saying when to use each confused users.",
+        "consequences": [
+          "The hosted address is presented as framework help that tracks nothing."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "setup",
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.explain-the-cli-and-mcp-setup-choices"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-13T02:24:50.752Z",
+        "updatedAt": "2026-12-13T02:24:50.752Z"
       }
     ]
   }
