@@ -27,7 +27,7 @@ and prompt-to-product experiences are outside this framework's scope.
 > Always begin with `priozar version` and use explicit Core subcommands in
 > automation.
 
-## What v0.26 Provides
+## What Priozar 0.1 Provides
 
 | Layer    | Package                        | Responsibility                                                                               |
 | -------- | ------------------------------ | -------------------------------------------------------------------------------------------- |
@@ -306,6 +306,6 @@ pnpm release:status
 The completed release sequence, validation evidence, known exclusions, and
 follow-up work are documented in
 [v0.25 Release Readiness](docs/planning/0.25/RELEASE_READINESS.md) and the
-[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for v0.26.0.
+[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for 0.1.0.
 
 Released under the [MIT License](LICENSE).

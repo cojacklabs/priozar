@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 239,
-  "updatedAt": "2026-12-13T03:00:15.964Z",
+  "revision": 240,
+  "updatedAt": "2026-12-13T03:46:54.885Z",
   "data": {
     "decisions": [
       {
@@ -5763,6 +5763,29 @@
         "kind": "skip-reason",
         "createdAt": "2026-12-13T03:00:15.933Z",
         "updatedAt": "2026-12-13T03:00:15.933Z"
+      },
+      {
+        "id": "decision.priozar-versioning-starts-again-at-0-1-0-and-release-tags-are-priozar-v-version",
+        "statement": "Priozar versioning starts again at 0.1.0 and release tags are priozar-v<version>",
+        "reasoning": "Priozar is a new product under new package names and is not yet a stability promise; plain v0.x tags already belong to AutoForge.",
+        "consequences": [
+          "The changelog keeps AutoForge releases under a separate history heading."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "versioning",
+          "release"
+        ],
+        "relatedWork": [
+          "task.restart-priozar-versioning-at-0-1-0"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-13T03:46:54.853Z",
+        "updatedAt": "2026-12-13T03:46:54.853Z"
       }
     ]
   }

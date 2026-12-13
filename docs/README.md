@@ -45,7 +45,7 @@ Do not use raw conversational transcripts as the source of truth. Persist the
 decisions, active work, changed files, validation, risks, open questions, and
 next action that another participant needs.
 
-## v0.26 Release
+## 0.1.0 Release
 
 - [Priozar Release Checklist](PRIOZAR_RELEASE_CHECKLIST.md)
 - [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md)

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 682,
-  "updatedAt": "2026-12-13T03:00:16.128Z",
+  "revision": 685,
+  "updatedAt": "2026-12-13T03:46:55.495Z",
   "data": {
     "features": [
       {
@@ -3195,6 +3195,31 @@
         "scope": {
           "include": [
             "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Restart Priozar versioning at 0.1.0",
+        "description": "Set every Priozar package and app to 0.1.0, fix release and CI checks, and prepare the AutoForge retirement notice.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T03:42:28.619Z",
+        "updatedAt": "2026-12-13T03:46:55.374Z",
+        "id": "task.restart-priozar-versioning-at-0-1-0",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "package.json",
+            "pnpm-lock.yaml",
+            "packages/**",
+            "apps/**",
+            ".changeset/**",
+            ".github/**",
+            "CHANGELOG.md",
+            "README.md",
+            "docs/**",
+            "test/**"
           ],
           "exclude": []
         }

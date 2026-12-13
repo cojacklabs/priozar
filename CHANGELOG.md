@@ -12,51 +12,25 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [0.26.0] - 2026-12-11
+## [0.1.0] - Unreleased
 
-AutoForge is now Priozar. The `autoforge` command, `.autoforge/` state and
-`AUTOFORGE_*` variables keep working through a compatibility window.
+The first release of Priozar, the successor to AutoForge. Versioning starts
+again at 0.1.0, so commands and project files may still change between minor
+releases. The `autoforge` command, `.autoforge/` state and `AUTOFORGE_*`
+variables keep working through a compatibility window.
 
 ### Added
 
 - `priozar mcp` runs a local MCP server, so an agent can run a project with no
   prior install: `claude mcp add priozar -- npx -y @cojacklabs/priozar mcp`.
   It adds 13 project tools to the framework and validation tools.
+- `@cojacklabs/priozar-mcp`, an MCP server library with read-only framework and
+  validation tools over stdio or Streamable HTTP, and a hosted server built on
+  it.
+- A website with setup guides for Claude, ChatGPT, Antigravity and Grok Build,
+  the documentation, and instructions that agents can read.
 
-### Changed
-
-- The Core CLI is published as `@cojacklabs/priozar` and provides the
-  `priozar` executable. `autoforge` remains as a deprecated alias that prints a
-  notice on interactive terminals. The supporting packages are now
-  `@cojacklabs/priozar-protocol`, `-core` and `-sdk` (0.2.0). The
-  `@cojacklabs/autoforge*` names are deprecated rather than removed.
-- Project state is read from `.priozar/` first, falling back to `.autoforge/`.
-  `priozar migrate brand` moves a project with a recoverable backup, mirrors the
-  `.gitignore` rules and validates the copy before removing the old directory.
-  `priozar init` and `priozar attach` now create `.priozar/` for new projects;
-  a project that only has `.autoforge/` keeps working until it is migrated.
-  AutoForge 0.25.x cannot read a `.priozar/` project, so upgrade every machine
-  that works on one before creating or migrating it.
-- `PRIOZAR_*` environment variables take precedence over `AUTOFORGE_*`.
-  `priozar.config.json` is read before `autoforge.config.json`. The protocol and
-  SDK keep their AutoForge identifiers as deprecated aliases.
-- Work-scope patterns treat `.autoforge` and `.priozar` as the same leading
-  directory, so existing work items keep governing a migrated project.
-- Agent adapters write `priozar:<agent>` managed-block markers and the
-  `priozar check --hook claude` hook. Blocks and hooks installed under the
-  AutoForge names are recognised and rewritten on the next setup.
-
-### Fixed
-
-- State stores (artifact registry, validation evidence, traceability, twin,
-  agent handoffs, planning) and the workspace inventory now follow a migrated
-  `.priozar/` directory instead of reading an empty `.autoforge/` path.
-- `migrate` and `contract generate` name `priozar` and the directory actually
-  used.
-
-### Added
-
-- The v0.26 hybrid-storage boundary now includes a reproducible JSON-versus-
+- The hybrid-storage boundary now includes a reproducible JSON-versus-
   SQLite benchmark, explicit adoption thresholds, an SDK-only projection port,
   and migration, fingerprint, transaction, WAL, retention, and recovery rules.
   Current measurements defer SQLite adoption and keep tracked files canonical.
@@ -76,6 +50,41 @@ AutoForge is now Priozar. The `autoforge` command, `.autoforge/` state and
   selection. A summary is not ready until every configured required gate has
   applicable evidence; legacy unscoped records remain readable but cannot
   authorize a currently scoped summary.
+
+### Changed since AutoForge 0.25.3
+
+- The Core CLI is published as `@cojacklabs/priozar` and provides the
+  `priozar` executable. `autoforge` remains as a deprecated alias that prints a
+  notice on interactive terminals. The supporting packages are now
+  `@cojacklabs/priozar-protocol`, `-core` and `-sdk`. The
+  `@cojacklabs/autoforge*` names are deprecated rather than removed.
+- Project state is read from `.priozar/` first, falling back to `.autoforge/`.
+  `priozar migrate brand` moves a project with a recoverable backup, mirrors the
+  `.gitignore` rules and validates the copy before removing the old directory.
+  `priozar init` and `priozar attach` now create `.priozar/` for new projects;
+  a project that only has `.autoforge/` keeps working until it is migrated.
+  AutoForge 0.25.x cannot read a `.priozar/` project, so upgrade every machine
+  that works on one before creating or migrating it.
+- `PRIOZAR_*` environment variables take precedence over `AUTOFORGE_*`.
+  `priozar.config.json` is read before `autoforge.config.json`. The protocol and
+  SDK keep their AutoForge identifiers as deprecated aliases.
+- Work-scope patterns treat `.autoforge` and `.priozar` as the same leading
+  directory, so existing work items keep governing a migrated project.
+- Agent adapters write `priozar:<agent>` managed-block markers and the
+  `priozar check --hook claude` hook. Blocks and hooks installed under the
+  AutoForge names are recognised and rewritten on the next setup.
+
+### Fixed since AutoForge 0.25.3
+
+- State stores (artifact registry, validation evidence, traceability, twin,
+  agent handoffs, planning) and the workspace inventory now follow a migrated
+  `.priozar/` directory instead of reading an empty `.autoforge/` path.
+- `migrate` and `contract generate` name `priozar` and the directory actually
+  used.
+
+# AutoForge history
+
+Releases published as `@cojacklabs/autoforge`, which is no longer supported.
 
 ## [0.25.3] - 2026-08-30
 

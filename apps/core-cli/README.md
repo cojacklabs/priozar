@@ -4,7 +4,7 @@
 formatting for the existing `@cojacklabs/priozar` package and `autoforge`
 executable.
 
-For the v0.25 and v0.26 compatibility releases, the repository-root manifest and bundle
+For the compatibility releases, the repository-root manifest and bundle
 entry remain the public package host while `apps/core-cli` owns new application
 source. `src/cli` remains a thin re-export and composition boundary so existing
 imports continue to work. Physical manifest and binary relocation waits until

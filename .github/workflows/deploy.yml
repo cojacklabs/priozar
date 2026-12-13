@@ -3,7 +3,7 @@ name: Release Verification
 on:
   push:
     tags:
-      - "v*"
+      - "priozar-v*"
   workflow_dispatch:
 
 permissions:
@@ -15,6 +15,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # `changeset status` compares with a local main, which a tag lacks.
+      - name: Make main available
+        run: git rev-parse --verify --quiet main || git branch main origin/main
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -66,7 +72,7 @@ jobs:
             if (!root.dependencies[dependency]?.startsWith("^"))
               throw new Error(`Core CLI must publish a compatible range for ${dependency}`);
           }
-          console.log("Publication order: Protocol -> Core -> SDK -> Core CLI");
+          console.log("Publication order: Protocol -> Core -> SDK -> Core CLI -> MCP");
           NODE
 
       - name: Run release gates
@@ -80,12 +86,13 @@ jobs:
           pnpm --filter @cojacklabs/priozar-protocol build
           pnpm --filter @cojacklabs/priozar-core build
           pnpm --filter @cojacklabs/priozar-sdk build
+          pnpm --filter @cojacklabs/priozar-mcp build
           pnpm build
 
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/')
         run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          TAG_VERSION="${GITHUB_REF_NAME#priozar-v}"
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
           test "$TAG_VERSION" = "$PACKAGE_VERSION"
 
@@ -98,14 +105,16 @@ jobs:
           pnpm --dir packages/core pack --pack-destination "$ARTIFACT_DIR"
           pnpm --dir packages/sdk pack --pack-destination "$ARTIFACT_DIR"
           pnpm pack --pack-destination "$ARTIFACT_DIR"
+          pnpm --dir packages/mcp pack --pack-destination "$ARTIFACT_DIR"
           cd "$SMOKE_DIR"
           npm init -y >/dev/null
           npm install --ignore-scripts --no-audit --no-fund \
             "$ARTIFACT_DIR"/cojacklabs-priozar-protocol-*.tgz \
             "$ARTIFACT_DIR"/cojacklabs-priozar-core-*.tgz \
             "$ARTIFACT_DIR"/cojacklabs-priozar-sdk-*.tgz \
+            "$ARTIFACT_DIR"/cojacklabs-priozar-mcp-*.tgz \
             "$ARTIFACT_DIR"/cojacklabs-priozar-[0-9]*.tgz
-          node --input-type=module -e "await import('@cojacklabs/priozar-protocol'); await import('@cojacklabs/priozar-core'); await import('@cojacklabs/priozar-sdk')"
+          node --input-type=module -e "await import('@cojacklabs/priozar-protocol'); await import('@cojacklabs/priozar-core'); await import('@cojacklabs/priozar-sdk'); await import('@cojacklabs/priozar-mcp')"
           npx --no-install priozar version
           npx --no-install priozar help >/dev/null
           # The deprecated alias must keep working through the compatibility window.
@@ -115,7 +124,7 @@ jobs:
         run: |
           {
             echo "### Release verification passed"
-            echo "Publication order: Protocol → Core → SDK → Core CLI"
+            echo "Publication order: Protocol → Core → SDK → Core CLI → MCP"
             echo "Core CLI: $(node -p \"require('./package.json').name + '@' + require('./package.json').version\")"
             echo "Publishing remains an explicit, credentialed npm operation."
           } >> "$GITHUB_STEP_SUMMARY"
