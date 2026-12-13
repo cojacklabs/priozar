@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
+import { main } from "../../src/cli/index.js";
 import { createProjectTools } from "../../src/mcp/tools.js";
 
 let project = "";
@@ -24,8 +25,14 @@ afterAll(async () => {
   await rm(home, { recursive: true, force: true });
 });
 
-async function call(name: string, input: Record<string, unknown> = {}) {
-  const tool = createProjectTools(project).find((item) => item.name === name);
+async function call(
+  name: string,
+  input: Record<string, unknown> = {},
+  directory = project,
+) {
+  const tool = createProjectTools(directory, main).find(
+    (item) => item.name === name,
+  );
   if (!tool) throw new Error(`No tool ${name}`);
   const parsed = z.object(tool.inputShape).strict().parse(input);
   return tool.run(parsed);
@@ -35,7 +42,7 @@ const idIn = (text: string) => /Added \w+ (\S+)/.exec(text)![1]!;
 
 describe("project tools", () => {
   it("offers the thirteen tools and marks the ones that change files", () => {
-    const tools = createProjectTools(project);
+    const tools = createProjectTools(project, main);
     const writing = tools
       .filter((tool) => tool.writes)
       .map((tool) => tool.name);
@@ -101,8 +108,10 @@ describe("project tools", () => {
     expect(await call("check_path", { path: "src/a.ts" })).not.toContain(
       "exit code",
     );
-    await call("pause_work");
-    await call("resume_work", { kind: "task", id: task });
+    expect(await call("pause_work", { reason: "Lunch." })).toContain("Paused");
+    expect(await call("resume_work", { kind: "task", id: task })).toContain(
+      "Resumed",
+    );
     expect(
       await call("record_decision", {
         statement: "Split on spaces",
@@ -125,6 +134,42 @@ describe("project tools", () => {
     expect(log).not.toHaveBeenCalled();
     stdout.mockRestore();
     log.mockRestore();
+  });
+
+  it("does not mistake the home registry for an attached project", async () => {
+    for (const name of ["plain", "repo"]) {
+      const other = path.join(home, name);
+      await mkdir(other);
+      if (name === "repo") execFileSync("git", ["init", "-q"], { cwd: other });
+      expect(await call("project_status", {}, other)).toContain(
+        "project_attach",
+      );
+    }
+  });
+
+  it("serves a subdirectory of an attached project", async () => {
+    const inner = path.join(project, "src");
+    await mkdir(inner, { recursive: true });
+    expect(await call("project_status", {}, inner)).toContain("completed=1");
+  });
+
+  it("sends a linked worktree to the main checkout", async () => {
+    const git = (...args: string[]) =>
+      execFileSync(
+        "git",
+        ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args],
+        { cwd: project },
+      );
+    git("commit", "-q", "--allow-empty", "-m", "start");
+    const worktree = path.join(home, "wt");
+    git("worktree", "add", "-q", worktree);
+    const main_ = await realpath(project);
+    for (const name of ["project_status", "project_attach"]) {
+      const answer = await call(name, {}, worktree);
+      expect(answer).toContain("worktree");
+      expect(answer).toContain(main_);
+      expect(answer).not.toContain("Attached Priozar");
+    }
   });
 
   it("refuses a value that would be read as an option", async () => {

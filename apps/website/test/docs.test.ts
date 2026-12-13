@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOCS, rewriteLinks } from "../src/lib/docs.js";
+import { DOCS, rewriteLinks, renderMarkdown } from "../src/lib/docs.js";
 import { REPO_URL } from "../src/data/site.js";
 import { page } from "./dist.js";
 
@@ -36,5 +36,16 @@ describe("docs", () => {
       expect(headings).toHaveLength(1);
       expect(headings[0]!.text).toBe(/^# (.+)$/m.exec(doc.markdown)![1]);
     }
+  });
+});
+
+describe("renderMarkdown", () => {
+  it("gives headings the ids that doc links point at", async () => {
+    const html = await renderMarkdown(
+      "## Local MCP Server\n\n## `priozar done`\n\n## Local MCP Server",
+    );
+    expect(html).toContain('<h2 id="local-mcp-server">');
+    expect(html).toContain('<h2 id="priozar-done">');
+    expect(html).toContain('<h2 id="local-mcp-server-1">');
   });
 });

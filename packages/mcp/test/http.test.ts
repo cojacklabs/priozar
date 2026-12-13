@@ -3,7 +3,8 @@ import type { AddressInfo } from "node:net";
 
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { Ajv2020 } from "ajv/dist/2020.js";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
   anonymousToolNames,
@@ -147,5 +148,33 @@ describe("Streamable HTTP handler", () => {
     expect(body.result.tools.map((tool) => tool.name).sort()).toEqual(
       anonymousToolNames(loadContentBundle()).sort(),
     );
+  });
+});
+
+describe("request cost", () => {
+  it("compiles the schemas once, not for every request", async () => {
+    const compile = vi.spyOn(Ajv2020.prototype, "compile");
+    const handle = createStreamableHttpHandler({ allowedOrigins: "any" });
+    const extra = createServer((request, response) => {
+      void handle(request, response);
+    });
+    await new Promise<void>((resolve) => extra.listen(0, "127.0.0.1", resolve));
+    const { port } = extra.address() as AddressInfo;
+    const atStart = compile.mock.calls.length;
+    for (let i = 0; i < 2; i += 1) {
+      const response = await fetch(`http://127.0.0.1:${port}/mcp`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+        },
+        body: JSON.stringify(listTools),
+      });
+      expect(response.status).toBe(200);
+    }
+    expect(compile.mock.calls.length).toBe(atStart);
+    extra.closeAllConnections();
+    await new Promise((resolve) => extra.close(resolve));
+    compile.mockRestore();
   });
 });

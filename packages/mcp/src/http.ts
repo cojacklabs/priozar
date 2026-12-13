@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 
 import { loadContentBundle, type ContentBundle } from "./content.js";
-import { anonymousToolNames, createStandardServer } from "./standard.js";
+import { createStandardContent, createStandardServer } from "./standard.js";
 
 export const DEFAULT_MAX_BODY_BYTES = 64 * 1024;
 
@@ -110,7 +110,12 @@ function describeCall(body: unknown, tools: ReadonlySet<string>): McpCall {
 export function createStreamableHttpHandler(options: HttpHandlerOptions) {
   const bundle = options.bundle ?? loadContentBundle();
   const limit = options.maxBodyBytes ?? DEFAULT_MAX_BODY_BYTES;
-  const tools = new Set(anonymousToolNames(bundle));
+  // Compiling the schemas is slow, so it happens once, not per request.
+  const content = createStandardContent(bundle);
+  const tools = new Set([
+    "priozar_about",
+    ...content.tools.map((tool) => tool.name),
+  ]);
 
   return async function handle(
     request: IncomingMessage,
@@ -150,7 +155,7 @@ export function createStreamableHttpHandler(options: HttpHandlerOptions) {
       });
     }
 
-    const server = createStandardServer({ bundle });
+    const server = createStandardServer({ bundle, content });
     const transport = new StreamableHTTPServerTransport({
       // Omitting sessionIdGenerator is what makes the transport stateless.
       enableJsonResponse: true,

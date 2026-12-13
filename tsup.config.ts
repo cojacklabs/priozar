@@ -1,7 +1,19 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: { cli: "src/cli/index.ts" },
+  // The MCP server is its own file, so other commands do not load its libraries.
+  entry: { cli: "src/cli/index.ts", mcp: "src/mcp/serve.ts" },
+  esbuildPlugins: [
+    {
+      name: "separate-mcp",
+      setup(build) {
+        build.onResolve({ filter: /mcp\/serve\.js$/ }, () => ({
+          path: "./mcp.js",
+          external: true,
+        }));
+      },
+    },
+  ],
   outDir: "dist",
   format: ["esm"],
   platform: "node",

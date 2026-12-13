@@ -1,13 +1,12 @@
 ---
-import { marked } from "marked";
 import Layout from "../../layouts/Layout.astro";
-import { DOCS } from "../../lib/docs.ts";
+import { DOCS, renderMarkdown } from "../../lib/docs.ts";
 
 export function getStaticPaths() {
   return DOCS.map((doc) => ({ params: { slug: doc.slug }, props: { doc } }));
 }
 const { doc } = Astro.props as { doc: (typeof DOCS)[number] };
-const html = await marked.parse(doc.markdown);
+const html = await renderMarkdown(doc.markdown);
 ---
 
 <Layout

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 234,
-  "updatedAt": "2026-12-12T23:52:29.893Z",
+  "revision": 235,
+  "updatedAt": "2026-12-13T01:51:16.409Z",
   "data": {
     "decisions": [
       {
@@ -5650,6 +5650,30 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T23:52:29.855Z",
         "updatedAt": "2026-12-12T23:52:29.855Z"
+      },
+      {
+        "id": "decision.the-local-mcp-server-sends-a-linked-git-worktree-to-the-main-checkout-and-ships",
+        "statement": "The local MCP server sends a linked git worktree to the main checkout and ships as its own dist/mcp.js",
+        "reasoning": "Running tools against the main checkout from a worktree would gate the wrong code; a separate entry keeps MCP libraries out of every other command, including the edit hook.",
+        "consequences": [
+          "Worktree agents must pass --project to the main checkout.",
+          "dist has two entry files."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "mcp",
+          "worktree"
+        ],
+        "relatedWork": [
+          "task.fix-0-26-0-code-review-findings"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-13T01:51:16.382Z",
+        "updatedAt": "2026-12-13T01:51:16.382Z"
       }
     ]
   }

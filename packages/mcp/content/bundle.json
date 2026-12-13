@@ -1,5 +1,5 @@
 {
-  "hash": "2209fa11612cbcb98a060cfdbea9690ac9329c12f11b41f0f3c643cb97b0b25a",
+  "hash": "16d0d5b795410a195b42c513f9d36742e4e41253d9e17eaf09dee1e85c8723e3",
   "doctrines": [
     {
       "name": "router",
@@ -1527,7 +1527,7 @@
     {
       "id": "local-mcp-server",
       "title": "Local MCP Server",
-      "text": "## Local MCP Server\n\n```bash\npriozar mcp [--project <directory>]\n```\n\nServes the project over stdio for MCP clients. To use it without installing the\nCLI first:\n\n```bash\nclaude mcp add priozar -- npx -y @cojacklabs/priozar mcp\n```\n\nThe server works on the folder it starts in. Some desktop apps start servers\nelsewhere, so give them `--project`. Project tools: `project_attach`,\n`add_work`, `project_status`, `start_work`, `pause_work`, `resume_work`,\n`finish_work`, `check_path`, `quality_gate`, `record_decision`, `project_recap`,\n`explain_why` and `build_context`."
+      "text": "## Local MCP Server\n\n```bash\npriozar mcp [--project <directory>]\n```\n\nServes the project over stdio for MCP clients. To use it without installing the\nCLI first:\n\n```bash\nclaude mcp add priozar -- npx -y @cojacklabs/priozar mcp\n```\n\nThe server works on the folder it starts in. Some desktop apps start servers\nelsewhere, so give them `--project`. In a linked git worktree that has no\nPriozar state, the tools name the main checkout to use instead. Project tools: `project_attach`,\n`add_work`, `project_status`, `start_work`, `pause_work`, `resume_work`,\n`finish_work`, `check_path`, `quality_gate`, `record_decision`, `project_recap`,\n`explain_why` and `build_context`."
     },
     {
       "id": "lifecycle",

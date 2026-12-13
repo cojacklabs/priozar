@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 667,
-  "updatedAt": "2026-12-12T23:52:30.840Z",
+  "revision": 670,
+  "updatedAt": "2026-12-13T01:51:16.998Z",
   "data": {
     "features": [
       {
@@ -3104,6 +3104,30 @@
             "README.md",
             "CHANGELOG.md",
             "packages/config/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Fix 0.26.0 code review findings",
+        "description": "Fix the nine findings from the pre-release code review, each with a failing test first.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T01:40:40.204Z",
+        "updatedAt": "2026-12-13T01:51:16.889Z",
+        "id": "task.fix-0-26-0-code-review-findings",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "src/mcp/**",
+            "src/cli/index.ts",
+            "tsup.config.ts",
+            "packages/mcp/**",
+            "apps/website/**",
+            "test/**",
+            "docs/**",
+            "CHANGELOG.md",
+            "README.md"
           ],
           "exclude": []
         }

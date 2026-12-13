@@ -10,8 +10,8 @@ describe("connect", () => {
       for (const setting of client.settings)
         expect(panel.text).toContain(setting.code);
     expect(panel.querySelectorAll("[hidden]")).toHaveLength(0);
-    expect(panel.text).toContain(
-      "No account. Read-only: it never touches your files.",
+    expect(panel.text.replace(/\s+/g, " ")).toContain(
+      "No account. The hosted address is read-only. The local server changes files in your project.",
     );
   });
 

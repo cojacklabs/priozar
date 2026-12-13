@@ -52,6 +52,11 @@ describe("priozar mcp", () => {
     expect(JSON.stringify(status.content)).toContain("project_attach");
   });
 
+  it("keeps the MCP libraries out of the everyday CLI", async () => {
+    const cli = await readFile("dist/cli.js", "utf8");
+    expect(cli).not.toMatch(/from "(@modelcontextprotocol|ajv)/);
+  });
+
   it("reports a missing project directory on stderr only", () => {
     const result = spawnSync(
       process.execPath,

@@ -7,6 +7,7 @@ import type { ContentBundle } from "../../packages/mcp/src/content.js";
 import { createStandardServer } from "../../packages/mcp/src/standard.js";
 import { EXIT_CODE, type ExitCode } from "../core/errors.js";
 import type { LogWriter } from "../core/logger.js";
+import type { CliMain } from "./run.js";
 import { createProjectTools } from "./tools.js";
 
 export interface McpCommandOptions {
@@ -14,6 +15,7 @@ export interface McpCommandOptions {
   output: LogWriter;
   projectDirectory: string;
   version: string;
+  main: CliMain;
 }
 
 /** Serves the project over stdio. stdout carries only the protocol. */
@@ -31,7 +33,7 @@ export async function serveMcp(options: McpCommandOptions): Promise<ExitCode> {
   const server = createStandardServer({
     bundle: bundle as unknown as ContentBundle,
     version: options.version,
-    projectTools: createProjectTools(projectDirectory),
+    projectTools: createProjectTools(projectDirectory, options.main),
   });
   await server.connect(new StdioServerTransport());
   return EXIT_CODE.success;

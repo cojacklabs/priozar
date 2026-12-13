@@ -1,3 +1,4 @@
+import { marked, Renderer } from "marked";
 import agentSetup from "../../../../docs/PRIOZAR_AGENT_SETUP_GUIDE.md?raw";
 import cli from "../../../../docs/PRIOZAR_CLI_REFERENCE.md?raw";
 import quickstart from "../../../../docs/QUICKSTART.md?raw";
@@ -38,6 +39,25 @@ export function rewriteLinks(markdown: string, sourcePath: string): string {
       ? `](/docs/${page.slug}${url.hash})`
       : `](${REPO_URL}/blob/main/${path}${url.hash})`;
   });
+}
+
+/** Markdown to HTML, with GitHub-style heading ids so `#section` links work. */
+export async function renderMarkdown(markdown: string): Promise<string> {
+  const seen = new Map<string, number>();
+  const renderer = new Renderer();
+  renderer.heading = function ({ tokens, depth }) {
+    const html = this.parser.parseInline(tokens);
+    const slug = html
+      .replace(/<[^>]*>|&#?\w+;/g, "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N} _-]/gu, "")
+      .replace(/ /g, "-");
+    const count = seen.get(slug) ?? 0;
+    seen.set(slug, count + 1);
+    const id = count ? `${slug}-${count}` : slug;
+    return `<h${depth} id="${id}">${html}</h${depth}>\n`;
+  };
+  return marked.parse(markdown, { renderer });
 }
 
 export const DOCS = PUBLISHED.map(({ raw, ...doc }) => ({

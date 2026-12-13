@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 
@@ -14,6 +15,25 @@ export interface LocalToolOptions {
   projectDirectory: string;
   /** Executable and leading arguments. Defaults to the installed `priozar`. */
   command?: readonly [string, ...string[]];
+  platform?: NodeJS.Platform;
+  env?: NodeJS.ProcessEnv;
+}
+
+/**
+ * npm installs `priozar.cmd` on Windows, which cannot be run without a shell.
+ * The script behind it can, so find that next to the shim on PATH.
+ */
+function installedCli(options: LocalToolOptions): [string, ...string[]] {
+  if ((options.platform ?? process.platform) !== "win32") return ["priozar"];
+  const env = options.env ?? process.env;
+  for (const directory of (env.PATH ?? env.Path ?? "").split(path.delimiter)) {
+    const script = path.join(
+      directory,
+      "node_modules/@cojacklabs/priozar/bin/priozar.js",
+    );
+    if (directory && existsSync(script)) return [process.execPath, script];
+  }
+  return ["priozar"];
 }
 
 function truncate(text: string): string {
@@ -27,7 +47,7 @@ function runCli(
   options: LocalToolOptions,
   args: readonly string[],
 ): Promise<string> {
-  const [executable, ...leading] = options.command ?? ["priozar"];
+  const [executable, ...leading] = options.command ?? installedCli(options);
   return new Promise((resolve, reject) => {
     execFile(
       executable,

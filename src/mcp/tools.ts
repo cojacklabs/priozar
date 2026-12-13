@@ -6,7 +6,7 @@ import {
   defineTool,
   type ToolDefinition,
 } from "../../packages/mcp/src/tools.js";
-import { runPriozar } from "./run.js";
+import { runPriozar, type CliMain } from "./run.js";
 
 // A value starting with "--" would be read by the CLI as an option.
 const text = z
@@ -33,8 +33,11 @@ function insideProject(value: string): string {
 }
 
 /** The tools that run a project. They work only on `projectDirectory`. */
-export function createProjectTools(projectDirectory: string): ToolDefinition[] {
-  const run = (...args: string[]) => runPriozar(projectDirectory, args);
+export function createProjectTools(
+  projectDirectory: string,
+  main: CliMain,
+): ToolDefinition[] {
+  const run = (...args: string[]) => runPriozar(main, projectDirectory, args);
   return [
     defineTool({
       name: "project_attach",
@@ -92,9 +95,9 @@ export function createProjectTools(projectDirectory: string): ToolDefinition[] {
       name: "pause_work",
       title: "Pause work",
       description: "Pause the active work and close its session.",
-      inputShape: {},
+      inputShape: { reason: text },
       writes: true,
-      run: () => run("pause"),
+      run: (input) => run("pause", String(input.reason)),
     }),
     defineTool({
       name: "resume_work",

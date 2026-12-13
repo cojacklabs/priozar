@@ -22,6 +22,18 @@ describe("built site", () => {
     expect(broken).toEqual([]);
   });
 
+  it("has no link to a missing section", () => {
+    const broken: string[] = [];
+    for (const route of pages())
+      for (const anchor of page(route).querySelectorAll("a[href*='#']")) {
+        const [target, id] = anchor.getAttribute("href")!.split("#");
+        if (!id || !target!.startsWith("/docs/")) continue;
+        if (!page(target!).querySelector(`[id="${id}"]`))
+          broken.push(`${route} -> ${target}#${id}`);
+      }
+    expect(broken).toEqual([]);
+  });
+
   it("uses the supplied logo for the icons and the header", () => {
     for (const route of pages()) {
       const html = page(route);

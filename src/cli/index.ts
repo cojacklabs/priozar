@@ -139,6 +139,7 @@ export async function main(
         output,
         projectDirectory: startDirectory,
         version: findPackageVersion(),
+        main,
       });
     }
     const projectMetadata = projectDirectory

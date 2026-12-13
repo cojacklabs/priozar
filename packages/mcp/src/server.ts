@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
@@ -8,7 +10,12 @@ import {
 } from "./instructions.js";
 import type { McpTier, ResourceDefinition, ToolDefinition } from "./tools.js";
 
-export const PACKAGE_VERSION = "0.0.0";
+// Read, not written here, so a release bump reaches the server by itself.
+export const PACKAGE_VERSION: string = (
+  JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  ) as { version: string }
+).version;
 
 export interface PriozarMcpServerOptions {
   tier: McpTier;
