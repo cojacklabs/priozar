@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 673,
-  "updatedAt": "2026-12-13T02:24:51.276Z",
+  "revision": 676,
+  "updatedAt": "2026-12-13T02:43:00.314Z",
   "data": {
     "features": [
       {
@@ -3147,6 +3147,22 @@
             "README.md",
             "docs/**",
             "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add copy buttons to website code blocks",
+        "description": "Let visitors copy commands and text blocks with one click.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T02:42:09.092Z",
+        "updatedAt": "2026-12-13T02:42:59.982Z",
+        "id": "task.add-copy-buttons-to-website-code-blocks",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
           ],
           "exclude": []
         }

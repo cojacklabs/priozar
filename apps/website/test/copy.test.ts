@@ -1,0 +1,81 @@
+import { describe, expect, it, vi } from "vitest";
+import { addCopyButtons } from "../src/lib/copy.js";
+import { distFiles, file, page } from "./dist.js";
+
+function fakeDocument(text: string) {
+  const added: unknown[] = [];
+  const element = () => {
+    const listeners: Record<string, () => unknown> = {};
+    return {
+      textContent: "",
+      className: "",
+      type: "",
+      children: [] as unknown[],
+      attributes: {} as Record<string, string>,
+      setAttribute(name: string, value: string) {
+        this.attributes[name] = value;
+      },
+      append(...nodes: unknown[]) {
+        this.children.push(...nodes);
+      },
+      addEventListener(name: string, run: () => unknown) {
+        listeners[name] = run;
+      },
+      click: () => listeners["click"]!(),
+    };
+  };
+  const block = {
+    textContent: text,
+    replaceWith: (node: unknown) => added.push(node),
+  };
+  const root = {
+    querySelectorAll: () => [block],
+    createElement: element,
+  };
+  return { root, block, added };
+}
+
+function setUp(writeText: (text: string) => Promise<void>) {
+  const { root, block, added } = fakeDocument("priozar recap\n");
+  addCopyButtons(root as never, { writeText });
+  const wrapper = added[0] as ReturnType<typeof root.createElement>;
+  const [kept, button] = wrapper.children as [unknown, typeof wrapper];
+  return { block, kept, button };
+}
+
+describe("copy buttons", () => {
+  it("puts a button beside each block and copies its text", async () => {
+    const writeText = vi.fn(async () => {});
+    const { block, kept, button } = setUp(writeText);
+    expect(kept).toBe(block);
+    expect(button.textContent).toBe("Copy");
+    expect(button.type).toBe("button");
+    await button.click();
+    expect(writeText).toHaveBeenCalledWith("priozar recap");
+    expect(button.textContent).toBe("Copied");
+  });
+
+  it("says so when the browser refuses to copy", async () => {
+    const { button } = setUp(async () => {
+      throw new Error("denied");
+    });
+    await button.click();
+    expect(button.textContent).toBe("Copy failed");
+  });
+
+  it("is loaded on every page as a file the security policy allows", () => {
+    const pages = distFiles().filter((name) => name.endsWith(".html"));
+    for (const name of pages) {
+      const route =
+        name === "index.html" ? "/" : `/${name.slice(0, -".html".length)}`;
+      const sources = page(route)
+        .querySelectorAll("script")
+        .map((script) => script.getAttribute("src"));
+      expect(sources, route).not.toContain(undefined);
+      expect(
+        sources.some((src) => file(src!.slice(1)).includes("Copy failed")),
+        route,
+      ).toBe(true);
+    }
+  });
+});

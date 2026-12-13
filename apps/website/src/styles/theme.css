@@ -204,3 +204,31 @@ main > section ~ section {
 .panel + .panel {
   margin-top: 1rem;
 }
+
+.copyable {
+  position: relative;
+}
+
+.copyable pre {
+  padding-right: 6rem;
+}
+
+.copyable button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  min-height: 32px;
+  padding: 0 0.75rem;
+  border: 1px solid #3a4d45;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: 0.75rem var(--mono);
+  cursor: pointer;
+}
+
+.copyable button:hover,
+.copyable button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}

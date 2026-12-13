@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 236,
-  "updatedAt": "2026-12-13T02:24:50.783Z",
+  "revision": 237,
+  "updatedAt": "2026-12-13T02:42:59.889Z",
   "data": {
     "decisions": [
       {
@@ -5697,6 +5697,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-13T02:24:50.752Z",
         "updatedAt": "2026-12-13T02:24:50.752Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-add-copy-buttons-to-website-code-blocks",
+        "statement": "Skipped documentation for task.add-copy-buttons-to-website-code-blocks",
+        "reasoning": "Small website enhancement with no design choice to record.",
+        "consequences": [
+          "task.add-copy-buttons-to-website-code-blocks was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.add-copy-buttons-to-website-code-blocks"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T02:42:59.830Z",
+        "updatedAt": "2026-12-13T02:42:59.830Z"
       }
     ]
   }

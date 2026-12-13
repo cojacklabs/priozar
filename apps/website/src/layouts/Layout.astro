@@ -44,5 +44,9 @@ const { title, description } = Astro.props;
         <a href="/privacy">Privacy</a> · <a href={REPO_URL}>Source</a>
       </span>
     </footer>
+    <script>
+      import { addCopyButtons } from "../lib/copy.ts";
+      addCopyButtons(document, navigator.clipboard);
+    </script>
   </body>
 </html>
