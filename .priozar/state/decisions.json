@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 242,
-  "updatedAt": "2026-12-13T04:36:52.602Z",
+  "revision": 243,
+  "updatedAt": "2026-12-13T04:49:56.334Z",
   "data": {
     "decisions": [
       {
@@ -5830,6 +5830,28 @@
         "kind": "skip-reason",
         "createdAt": "2026-12-13T04:36:52.546Z",
         "updatedAt": "2026-12-13T04:36:52.546Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-fix-the-release-summary-step",
+        "statement": "Skipped documentation for task.fix-the-release-summary-step",
+        "reasoning": "Workflow quoting fix.",
+        "consequences": [
+          "task.fix-the-release-summary-step was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.fix-the-release-summary-step"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T04:49:56.294Z",
+        "updatedAt": "2026-12-13T04:49:56.294Z"
       }
     ]
   }

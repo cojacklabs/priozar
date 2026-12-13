@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 691,
-  "updatedAt": "2026-12-13T04:36:52.845Z",
+  "revision": 694,
+  "updatedAt": "2026-12-13T04:49:56.520Z",
   "data": {
     "features": [
       {
@@ -3255,6 +3255,22 @@
             "CHANGELOG.md",
             "docs/**",
             "packages/mcp/content/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Fix the release summary step",
+        "description": "Fix the quoting that fails the last step of Release Verification.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T04:49:54.200Z",
+        "updatedAt": "2026-12-13T04:49:56.392Z",
+        "id": "task.fix-the-release-summary-step",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            ".github/**"
           ],
           "exclude": []
         }
