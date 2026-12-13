@@ -1,0 +1,52 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+	# No certificates here, so there is no certificate storage to clean.
+	storage_clean_interval off
+	# The platform's proxies, so the visitor's address is passed on to the MCP
+	# service instead of being replaced.
+	servers {
+		trusted_proxies static private_ranges 100.64.0.0/10
+	}
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	# /connect/ becomes /connect. Only the characters the site's own addresses
+	# use are redirected: browsers read backslashes and control characters in
+	# a Location header in ways that could lead to another host.
+	@slash path_regexp slash ^/+([A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*)/+$
+	redir @slash /{re.slash.1} 308
+
+	# Where MCP_UPSTREAM is set (staging), /mcp goes to the MCP service.
+	# Elsewhere it is not found.
+	@mcp {
+		path_regexp ^/mcp$
+		expression `{env.MCP_UPSTREAM} != ""`
+	}
+	handle @mcp {
+		reverse_proxy {$MCP_UPSTREAM:127.0.0.1:1}
+	}
+
+	try_files {path} {path}.html
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+		-Server
+	}
+
+	@markdown path *.md
+	header @markdown Content-Type "text/markdown; charset=utf-8"
+	@plain path *.txt
+	header @plain Content-Type "text/plain; charset=utf-8"
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

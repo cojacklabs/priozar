@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 584,
-  "updatedAt": "2026-12-12T04:51:35.494Z",
+  "revision": 685,
+  "updatedAt": "2026-12-13T03:46:55.495Z",
   "data": {
     "features": [
       {
@@ -84,6 +84,15 @@
         "createdAt": "2026-11-20T01:48:39.178Z",
         "updatedAt": "2026-11-20T01:48:39.178Z",
         "id": "feature.rename-autoforge-to-priozar"
+      },
+      {
+        "name": "Priozar MCP service and website",
+        "description": "Ship the priozar.sh website and an MCP server that ChatGPT, Claude, Antigravity, Grok Build and other clients can connect to. Two tiers: anonymous, stateless, read-only tools (doctrines, templates, schemas, CLI reference, setup guidance, validate and generate planning artifacts from supplied input) and signed-in hosted project memory. The same MCP package also runs locally over stdio for full project access. Gates the official 0.26.0 release.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:30:37.809Z",
+        "updatedAt": "2026-12-12T15:30:37.809Z",
+        "id": "feature.priozar-mcp-service-and-website"
       }
     ],
     "phases": [
@@ -294,6 +303,72 @@
         "updatedAt": "2026-11-20T01:50:43.927Z",
         "id": "phase.external-release-preparation",
         "featureId": "feature.rename-autoforge-to-priozar",
+        "sequence": 6
+      },
+      {
+        "name": "Decisions, threat model and client requirements",
+        "description": "Fix the two-tier scope, the anonymous abuse and rate-limit model, the sign-in provider and OAuth flow for the memory tier, hosting and data-residency choices, the subdomain layout under priozar.sh, and the exact remote-MCP requirements of ChatGPT, Claude, Antigravity and Grok Build.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:30:44.945Z",
+        "updatedAt": "2026-12-12T15:30:44.945Z",
+        "id": "phase.decisions-threat-model-and-client-requirements",
+        "featureId": "feature.priozar-mcp-service-and-website",
+        "sequence": 1
+      },
+      {
+        "name": "Shared MCP server package",
+        "description": "A package that exposes Priozar capabilities as MCP tools and resources and runs over stdio locally and Streamable HTTP when hosted, built on the existing protocol, core and SDK packages.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:30:45.385Z",
+        "updatedAt": "2026-12-12T15:30:45.385Z",
+        "id": "phase.shared-mcp-server-package",
+        "featureId": "feature.priozar-mcp-service-and-website",
+        "sequence": 2
+      },
+      {
+        "name": "Hosted anonymous service",
+        "description": "Stateless, read-only hosted tools with no storage, request size limits, rate limiting, logging without personal data, and tests that prove no state is written or readable across requests.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:30:45.800Z",
+        "updatedAt": "2026-12-12T15:30:45.800Z",
+        "id": "phase.hosted-anonymous-service",
+        "featureId": "feature.priozar-mcp-service-and-website",
+        "sequence": 3
+      },
+      {
+        "name": "Website and connect guides",
+        "description": "The priozar.sh site: what Priozar is, install and quickstart, the CLI reference and docs, and step-by-step connect guides for each supported client.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:30:46.222Z",
+        "updatedAt": "2026-12-12T15:30:46.222Z",
+        "id": "phase.website-and-connect-guides",
+        "featureId": "feature.priozar-mcp-service-and-website",
+        "sequence": 4
+      },
+      {
+        "name": "Signed-in hosted project memory",
+        "description": "Accounts, OAuth for MCP clients, per-project hosted memory with access control, optional read-only share links, export and deletion, and sync with a local .priozar directory.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:30:46.659Z",
+        "updatedAt": "2026-12-12T15:30:46.659Z",
+        "id": "phase.signed-in-hosted-project-memory",
+        "featureId": "feature.priozar-mcp-service-and-website",
+        "sequence": 5
+      },
+      {
+        "name": "Deploy, operate and release",
+        "description": "Hosting, DNS for priozar.sh, monitoring, abuse response, then the official 0.26.0 release with refreshed changelog, tag, npm publish and repo rename.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:30:47.030Z",
+        "updatedAt": "2026-12-12T15:30:47.030Z",
+        "id": "phase.deploy-operate-and-release",
+        "featureId": "feature.priozar-mcp-service-and-website",
         "sequence": 6
       }
     ],
@@ -2575,6 +2650,576 @@
           "include": [
             "CHANGELOG.md",
             "docs/PRIOZAR_RELEASE_CHECKLIST.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Research remote MCP requirements for each target client",
+        "description": "For ChatGPT, Claude, Antigravity, Grok Build and other common clients, record whether they support remote MCP, which transport and auth modes they accept (no auth, OAuth), URL and TLS rules, tool-count and size limits, and how a user adds a connector. Cite sources and the date checked.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:46:04.766Z",
+        "updatedAt": "2026-12-12T15:47:09.265Z",
+        "id": "task.research-remote-mcp-requirements-for-each-target-client",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/research/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Write the threat model and abuse limits for the anonymous tier",
+        "description": "Enumerate abuse cases for an unauthenticated stateless MCP service (scraping, request flooding, oversized inputs, prompt injection through returned content, SSRF, cost amplification) and set rate limits, size caps, logging rules and what is never stored.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:46:05.120Z",
+        "updatedAt": "2026-12-12T15:47:40.517Z",
+        "id": "task.write-the-threat-model-and-abuse-limits-for-the-anonymous-tier",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Decide hosting, sign-in provider and priozar.sh layout",
+        "description": "Choose where the service runs, the sign-in provider and OAuth flow for the memory tier, the subdomain layout under priozar.sh, and data location; record each as a decision with the alternatives rejected.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:46:05.466Z",
+        "updatedAt": "2026-12-12T15:52:46.214Z",
+        "id": "task.decide-hosting-sign-in-provider-and-priozar-sh-layout",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Switch the sign-in provider decision from Clerk to WorkOS AuthKit",
+        "description": "Supersede the Clerk decision, update the hosting and identity document, and note the open checks (Facebook, per-application user view, environment choice relative to Ryni, CIMD enablement).",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T15:59:28.305Z",
+        "updatedAt": "2026-12-12T15:59:47.710Z",
+        "id": "task.switch-the-sign-in-provider-decision-from-clerk-to-workos-authkit",
+        "phaseId": "phase.decisions-threat-model-and-client-requirements",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design the MCP package, tool list and content bundle",
+        "description": "Decide the package layout, which tools are anonymous and which are local-only, how static content reaches a package that may not import the CLI, and the transport approach. Record as a design document and decisions.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:04.107Z",
+        "updatedAt": "2026-12-12T16:03:47.354Z",
+        "id": "task.design-the-mcp-package-tool-list-and-content-bundle",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Scaffold the MCP package with a transport-neutral server factory",
+        "description": "Create packages/mcp (@cojacklabs/priozar-mcp) with build, tests, boundary policy and a changeset, a server factory that registers tools with read-only annotations, and an about tool.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:04.604Z",
+        "updatedAt": "2026-12-12T16:08:18.171Z",
+        "id": "task.scaffold-the-mcp-package-with-a-transport-neutral-server-factory",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**",
+            "packages/config/src/check-boundaries.mjs",
+            ".changeset/**",
+            "pnpm-lock.yaml",
+            "package.json"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the generated content bundle and the content tools",
+        "description": "A generator that bundles doctrines, templates, input schemas, CLI reference and setup guides into JSON with a hash, a drift test against the source, and the list/get/search tools over it.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:05.102Z",
+        "updatedAt": "2026-12-12T16:31:27.171Z",
+        "id": "task.add-the-generated-content-bundle-and-the-content-tools",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**",
+            "scripts/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add validate and agent-instruction generation tools",
+        "description": "Pure tools that validate caller-supplied JSON against bundled schemas and generate agent instruction blocks, with size, depth and time limits.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:05.535Z",
+        "updatedAt": "2026-12-12T16:58:08.047Z",
+        "id": "task.add-validate-and-agent-instruction-generation-tools",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the stdio entry point and read-only local project tools",
+        "description": "A priozar-mcp executable over stdio exposing the content tools plus read-only project tools (status, recap, context, check) that call the installed priozar CLI without a shell.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:05.988Z",
+        "updatedAt": "2026-12-12T17:03:01.569Z",
+        "id": "task.add-the-stdio-entry-point-and-read-only-local-project-tools",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the stateless Streamable HTTP handler",
+        "description": "A transport adapter in the package that serves the content tools over Streamable HTTP in stateless mode with no sessions, for the hosted service in the next phase.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:03:06.423Z",
+        "updatedAt": "2026-12-12T17:19:05.674Z",
+        "id": "task.add-the-stateless-streamable-http-handler",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Run the MCP content drift check in the root test suite",
+        "description": "Turbo's affected filter does not mark packages/mcp when only docs or CLI sources change, so the package's drift test would be skipped exactly when the bundle goes stale. Add a root test that runs the generator in check mode.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:31:27.853Z",
+        "updatedAt": "2026-12-12T16:34:48.508Z",
+        "id": "task.run-the-mcp-content-drift-check-in-the-root-test-suite",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "test/mcp-content-drift.test.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Bundle agent instruction files and add the schema validator dependency",
+        "description": "Extend the content generator to record the exact instruction files each agent setup writes, for both state directory names, and add ajv to the MCP package (changes the lockfile). Needed by the validate and generate tools.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T16:51:49.391Z",
+        "updatedAt": "2026-12-12T16:52:27.711Z",
+        "id": "task.bundle-agent-instruction-files-and-add-the-schema-validator-dependency",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "scripts/mcp_content_entry.ts",
+            "scripts/build_mcp_content.mjs",
+            "pnpm-lock.yaml",
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Correct the MCP design for how local context is read",
+        "description": "project_context reads current.md and does not run priozar context, which writes files.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:03:02.288Z",
+        "updatedAt": "2026-12-12T17:03:05.487Z",
+        "id": "task.correct-the-mcp-design-for-how-local-context-is-read",
+        "phaseId": "phase.shared-mcp-server-package",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/MCP_SERVER_DESIGN.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design priozar.sh as the central entry point for people and AI agents",
+        "description": "Owner requirement (2026-12-12): priozar.sh is available to all users and is the focal point for people and AI agents. Cover installing the MCP per client, agent-readable install instructions (for example llms.txt and a plain Markdown install page), and where progress tracking lives in the site.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:15:04.398Z",
+        "updatedAt": "2026-12-12T18:49:59.431Z",
+        "id": "task.design-priozar-sh-as-the-central-entry-point-for-people-and-ai-agents",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/WEB_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design opt-in progress sync and the project dashboard on priozar.sh",
+        "description": "Owner requirement (2026-12-12): signed-in users see the progress of their own development projects on priozar.sh. Decide what leaves the machine (progress metadata only by default), explicit opt-in per project, how local environments send updates, access control, export and deletion.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:15:05.434Z",
+        "updatedAt": "2026-12-12T17:15:05.434Z",
+        "id": "task.design-opt-in-progress-sync-and-the-project-dashboard-on-priozar-sh",
+        "phaseId": "phase.signed-in-hosted-project-memory",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/WEB_*.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add admission and observation hooks to the HTTP handler",
+        "description": "Let a deployment refuse or record a call by method and known tool name, without ever exposing arguments or arbitrary client strings. Needed for per-tool limits and logs.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:26:45.372Z",
+        "updatedAt": "2026-12-12T17:27:07.917Z",
+        "id": "task.add-admission-and-observation-hooks-to-the-http-handler",
+        "phaseId": "phase.hosted-anonymous-service",
+        "scope": {
+          "include": [
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Build the hosted MCP service with limits, logging and health",
+        "description": "apps/service mounts the handler with per-source, per-tool and global rate limits, a concurrency cap, socket timeouts, logs without bodies, a health route with version and bundle hash, and the threat model acceptance tests.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:26:46.275Z",
+        "updatedAt": "2026-12-12T17:33:16.627Z",
+        "id": "task.build-the-hosted-mcp-service-with-limits-logging-and-health",
+        "phaseId": "phase.hosted-anonymous-service",
+        "scope": {
+          "include": [
+            "apps/service/**",
+            "packages/config/src/check-boundaries.mjs",
+            "pnpm-lock.yaml"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the Railway container build for the service",
+        "description": "A reproducible container build and Railway configuration for apps/service, verified by building and running the image locally. No deployment.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T17:26:47.226Z",
+        "updatedAt": "2026-12-12T17:43:11.979Z",
+        "id": "task.add-the-railway-container-build-for-the-service",
+        "phaseId": "phase.hosted-anonymous-service",
+        "scope": {
+          "include": [
+            "apps/service/**",
+            "Dockerfile",
+            ".dockerignore",
+            "railway.json"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Build the website shell, connect guides, docs and agent pages",
+        "description": "apps/website per docs/superpowers/plans/2026-12-12-priozar-website.md tasks 1-4",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T18:51:35.655Z",
+        "updatedAt": "2026-12-12T19:07:19.772Z",
+        "id": "task.build-the-website-shell-connect-guides-docs-and-agent-pages",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "test/website-docs.test.ts",
+            "packages/config/src/check-boundaries.mjs",
+            ".gitignore",
+            ".prettierignore",
+            "pnpm-lock.yaml"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the website container and Railway configuration",
+        "description": "Plan task 5: build and verify the site image locally. No deployment.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T18:51:36.421Z",
+        "updatedAt": "2026-12-12T19:33:40.202Z",
+        "id": "task.add-the-website-container-and-railway-configuration",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the Priozar app logo and favicon",
+        "description": "Owner-supplied logo as favicon, touch icon and header mark; Railway setup notes.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T19:50:55.200Z",
+        "updatedAt": "2026-12-12T19:52:03.255Z",
+        "id": "task.add-the-priozar-app-logo-and-favicon",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Point current links at the renamed repository",
+        "description": "Repo renamed to cojacklabs/priozar.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T19:52:06.281Z",
+        "updatedAt": "2026-12-12T19:52:07.707Z",
+        "id": "task.point-current-links-at-the-renamed-repository",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CONTRIBUTING.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Give each Railway service its own Dockerfile path",
+        "description": "Move the MCP Dockerfile to apps/service and drop the ignored railway.json files so no root file can be auto-built.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T20:46:45.428Z",
+        "updatedAt": "2026-12-12T20:55:23.911Z",
+        "id": "task.give-each-railway-service-its-own-dockerfile-path",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "Dockerfile",
+            "railway.json",
+            "apps/service/**",
+            "apps/website/**",
+            "docs/planning/0.26/WEB_SITE_DESIGN.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Forward /mcp from the beta website to the MCP service",
+        "description": "Optional Caddy forwarding and a build-time MCP address for staging.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T21:03:18.715Z",
+        "updatedAt": "2026-12-12T21:12:33.533Z",
+        "id": "task.forward-mcp-from-the-beta-website-to-the-mcp-service",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Design and plan the local MCP server",
+        "description": "Design document and implementation plan for priozar mcp in 0.26.0.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T23:36:24.870Z",
+        "updatedAt": "2026-12-12T23:36:30.181Z",
+        "id": "task.design-and-plan-the-local-mcp-server",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/LOCAL_MCP_DESIGN.md",
+            "docs/superpowers/plans/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Build the local priozar mcp server",
+        "description": "Implement docs/superpowers/plans/2026-12-12-priozar-local-mcp.md.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T23:38:10.840Z",
+        "updatedAt": "2026-12-12T23:52:30.685Z",
+        "id": "task.build-the-local-priozar-mcp-server",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "packages/mcp/**",
+            "src/mcp/**",
+            "src/cli/**",
+            "apps/core-cli/**",
+            "apps/website/**",
+            "tests/**",
+            "docs/**",
+            "package.json",
+            "pnpm-lock.yaml",
+            "pnpm-workspace.yaml",
+            "tsup.config.ts",
+            "tsconfig.json",
+            "README.md",
+            "CHANGELOG.md",
+            "packages/config/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Fix 0.26.0 code review findings",
+        "description": "Fix the nine findings from the pre-release code review, each with a failing test first.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T01:40:40.204Z",
+        "updatedAt": "2026-12-13T01:51:16.889Z",
+        "id": "task.fix-0-26-0-code-review-findings",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "src/mcp/**",
+            "src/cli/index.ts",
+            "tsup.config.ts",
+            "packages/mcp/**",
+            "apps/website/**",
+            "test/**",
+            "docs/**",
+            "CHANGELOG.md",
+            "README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Explain the CLI and MCP setup choices",
+        "description": "Rewrite user messaging around a full setup with the CLI and a no-install setup with the MCP server.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T02:20:30.077Z",
+        "updatedAt": "2026-12-13T02:24:51.181Z",
+        "id": "task.explain-the-cli-and-mcp-setup-choices",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "README.md",
+            "docs/**",
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add copy buttons to website code blocks",
+        "description": "Let visitors copy commands and text blocks with one click.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T02:42:09.092Z",
+        "updatedAt": "2026-12-13T02:42:59.982Z",
+        "id": "task.add-copy-buttons-to-website-code-blocks",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Use icons on the website copy buttons",
+        "description": "Show a two-squares copy icon and a check mark after copying.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T02:58:50.640Z",
+        "updatedAt": "2026-12-13T02:59:10.709Z",
+        "id": "task.use-icons-on-the-website-copy-buttons",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Center the website copy buttons",
+        "description": "Larger copy buttons, centred in one-line blocks with the same top margin in taller ones.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T03:00:14.926Z",
+        "updatedAt": "2026-12-13T03:00:16.015Z",
+        "id": "task.center-the-website-copy-buttons",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Restart Priozar versioning at 0.1.0",
+        "description": "Set every Priozar package and app to 0.1.0, fix release and CI checks, and prepare the AutoForge retirement notice.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T03:42:28.619Z",
+        "updatedAt": "2026-12-13T03:46:55.374Z",
+        "id": "task.restart-priozar-versioning-at-0-1-0",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "package.json",
+            "pnpm-lock.yaml",
+            "packages/**",
+            "apps/**",
+            ".changeset/**",
+            ".github/**",
+            "CHANGELOG.md",
+            "README.md",
+            "docs/**",
+            "test/**"
           ],
           "exclude": []
         }

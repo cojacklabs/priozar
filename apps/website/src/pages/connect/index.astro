@@ -1,0 +1,27 @@
+---
+import { CLIENTS } from "../../data/clients.ts";
+import Choices from "../../components/Choices.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout
+  title="Connect your tool · Priozar"
+  description="Connect Claude, ChatGPT, Antigravity or Grok Build to the Priozar MCP server."
+>
+  <h1>Connect your tool</h1>
+  <p class="lede">
+    Set Priozar up one of two ways, then pick your tool for its settings. No
+    account is needed.
+  </p>
+  <Choices />
+  <h2>Settings for your tool</h2>
+  <ul>
+    {
+      CLIENTS.map((client) => (
+        <li>
+          <a href={`/connect/${client.id}`}>{client.name}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

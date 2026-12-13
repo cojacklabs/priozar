@@ -1,0 +1,30 @@
+---
+import Settings from "../../components/Settings.astro";
+import { CLIENTS, type Client } from "../../data/clients.ts";
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { client: client.id },
+    props: { client },
+  }));
+}
+const { client } = Astro.props as { client: Client };
+---
+
+<Layout
+  title={`Connect ${client.name} · Priozar`}
+  description={`Connect ${client.name} to the Priozar MCP server.`}
+>
+  <article class="prose">
+    <h1>Connect {client.name}</h1>
+    <ol>{client.steps.map((step) => <li>{step}</li>)}</ol>
+    <Settings client={client} />
+    <h2>Limits</h2>
+    <ul>{client.limits.map((limit) => <li>{limit}</li>)}</ul>
+    <p class="muted">
+      From <a href={client.source}>the vendor's documentation</a>, read on
+      {client.checked}. These tools change quickly.
+    </p>
+  </article>
+</Layout>

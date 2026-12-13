@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 203,
-  "updatedAt": "2026-12-12T04:51:34.703Z",
+  "revision": 240,
+  "updatedAt": "2026-12-13T03:46:54.885Z",
   "data": {
     "decisions": [
       {
@@ -4973,6 +4973,819 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T04:51:34.663Z",
         "updatedAt": "2026-12-12T04:51:34.663Z"
+      },
+      {
+        "id": "decision.the-mcp-service-is-a-two-tier-product-and-gates-the-official-0-26-0-release",
+        "statement": "The MCP service is a two-tier product and gates the official 0.26.0 release",
+        "reasoning": "You asked for priozar.sh to host a no-login MCP for ChatGPT, Claude, Antigravity and Grok Build. Anonymous use is stateless and read-only, because a hosted server with no authentication cannot hold per-user project state safely. Hosted project memory requires sign-in, with secret links reduced to an optional read-only sharing mechanism. You chose to hold 0.26.0 until the service is ready.",
+        "consequences": [
+          "New feature with six phases. The rename tasks stay open. The pushed v0.26.0 tag and the 2026-12-11 changelog date no longer describe a release and must be redone at the end."
+        ],
+        "scope": [
+          "plan"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:30:47.417Z",
+        "updatedAt": "2026-12-12T15:30:47.417Z"
+      },
+      {
+        "id": "decision.one-public-https-streamable-http-endpoint-serves-chatgpt-claude-grok-build-and-a",
+        "statement": "One public HTTPS Streamable HTTP endpoint serves ChatGPT, Claude, Grok Build and Antigravity; anonymous tools are read-only annotated",
+        "reasoning": "Vendor docs read 2026-12-12 show all four clients accept a remote server with no authentication. ChatGPT treats tools without readOnlyHint as write actions needing confirmation, Claude caps results at 25,000 tokens and 300 seconds, and Antigravity caps tool calls at 3 minutes by default. Details and sources are in docs/planning/0.26/research/mcp-client-requirements.md.",
+        "consequences": [
+          "Anonymous tier needs no sign-in. Rate limits cannot assume one IP per user because Anthropic and OpenAI call from their clouds. ChatGPT availability is limited to web and Business or Enterprise/Edu as documented; Plus and Pro are unconfirmed."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "clients"
+        ],
+        "relatedWork": [
+          "task.research-remote-mcp-requirements-for-each-target-client"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:47:08.850Z",
+        "updatedAt": "2026-12-12T15:47:08.850Z"
+      },
+      {
+        "id": "decision.anonymous-tier-is-stateless-read-only-fetch-free-model-free-and-logs-no-bodies",
+        "statement": "Anonymous tier is stateless, read-only, fetch-free, model-free and logs no bodies",
+        "reasoning": "Ten abuse cases were enumerated in docs/planning/0.26/MCP_ANONYMOUS_TIER_THREAT_MODEL.md. The controls that matter most are: no tool accepts a URL, nothing from callers is stored or logged, every tool is read-only annotated, and cost is bounded by edge and global limits because Anthropic and OpenAI call from shared cloud addresses.",
+        "consequences": [
+          "Initial limits are a 64 KiB body, depth 16, 32 KiB per string, 20,000 token responses, 5 second execution and 60 requests per minute per key. They are tuned from load tests. Anything that stores data or calls a model moves to the signed-in tier."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "threat-model"
+        ],
+        "relatedWork": [
+          "task.write-the-threat-model-and-abuse-limits-for-the-anonymous-tier"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:47:39.975Z",
+        "updatedAt": "2026-12-12T15:47:39.975Z"
+      },
+      {
+        "id": "decision.the-website-and-mcp-service-run-on-railway-with-the-apps-rate-limiting-themselve",
+        "statement": "The website and MCP service run on Railway, with the apps rate-limiting themselves",
+        "reasoning": "You chose Railway. Railway has no edge rate limiting or WAF of its own and gives no static IPs for custom domains, so application-level limits are the guarantee and an edge in front is an addition.",
+        "consequences": [
+          "Phase 3 implements limits in the app. A Cloudflare edge in front is recommended but needs your approval before phase 6."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "hosting"
+        ],
+        "relatedWork": [
+          "task.decide-hosting-sign-in-provider-and-priozar-sh-layout"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:52:45.053Z",
+        "updatedAt": "2026-12-12T15:52:45.053Z"
+      },
+      {
+        "id": "decision.clerk-is-the-oauth-authorization-server-for-the-signed-in-memory-tier",
+        "statement": "Clerk is the OAuth authorization server for the signed-in memory tier",
+        "reasoning": "You chose Clerk. Its MCP guide supports dynamic client registration and Protected Resource Metadata for Node servers. One source says the newest MCP specification prefers Client ID Metadata Documents over DCR, which is unconfirmed.",
+        "consequences": [
+          "Phase 5 starts by reading the current MCP authorization spec and confirming Clerk covers DCR and CIMD."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "sign-in"
+        ],
+        "relatedWork": [
+          "task.decide-hosting-sign-in-provider-and-priozar-sh-layout"
+        ],
+        "supersedes": null,
+        "status": "superseded",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:52:45.443Z",
+        "updatedAt": "2026-12-12T15:59:47.207Z"
+      },
+      {
+        "id": "decision.use-mcp-priozar-sh-for-the-anonymous-endpoint-memory-priozar-sh-for-the-signed-i",
+        "statement": "Use mcp.priozar.sh for the anonymous endpoint, memory.priozar.sh for the signed-in endpoint, and priozar.sh for the website",
+        "reasoning": "Separate hostnames keep the anonymous tier's limits, logs and tool list free of memory-tier content, which the threat model requires. Mixed authentication on one connector remains an option.",
+        "consequences": [
+          "Users add two connectors for both tiers. The apex needs CNAME flattening or an ALIAS record, otherwise it redirects to www."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "hostnames"
+        ],
+        "relatedWork": [
+          "task.decide-hosting-sign-in-provider-and-priozar-sh-layout"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:52:45.814Z",
+        "updatedAt": "2026-12-12T15:52:45.814Z"
+      },
+      {
+        "id": "decision.workos-authkit-is-the-sign-in-platform-for-priozar-s-memory-tier-and-the-owner-s",
+        "statement": "WorkOS AuthKit is the sign-in platform for Priozar's memory tier and the owner's other applications",
+        "reasoning": "You want one directory of users across several products, with Google, Microsoft, GitHub and Apple sign-in. WorkOS supports multiple applications in one environment sharing users and organizations, covers MCP OAuth with client metadata documents, dynamic registration and resource metadata, has a free tier of 1 million monthly active users, and Ryni already uses it. Clerk treats each application as its own user pool.",
+        "consequences": [
+          "Phase 5 begins with five checks: Facebook sign-in, a per-application user view, whether Priozar gets its own environment separate from Ryni, ChatGPT's OAuth details, and per-application branding. Enable client metadata documents and dynamic registration under Connect in the WorkOS dashboard."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "sign-in",
+          "workos"
+        ],
+        "relatedWork": [
+          "task.switch-the-sign-in-provider-decision-from-clerk-to-workos-authkit"
+        ],
+        "supersedes": "decision.clerk-is-the-oauth-authorization-server-for-the-signed-in-memory-tier",
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T15:59:47.207Z",
+        "updatedAt": "2026-12-12T15:59:47.207Z"
+      },
+      {
+        "id": "decision.one-transport-neutral-mcp-library-packages-mcp-serves-a-hosted-anonymous-tier-an",
+        "statement": "One transport-neutral MCP library, packages/mcp, serves a hosted anonymous tier and a local stdio tier",
+        "reasoning": "The repo's boundary policy already plans apps/service and apps/web as private apps. The library holds the server factory, a generated content bundle with a drift test, stdio and stateless Streamable HTTP entry points, and eleven read-only content tools. Local-only tools call the installed priozar CLI with fixed arguments and no shell. Rate limits and logging live in the hosted service.",
+        "consequences": [
+          "Add packages/mcp to the boundary policy. No write tools in this release. Templates are not served because none are built in. The bundle hash lets anyone compare the running service with a release."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "package"
+        ],
+        "relatedWork": [
+          "task.design-the-mcp-package-tool-list-and-content-bundle"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:03:46.900Z",
+        "updatedAt": "2026-12-12T16:03:46.900Z"
+      },
+      {
+        "id": "decision.packages-mcp-starts-at-version-0-0-0-with-a-minor-changeset-and-enforces-read-on",
+        "statement": "packages/mcp starts at version 0.0.0 with a minor changeset and enforces read-only, strict tools in the factory",
+        "reasoning": "The factory sets the read-only annotations itself so a tool definition cannot opt out, and passes strict input schemas so unknown arguments are rejected (a test found that passing only the shape silently dropped strictness). 0.0.0 plus a minor changeset publishes as 0.1.0, and a test fails if PACKAGE_VERSION drifts from the manifest.",
+        "consequences": [
+          "Releasing updates PACKAGE_VERSION with release:version. Write tools need a new design. The boundary policy allows the package no internal dependencies."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "package"
+        ],
+        "relatedWork": [
+          "task.scaffold-the-mcp-package-with-a-transport-neutral-server-factory"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:08:17.650Z",
+        "updatedAt": "2026-12-12T16:08:17.650Z"
+      },
+      {
+        "id": "decision.mcp-content-is-a-generated-committed-bundle-json-built-from-the-cli-sources-and",
+        "statement": "MCP content is a generated, committed bundle.json built from the CLI sources and docs",
+        "reasoning": "Published packages may not import the CLI. scripts/build_mcp_content.mjs bundles the doctrine builtins, input schema catalog and agent registry with tsup, reads the CLI reference and agent setup guide, and writes packages/mcp/content/bundle.json with a SHA-256 hash. Eight read-only tools and matching resources serve it, and every name argument is an enum from the bundle.",
+        "consequences": [
+          "Changing doctrines, input schemas, the CLI reference or the setup guide requires regenerating the bundle. A drift check in the package tests fails until then."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "content"
+        ],
+        "relatedWork": [
+          "task.add-the-generated-content-bundle-and-the-content-tools"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:31:26.772Z",
+        "updatedAt": "2026-12-12T16:31:26.772Z"
+      },
+      {
+        "id": "decision.the-mcp-drift-check-also-runs-in-the-root-test-suite",
+        "statement": "The MCP drift check also runs in the root test suite",
+        "reasoning": "Turbo's --affected selection does not mark packages/mcp when only docs or CLI sources change. A root test runs the generator in check mode; it was verified to fail when the CLI reference changes and to pass after restoring it.",
+        "consequences": [
+          "The quality gate and the workspace test job catch a stale bundle. Editing the CLI reference or setup guide requires regenerating it."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "drift"
+        ],
+        "relatedWork": [
+          "task.run-the-mcp-content-drift-check-in-the-root-test-suite"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:34:47.693Z",
+        "updatedAt": "2026-12-12T16:34:47.693Z"
+      },
+      {
+        "id": "decision.bundled-agent-instruction-text-is-captured-by-running-each-real-adapter-setup-aj",
+        "statement": "Bundled agent instruction text is captured by running each real adapter setup; ajv validates inputs",
+        "reasoning": "Running adapter setup in a throwaway project records exactly what the CLI writes for .priozar and .autoforge projects, without exporting private block builders. ajv 8 with the 2020-12 build validates the bundled schemas; it was already a transitive dependency of the MCP SDK and is now declared.",
+        "consequences": [
+          "An adapter instruction change requires regenerating the bundle, which the drift check enforces."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "content"
+        ],
+        "relatedWork": [
+          "task.bundle-agent-instruction-files-and-add-the-schema-validator-dependency"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:52:27.129Z",
+        "updatedAt": "2026-12-12T16:52:27.129Z"
+      },
+      {
+        "id": "decision.validate-input-checks-structure-only-against-bundled-schemas-with-fixed-input-li",
+        "statement": "validate_input checks structure only, against bundled schemas, with fixed input limits",
+        "reasoning": "The CLI's schemas carry cross-field refinements that JSON Schema cannot express and it also checks project state, so the tool says it checks structure only. ajv runs with allErrors off and formats not validated, callers cannot supply schemas or patterns, and input is bounded to 64 KiB, 32 KiB per string and 16 levels, checked without recursion before validation.",
+        "consequences": [
+          "A structurally valid payload can still be rejected by the CLI. Only the first failing path is reported."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "validation"
+        ],
+        "relatedWork": [
+          "task.add-validate-and-agent-instruction-generation-tools"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T16:58:07.481Z",
+        "updatedAt": "2026-12-12T16:58:07.481Z"
+      },
+      {
+        "id": "decision.priozar-mcp-s-project-tools-are-truly-read-only-context-is-read-from-current-md",
+        "statement": "priozar-mcp's project tools are truly read-only: context is read from current.md, not regenerated",
+        "reasoning": "Measured in a scratch project: status, recap and check --path write nothing, while priozar context always writes a new packet. project_context therefore reads the existing current.md, with symlink containment and a size cap. check_path accepts only a relative path without '..', control characters or a leading dash, passed as one argument without a shell. The package build ignores the root tsup config, whose banner duplicated the executable's shebang.",
+        "consequences": [
+          "The context returned can be stale until priozar context is run. A test runs the real CLI and requires every file to be unchanged; it needs the root CLI built."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "stdio"
+        ],
+        "relatedWork": [
+          "task.add-the-stdio-entry-point-and-read-only-local-project-tools"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:03:01.102Z",
+        "updatedAt": "2026-12-12T17:03:01.102Z"
+      },
+      {
+        "id": "decision.the-mcp-design-records-that-local-context-is-read-not-regenerated",
+        "statement": "The MCP design records that local context is read, not regenerated",
+        "reasoning": "The design said project_context runs priozar context, which writes files and would have broken the read-only rule.",
+        "consequences": [
+          "Design and implementation agree."
+        ],
+        "scope": [
+          "docs"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.correct-the-mcp-design-for-how-local-context-is-read"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:03:04.989Z",
+        "updatedAt": "2026-12-12T17:03:04.989Z"
+      },
+      {
+        "id": "decision.priozar-sh-is-the-central-entry-point-for-people-and-ai-agents-including-install",
+        "statement": "priozar.sh is the central entry point for people and AI agents, including install help and project progress tracking",
+        "reasoning": "You stated that the website should be available to all users, help them and their agents install the MCP, and let them follow progress of their own development projects.",
+        "consequences": [
+          "The website needs public pages that agents can read, and a signed-in dashboard. The dashboard depends on the signed-in memory tier and on syncing progress from local environments, which must be opt-in because project data would leave the user's machine."
+        ],
+        "scope": [
+          "plan"
+        ],
+        "keywords": [
+          "website"
+        ],
+        "relatedWork": [],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:15:06.320Z",
+        "updatedAt": "2026-12-12T17:15:06.320Z"
+      },
+      {
+        "id": "decision.the-http-handler-is-stateless-post-only-content-only-and-refuses-batched-and-ove",
+        "statement": "The HTTP handler is stateless, POST-only, content-only, and refuses batched and oversized requests",
+        "reasoning": "Each request gets a fresh server and transport with no session id. The handler has no option to attach a project. Batches are refused because one request could carry hundreds of calls past a per-request rate limit. Bodies are capped at 64 KiB without buffering the excess, and the deployment must state which browser origins are allowed because the MCP specification requires checking Origin.",
+        "consequences": [
+          "Phase 3 must add rate limiting, timeouts, logging without bodies, and decide the allowed origins after testing which origins ChatGPT and Claude send."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "http"
+        ],
+        "relatedWork": [
+          "task.add-the-stateless-streamable-http-handler"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:19:05.225Z",
+        "updatedAt": "2026-12-12T17:19:05.225Z"
+      },
+      {
+        "id": "decision.0-26-0-launches-without-the-project-progress-dashboard",
+        "statement": "0.26.0 launches without the project progress dashboard",
+        "reasoning": "You confirmed the launch includes the website's install pages and the anonymous MCP service. The dashboard needs accounts, hosted memory and opt-in sync, which would delay the release by the whole signed-in phase.",
+        "consequences": [
+          "Phase 5 and the dashboard task follow 0.26.0. Website v1 is information and connect guides."
+        ],
+        "scope": [
+          "plan"
+        ],
+        "keywords": [
+          "release"
+        ],
+        "relatedWork": [],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:26:44.056Z",
+        "updatedAt": "2026-12-12T17:26:44.056Z"
+      },
+      {
+        "id": "decision.the-http-handler-exposes-admit-call-with-only-server-defined-names",
+        "statement": "The HTTP handler exposes admit(call) with only server-defined names",
+        "reasoning": "Per-tool limits and useful logs need the method and tool, which only the handler sees. Both are reduced to known names or placeholders, so client text never reaches the deployment's logs or limit keys.",
+        "consequences": [
+          "A refused call gets 429 with retry-after."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "hooks"
+        ],
+        "relatedWork": [
+          "task.add-admission-and-observation-hooks-to-the-http-handler"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:27:07.208Z",
+        "updatedAt": "2026-12-12T17:27:07.208Z"
+      },
+      {
+        "id": "decision.the-hosted-service-limits-by-source-at-600-a-minute-with-per-tool-and-global-cei",
+        "statement": "The hosted service limits by source at 600 a minute, with per-tool and global ceilings, and logs no caller data",
+        "reasoning": "The threat model's starting value of 60 a minute per key assumed a key identifying a user. The server is stateless and Claude and ChatGPT call from shared addresses, so 60 would let one user throttle all of them. Limits are 600 per source, 1200 per tool, 3000 global, 50 concurrent and 20 per source, with a 5 second request timeout. X-Forwarded-For is ignored unless a proxy hop count is set. The outbound-connection, size, leak and replay acceptance tests pass, and the outbound guard was confirmed to intercept fetch.",
+        "consequences": [
+          "Limits are per instance and in memory. Before deployment, set the proxy hop count and allowed origins from real traffic and tune limits by load test. Synchronous tool work cannot be interrupted and is bounded by input limits."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "service"
+        ],
+        "relatedWork": [
+          "task.build-the-hosted-mcp-service-with-limits-logging-and-health"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:33:15.739Z",
+        "updatedAt": "2026-12-12T17:33:15.739Z"
+      },
+      {
+        "id": "decision.the-service-ships-as-a-two-stage-container-built-from-the-repository-root-for-ra",
+        "statement": "The service ships as a two-stage container built from the repository root for Railway",
+        "reasoning": "The build installs and builds only the service and its workspace dependencies, then pnpm deploy copies production files into a node:24-alpine image running as the node user. All of packages/ is copied because deploy also resolves the root manifest, whose workspace dependencies are not published. Verified locally: built, run with a read-only filesystem and no capabilities, health and tool listing answered, and it stopped cleanly.",
+        "consequences": [
+          "railway.json applies to the MCP service; the website needs its own. Not deployed, and the Railway configuration has not been exercised on Railway."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "container"
+        ],
+        "relatedWork": [
+          "task.add-the-railway-container-build-for-the-service"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T17:43:11.576Z",
+        "updatedAt": "2026-12-12T17:43:11.576Z"
+      },
+      {
+        "id": "decision.priozar-sh-is-an-astro-static-site-in-the-terminal-look",
+        "statement": "priozar.sh is an Astro static site in the Terminal look",
+        "reasoning": "The owner chose direction A from three mockups and Astro over Next.js and hand-written HTML: a quick, simple front end with no dynamic routing or web application.",
+        "consequences": [
+          "New app apps/website with its own Railway service. The signed-in dashboard is designed separately in phase 5. The written design still awaits approval."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "website"
+        ],
+        "relatedWork": [
+          "task.design-priozar-sh-as-the-central-entry-point-for-people-and-ai-agents"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T18:42:18.903Z",
+        "updatedAt": "2026-12-12T18:42:18.903Z"
+      },
+      {
+        "id": "decision.website-pages-and-their-markdown-versions-come-from-shared-data-and-the-reposito",
+        "statement": "Website pages and their Markdown versions come from shared data and the repository docs",
+        "reasoning": "Client settings, site constants and the three published docs have one source each, so HTML, Markdown and llms.txt cannot disagree. The footer version is read from the root package.json.",
+        "consequences": [
+          "Changing a published doc or releasing a version requires rebuilding and redeploying the site."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "website"
+        ],
+        "relatedWork": [
+          "task.build-the-website-shell-connect-guides-docs-and-agent-pages"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T18:59:46.849Z",
+        "updatedAt": "2026-12-12T18:59:46.849Z"
+      },
+      {
+        "id": "decision.the-website-ships-as-its-own-caddy-container-with-a-strict-same-origin-policy",
+        "statement": "The website ships as its own Caddy container with a strict same-origin policy",
+        "reasoning": "Static files need no application server. Verified locally with a read-only filesystem, no capabilities and a non-root user: pages, Markdown and text types, 404s, trailing-slash redirects and all four tabs, at 1280 and 390 px with no off-site requests.",
+        "consequences": [
+          "Redirects are limited to the site's own path characters to avoid an open redirect. apps/website/railway.json configures a second Railway service. Not deployed, and not exercised on Railway."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "container"
+        ],
+        "relatedWork": [
+          "task.add-the-website-container-and-railway-configuration"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T19:33:39.666Z",
+        "updatedAt": "2026-12-12T19:33:39.666Z"
+      },
+      {
+        "id": "decision.the-priozar-logo-is-the-owner-supplied-p-tile-cut-from-the-source-artwork",
+        "statement": "The Priozar logo is the owner-supplied p_ tile, cut from the source artwork",
+        "reasoning": "The owner attached the artwork. The icons are cropped from it rather than redrawn, with a rounded mask that removes the green fringe.",
+        "consequences": [
+          "A vector original would be sharper at large sizes; icons are regenerated with apps/website/brand/render-icons.mjs."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "logo"
+        ],
+        "relatedWork": [
+          "task.add-the-priozar-app-logo-and-favicon"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T19:52:01.612Z",
+        "updatedAt": "2026-12-12T19:52:01.612Z"
+      },
+      {
+        "id": "decision.keep-the-name-priozar-despite-the-existing-priozar-app-at-priozar-com",
+        "statement": "Keep the name Priozar despite the existing Priozar app at priozar.com",
+        "reasoning": "The owner, told that VisaAtlas Ltd publishes an app blocker under the same name, chose to keep it on the view that the products do not compete. Claude advised that this does not remove trademark risk and no registers were searched or legal advice taken.",
+        "consequences": [
+          "Release proceeds under Priozar; revisit if a registration or complaint appears."
+        ],
+        "scope": [
+          "brand"
+        ],
+        "keywords": [
+          "trademark"
+        ],
+        "relatedWork": [
+          "task.add-the-priozar-app-logo-and-favicon"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T19:52:02.621Z",
+        "updatedAt": "2026-12-12T19:52:02.621Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-point-current-links-at-the-renamed-repository",
+        "statement": "Skipped documentation for task.point-current-links-at-the-renamed-repository",
+        "reasoning": "Link update following the repository rename",
+        "consequences": [
+          "task.point-current-links-at-the-renamed-repository was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.point-current-links-at-the-renamed-repository"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-12T19:52:07.621Z",
+        "updatedAt": "2026-12-12T19:52:07.621Z"
+      },
+      {
+        "id": "decision.each-railway-service-selects-its-own-dockerfile-and-nothing-deployable-sits-at-t",
+        "statement": "Each Railway service selects its own Dockerfile and nothing deployable sits at the repository root",
+        "reasoning": "A root Dockerfile was built for the website service even after its Dockerfile path was set, and new services cannot use railway.json.",
+        "consequences": [
+          "The MCP service must set apps/service/Dockerfile and healthcheck /healthz; the website sets apps/website/Dockerfile and /."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "railway"
+        ],
+        "relatedWork": [
+          "task.give-each-railway-service-its-own-dockerfile-path"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T20:55:23.454Z",
+        "updatedAt": "2026-12-12T20:55:23.454Z"
+      },
+      {
+        "id": "decision.staging-serves-the-mcp-service-at-mcp-on-the-website-s-address-through-caddy-for",
+        "statement": "Staging serves the MCP service at /mcp on the website's address through Caddy forwarding",
+        "reasoning": "The owner wants one beta address; Railway cannot split a domain between services by path.",
+        "consequences": [
+          "Set MCP_UPSTREAM and MCP_PUBLIC_URL on staging only. The extra hop means TRUSTED_PROXY_HOPS must be measured separately for production."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.forward-mcp-from-the-beta-website-to-the-mcp-service"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T21:12:32.665Z",
+        "updatedAt": "2026-12-12T21:12:32.665Z"
+      },
+      {
+        "id": "decision.0-26-0-ships-a-local-mcp-server-as-the-priozar-mcp-command-in-the-main-package",
+        "statement": "0.26.0 ships a local MCP server as the priozar mcp command in the main package",
+        "reasoning": "The CLI entry point already runs any command against a directory, so no engine refactor is needed; the owner wants it in 0.26.0.",
+        "consequences": [
+          "The CLI package gains the MCP SDK and Ajv and bundles packages/mcp. Hosted project memory waits for sign-in."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "local"
+        ],
+        "relatedWork": [
+          "task.design-and-plan-the-local-mcp-server"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T23:36:29.232Z",
+        "updatedAt": "2026-12-12T23:36:29.232Z"
+      },
+      {
+        "id": "decision.the-local-mcp-server-has-its-own-instructions-and-does-not-report-itself-read-on",
+        "statement": "The local MCP server has its own instructions and does not report itself read-only",
+        "reasoning": "The hosted text told agents nothing is ever changed, which is false once writing tools exist.",
+        "consequences": [
+          "Instructions and priozar_about follow whether any tool writes."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "instructions"
+        ],
+        "relatedWork": [
+          "task.build-the-local-priozar-mcp-server"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T23:52:29.855Z",
+        "updatedAt": "2026-12-12T23:52:29.855Z"
+      },
+      {
+        "id": "decision.the-local-mcp-server-sends-a-linked-git-worktree-to-the-main-checkout-and-ships",
+        "statement": "The local MCP server sends a linked git worktree to the main checkout and ships as its own dist/mcp.js",
+        "reasoning": "Running tools against the main checkout from a worktree would gate the wrong code; a separate entry keeps MCP libraries out of every other command, including the edit hook.",
+        "consequences": [
+          "Worktree agents must pass --project to the main checkout.",
+          "dist has two entry files."
+        ],
+        "scope": [
+          "mcp"
+        ],
+        "keywords": [
+          "mcp",
+          "worktree"
+        ],
+        "relatedWork": [
+          "task.fix-0-26-0-code-review-findings"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-13T01:51:16.382Z",
+        "updatedAt": "2026-12-13T01:51:16.382Z"
+      },
+      {
+        "id": "decision.user-messaging-offers-two-setups-install-the-cli-or-add-the-mcp-server-with-npx",
+        "statement": "User messaging offers two setups: install the CLI, or add the MCP server with npx",
+        "reasoning": "Listing the CLI and the local and hosted MCP servers without saying when to use each confused users.",
+        "consequences": [
+          "The hosted address is presented as framework help that tracks nothing."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "setup",
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.explain-the-cli-and-mcp-setup-choices"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-13T02:24:50.752Z",
+        "updatedAt": "2026-12-13T02:24:50.752Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-add-copy-buttons-to-website-code-blocks",
+        "statement": "Skipped documentation for task.add-copy-buttons-to-website-code-blocks",
+        "reasoning": "Small website enhancement with no design choice to record.",
+        "consequences": [
+          "task.add-copy-buttons-to-website-code-blocks was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.add-copy-buttons-to-website-code-blocks"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T02:42:59.830Z",
+        "updatedAt": "2026-12-13T02:42:59.830Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-use-icons-on-the-website-copy-buttons",
+        "statement": "Skipped documentation for task.use-icons-on-the-website-copy-buttons",
+        "reasoning": "Visual change to the copy buttons; no design choice beyond the request.",
+        "consequences": [
+          "task.use-icons-on-the-website-copy-buttons was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.use-icons-on-the-website-copy-buttons"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T02:59:10.531Z",
+        "updatedAt": "2026-12-13T02:59:10.531Z"
+      },
+      {
+        "id": "decision.skipped-documentation-for-task-center-the-website-copy-buttons",
+        "statement": "Skipped documentation for task.center-the-website-copy-buttons",
+        "reasoning": "Spacing adjustment requested by the user.",
+        "consequences": [
+          "task.center-the-website-copy-buttons was closed without a linked decision."
+        ],
+        "scope": [
+          "task"
+        ],
+        "keywords": [
+          "skip-reason"
+        ],
+        "relatedWork": [
+          "task.center-the-website-copy-buttons"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "skip-reason",
+        "createdAt": "2026-12-13T03:00:15.933Z",
+        "updatedAt": "2026-12-13T03:00:15.933Z"
+      },
+      {
+        "id": "decision.priozar-versioning-starts-again-at-0-1-0-and-release-tags-are-priozar-v-version",
+        "statement": "Priozar versioning starts again at 0.1.0 and release tags are priozar-v<version>",
+        "reasoning": "Priozar is a new product under new package names and is not yet a stability promise; plain v0.x tags already belong to AutoForge.",
+        "consequences": [
+          "The changelog keeps AutoForge releases under a separate history heading."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "versioning",
+          "release"
+        ],
+        "relatedWork": [
+          "task.restart-priozar-versioning-at-0-1-0"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-13T03:46:54.853Z",
+        "updatedAt": "2026-12-13T03:46:54.853Z"
       }
     ]
   }

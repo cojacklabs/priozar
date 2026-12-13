@@ -27,7 +27,7 @@ and prompt-to-product experiences are outside this framework's scope.
 > Always begin with `priozar version` and use explicit Core subcommands in
 > automation.
 
-## What v0.26 Provides
+## What Priozar 0.1 Provides
 
 | Layer    | Package                        | Responsibility                                                                               |
 | -------- | ------------------------------ | -------------------------------------------------------------------------------------------- |
@@ -41,7 +41,22 @@ Core remains usable without an account, model provider, hosted service, or
 Agent installation. A first-party AI, consumer billing, personal memory, and
 prompt-to-product platform are not Priozar framework milestones.
 
-## Install and Attach a Project
+## Choose a Setup
+
+You need only one of these.
+
+|                                      | Full setup: the CLI                          | No install: the MCP server                                 |
+| ------------------------------------ | -------------------------------------------- | ---------------------------------------------------------- |
+| You run                              | `npm install --global @cojacklabs/priozar`   | `claude mcp add priozar -- npx -y @cojacklabs/priozar mcp` |
+| Best for                             | Coding agents that can run terminal commands | Trying Priozar, or apps that cannot run commands           |
+| Tracks plans, tasks and decisions    | Yes                                          | Yes                                                        |
+| Blocks edits outside the active task | Claude Code only                             | No                                                         |
+
+There is also a hosted MCP address, `https://mcp.priozar.sh/mcp`, for framework
+help. It cannot see your files or remember your project, so it does not track
+anything.
+
+## Full Setup: Install and Attach a Project
 
 Use one global installation so projects share a workspace registry and update
 path:
@@ -74,6 +89,47 @@ Upgrading from AutoForge? Read the
 [Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md). Coming
 from v0.24? The [v0.25 migration guide](docs/planning/0.25/MIGRATION_GUIDE.md)
 still applies first.
+
+To block edits outside the active task in Claude Code, run this in your project.
+It then reports that no work is active yet, which is expected until you start a
+task:
+
+```bash
+priozar check --install --agent claude
+```
+
+For Codex, Cursor, Gemini or Grok, use `codex`, `cursor`, `gemini` or `grok` in
+place of `claude`. They get written instructions, without blocking.
+
+The CLI includes the MCP server, so you can also give your agent the tools:
+`claude mcp add priozar -- priozar mcp`.
+
+## No Install: Add the MCP Server
+
+From your project folder:
+
+```bash
+claude mcp add priozar -- npx -y @cojacklabs/priozar mcp
+```
+
+Then ask your agent to attach the project. Settings for other tools are at
+<https://priozar.sh/connect>.
+
+## Tell your agent to keep track
+
+Add this to `CLAUDE.md`, `AGENTS.md` or your tool's instruction file:
+
+```markdown
+## Progress tracking
+
+Track this project with Priozar.
+
+- At the start of a session, check the project status.
+- Before editing files, add a task and start it.
+- Record each decision and why it was made.
+- Before finishing, run the quality gate, then finish the task.
+- If you stop partway, pause the task and say why.
+```
 
 ## The Continuous Priozar Loop
 
@@ -250,6 +306,6 @@ pnpm release:status
 The completed release sequence, validation evidence, known exclusions, and
 follow-up work are documented in
 [v0.25 Release Readiness](docs/planning/0.25/RELEASE_READINESS.md) and the
-[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for v0.26.0.
+[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for 0.1.0.
 
 Released under the [MIT License](LICENSE).

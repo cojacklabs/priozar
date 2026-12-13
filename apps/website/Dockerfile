@@ -1,0 +1,25 @@
+# The priozar.sh website. Build from the repository root:
+#   docker build -f apps/website/Dockerfile .
+FROM node:24-alpine AS build
+WORKDIR /app
+RUN corepack enable
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
+# The footer version and the docs pages come from outside the app.
+COPY docs docs
+COPY apps/website apps/website
+
+RUN pnpm install --frozen-lockfile --filter "@cojacklabs/priozar-website"
+# Optional: the MCP address shown on the site. Railway passes service variables
+# to declared build arguments.
+ARG MCP_PUBLIC_URL
+RUN pnpm --filter "@cojacklabs/priozar-website" build
+
+FROM caddy:2-alpine
+COPY apps/website/Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/apps/website/dist /srv
+# The image ships caddy with a file capability that a non-root user with all
+# capabilities dropped cannot execute. Port 8080 does not need it.
+RUN apk add --no-cache libcap && setcap -r /usr/bin/caddy
+USER 1000:1000
+EXPOSE 8080

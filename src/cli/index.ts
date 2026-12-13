@@ -131,6 +131,17 @@ export async function main(
     const startDirectory = projectDirectory
       ? path.resolve(projectDirectory)
       : process.cwd();
+    // Before the lifecycle guard: each MCP tool call is guarded on its own.
+    if (cliArgs[0] === "mcp") {
+      const { serveMcp } = await import("../mcp/serve.js");
+      return await serveMcp({
+        args: cliArgs.slice(1),
+        output,
+        projectDirectory: startDirectory,
+        version: findPackageVersion(),
+        main,
+      });
+    }
     const projectMetadata = projectDirectory
       ? (await new GlobalWorkspaceStore().read().catch(() => undefined))
           ?.projectMetadata?.[startDirectory]

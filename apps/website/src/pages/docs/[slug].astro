@@ -1,0 +1,29 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { DOCS, renderMarkdown } from "../../lib/docs.ts";
+
+export function getStaticPaths() {
+  return DOCS.map((doc) => ({ params: { slug: doc.slug }, props: { doc } }));
+}
+const { doc } = Astro.props as { doc: (typeof DOCS)[number] };
+const html = await renderMarkdown(doc.markdown);
+---
+
+<Layout
+  title={`${doc.title} · Priozar`}
+  description={`Priozar ${doc.title.toLowerCase()}.`}
+>
+  <nav aria-label="Documentation" class="doc-nav">
+    {
+      DOCS.map((entry) => (
+        <a
+          href={`/docs/${entry.slug}`}
+          aria-current={entry.slug === doc.slug ? "page" : undefined}
+        >
+          {entry.title}
+        </a>
+      ))
+    }
+  </nav>
+  <article class="prose" set:html={html} />
+</Layout>

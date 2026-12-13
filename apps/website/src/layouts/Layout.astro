@@ -1,0 +1,52 @@
+---
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-600.css";
+import "../styles/theme.css";
+import { REPO_URL, VERSION } from "../data/site.ts";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a class="wordmark" href="/">
+        <img src="/logo.png" alt="" width="32" height="32" />priozar<span>_</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/connect">connect</a>
+        <a href="/#setup">install</a>
+        <a href="/agents">for agents</a>
+        <a href="/docs/quickstart">docs</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-footer">
+      <span class="mono">priozar v{VERSION}</span>
+      <span>
+        <a href="/privacy">Privacy</a> · <a href={REPO_URL}>Source</a>
+      </span>
+    </footer>
+    <script>
+      import { addCopyButtons } from "../lib/copy.ts";
+      addCopyButtons(document, navigator.clipboard);
+    </script>
+  </body>
+</html>

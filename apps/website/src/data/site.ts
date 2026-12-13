@@ -1,0 +1,83 @@
+import rootPackage from "../../../../package.json";
+
+export const SITE_URL = "https://priozar.sh";
+/** A staging build sets MCP_PUBLIC_URL; production uses the default. */
+export const MCP_URL: string =
+  process.env["MCP_PUBLIC_URL"] || "https://mcp.priozar.sh/mcp";
+export const REPO_URL = "https://github.com/cojacklabs/priozar";
+
+/** The version published to npm as @cojacklabs/priozar. */
+export const VERSION: string = rootPackage.version;
+
+/** Starts the local MCP server, which runs a project on the user's machine. */
+export const LOCAL_MCP_COMMAND = "npx -y @cojacklabs/priozar mcp";
+
+export const SETUP_COMMANDS: string[] = [
+  "npm install -g @cojacklabs/priozar",
+  'priozar attach "$PWD"',
+  "priozar recap",
+];
+
+export interface Choice {
+  id: "full" | "no-install";
+  title: string;
+  gets: string;
+  steps: { label: string; command: string }[];
+  note?: string;
+}
+
+/** The two ways to run Priozar on a project. A user needs only one. */
+export const CHOICES: readonly Choice[] = [
+  {
+    id: "full",
+    title: "Full setup: install the CLI (recommended for coding agents)",
+    gets: "You get every command, and in Claude Code, edits outside the active task are blocked.",
+    steps: [
+      { label: "Install once per machine", command: SETUP_COMMANDS[0]! },
+      { label: "Set up your project", command: SETUP_COMMANDS[1]! },
+      { label: "See where it stands", command: SETUP_COMMANDS[2]! },
+      {
+        label: "Claude Code: block edits outside the active task",
+        command: "priozar check --install --agent claude",
+      },
+      {
+        label:
+          "Codex, Cursor, Gemini or Grok instead: written instructions, no blocking (use codex, cursor, gemini or grok)",
+        command: "priozar check --install --agent codex",
+      },
+      {
+        label: "Optional: give Claude Code the MCP tools as well",
+        command: "claude mcp add priozar -- priozar mcp",
+      },
+    ],
+    note: "The check reports that no work is active yet. That is expected until you start a task.",
+  },
+  {
+    id: "no-install",
+    title: "No install: add the MCP server",
+    gets: "Your agent tracks plans, tasks and decisions in your project. Edits are not blocked.",
+    steps: [
+      {
+        label: "Claude Code, from your project folder",
+        command: `claude mcp add priozar -- ${LOCAL_MCP_COMMAND}`,
+      },
+    ],
+  },
+];
+
+export const CLI_SWAP_NOTE =
+  "Installed the CLI already? Use priozar mcp in place of npx -y @cojacklabs/priozar mcp.";
+
+/** What a user adds to CLAUDE.md or AGENTS.md so the agent keeps track. */
+export const TRACKING_PROMPT = [
+  "## Progress tracking",
+  "Track this project with Priozar.",
+  "- At the start of a session, check the project status.",
+  "- Before editing files, add a task and start it.",
+  "- Record each decision and why it was made.",
+  "- Before finishing, run the quality gate, then finish the task.",
+  "- If you stop partway, pause the task and say why.",
+].join("\n");
+
+export const HOSTED_NOTE =
+  "There is also a hosted address for framework help. It cannot see your files or remember your project, so it does not track anything.";

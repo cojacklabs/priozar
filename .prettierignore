@@ -11,3 +11,4 @@ shared/types/orchestration.ts
 .claude/settings.local.json
 .priozar/
 .priozar.backup-*/
+.astro/

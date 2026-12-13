@@ -9,9 +9,9 @@ Compatibility Bridge: `@cojacklabs/autoforge` (`autoforge`, `.autoforge/`)
 
 AutoForge is transitioning to **Priozar**, the open-source engineering control plane for AI-assisted software, data, and AI development.
 
-During the v0.26 compatibility window:
+During the compatibility window:
 
-- Both `autoforge` and `priozar` CLI binaries are provided by `@cojacklabs/autoforge`.
+- Both `autoforge` and `priozar` CLI binaries are provided by `@cojacklabs/priozar`.
 - Existing `.autoforge/` directories remain readable and functional.
 - Repositories can migrate to the canonical `.priozar/` state directory using the built-in, non-destructive migration command.
 

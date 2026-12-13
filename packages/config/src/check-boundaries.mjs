@@ -22,6 +22,7 @@ const packagePolicy = new Map([
       allow: [`${INTERNAL_PREFIX}-core`, `${INTERNAL_PREFIX}-protocol`],
     },
   ],
+  ["packages/mcp", { name: `${INTERNAL_PREFIX}-mcp`, allow: [] }],
   [
     "packages/providers",
     {
@@ -78,6 +79,10 @@ const packagePolicy = new Map([
     },
   ],
   [
+    "apps/website",
+    { name: `${INTERNAL_PREFIX}-website`, allow: [], private: true },
+  ],
+  [
     "apps/service",
     {
       name: `${INTERNAL_PREFIX}-service`,
@@ -85,6 +90,7 @@ const packagePolicy = new Map([
         `${INTERNAL_PREFIX}-protocol`,
         `${INTERNAL_PREFIX}-core`,
         `${INTERNAL_PREFIX}-sdk`,
+        `${INTERNAL_PREFIX}-mcp`,
         `${INTERNAL_PREFIX}-providers`,
         `${INTERNAL_PREFIX}-config`,
       ],

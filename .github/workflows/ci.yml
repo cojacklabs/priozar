@@ -41,6 +41,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # `changeset status` compares with a local main, which a PR lacks.
+      - name: Make main available
+        run: git rev-parse --verify --quiet main || git branch main origin/main
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -77,6 +83,7 @@ jobs:
           pnpm --filter @cojacklabs/priozar-protocol build
           pnpm --filter @cojacklabs/priozar-core build
           pnpm --filter @cojacklabs/priozar-sdk build
+          pnpm --filter @cojacklabs/priozar-mcp build
           pnpm build
 
       - name: Smoke test packed public package set
@@ -88,14 +95,16 @@ jobs:
           pnpm --dir packages/core pack --pack-destination "$ARTIFACT_DIR"
           pnpm --dir packages/sdk pack --pack-destination "$ARTIFACT_DIR"
           pnpm pack --pack-destination "$ARTIFACT_DIR"
+          pnpm --dir packages/mcp pack --pack-destination "$ARTIFACT_DIR"
           cd "$SMOKE_DIR"
           npm init -y >/dev/null
           npm install --ignore-scripts --no-audit --no-fund \
             "$ARTIFACT_DIR"/cojacklabs-priozar-protocol-*.tgz \
             "$ARTIFACT_DIR"/cojacklabs-priozar-core-*.tgz \
             "$ARTIFACT_DIR"/cojacklabs-priozar-sdk-*.tgz \
+            "$ARTIFACT_DIR"/cojacklabs-priozar-mcp-*.tgz \
             "$ARTIFACT_DIR"/cojacklabs-priozar-[0-9]*.tgz
-          node --input-type=module -e "await import('@cojacklabs/priozar-protocol'); await import('@cojacklabs/priozar-core'); await import('@cojacklabs/priozar-sdk')"
+          node --input-type=module -e "await import('@cojacklabs/priozar-protocol'); await import('@cojacklabs/priozar-core'); await import('@cojacklabs/priozar-sdk'); await import('@cojacklabs/priozar-mcp')"
           npx --no-install priozar version
           npx --no-install priozar help >/dev/null
           # The deprecated alias must keep working through the compatibility window.
