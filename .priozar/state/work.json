@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 688,
-  "updatedAt": "2026-12-13T04:29:33.104Z",
+  "revision": 691,
+  "updatedAt": "2026-12-13T04:36:52.845Z",
   "data": {
     "features": [
       {
@@ -3237,6 +3237,24 @@
           "include": [
             ".github/**",
             "docs/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Date the 0.1.0 changelog and document npm publishing",
+        "description": "Set the release date and describe publishing the packed files with npm.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T04:36:20.002Z",
+        "updatedAt": "2026-12-13T04:36:52.684Z",
+        "id": "task.date-the-0-1-0-changelog-and-document-npm-publishing",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "CHANGELOG.md",
+            "docs/**",
+            "packages/mcp/content/**"
           ],
           "exclude": []
         }
