@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 694,
-  "updatedAt": "2026-12-13T04:49:56.520Z",
+  "revision": 697,
+  "updatedAt": "2026-12-13T19:13:32.553Z",
   "data": {
     "features": [
       {
@@ -3271,6 +3271,22 @@
         "scope": {
           "include": [
             ".github/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Kickstart prompt on the home page",
+        "description": "Show a one-line prompt with a copy button near the top of the home page so users can start an agent on Priozar.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-13T19:13:00.787Z",
+        "updatedAt": "2026-12-13T19:13:32.444Z",
+        "id": "task.kickstart-prompt-on-the-home-page",
+        "phaseId": "phase.website-and-connect-guides",
+        "scope": {
+          "include": [
+            "apps/website/**"
           ],
           "exclude": []
         }

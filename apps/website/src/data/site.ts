@@ -68,6 +68,10 @@ export const CHOICES: readonly Choice[] = [
 export const CLI_SWAP_NOTE =
   "Installed the CLI already? Use priozar mcp in place of npx -y @cojacklabs/priozar mcp.";
 
+/** The first thing a user says to their agent once Priozar is set up. */
+export const KICKSTART_PROMPT =
+  "Use Priozar to manage this project. Check where things stand, then help me get started.";
+
 /** What a user adds to CLAUDE.md or AGENTS.md so the agent keeps track. */
 export const TRACKING_PROMPT = [
   "## Progress tracking",

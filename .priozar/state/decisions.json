@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 243,
-  "updatedAt": "2026-12-13T04:49:56.334Z",
+  "revision": 244,
+  "updatedAt": "2026-12-13T19:13:32.069Z",
   "data": {
     "decisions": [
       {
@@ -5852,6 +5852,28 @@
         "kind": "skip-reason",
         "createdAt": "2026-12-13T04:49:56.294Z",
         "updatedAt": "2026-12-13T04:49:56.294Z"
+      },
+      {
+        "id": "decision.the-home-page-leads-with-one-short-prompt-that-starts-an-agent-on-priozar",
+        "statement": "The home page leads with one short prompt that starts an agent on Priozar",
+        "reasoning": "New users need a single line to paste after installing the CLI or adding the local MCP server",
+        "consequences": [
+          "The prompt text lives in KICKSTART_PROMPT and a test keeps it first on the home page"
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "prompt"
+        ],
+        "relatedWork": [
+          "task.kickstart-prompt-on-the-home-page"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-13T19:13:32.042Z",
+        "updatedAt": "2026-12-13T19:13:32.042Z"
       }
     ]
   }

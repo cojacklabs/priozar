@@ -2,6 +2,8 @@
 import Choices from "../components/Choices.astro";
 import ConnectPanel from "../components/ConnectPanel.astro";
 import Layout from "../layouts/Layout.astro";
+import { KICKSTART_PROMPT } from "../data/site.ts";
+import { escapeHtml } from "../lib/html.ts";
 ---
 
 <Layout
@@ -15,6 +17,15 @@ import Layout from "../layouts/Layout.astro";
       every agent can read them. Install the CLI for the full setup, or add the MCP
       server and install nothing.
     </p>
+  </section>
+
+  <section>
+    <h2>Start your agent</h2>
+    <p>
+      After you <a href="#setup">install the CLI or add the MCP server</a>, paste
+      this to your agent.
+    </p>
+    <pre set:html={`<code>${escapeHtml(KICKSTART_PROMPT)}</code>`} />
   </section>
 
   <Choices />

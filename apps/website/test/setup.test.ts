@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { CHOICES, CLI_SWAP_NOTE, TRACKING_PROMPT } from "../src/data/site.js";
+import {
+  CHOICES,
+  CLI_SWAP_NOTE,
+  KICKSTART_PROMPT,
+  TRACKING_PROMPT,
+} from "../src/data/site.js";
 import { file, page } from "./dist.js";
 
 const flat = (text: string) => text.replace(/\s+/g, " ");
@@ -43,6 +48,18 @@ describe("choosing a setup", () => {
       expect(file(`connect/${id}.md`)).toContain(CLI_SWAP_NOTE);
     }
     expect(page("/connect/chatgpt").text).not.toContain(CLI_SWAP_NOTE);
+  });
+});
+
+describe("getting started", () => {
+  it("shows the kickstart prompt on the home page above the setup choices", () => {
+    expect(KICKSTART_PROMPT).toBe(
+      "Use Priozar to manage this project. Check where things stand, then help me get started.",
+    );
+    const blocks = page("/")
+      .querySelectorAll("pre")
+      .map((pre) => pre.text);
+    expect(blocks[0]).toBe(KICKSTART_PROMPT);
   });
 });
 
