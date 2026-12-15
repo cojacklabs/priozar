@@ -1,6 +1,4 @@
 ---
-"@cojacklabs/priozar-mcp": minor
 ---
 
-Add the power-user profile (`priozar profile`, `priozar audit`), two local MCP
-tools for it, and blocking of `done` in strict projects.
+Priozar 0.2.0, the power-user profile. Versions are set directly, so nothing is bumped.

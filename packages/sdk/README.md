@@ -53,7 +53,7 @@ preserved so callers can handle the structured Core error contract.
 
 - SDK package: `@cojacklabs/priozar-sdk` `0.1.x`
 - Core package: `@cojacklabs/priozar-core` `^0.1.1`
-- Protocol package: `@cojacklabs/priozar-protocol` `^0.1.0`
+- Protocol package: `@cojacklabs/priozar-protocol` `^0.2.0`
 - Wire protocol: `1`, negotiated independently from npm package versions
 - Node.js: 20 or newer
 

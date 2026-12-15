@@ -1,5 +1,9 @@
 # @cojacklabs/priozar-core
 
+## 0.2.0
+
+Version aligned with Priozar 0.2.0. See the root `CHANGELOG.md`.
+
 ## 0.1.0
 
 First release of Priozar, the successor to AutoForge. See the root `CHANGELOG.md`.

@@ -12,7 +12,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [Unreleased]
+## [0.2.0] - 2026-12-15
+
+A power-user profile: state your standards once, and every project adopts them.
 
 ### Added
 
@@ -20,11 +22,16 @@ All notable changes to this project will be documented in this file.
   exceptions that need your approval.
 - `priozar audit`, a profile check in the quality gate, and the profile rules in
   status, the build context and two MCP tools.
+- `status --json` carries the profile line when a project has adopted a profile.
 
 ### Changed
 
 - In a project adopted in `strict` mode, `priozar done` refuses while a `must`
   rule is broken.
+- `priozar profile apply` with no `--mode` asks in a terminal, and refuses
+  without one, instead of choosing a mode for you.
+- A branch rule counts only branches that exist on `origin`. With no `origin`
+  branches it is reported as not verified.
 
 ## [0.1.0] - 2026-12-12
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 254,
-  "updatedAt": "2026-12-15T03:55:17.574Z",
+  "revision": 255,
+  "updatedAt": "2026-12-15T03:57:16.898Z",
   "data": {
     "decisions": [
       {
@@ -6095,6 +6095,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T03:55:17.568Z",
         "updatedAt": "2026-12-15T03:55:17.568Z"
+      },
+      {
+        "id": "decision.release-0-2-0-sets-the-five-public-packages-to-0-2-0-directly-and-dates-the-chan",
+        "statement": "Release 0.2.0 sets the five public packages to 0.2.0 directly and dates the changelog, with no changeset bump",
+        "reasoning": "0.1.0 set versions directly and kept an empty changeset; the root CLI is not a workspace package, so changeset version would leave it behind. The date is the preparation date and the owner may change it at release.",
+        "consequences": [
+          "Publishing, the priozar-v0.2.0 tag and the merge to main stay with the owner; dev holds the release candidate."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "release-0-2-0"
+        ],
+        "relatedWork": [
+          "issue.prepare-release-0-2-0-on-dev"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T03:57:16.892Z",
+        "updatedAt": "2026-12-15T03:57:16.892Z"
       }
     ]
   }

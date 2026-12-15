@@ -1,5 +1,9 @@
 # @cojacklabs/priozar-mcp
 
+## 0.2.0
+
+Adds the power-user profile tools. See the root `CHANGELOG.md`.
+
 ## 0.1.0
 
 First release of Priozar, the successor to AutoForge. See the root `CHANGELOG.md`.

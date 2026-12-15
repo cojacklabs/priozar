@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 730,
-  "updatedAt": "2026-12-15T03:55:20.279Z",
+  "revision": 733,
+  "updatedAt": "2026-12-15T03:57:17.080Z",
   "data": {
     "features": [
       {
@@ -4725,6 +4725,29 @@
             "test/profile-*.ts",
             "test/status-command.test.ts",
             "docs/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Prepare release 0.2.0 on dev",
+        "description": "Set the five public packages to 0.2.0, date the changelog and note the release steps. Publishing, tagging and merging to main stay with the owner.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T03:56:42.632Z",
+        "updatedAt": "2026-12-15T03:57:17.065Z",
+        "id": "issue.prepare-release-0-2-0-on-dev",
+        "scope": {
+          "include": [
+            "package.json",
+            "packages/*/package.json",
+            "packages/*/CHANGELOG.md",
+            "CHANGELOG.md",
+            ".changeset/**",
+            "docs/**",
+            "README.md",
+            "pnpm-lock.yaml",
+            "packages/mcp/content/**"
           ],
           "exclude": []
         }
