@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 712,
-  "updatedAt": "2026-12-15T02:34:38.920Z",
+  "revision": 714,
+  "updatedAt": "2026-12-15T02:42:12.876Z",
   "data": {
     "features": [
       {
@@ -3330,10 +3330,10 @@
       {
         "name": "Profile schema, store and commands",
         "description": "Versioned user profile with init, show, propose and approve.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-15T02:25:30.864Z",
-        "updatedAt": "2026-12-15T02:25:30.864Z",
+        "updatedAt": "2026-12-15T02:42:12.747Z",
         "id": "task.profile-schema-store-and-commands",
         "phaseId": "phase.local-profile-and-drift-check",
         "scope": {

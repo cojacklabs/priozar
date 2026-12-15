@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 246,
-  "updatedAt": "2026-12-15T02:34:38.307Z",
+  "revision": 247,
+  "updatedAt": "2026-12-15T02:42:12.250Z",
   "data": {
     "decisions": [
       {
@@ -5919,6 +5919,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:34:38.270Z",
         "updatedAt": "2026-12-15T02:34:38.270Z"
+      },
+      {
+        "id": "decision.the-user-profile-is-a-validated-json-file-with-a-separate-proposal-file-approved",
+        "statement": "The user profile is a validated JSON file with a separate proposal file, approved only with a person's confirmation",
+        "reasoning": "Matches the spec and keeps agent changes out until approved",
+        "consequences": [
+          "priozar profile approve refuses without a terminal"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "profile"
+        ],
+        "relatedWork": [
+          "task.profile-schema-store-and-commands"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:42:12.220Z",
+        "updatedAt": "2026-12-15T02:42:12.220Z"
       }
     ]
   }
