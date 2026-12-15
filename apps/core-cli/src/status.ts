@@ -5,6 +5,7 @@ import { readProjectStatus, type ProjectStatus } from "@cojacklabs/priozar-sdk";
 
 import { EXIT_CODE, type ExitCode } from "../../../src/core/errors.js";
 import type { LogWriter } from "../../../src/core/logger.js";
+import { profileStatusLine } from "../../../src/profile/project-store.js";
 import { discoverProjectRoot } from "../../../src/core/project.js";
 import {
   createSessionStateStore,
@@ -220,10 +221,13 @@ export async function runStatusCommand(
   const result = await readProjectStatus(() =>
     loadProjectStatus(project.path, options.now),
   );
-  options.output.stdout(
-    parsed.json
-      ? JSON.stringify(result, null, 2)
-      : renderProjectStatus(result.data, parsed.view),
-  );
+  if (parsed.json) {
+    options.output.stdout(JSON.stringify(result, null, 2));
+    return EXIT_CODE.success;
+  }
+  const profile =
+    parsed.view === "summary" ? await profileStatusLine(project.path) : null;
+  const rendered = renderProjectStatus(result.data, parsed.view);
+  options.output.stdout(profile ? `${rendered}\n${profile}` : rendered);
   return EXIT_CODE.success;
 }

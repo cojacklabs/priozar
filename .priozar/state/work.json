@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 714,
-  "updatedAt": "2026-12-15T02:42:12.876Z",
+  "revision": 716,
+  "updatedAt": "2026-12-15T02:43:37.150Z",
   "data": {
     "features": [
       {
@@ -3350,10 +3350,10 @@
       {
         "name": "Adopt a profile in a project",
         "description": "profile apply writes the committed project copy and its legacy or strict mode, and status shows when it is behind.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-15T02:25:31.358Z",
-        "updatedAt": "2026-12-15T02:25:31.358Z",
+        "updatedAt": "2026-12-15T02:43:37.023Z",
         "id": "task.adopt-a-profile-in-a-project",
         "phaseId": "phase.local-profile-and-drift-check",
         "scope": {

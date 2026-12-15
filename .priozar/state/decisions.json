@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 247,
-  "updatedAt": "2026-12-15T02:42:12.250Z",
+  "revision": 248,
+  "updatedAt": "2026-12-15T02:43:36.545Z",
   "data": {
     "decisions": [
       {
@@ -5941,6 +5941,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:42:12.220Z",
         "updatedAt": "2026-12-15T02:42:12.220Z"
+      },
+      {
+        "id": "decision.anything-that-loosens-a-project-s-profile-needs-a-person-including-leaving-out-a",
+        "statement": "Anything that loosens a project's profile needs a person, including leaving out a rule condition at adoption",
+        "reasoning": "An agent could otherwise avoid mobile or payments rules by never setting the flag",
+        "consequences": [
+          "profile apply refuses those choices without a terminal"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "adoption"
+        ],
+        "relatedWork": [
+          "task.adopt-a-profile-in-a-project"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:43:36.512Z",
+        "updatedAt": "2026-12-15T02:43:36.512Z"
       }
     ]
   }

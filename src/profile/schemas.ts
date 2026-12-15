@@ -54,3 +54,32 @@ export const userProfileSchema = z
 export type ProfileRule = z.infer<typeof profileRuleSchema>;
 export type ProfileChange = z.infer<typeof profileChangeSchema>;
 export type UserProfile = z.infer<typeof userProfileSchema>;
+
+export const profileModeSchema = z.enum(["legacy", "strict"]);
+
+export const profileExceptionSchema = z
+  .object({
+    ruleId: text,
+    reason: text,
+    status: z.enum(["proposed", "approved"]),
+    proposedAt: z.string().datetime(),
+    approvedAt: z.string().datetime().nullable(),
+    decisionId: text.nullable(),
+  })
+  .strict();
+
+export const projectProfileSchema = z
+  .object({
+    schemaVersion: z.literal("1"),
+    profileVersion: z.number().int().min(1),
+    mode: profileModeSchema,
+    applies: z.object({ mobile: z.boolean(), payments: z.boolean() }).strict(),
+    rules: rulesSchema,
+    askFirst: z.array(text),
+    exceptions: z.array(profileExceptionSchema),
+  })
+  .strict();
+
+export type ProfileMode = z.infer<typeof profileModeSchema>;
+export type ProfileException = z.infer<typeof profileExceptionSchema>;
+export type ProjectProfile = z.infer<typeof projectProfileSchema>;

@@ -2,10 +2,13 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { EXIT_CODE, PriozarError, type ExitCode } from "../core/errors.js";
+import { discoverProjectRoot } from "../core/project.js";
 import type { LogWriter } from "../core/logger.js";
+import { adoptProfile, type ApplyRequest } from "../profile/apply.js";
 import { confirmed, type Confirm } from "../profile/confirm.js";
 import { parseProfileValue } from "../profile/files.js";
-import { profileChangeSchema } from "../profile/schemas.js";
+import { ProjectProfileStore } from "../profile/project-store.js";
+import { profileChangeSchema, profileModeSchema } from "../profile/schemas.js";
 import { ProfileStore } from "../profile/store.js";
 
 export interface ProfileCommandOptions {
@@ -47,6 +50,59 @@ export async function runProfileCommand(
     options.output.stderr(error.message);
     return error.exitCode;
   }
+}
+
+function parseApply(args: readonly string[]): ApplyRequest | null {
+  const request: ApplyRequest = {};
+  for (let index = 0; index < args.length; index += 1) {
+    const argument = args[index];
+    if (argument === "--mobile") request.mobile = true;
+    else if (argument === "--no-mobile") request.mobile = false;
+    else if (argument === "--payments") request.payments = true;
+    else if (argument === "--no-payments") request.payments = false;
+    else if (argument === "--mode") {
+      const mode = profileModeSchema.safeParse(args[(index += 1)]);
+      if (!mode.success) return null;
+      request.mode = mode.data;
+    } else return null;
+  }
+  return request;
+}
+
+async function apply(
+  options: ProfileCommandOptions,
+  request: ApplyRequest,
+): Promise<ExitCode> {
+  const { output } = options;
+  const user = await new ProfileStore(options.homeDirectory).read();
+  if (!user) {
+    output.stderr("No profile. Run `priozar profile init`.");
+    return EXIT_CODE.notFound;
+  }
+  const project = await discoverProjectRoot({
+    startDirectory: options.startDirectory,
+  });
+  const store = new ProjectProfileStore(project.path);
+  const next = await adoptProfile({
+    projectRoot: project.path,
+    user,
+    current: await store.read(),
+    request,
+    ...(options.confirm ? { confirm: options.confirm } : {}),
+  });
+  if (!next) return refused(output);
+  await store.write(next);
+  output.stdout(
+    `Applied profile version ${next.profileVersion} (${next.mode}).`,
+  );
+  for (const exception of next.exceptions) {
+    if (!next.rules.some((rule) => rule.id === exception.ruleId)) {
+      output.stdout(
+        `The exception for ${exception.ruleId} names a rule that no longer exists.`,
+      );
+    }
+  }
+  return EXIT_CODE.success;
 }
 
 async function dispatch(options: ProfileCommandOptions): Promise<ExitCode> {
@@ -94,6 +150,22 @@ async function dispatch(options: ProfileCommandOptions): Promise<ExitCode> {
     const profile = await store.approve();
     output.stdout(`Profile is now version ${profile.version}.`);
     return EXIT_CODE.success;
+  }
+  if (action === "apply") {
+    const request = parseApply(rest);
+    return request ? apply(options, request) : usage(output);
+  }
+  if (action === "mode" && rest.length === 1) {
+    const mode = profileModeSchema.safeParse(rest[0]);
+    if (!mode.success) return usage(output);
+    const project = await discoverProjectRoot({
+      startDirectory: options.startDirectory,
+    });
+    if (!(await new ProjectProfileStore(project.path).read())) {
+      output.stderr("This project has no profile. Run `profile apply`.");
+      return EXIT_CODE.notFound;
+    }
+    return apply(options, { mode: mode.data });
   }
   return usage(output);
 }
