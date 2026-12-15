@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 723,
-  "updatedAt": "2026-12-15T02:47:10.835Z",
+  "revision": 724,
+  "updatedAt": "2026-12-15T02:51:45.388Z",
   "data": {
     "features": [
       {
@@ -3433,10 +3433,10 @@
       {
         "name": "Block done in strict projects and release 0.2.0",
         "description": "done refuses on an unexcepted broken must rule in strict projects; docs, changeset and release.",
-        "status": "active",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-15T02:25:33.350Z",
-        "updatedAt": "2026-12-15T02:47:10.691Z",
+        "updatedAt": "2026-12-15T02:51:45.257Z",
         "id": "task.block-done-in-strict-projects-and-release-0-2-0",
         "phaseId": "phase.local-profile-and-drift-check",
         "scope": {
@@ -4691,10 +4691,6 @@
         }
       }
     ],
-    "activeWork": {
-      "kind": "task",
-      "id": "task.block-done-in-strict-projects-and-release-0-2-0",
-      "startedAt": "2026-12-15T02:47:10.691Z"
-    }
+    "activeWork": null
   }
 }

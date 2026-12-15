@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 251,
-  "updatedAt": "2026-12-15T02:46:49.515Z",
+  "revision": 252,
+  "updatedAt": "2026-12-15T02:51:44.753Z",
   "data": {
     "decisions": [
       {
@@ -6029,6 +6029,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:46:49.482Z",
         "updatedAt": "2026-12-15T02:46:49.482Z"
+      },
+      {
+        "id": "decision.in-strict-projects-done-refuses-on-a-broken-must-rule-before-writing-anything",
+        "statement": "In strict projects done refuses on a broken must rule before writing anything",
+        "reasoning": "Approved by the owner; a refusal must leave no skip decision behind",
+        "consequences": [
+          "Skipping the decision does not bypass the profile"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "done"
+        ],
+        "relatedWork": [
+          "task.block-done-in-strict-projects-and-release-0-2-0"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:51:44.718Z",
+        "updatedAt": "2026-12-15T02:51:44.718Z"
       }
     ]
   }
