@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 718,
-  "updatedAt": "2026-12-15T02:44:58.512Z",
+  "revision": 720,
+  "updatedAt": "2026-12-15T02:45:34.878Z",
   "data": {
     "features": [
       {
@@ -3412,10 +3412,10 @@
       {
         "name": "Audit command and gate check",
         "description": "priozar audit and the quality gate report pass, warning, fail or not verified for each rule.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-15T02:25:32.848Z",
-        "updatedAt": "2026-12-15T02:25:32.848Z",
+        "updatedAt": "2026-12-15T02:45:34.727Z",
         "id": "task.audit-command-and-gate-check",
         "phaseId": "phase.local-profile-and-drift-check",
         "scope": {

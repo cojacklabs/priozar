@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 249,
-  "updatedAt": "2026-12-15T02:44:57.821Z",
+  "revision": 250,
+  "updatedAt": "2026-12-15T02:45:34.232Z",
   "data": {
     "decisions": [
       {
@@ -5985,6 +5985,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:44:57.784Z",
         "updatedAt": "2026-12-15T02:44:57.784Z"
+      },
+      {
+        "id": "decision.one-pure-evaluator-serves-audit-the-gate-and-done-reading-only-the-project-s-com",
+        "statement": "One pure evaluator serves audit, the gate and done, reading only the project's committed copy",
+        "reasoning": "The three cannot disagree, and it works in CI and cloud sessions without a user profile",
+        "consequences": [
+          "Gate output gains a profile check when a copy exists"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "audit"
+        ],
+        "relatedWork": [
+          "task.audit-command-and-gate-check"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:45:34.200Z",
+        "updatedAt": "2026-12-15T02:45:34.200Z"
       }
     ]
   }

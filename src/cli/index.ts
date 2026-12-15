@@ -33,6 +33,7 @@ import { runAssetsCommand } from "../commands/assets.js";
 import { runBootstrapCommand } from "../commands/bootstrap.js";
 import { runConstitutionCommand } from "../commands/constitution.js";
 import { runProfileCommand } from "../commands/profile.js";
+import { runAuditCommand } from "../commands/audit.js";
 import { runDomainCommand } from "../commands/domain.js";
 import { runChangelogCommand } from "../commands/changelog.js";
 import { runLearningCommand } from "../commands/learning.js";
@@ -287,6 +288,8 @@ export async function main(
           runConstitutionCommand({ args: commandArgs, output, startDirectory }),
         profile: (commandArgs) =>
           runProfileCommand({ args: commandArgs, output, startDirectory }),
+        audit: (commandArgs) =>
+          runAuditCommand({ args: commandArgs, output, startDirectory }),
         domain: (commandArgs) =>
           runDomainCommand({ args: commandArgs, output, startDirectory }),
         changelog: (commandArgs) =>

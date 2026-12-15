@@ -17,6 +17,7 @@ Commands:
   doctrine   List doctrines or show doctrine guidance
   doctor     Check Priozar installation health
   profile    Set your standards and adopt them in a project
+  audit      Check the project against its adopted profile
   domain     Manage domain concepts and domain checks
   done       Complete active work and close its session
   evidence   Inspect persisted validation evidence and readiness
