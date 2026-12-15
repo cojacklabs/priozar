@@ -35,7 +35,10 @@ export async function createFixture() {
     stdout: (line: string) => void out.push(line),
     stderr: (line: string) => void out.push(line),
   };
-  const run = (args: string[], confirm?: () => Promise<boolean>) =>
+  const run = (
+    args: string[],
+    confirm?: (question: string) => Promise<boolean>,
+  ) =>
     runProfileCommand({
       args,
       output,

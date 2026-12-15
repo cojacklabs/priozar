@@ -41,7 +41,10 @@ describe("priozar profile apply", () => {
 
   it("asks for the mode and suggests strict for an empty project", async () => {
     const asked: string[] = [];
-    const ask = async (question: string) => void asked.push(question) || true;
+    const ask = async (question: string) => {
+      asked.push(question);
+      return true;
+    };
     expect(await f.run(["apply"], ask)).toBe(EXIT_CODE.success);
     expect(asked).toHaveLength(1);
     expect(asked[0]).toContain("strict");
@@ -51,7 +54,10 @@ describe("priozar profile apply", () => {
   it("asks for the mode and suggests legacy for a project with commits", async () => {
     await commit();
     const asked: string[] = [];
-    const ask = async (question: string) => void asked.push(question) || true;
+    const ask = async (question: string) => {
+      asked.push(question);
+      return true;
+    };
     expect(await f.run(["apply"], ask)).toBe(EXIT_CODE.success);
     expect(asked).toHaveLength(1);
     expect(asked[0]).toContain("legacy");
