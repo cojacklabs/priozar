@@ -117,14 +117,16 @@ async function listBranches(root: string): Promise<Set<string> | null> {
       root,
       "for-each-ref",
       "--format=%(refname)",
-      "refs/heads",
       "refs/remotes/origin",
     ]);
+    // Only branches on origin count: one that exists on this machine alone is
+    // not shared, so a rule that names it is not met.
     const names = stdout
       .split("\n")
       .filter(Boolean)
-      .map((ref) => ref.replace(/^refs\/(heads|remotes\/origin)\//, ""));
-    // A repository with no commits has no branches to judge yet.
+      .map((ref) => ref.replace(/^refs\/remotes\/origin\//, ""))
+      .filter((name) => name !== "HEAD");
+    // No origin branches means there is nothing to judge against yet.
     return names.length > 0 ? new Set(names) : null;
   } catch {
     return null;

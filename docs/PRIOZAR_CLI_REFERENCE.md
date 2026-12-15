@@ -395,6 +395,7 @@ priozar profile init                 # create an empty profile
 priozar profile propose change.json  # suggest rules; nothing applies yet
 priozar profile approve              # you confirm, in a terminal
 priozar profile apply --mode strict  # adopt it in the current project
+                                     # (with no --mode, a terminal asks)
 priozar audit                        # check the project
 ```
 
@@ -418,8 +419,10 @@ priozar audit                        # check the project
 - Levels: `must`, `should` (warning only) and `prefer` (guidance, not checked).
 - `appliesWhen`: `always`, `mobile` or `payments`. State what applies with
   `--mobile` and `--payments` when adopting.
-- Checks: `dependency`, `branches` (with `names`) or `manual`, which is always
-  reported as not verified.
+- Checks: `dependency`, `branches` (with `names`, which must exist on `origin`;
+  a branch that exists only on this machine does not count, and a project with
+  no `origin` branches is not verified) or `manual`, which is always reported
+  as not verified.
 - Modes: `legacy` warns. `strict` fails the gate and stops `priozar done` while a
   `must` rule is broken.
 

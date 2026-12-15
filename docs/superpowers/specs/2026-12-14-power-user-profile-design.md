@@ -59,7 +59,7 @@ and versioned on its own.
 - `appliesWhen`: `always`, `mobile` or `payments`. A project states which apply
   when it adopts **(proposed)**, since neither can be detected reliably.
 - `check.kind`: `dependency` (declared package names), `branches` (named
-  branches exist) or `manual` (always reported "not verified").
+  branches exist on `origin`) or `manual` (always reported "not verified").
 - `version` rises by one on each approved change.
 
 ## Commands

@@ -1,4 +1,5 @@
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -140,9 +141,33 @@ describe("checking a project", () => {
     expect(await results()).toEqual(["not-verified"]);
     await git(f.project, "init", "-q", "-b", "main");
     await git(f.project, "commit", "-qm", "a", "--allow-empty");
-    expect(await results()).toEqual(["fail"]);
     await git(f.project, "branch", "dev");
-    expect(await results()).toEqual(["pass"]);
+    // Both branches exist, but only here: with no origin they cannot be verified.
+    expect(await results()).toEqual(["not-verified"]);
+  });
+
+  it("counts a branch only when it exists on origin", async () => {
+    await f.cleanup();
+    f = await createFixture();
+    await f.setRules([
+      { ...authRule, check: { kind: "branches", names: ["dev", "main"] } },
+    ]);
+    await f.run(["apply", "--mode", "strict"]);
+    const remote = await mkdtemp(path.join(os.tmpdir(), "profile-remote-"));
+    try {
+      await git(remote, "init", "-q", "--bare");
+      await git(f.project, "init", "-q", "-b", "main");
+      await git(f.project, "commit", "-qm", "a", "--allow-empty");
+      await git(f.project, "remote", "add", "origin", remote);
+      await git(f.project, "push", "-q", "origin", "main");
+      expect(await results()).toEqual(["fail"]);
+      await git(f.project, "branch", "dev");
+      expect(await results()).toEqual(["fail"]);
+      await git(f.project, "push", "-q", "origin", "dev");
+      expect(await results()).toEqual(["pass"]);
+    } finally {
+      await rm(remote, { recursive: true, force: true });
+    }
   });
 
   it("works with no user profile on the machine", async () => {
