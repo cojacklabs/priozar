@@ -6,6 +6,7 @@ import { discoverProjectRoot } from "../core/project.js";
 import type { LogWriter } from "../core/logger.js";
 import { adoptProfile, type ApplyRequest } from "../profile/apply.js";
 import { confirmed, type Confirm } from "../profile/confirm.js";
+import { approveException, proposeException } from "../profile/exceptions.js";
 import { parseProfileValue } from "../profile/files.js";
 import { ProjectProfileStore } from "../profile/project-store.js";
 import { profileChangeSchema, profileModeSchema } from "../profile/schemas.js";
@@ -105,6 +106,60 @@ async function apply(
   return EXIT_CODE.success;
 }
 
+async function except(
+  options: ProfileCommandOptions,
+  args: readonly string[],
+): Promise<ExitCode> {
+  const { output } = options;
+  const approving = args[0] === "approve";
+  const ruleId = approving ? args[1] : args[0];
+  const reason = approving ? undefined : args[2]?.trim();
+  const valid = approving
+    ? args.length === 2
+    : args.length === 3 && args[1] === "--reason" && Boolean(reason);
+  if (!ruleId || !valid) return usage(output);
+
+  const project = await discoverProjectRoot({
+    startDirectory: options.startDirectory,
+  });
+  const store = new ProjectProfileStore(project.path);
+  const profile = await store.read();
+  if (!profile?.rules.some((rule) => rule.id === ruleId)) {
+    output.stderr(`This project has no profile rule ${ruleId}.`);
+    return EXIT_CODE.notFound;
+  }
+
+  if (!approving) {
+    const next = proposeException(profile, ruleId, reason!, new Date());
+    if (!next) {
+      output.stderr(`${ruleId} already has an approved exception.`);
+      return EXIT_CODE.conflict;
+    }
+    await store.write(next);
+    output.stdout(
+      `Exception proposed. It applies after you run \`priozar profile except approve ${ruleId}\`.`,
+    );
+    return EXIT_CODE.success;
+  }
+
+  const proposal = profile.exceptions.find(
+    (item) => item.ruleId === ruleId && item.status === "proposed",
+  );
+  if (!proposal) {
+    output.stderr(`There is no proposed exception for ${ruleId}.`);
+    return EXIT_CODE.notFound;
+  }
+  output.stdout(`${ruleId}: ${proposal.reason}`);
+  if (!(await confirmed("Approve this exception?", options.confirm))) {
+    return refused(output);
+  }
+  await store.write(
+    await approveException(project.path, profile, proposal, new Date()),
+  );
+  output.stdout(`Approved the exception for ${ruleId}.`);
+  return EXIT_CODE.success;
+}
+
 async function dispatch(options: ProfileCommandOptions): Promise<ExitCode> {
   const { output } = options;
   const [action, ...rest] = options.args;
@@ -151,6 +206,7 @@ async function dispatch(options: ProfileCommandOptions): Promise<ExitCode> {
     output.stdout(`Profile is now version ${profile.version}.`);
     return EXIT_CODE.success;
   }
+  if (action === "except") return except(options, rest);
   if (action === "apply") {
     const request = parseApply(rest);
     return request ? apply(options, request) : usage(output);

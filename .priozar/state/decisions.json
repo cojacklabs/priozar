@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 248,
-  "updatedAt": "2026-12-15T02:43:36.545Z",
+  "revision": 249,
+  "updatedAt": "2026-12-15T02:44:57.821Z",
   "data": {
     "decisions": [
       {
@@ -5963,6 +5963,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:43:36.512Z",
         "updatedAt": "2026-12-15T02:43:36.512Z"
+      },
+      {
+        "id": "decision.profile-exceptions-are-proposed-by-anyone-and-take-effect-only-on-a-person-s-app",
+        "statement": "Profile exceptions are proposed by anyone and take effect only on a person's approval, which records a decision",
+        "reasoning": "The owner changed the spec so agents cannot talk their way past a must rule",
+        "consequences": [
+          "A proposed exception does not satisfy a rule"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "exception"
+        ],
+        "relatedWork": [
+          "task.profile-exceptions"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:44:57.784Z",
+        "updatedAt": "2026-12-15T02:44:57.784Z"
       }
     ]
   }

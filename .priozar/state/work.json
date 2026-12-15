@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 716,
-  "updatedAt": "2026-12-15T02:43:37.150Z",
+  "revision": 718,
+  "updatedAt": "2026-12-15T02:44:58.512Z",
   "data": {
     "features": [
       {
@@ -3370,10 +3370,10 @@
       {
         "name": "Profile exceptions",
         "description": "Record a named rule and reason as an exception linked to a decision.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-15T02:25:31.858Z",
-        "updatedAt": "2026-12-15T02:25:31.858Z",
+        "updatedAt": "2026-12-15T02:44:58.385Z",
         "id": "task.profile-exceptions",
         "phaseId": "phase.local-profile-and-drift-check",
         "scope": {
