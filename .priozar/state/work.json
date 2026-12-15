@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 697,
-  "updatedAt": "2026-12-13T19:13:32.553Z",
+  "revision": 712,
+  "updatedAt": "2026-12-15T02:34:38.920Z",
   "data": {
     "features": [
       {
@@ -93,6 +93,15 @@
         "createdAt": "2026-12-12T15:30:37.809Z",
         "updatedAt": "2026-12-12T15:30:37.809Z",
         "id": "feature.priozar-mcp-service-and-website"
+      },
+      {
+        "name": "Power-user profile",
+        "description": "A user-level profile of branch rules, stack choices and ask-first rules that every project adopts and is checked against.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:29.350Z",
+        "updatedAt": "2026-12-15T02:25:29.350Z",
+        "id": "feature.power-user-profile"
       }
     ],
     "phases": [
@@ -370,6 +379,17 @@
         "id": "phase.deploy-operate-and-release",
         "featureId": "feature.priozar-mcp-service-and-website",
         "sequence": 6
+      },
+      {
+        "name": "Local profile and drift check",
+        "description": "Release 0.2.0: local profile, adoption, exceptions, agent visibility, audit and strict completion. No accounts or cloud sync.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:29.863Z",
+        "updatedAt": "2026-12-15T02:25:29.863Z",
+        "id": "phase.local-profile-and-drift-check",
+        "featureId": "feature.power-user-profile",
+        "sequence": 1
       }
     ],
     "tasks": [
@@ -3287,6 +3307,162 @@
         "scope": {
           "include": [
             "apps/website/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Write the profile spec",
+        "description": "Design document for the power-user profile, for owner review before any code.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:30.372Z",
+        "updatedAt": "2026-12-15T02:25:51.862Z",
+        "id": "task.write-the-profile-spec",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "docs/superpowers/specs/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Profile schema, store and commands",
+        "description": "Versioned user profile with init, show, propose and approve.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:30.864Z",
+        "updatedAt": "2026-12-15T02:25:30.864Z",
+        "id": "task.profile-schema-store-and-commands",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "src/cli/**",
+            "tests/**",
+            "apps/core-cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Adopt a profile in a project",
+        "description": "profile apply writes the committed project copy and its legacy or strict mode, and status shows when it is behind.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:31.358Z",
+        "updatedAt": "2026-12-15T02:25:31.358Z",
+        "id": "task.adopt-a-profile-in-a-project",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "src/commands/status.ts",
+            "tests/**",
+            "apps/core-cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Profile exceptions",
+        "description": "Record a named rule and reason as an exception linked to a decision.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:31.858Z",
+        "updatedAt": "2026-12-15T02:25:31.858Z",
+        "id": "task.profile-exceptions",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "src/decisions/**",
+            "tests/**",
+            "apps/core-cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Show profile rules to agents",
+        "description": "Rules appear in status, every build context and read-only MCP tools.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:32.367Z",
+        "updatedAt": "2026-12-15T02:25:32.367Z",
+        "id": "task.show-profile-rules-to-agents",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/context/**",
+            "src/mcp/**",
+            "src/commands/status.ts",
+            "tests/**",
+            "apps/core-cli/**",
+            "packages/mcp/**",
+            "src/commands/context.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Audit command and gate check",
+        "description": "priozar audit and the quality gate report pass, warning, fail or not verified for each rule.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:32.848Z",
+        "updatedAt": "2026-12-15T02:25:32.848Z",
+        "id": "task.audit-command-and-gate-check",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/**",
+            "src/quality/**",
+            "tests/**",
+            "apps/core-cli/**",
+            "src/cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Block done in strict projects and release 0.2.0",
+        "description": "done refuses on an unexcepted broken must rule in strict projects; docs, changeset and release.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:33.350Z",
+        "updatedAt": "2026-12-15T02:25:33.350Z",
+        "id": "task.block-done-in-strict-projects-and-release-0-2-0",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/commands/done.ts",
+            "tests/**",
+            "docs/**",
+            ".changeset/**",
+            "CHANGELOG.md",
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Write the profile build plan",
+        "description": "Detailed task-by-task plan for the power-user profile, for owner approval before code.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:34:35.897Z",
+        "updatedAt": "2026-12-15T02:34:38.784Z",
+        "id": "task.write-the-profile-build-plan",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "docs/superpowers/**"
           ],
           "exclude": []
         }

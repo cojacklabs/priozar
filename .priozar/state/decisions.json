@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 244,
-  "updatedAt": "2026-12-13T19:13:32.069Z",
+  "revision": 246,
+  "updatedAt": "2026-12-15T02:34:38.307Z",
   "data": {
     "decisions": [
       {
@@ -5874,6 +5874,51 @@
         "kind": "architecture",
         "createdAt": "2026-12-13T19:13:32.042Z",
         "updatedAt": "2026-12-13T19:13:32.042Z"
+      },
+      {
+        "id": "decision.release-0-2-0-adds-a-local-power-user-profile-that-projects-adopt-with-legacy-pr",
+        "statement": "Release 0.2.0 adds a local power-user profile that projects adopt, with legacy projects warned and strict projects blocked",
+        "reasoning": "The owner approved the plan so power users can set standards once for every project; CoJack Labs standards are the first profile",
+        "consequences": [
+          "Each project commits a copy of the profile; approval and mode changes are not exposed through MCP"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "profile",
+          "standards"
+        ],
+        "relatedWork": [
+          "task.write-the-profile-spec"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:25:51.263Z",
+        "updatedAt": "2026-12-15T02:25:51.263Z"
+      },
+      {
+        "id": "decision.build-the-profile-evaluator-and-audit-before-the-agent-views-choosing-legacy-or",
+        "statement": "Build the profile evaluator and audit before the agent views; choosing legacy or dropping a rule condition needs a terminal",
+        "reasoning": "Both views need the evaluator, and an agent could otherwise avoid must rules at adoption",
+        "consequences": [
+          "The build plan orders audit before agent visibility"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "plan"
+        ],
+        "relatedWork": [
+          "task.write-the-profile-build-plan"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:34:38.270Z",
+        "updatedAt": "2026-12-15T02:34:38.270Z"
       }
     ]
   }
