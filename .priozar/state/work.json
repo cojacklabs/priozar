@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 720,
-  "updatedAt": "2026-12-15T02:45:34.878Z",
+  "revision": 722,
+  "updatedAt": "2026-12-15T02:46:50.150Z",
   "data": {
     "features": [
       {
@@ -3390,10 +3390,10 @@
       {
         "name": "Show profile rules to agents",
         "description": "Rules appear in status, every build context and read-only MCP tools.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-15T02:25:32.367Z",
-        "updatedAt": "2026-12-15T02:25:32.367Z",
+        "updatedAt": "2026-12-15T02:46:50.004Z",
         "id": "task.show-profile-rules-to-agents",
         "phaseId": "phase.local-profile-and-drift-check",
         "scope": {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 250,
-  "updatedAt": "2026-12-15T02:45:34.232Z",
+  "revision": 251,
+  "updatedAt": "2026-12-15T02:46:49.515Z",
   "data": {
     "decisions": [
       {
@@ -6007,6 +6007,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:45:34.200Z",
         "updatedAt": "2026-12-15T02:45:34.200Z"
+      },
+      {
+        "id": "decision.adopted-rules-are-always-in-the-build-context-and-mcp-can-only-audit-and-propose",
+        "statement": "Adopted rules are always in the build context, and MCP can only audit and propose",
+        "reasoning": "Rules must not depend on relevance routing, and agents must not approve their own exceptions",
+        "consequences": [
+          "Two MCP tools are added: profile_audit and propose_profile_exception"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.show-profile-rules-to-agents"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:46:49.482Z",
+        "updatedAt": "2026-12-15T02:46:49.482Z"
       }
     ]
   }
