@@ -9,6 +9,7 @@ import {
   runStatusCommand,
 } from "../apps/core-cli/src/status.js";
 import { initializeProject } from "../src/commands/init.js";
+import { ProjectProfileStore } from "../src/profile/project-store.js";
 import { runPauseCommand } from "../src/commands/pause.js";
 import { runStartCommand } from "../src/commands/start.js";
 import { EXIT_CODE } from "../src/core/errors.js";
@@ -175,6 +176,31 @@ describe("project status command", () => {
     expect(parsed.protocolVersion).toBe("1");
     expect(parsed.data.project.root).toBe(projectRoot);
     expect(parsed.data.work.state).toBe("idle");
+  });
+
+  it("adds the profile line to the JSON envelope only when a profile is adopted", async () => {
+    const projectRoot = await createProject();
+    const read = async () => {
+      const output = { stdout: vi.fn(), stderr: vi.fn() };
+      await runStatusCommand({
+        args: ["--json"],
+        output,
+        startDirectory: projectRoot,
+      });
+      return JSON.parse(output.stdout.mock.calls[0]?.[0] as string);
+    };
+    expect(await read()).not.toHaveProperty("profile");
+
+    await new ProjectProfileStore(projectRoot).write({
+      schemaVersion: "1",
+      profileVersion: 2,
+      mode: "strict",
+      applies: { mobile: false, payments: false },
+      rules: [],
+      askFirst: [],
+      exceptions: [],
+    });
+    expect((await read()).profile).toBe("Profile: v2 (strict)");
   });
 
   it("provides bounded work and next views", async () => {

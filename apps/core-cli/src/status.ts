@@ -221,13 +221,15 @@ export async function runStatusCommand(
   const result = await readProjectStatus(() =>
     loadProjectStatus(project.path, options.now),
   );
+  const profile = await profileStatusLine(project.path);
   if (parsed.json) {
-    options.output.stdout(JSON.stringify(result, null, 2));
+    const envelope = profile ? { ...result, profile } : result;
+    options.output.stdout(JSON.stringify(envelope, null, 2));
     return EXIT_CODE.success;
   }
-  const profile =
-    parsed.view === "summary" ? await profileStatusLine(project.path) : null;
   const rendered = renderProjectStatus(result.data, parsed.view);
-  options.output.stdout(profile ? `${rendered}\n${profile}` : rendered);
+  options.output.stdout(
+    profile && parsed.view === "summary" ? `${rendered}\n${profile}` : rendered,
+  );
   return EXIT_CODE.success;
 }
