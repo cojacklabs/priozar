@@ -10,6 +10,31 @@ export interface ApplyRequest {
   payments?: boolean;
 }
 
+const STRENGTH = { prefer: 0, should: 1, must: 2 };
+
+/** What a new copy would take away from the adopted one. */
+function losses(current: ProjectProfile, user: UserProfile): string[] {
+  const found: string[] = [];
+  if (user.version < current.profileVersion) {
+    found.push(`an older profile (v${user.version})`);
+  }
+  for (const rule of current.rules) {
+    const next = user.rules.find((item) => item.id === rule.id);
+    if (!next) found.push(`removing ${rule.id}`);
+    else if (
+      STRENGTH[next.level] < STRENGTH[rule.level] ||
+      JSON.stringify(next.check) !== JSON.stringify(rule.check) ||
+      (next.appliesWhen !== rule.appliesWhen && next.appliesWhen !== "always")
+    ) {
+      found.push(`changing ${rule.id}`);
+    }
+  }
+  for (const item of current.askFirst) {
+    if (!user.askFirst.includes(item)) found.push(`no longer asking: ${item}`);
+  }
+  return found;
+}
+
 async function hasCommits(projectRoot: string): Promise<boolean> {
   try {
     await promisify(execFile)("git", [
@@ -27,8 +52,9 @@ async function hasCommits(projectRoot: string): Promise<boolean> {
 
 /**
  * Builds the project copy. Anything that loosens the rules needs a person:
- * choosing or switching to legacy, any later mode change, and leaving out or
- * turning off a condition that the profile has rules for.
+ * choosing or switching to legacy, any later mode change, leaving out or
+ * turning off a condition that the profile has rules for, and replacing the
+ * copy with one that is older or drops or changes a rule.
  * Returns null when that agreement is missing.
  */
 export async function adoptProfile(options: {
@@ -49,6 +75,11 @@ export async function adoptProfile(options: {
     questions.push(`Change this project from ${current.mode} to ${mode}?`);
   } else if (!current && mode === "legacy") {
     questions.push("Adopt in legacy mode, where broken rules only warn?");
+  }
+
+  const lost = current ? losses(current, user) : [];
+  if (lost.length > 0) {
+    questions.push(`Accept ${lost.join(", ")}?`);
   }
 
   const applies = {

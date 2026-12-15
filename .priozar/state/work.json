@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 724,
-  "updatedAt": "2026-12-15T02:51:45.388Z",
+  "revision": 727,
+  "updatedAt": "2026-12-15T02:57:54.537Z",
   "data": {
     "features": [
       {
@@ -4686,6 +4686,25 @@
             "src/guardrails/**",
             "src/migrations/**",
             "test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Profile review fixes",
+        "description": "Close the loosening, manifest and approval-race holes found in the final review.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:54:29.115Z",
+        "updatedAt": "2026-12-15T02:57:54.369Z",
+        "id": "issue.profile-review-fixes",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "test/**",
+            "docs/**",
+            "packages/mcp/content/**"
           ],
           "exclude": []
         }

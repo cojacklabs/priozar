@@ -153,8 +153,14 @@ async function except(
   if (!(await confirmed("Approve this exception?", options.confirm))) {
     return refused(output);
   }
+  const latest = await store.read();
+  const current = latest?.exceptions.find((item) => item.ruleId === ruleId);
+  if (!latest || JSON.stringify(current) !== JSON.stringify(proposal)) {
+    output.stderr("The proposal changed while you were reading it.");
+    return EXIT_CODE.conflict;
+  }
   await store.write(
-    await approveException(project.path, profile, proposal, new Date()),
+    await approveException(project.path, latest, proposal, new Date()),
   );
   output.stdout(`Approved the exception for ${ruleId}.`);
   return EXIT_CODE.success;
@@ -202,7 +208,7 @@ async function dispatch(options: ProfileCommandOptions): Promise<ExitCode> {
     if (!(await confirmed("Approve this profile?", options.confirm))) {
       return refused(output);
     }
-    const profile = await store.approve();
+    const profile = await store.approve(change);
     output.stdout(`Profile is now version ${profile.version}.`);
     return EXIT_CODE.success;
   }

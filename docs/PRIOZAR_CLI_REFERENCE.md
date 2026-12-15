@@ -429,3 +429,8 @@ approve it yourself with `priozar profile except approve <rule-id>`.
 Two limits: the terminal confirmation is a guardrail, not a lock, because an
 agent with shell access can edit the files (Git shows changes to the project
 copy). A dependency check shows that a package is declared, not that it works.
+
+A dependency rule reads `package.json` and `composer.json` files that Git tracks,
+plus the two at the project root. Test, fixture, example and build folders are
+ignored. Reapplying a profile that is older, or that drops or changes a rule,
+needs your confirmation.

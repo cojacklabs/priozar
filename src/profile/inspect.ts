@@ -19,6 +19,75 @@ const MANIFESTS: Record<string, readonly string[]> = {
   "composer.json": ["require", "require-dev"],
 };
 const MAX_DEPTH = 6;
+/** Folders whose manifests describe samples or output, not the project. */
+const IGNORED = new Set([
+  "node_modules",
+  "vendor",
+  "test",
+  "tests",
+  "__tests__",
+  "fixtures",
+  "__fixtures__",
+  "examples",
+  "example",
+  "dist",
+  "build",
+]);
+
+async function readManifest(file: string, found: Set<string>): Promise<void> {
+  const keys = MANIFESTS[path.basename(file)];
+  if (!keys) return;
+  try {
+    const manifest = JSON.parse(await readFile(file, "utf8")) as Record<
+      string,
+      Record<string, unknown> | undefined
+    >;
+    for (const key of keys) {
+      for (const name of Object.keys(manifest[key] ?? {})) found.add(name);
+    }
+  } catch {
+    // A missing or unreadable manifest declares nothing.
+  }
+}
+
+/** Manifests Git tracks, or null outside Git. */
+async function trackedManifests(root: string): Promise<string[] | null> {
+  try {
+    const { stdout } = await promisify(execFile)(
+      "git",
+      ["-C", root, "ls-files", "-z"],
+      { maxBuffer: 64 * 1024 * 1024 },
+    );
+    return stdout.split("\0").filter((file) => {
+      const parts = file.split("/");
+      return (
+        parts.at(-1)! in MANIFESTS &&
+        !parts
+          .slice(0, -1)
+          .some((part) => part.startsWith(".") || IGNORED.has(part))
+      );
+    });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * In Git only tracked manifests count, plus the root ones so a new project is
+ * judged before its first commit. Outside Git every folder is scanned.
+ */
+async function collectDependencies(root: string): Promise<Set<string>> {
+  const found = new Set<string>();
+  const tracked = await trackedManifests(root);
+  if (tracked === null) {
+    await collect(root, 0, found);
+    return found;
+  }
+  for (const file of new Set([...Object.keys(MANIFESTS), ...tracked])) {
+    await readManifest(path.join(root, file), found);
+  }
+  return found;
+}
 
 async function collect(
   directory: string,
@@ -31,28 +100,13 @@ async function collect(
   for (const entry of entries) {
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) {
-      const skipped =
-        entry.name.startsWith(".") ||
-        entry.name === "node_modules" ||
-        entry.name === "vendor";
+      const skipped = entry.name.startsWith(".") || IGNORED.has(entry.name);
       if (!skipped && depth < MAX_DEPTH) {
         await collect(full, depth + 1, found);
       }
       continue;
     }
-    const keys = MANIFESTS[entry.name];
-    if (!keys) continue;
-    try {
-      const manifest = JSON.parse(await readFile(full, "utf8")) as Record<
-        string,
-        Record<string, unknown> | undefined
-      >;
-      for (const key of keys) {
-        for (const name of Object.keys(manifest[key] ?? {})) found.add(name);
-      }
-    } catch {
-      // An unreadable manifest declares nothing.
-    }
+    await readManifest(full, found);
   }
 }
 
@@ -78,10 +132,9 @@ async function listBranches(root: string): Promise<Set<string> | null> {
 }
 
 export async function inspectProject(root: string): Promise<ProjectFacts> {
-  const dependencies = new Set<string>();
-  const [branches] = await Promise.all([
+  const [branches, dependencies] = await Promise.all([
     listBranches(root),
-    collect(root, 0, dependencies),
+    collectDependencies(root),
   ]);
   return { dependencies, branches };
 }

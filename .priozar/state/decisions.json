@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 252,
-  "updatedAt": "2026-12-15T02:51:44.753Z",
+  "revision": 253,
+  "updatedAt": "2026-12-15T02:57:53.660Z",
   "data": {
     "decisions": [
       {
@@ -6051,6 +6051,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:51:44.718Z",
         "updatedAt": "2026-12-15T02:51:44.718Z"
+      },
+      {
+        "id": "decision.replacing-a-project-s-rules-with-older-or-weaker-ones-needs-a-person-only-tracke",
+        "statement": "Replacing a project's rules with older or weaker ones needs a person, only tracked and root manifests count, and approval covers only what was shown",
+        "reasoning": "The final review reproduced agents emptying rules and satisfying them with a stray manifest",
+        "consequences": [
+          "An uncommitted nested manifest does not count until it is staged"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "review"
+        ],
+        "relatedWork": [
+          "issue.profile-review-fixes"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:57:53.624Z",
+        "updatedAt": "2026-12-15T02:57:53.624Z"
       }
     ]
   }

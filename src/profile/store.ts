@@ -57,10 +57,16 @@ export class ProfileStore {
     await writeProfileFile(this.proposalPath, change);
   }
 
-  async approve(): Promise<UserProfile> {
+  /** Applies the proposal only if it is still the one the person was shown. */
+  async approve(shown: ProfileChange): Promise<UserProfile> {
     const [current, change] = await Promise.all([this.read(), this.proposal()]);
     if (!current) throw invalid("No profile. Run `priozar profile init`.");
     if (!change) throw invalid("There is no proposed change to approve.");
+    if (JSON.stringify(change) !== JSON.stringify(shown)) {
+      throw invalid(
+        "The proposal changed while you were reading it. Review it again.",
+      );
+    }
     const next: UserProfile = {
       schemaVersion: "1",
       version: current.version + 1,
