@@ -384,3 +384,48 @@ marker so existing automation is not broken by a new stderr stream.
 Legacy TUI views map onto the bounded `summary`, `work`, or `next` status views.
 
 Legacy commands not shown by `priozar help` are not part of the supported workflow.
+
+## Profile: your standards across projects
+
+A profile states branch rules, stack choices and ask-first items once. Projects
+adopt a copy of it, commit that copy and are checked against it.
+
+```bash
+priozar profile init                 # create an empty profile
+priozar profile propose change.json  # suggest rules; nothing applies yet
+priozar profile approve              # you confirm, in a terminal
+priozar profile apply --mode strict  # adopt it in the current project
+priozar audit                        # check the project
+```
+
+`change.json` holds `rules` and `askFirst`:
+
+```json
+{
+  "rules": [
+    {
+      "id": "stack.auth",
+      "level": "must",
+      "statement": "Use WorkOS.",
+      "appliesWhen": "always",
+      "check": { "kind": "dependency", "anyOf": ["@workos-inc/node"] }
+    }
+  ],
+  "askFirst": ["Replacing a working sign-in or database"]
+}
+```
+
+- Levels: `must`, `should` (warning only) and `prefer` (guidance, not checked).
+- `appliesWhen`: `always`, `mobile` or `payments`. State what applies with
+  `--mobile` and `--payments` when adopting.
+- Checks: `dependency`, `branches` (with `names`) or `manual`, which is always
+  reported as not verified.
+- Modes: `legacy` warns. `strict` fails the gate and stops `priozar done` while a
+  `must` rule is broken.
+
+To skip one rule, run `priozar profile except <rule-id> --reason <text>`, then
+approve it yourself with `priozar profile except approve <rule-id>`.
+
+Two limits: the terminal confirmation is a guardrail, not a lock, because an
+agent with shell access can edit the files (Git shows changes to the project
+copy). A dependency check shows that a package is declared, not that it works.

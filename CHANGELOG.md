@@ -12,6 +12,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [Unreleased]
+
+### Added
+
+- A user profile of standards (`priozar profile`) that projects adopt, with
+  exceptions that need your approval.
+- `priozar audit`, a profile check in the quality gate, and the profile rules in
+  status, the build context and two MCP tools.
+
+### Changed
+
+- In a project adopted in `strict` mode, `priozar done` refuses while a `must`
+  rule is broken.
+
 ## [0.1.0] - 2026-12-12
 
 The first release of Priozar, the successor to AutoForge. Versioning starts
