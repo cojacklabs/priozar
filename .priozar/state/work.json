@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 727,
-  "updatedAt": "2026-12-15T02:57:54.537Z",
+  "revision": 730,
+  "updatedAt": "2026-12-15T03:55:20.279Z",
   "data": {
     "features": [
       {
@@ -4705,6 +4705,26 @@
             "test/**",
             "docs/**",
             "packages/mcp/content/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Close the three profile review items",
+        "description": "profile apply asks for the mode, status --json carries the profile line, and branch rules count only branches on origin.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T03:54:43.720Z",
+        "updatedAt": "2026-12-15T03:55:20.264Z",
+        "id": "issue.close-the-three-profile-review-items",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "apps/core-cli/src/status.ts",
+            "test/profile-*.ts",
+            "test/status-command.test.ts",
+            "docs/**"
           ],
           "exclude": []
         }

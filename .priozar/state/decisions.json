@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 253,
-  "updatedAt": "2026-12-15T02:57:53.660Z",
+  "revision": 254,
+  "updatedAt": "2026-12-15T03:55:17.574Z",
   "data": {
     "decisions": [
       {
@@ -6073,6 +6073,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T02:57:53.624Z",
         "updatedAt": "2026-12-15T02:57:53.624Z"
+      },
+      {
+        "id": "decision.profile-apply-asks-for-a-mode-when-none-is-given-branch-rules-count-only-branche",
+        "statement": "profile apply asks for a mode when none is given; branch rules count only branches on origin; status --json carries the profile line",
+        "reasoning": "A silent default let an agent pick legacy; a local-only branch is not shared, so it cannot satisfy a branch rule; JSON consumers need the same profile line the summary shows.",
+        "consequences": [
+          "apply with no --mode refuses without a terminal and says to pass --mode; a project with no origin branches reports branch rules as not verified; status --json gains a profile key only when a copy exists."
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "profile-review"
+        ],
+        "relatedWork": [
+          "issue.close-the-three-profile-review-items"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T03:55:17.568Z",
+        "updatedAt": "2026-12-15T03:55:17.568Z"
       }
     ]
   }
