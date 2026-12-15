@@ -51,7 +51,8 @@ async function hasCommits(projectRoot: string): Promise<boolean> {
 }
 
 /**
- * Builds the project copy. Anything that loosens the rules needs a person:
+ * Builds the project copy. With no mode given for a new copy, a person is
+ * asked and the project's history decides which mode is suggested. Anything that loosens the rules needs a person:
  * choosing or switching to legacy, any later mode change, leaving out or
  * turning off a condition that the profile has rules for, and replacing the
  * copy with one that is older or drops or changes a rule.
@@ -65,6 +66,7 @@ export async function adoptProfile(options: {
   confirm?: Confirm;
 }): Promise<ProjectProfile | null> {
   const { user, current, request, confirm } = options;
+  const asksForMode = !request.mode && !current;
   const mode =
     request.mode ??
     current?.mode ??
@@ -73,6 +75,12 @@ export async function adoptProfile(options: {
   const questions: string[] = [];
   if (current && mode !== current.mode) {
     questions.push(`Change this project from ${current.mode} to ${mode}?`);
+  } else if (asksForMode) {
+    questions.push(
+      mode === "legacy"
+        ? "Adopt in legacy mode, where broken rules only warn? (This project has commits.)"
+        : "Adopt in strict mode, where a broken must rule fails and blocks done? (This project has no commits.)",
+    );
   } else if (!current && mode === "legacy") {
     questions.push("Adopt in legacy mode, where broken rules only warn?");
   }

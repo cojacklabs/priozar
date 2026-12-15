@@ -91,7 +91,15 @@ async function apply(
     request,
     ...(options.confirm ? { confirm: options.confirm } : {}),
   });
-  if (!next) return refused(output);
+  if (!next) {
+    if (!request.mode && !(await store.read())) {
+      output.stderr(
+        "Choose a mode: pass --mode strict (or --mode legacy from a terminal), or run this in a terminal to be asked.",
+      );
+      return EXIT_CODE.conflict;
+    }
+    return refused(output);
+  }
   await store.write(next);
   output.stdout(
     `Applied profile version ${next.profileVersion} (${next.mode}).`,

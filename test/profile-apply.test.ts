@@ -39,15 +39,34 @@ describe("priozar profile apply", () => {
     });
   });
 
-  it("suggests legacy when the project has commits and strict when empty", async () => {
-    await f.run(["apply"]);
+  it("asks for the mode and suggests strict for an empty project", async () => {
+    const asked: string[] = [];
+    const ask = async (question: string) => void asked.push(question) || true;
+    expect(await f.run(["apply"], ask)).toBe(EXIT_CODE.success);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toContain("strict");
     expect((await f.copy()).mode).toBe("strict");
-    await f.cleanup();
-    f = await createFixture();
-    await f.setRules([authRule]);
+  });
+
+  it("asks for the mode and suggests legacy for a project with commits", async () => {
     await commit();
-    await f.run(["apply"], yes);
+    const asked: string[] = [];
+    const ask = async (question: string) => void asked.push(question) || true;
+    expect(await f.run(["apply"], ask)).toBe(EXIT_CODE.success);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toContain("legacy");
     expect((await f.copy()).mode).toBe("legacy");
+  });
+
+  it("writes nothing when the suggested mode is declined", async () => {
+    expect(await f.run(["apply"], async () => false)).toBe(EXIT_CODE.conflict);
+    await expect(f.copy()).rejects.toThrow();
+  });
+
+  it("refuses with no mode and no terminal, and says how to choose one", async () => {
+    expect(await f.run(["apply"])).toBe(EXIT_CODE.conflict);
+    expect(f.out.join("\n")).toContain("--mode");
+    await expect(f.copy()).rejects.toThrow();
   });
 
   it("refuses legacy without a terminal", async () => {
