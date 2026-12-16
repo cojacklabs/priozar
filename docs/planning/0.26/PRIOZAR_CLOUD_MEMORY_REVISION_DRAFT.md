@@ -1,10 +1,10 @@
 # Priozar Cloud Memory: Revision Draft
 
-Status: **DRAFT. Not authoritative.** On 2026-12-16 the owner chose option D,
-**cloud-first**, and asked for a **local offline copy** so the CLI works in
-airplane mode. This draft is written around that choice. The North-Star is
-still unchanged until the owner approves the final text.
-Written: 2026-12-16
+Status: **DRAFT. Decisions recorded; final text awaiting approval.**
+On 2026-12-16 the owner chose option D, **cloud-first**, with a **local offline
+copy**, and approved the answers in "Decided on 2026-12-16" below. The proposed
+final North-Star text is in
+[PRIOZAR_FRAMEWORK_NORTH_STAR_PROPOSED.md](./PRIOZAR_FRAMEWORK_NORTH_STAR_PROPOSED.md).
 Does not change: the [North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md) as revised
 in `3fb8a13`, or the [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md).
 Both stay as they are until the owner approves a choice below.
@@ -324,48 +324,86 @@ Read-only review of the code on `dev` at `3fb8a13`. No code was changed.
 
 ### Findings
 
-| #   | Severity | Finding                                                                                                                                                                                                                                                                                                                                                                          | Where                                                              | Proposed fix                                                                                                                               | Phase |
-| --- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
-| 1   | **High** | The `dependency` check reads only `package.json` and `composer.json`. For any other ecosystem it finds nothing and reports "not met," so in a `strict` project a `must` dependency rule **fails and blocks `done`** for a Python, Go, Rust, Dart or Java team. It should say "not verified" when no readable manifest exists.                                                    | `src/profile/inspect.ts`, `evaluate.ts`                            | Report not-verified when no supported manifest is found. Add readers for the ecosystems bootstrap already knows, then Dart, Swift, Gradle. | 0.2.0 |
-| 2   | Low      | The ignored folders for dependency scans are Node and PHP specific (`node_modules`, `vendor`, `dist`, `build`). In Git this is limited, because only tracked manifests count and dot-folders such as `.venv` are skipped. Outside Git every folder is scanned, so a non-dot folder such as `venv`, `target` or `Pods` could contribute manifests that are not the project's own. | `src/profile/inspect.ts`                                           | Use a neutral ignore set for the non-Git scan.                                                                                             | 0.3.0 |
-| 3   | Medium   | Comment governance finds `TODO` and `FIXME` in `//`, `/* */`, leading `*` and leading `#` comments only. A trailing comment such as `x = 1  # TODO fix` (Python, Ruby, shell) is missed, as are `--` (SQL, Lua, Haskell), `;` and `<!-- -->` comments. Some source types are also not checked: Dart, C, C++, Scala, Elixir, SQL, Vue, Svelte.                                    | `src/quality/service.ts` (`commentPortion`, `SOURCE_FILE_PATTERN`) | Choose the comment syntax by file type, and widen the file list.                                                                           | 0.3.0 |
-| 4   | Medium   | Ecosystem detection in bootstrap misses Dart and Flutter (`pubspec.yaml`), Swift (`Package.swift`, `Podfile`), Gradle and Android (`build.gradle*`), and `.csproj`. Mobile stacks are the main gap.                                                                                                                                                                              | `src/bootstrap/inspect.ts`                                         | Add those manifests and project types.                                                                                                     | 0.3.0 |
-| 5   | Low      | When no `.git` or `.priozar` exists, project-root discovery falls back to a `package.json`, and to nothing for other stacks.                                                                                                                                                                                                                                                     | `src/core/project.ts`                                              | Fall back on any known manifest.                                                                                                           | 0.3.0 |
-| 6   | Low      | The generated config's code targets default to `src/backend` and `src/frontend`, which assumes a web-style layout.                                                                                                                                                                                                                                                               | `priozar.config.json` defaults                                     | Leave targets empty until the team sets them.                                                                                              | 0.3.0 |
-| 7   | Low      | Priozar itself is installed through npm and needs Node 20 or later. A team on another stack must install Node to use the CLI or the local MCP.                                                                                                                                                                                                                                   | packaging                                                          | The hosted MCP needs no install. Consider a standalone binary later.                                                                       | 0.4   |
+| #   | Severity | Finding                                                                                                                                                                                                                                                                                                                                                                          | Where                                                              | Proposed fix                                                                                                                                                                                                                     | Phase |
+| --- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| 1   | **High** | The `dependency` check reads only `package.json` and `composer.json`. For any other ecosystem it finds nothing and reports "not met," so in a `strict` project a `must` dependency rule **fails and blocks `done`** for a Python, Go, Rust, Dart or Java team. It should say "not verified" when no readable manifest exists.                                                    | `src/profile/inspect.ts`, `evaluate.ts`                            | **Fixed in `2f222f0`:** an unmet dependency rule is reported as not verified when the project has a manifest of a stack Priozar cannot read. Still to do in 0.3.0: readers for those ecosystems, so they can be judged properly. | 0.2.0 |
+| 2   | Low      | The ignored folders for dependency scans are Node and PHP specific (`node_modules`, `vendor`, `dist`, `build`). In Git this is limited, because only tracked manifests count and dot-folders such as `.venv` are skipped. Outside Git every folder is scanned, so a non-dot folder such as `venv`, `target` or `Pods` could contribute manifests that are not the project's own. | `src/profile/inspect.ts`                                           | Use a neutral ignore set for the non-Git scan.                                                                                                                                                                                   | 0.3.0 |
+| 3   | Medium   | Comment governance finds `TODO` and `FIXME` in `//`, `/* */`, leading `*` and leading `#` comments only. A trailing comment such as `x = 1  # TODO fix` (Python, Ruby, shell) is missed, as are `--` (SQL, Lua, Haskell), `;` and `<!-- -->` comments. Some source types are also not checked: Dart, C, C++, Scala, Elixir, SQL, Vue, Svelte.                                    | `src/quality/service.ts` (`commentPortion`, `SOURCE_FILE_PATTERN`) | Choose the comment syntax by file type, and widen the file list.                                                                                                                                                                 | 0.3.0 |
+| 4   | Medium   | Ecosystem detection in bootstrap misses Dart and Flutter (`pubspec.yaml`), Swift (`Package.swift`, `Podfile`), Gradle and Android (`build.gradle*`), and `.csproj`. Mobile stacks are the main gap.                                                                                                                                                                              | `src/bootstrap/inspect.ts`                                         | Add those manifests and project types.                                                                                                                                                                                           | 0.3.0 |
+| 5   | Low      | When no `.git` or `.priozar` exists, project-root discovery falls back to a `package.json`, and to nothing for other stacks.                                                                                                                                                                                                                                                     | `src/core/project.ts`                                              | Fall back on any known manifest.                                                                                                                                                                                                 | 0.3.0 |
+| 6   | Low      | The generated config's code targets default to `src/backend` and `src/frontend`, which assumes a web-style layout.                                                                                                                                                                                                                                                               | `priozar.config.json` defaults                                     | Leave targets empty until the team sets them.                                                                                                                                                                                    | 0.3.0 |
+| 7   | Low      | Priozar itself is installed through npm and needs Node 20 or later. A team on another stack must install Node to use the CLI or the local MCP.                                                                                                                                                                                                                                   | packaging                                                          | The hosted MCP needs no install. Consider a standalone binary later.                                                                                                                                                             | 0.4   |
 
 Not found: a built-in rule, doctrine or default that names a vendor or
 framework. The doctrines (`frontend`, `backend`, `design`, `testing` and so on)
 describe practices, not technologies.
 
+## Release automation plan (not set up)
+
+Thirty-six phase releases of five packages cannot sensibly be published by
+hand. The owner approved automating publishing **behind his approval**. This is
+a plan. Nothing here is configured, and no agent holds or uses an npm
+credential.
+
+**Flow**
+
+1. The owner merges `dev` into `main` through a pull request and pushes the tag
+   `priozar-v<version>`, as the
+   [Release Checklist](../../PRIOZAR_RELEASE_CHECKLIST.md) describes today.
+2. A workflow on that tag builds, tests and packs the five packages, checks
+   that the tag matches the version, and runs `npm publish --dry-run`. This
+   extends the existing Release Verification workflow.
+3. A second job waits in a protected GitHub environment (`npm-release`) with
+   the owner as the **required reviewer**. Nothing publishes until he approves
+   the run.
+4. After approval the job publishes in the checklist's order (protocol, core,
+   sdk, the root package, mcp). It skips any package version already on npm,
+   so a re-run is safe.
+5. It then installs the published packages in an empty directory and runs
+   `priozar version`. A failure stops the run. Nothing is unpublished; the fix
+   is the next patch.
+
+**Credentials.** Use npm trusted publishing (OIDC) with provenance, so no
+long-lived npm token is stored in GitHub or given to an agent.
+
+**Version bumps.** A script sets the five package versions, the internal `^`
+ranges, the changelog heading and the lockfile in one step, replacing the
+manual edits and the range check that fail when one is missed.
+
+**Only the owner can:** register each package's trusted publisher on npm,
+create the `npm-release` environment with himself as reviewer, push the tag
+and approve each publish.
+
+**An agent can:** write the workflow and the bump script in a pull request, and
+run the dry run. It cannot publish.
+
+**Not covered:** deploying the hosted service (Railway), which follows its own
+schedule.
+
 ## Decided on 2026-12-16
 
 1. **Cloud-first (option D)**, with a **local offline copy** so the CLI can
    catch a person up and let them act in airplane mode.
+2. **Decisions, work items and evidence stay canonical in the repository**
+   (split by data kind). Memory, handoffs and the project registry are
+   cloud-primary.
+3. **The repository mirror of memory is on by default**, and a project can
+   switch it off.
+4. **A project can be used with no account** for Core and gating.
+5. **AI-written memory is untrusted until a person approves it.**
+6. **Offline grace period: 14 days by default**, set per organization.
+7. **The stack-agnostic dependency fix goes into 0.2.0.** Done in `2f222f0`.
+8. **The reordered roadmap is approved:** 36 phase releases, cloud memory as
+   0.4, offline in 0.4.4 and 0.4.5. The
+   [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md) is replaced by it
+   when the North-Star text is approved.
+9. **Publishing is automated behind the owner's approval.** Planned above, not
+   set up.
 
-## Decisions still needed from the owner
+## Still open
 
-1. **Do decisions, work items and evidence stay canonical in the repository?**
-   Option D says yes, because they gate `done`, need review and work offline.
-   "Cloud-first" could also be read as cloud for everything. Please confirm.
-   Recommended: they stay in the repository.
-2. **Is the repository mirror of memory required for every project,** or
-   optional per project? Recommended: on by default, and a project can switch
-   it off. The offline copy is separate and stays on the person's machine.
-3. **Can a project be used with no account at all?** Recommended: yes, for Core
-   and gating.
-4. **Is AI-written memory untrusted until a person approves it?** Recommended:
-   yes.
-5. **Offline grace period.** How long may a copy be used without syncing?
-   Recommended: 14 days by default, set by each organization.
-6. **Should finding 1 be fixed inside 0.2.0 before it is published?** It is a
-   defect that blocks non-Node teams in strict mode, and 0.2.0 is not
-   released. Recommended: yes. This needs a code change, so it waits for
-   approval.
-7. **Do you approve the reordered roadmap** (36 phase releases, cloud memory as
-   0.4, offline in 0.4.4 and 0.4.5)?
-8. **Where does the data live, and for how long?** Region, retention, and
-   whether any customer needs data kept in a given country. This must be
-   settled in 0.4.0 before any customer memory is accepted.
-9. **Should publishing be automated** for the larger number of phase releases,
-   behind an owner approval?
+1. **Where customer data lives and how long it is kept.** Region, retention,
+   and whether any customer needs data kept in a given country. Settle it in
+   0.4.0 before any customer memory is accepted.
+2. **Approval of the final North-Star text.** See the proposed file. Until the
+   owner approves it, the adopted North-Star stays as it is.

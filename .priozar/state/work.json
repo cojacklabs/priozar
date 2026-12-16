@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 748,
-  "updatedAt": "2026-12-16T03:13:43.314Z",
+  "revision": 751,
+  "updatedAt": "2026-12-16T03:15:26.693Z",
   "data": {
     "features": [
       {
@@ -4832,6 +4832,22 @@
             "docs/**",
             "CHANGELOG.md",
             "packages/mcp/content/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record the owner's decisions and propose the final North Star text",
+        "description": "Record the nine decisions in the draft, plan release automation, and prepare the proposed North Star for approval. The adopted North Star stays unchanged.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:14:56.548Z",
+        "updatedAt": "2026-12-16T03:15:26.675Z",
+        "id": "issue.record-the-owner-s-decisions-and-propose-the-final-north-star-text",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
           ],
           "exclude": []
         }

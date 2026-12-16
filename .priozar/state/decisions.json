@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 260,
-  "updatedAt": "2026-12-16T03:13:43.127Z",
+  "revision": 261,
+  "updatedAt": "2026-12-16T03:15:26.473Z",
   "data": {
     "decisions": [
       {
@@ -6228,6 +6228,29 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:13:43.120Z",
         "updatedAt": "2026-12-16T03:13:43.120Z"
+      },
+      {
+        "id": "decision.the-owner-s-cloud-first-decisions-are-recorded-in-the-draft-and-the-final-north",
+        "statement": "The owner's cloud-first decisions are recorded in the draft and the final North Star text is proposed separately; the adopted North Star is unchanged until approval",
+        "reasoning": "The decisions reverse two adopted rules (repository-canonical memory, hosted copy as projection). The owner reviews the full proposed text before it replaces the adopted one.",
+        "consequences": [
+          "PRIOZAR_FRAMEWORK_NORTH_STAR_PROPOSED.md holds the final text. The 36-phase roadmap takes effect with its approval. Publishing automation is planned, not set up. Data region and retention remain open."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "cloud-memory-draft",
+          "release-automation"
+        ],
+        "relatedWork": [
+          "issue.record-the-owner-s-decisions-and-propose-the-final-north-star-text"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:15:26.467Z",
+        "updatedAt": "2026-12-16T03:15:26.467Z"
       }
     ]
   }

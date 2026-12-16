@@ -1,6 +1,11 @@
 # Priozar Organization Roadmap
 
-Status: Authoritative delivery sequence from 0.3.0
+Status: Authoritative delivery sequence from 0.3.0. **Replacement approved on
+2026-12-16, pending the North-Star text:** the owner approved the reordered
+36-phase roadmap in the
+[Cloud Memory Revision Draft](./PRIOZAR_CLOUD_MEMORY_REVISION_DRAFT.md). It
+takes effect when the
+[proposed North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR_PROPOSED.md) is approved.
 Established: 2026-12-16
 Governs: the Organization layer in the
 [Priozar Framework North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md)
