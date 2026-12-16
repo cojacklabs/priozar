@@ -37,6 +37,10 @@ runs the **Release Verification** workflow (`.github/workflows/deploy.yml`):
 
 The manual steps below remain as a fallback.
 
+## Release 0.3.0
+
+Fresh-clone recovery. Same steps with `0.3.0` and the tag `priozar-v0.3.0`.
+
 ## Release 0.2.1
 
 Search and AI discoverability for the website. Same steps with `0.2.1` and the tag
@@ -47,6 +51,13 @@ Search and AI discoverability for the website. Same steps with `0.2.1` and the t
 The power-user profile. The steps below apply unchanged with `0.2.0` in place of
 `0.1.0` in the package file names and the tag (`priozar-v0.2.0`). The five public
 packages move together. Production (step 3) needs no change, and step 4 is done.
+
+## Working on a version
+
+Work for a version happens on `dev`. Validate the code and revise the docs
+there first: tests, format, typecheck, planning check and the gates. The pull
+request from `dev` to `main` is the last step of each version, opened once, with
+a plain title. Do not open a pull request for each implementation step.
 
 ## Versions
 

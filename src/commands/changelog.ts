@@ -1,6 +1,8 @@
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 import {
@@ -11,6 +13,11 @@ import { EXIT_CODE, type ExitCode } from "../core/errors.js";
 import type { LogWriter } from "../core/logger.js";
 import { discoverProjectRoot } from "../core/project.js";
 import { createDecisionStore } from "../decisions/store.js";
+import {
+  formatRelease,
+  parseReleases,
+  type Release,
+} from "../changelog/releases.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -21,8 +28,72 @@ export interface ChangelogCommandOptions {
 }
 
 function usage(output: LogWriter): ExitCode {
-  output.stderr("Usage: priozar changelog compile [--since <git-tag>]");
+  output.stderr(
+    "Usage: priozar changelog [<version>] [--all] [--json] | changelog compile [--since <git-tag>]",
+  );
   return EXIT_CODE.usage;
+}
+
+/** Priozar's own release notes ship with the package, next to its package.json. */
+function priozarChangelogPath(): string | undefined {
+  let directory = path.dirname(fileURLToPath(import.meta.url));
+  for (let depth = 0; depth < 5; depth += 1) {
+    const candidate = path.join(directory, "CHANGELOG.md");
+    if (
+      existsSync(path.join(directory, "package.json")) &&
+      existsSync(candidate)
+    )
+      return candidate;
+    directory = path.dirname(directory);
+  }
+  return undefined;
+}
+
+async function runReleaseNotes(
+  options: ChangelogCommandOptions,
+): Promise<ExitCode> {
+  const flags = options.args.filter((argument) => argument.startsWith("--"));
+  const versions = options.args.filter(
+    (argument) => !argument.startsWith("--"),
+  );
+  const known = new Set(["--all", "--json"]);
+  if (
+    flags.some((flag) => !known.has(flag)) ||
+    versions.length > 1 ||
+    versions.some((version) => !/^v?\d+\.\d+\.\d+$/.test(version)) ||
+    (versions.length === 1 && flags.includes("--all"))
+  )
+    return usage(options.output);
+
+  const changelogPath = priozarChangelogPath();
+  const releases = changelogPath
+    ? parseReleases(await readFile(changelogPath, "utf8"))
+    : [];
+  if (releases.length === 0) {
+    options.output.stderr("The Priozar release notes were not found.");
+    return EXIT_CODE.notFound;
+  }
+
+  let selected: Release[];
+  if (flags.includes("--all")) selected = releases;
+  else if (versions.length === 1) {
+    const version = versions[0]!.replace(/^v/, "");
+    const match = releases.find((release) => release.version === version);
+    if (!match) {
+      options.output.stderr(
+        `No release ${version}. Releases: ${releases.map((release) => release.version).join(", ")}.`,
+      );
+      return EXIT_CODE.notFound;
+    }
+    selected = [match];
+  } else selected = [releases[0]!];
+
+  options.output.stdout(
+    flags.includes("--json")
+      ? JSON.stringify(selected.length === 1 ? selected[0] : selected, null, 2)
+      : selected.map(formatRelease).join("\n\n"),
+  );
+  return EXIT_CODE.success;
 }
 
 class UnknownGitTagError extends Error {
@@ -69,7 +140,8 @@ export async function runChangelogCommand(
   options: ChangelogCommandOptions,
 ): Promise<ExitCode> {
   const [action, flag, value, ...rest] = options.args;
-  if (action !== "compile" || rest.length > 0) {
+  if (action !== "compile") return runReleaseNotes(options);
+  if (rest.length > 0) {
     return usage(options.output);
   }
   if (flag !== undefined && (flag !== "--since" || !value)) {

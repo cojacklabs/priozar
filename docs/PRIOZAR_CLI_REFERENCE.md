@@ -87,6 +87,19 @@ These commands negotiate the Agent launcher protocol and spawn
 code. Unlike bare invocation, a missing or incompatible Agent produces
 actionable guidance rather than status fallback.
 
+## Release notes
+
+```bash
+priozar changelog              # the latest Priozar release
+priozar changelog 0.2.1        # one release
+priozar changelog --all        # every release, newest first
+priozar changelog --json       # any of the above as JSON
+```
+
+These are Priozar's own release notes, the same as <https://priozar.sh/changelog>.
+`priozar changelog compile` is separate: it writes your project's decisions into
+its own `CHANGELOG.md`.
+
 ## Memory and Planning
 
 ```bash

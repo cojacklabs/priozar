@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
@@ -7,6 +7,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { runDoctor, runDoctorCommand } from "../src/commands/doctor.js";
 import { initializeProject } from "../src/commands/init.js";
 import { EXIT_CODE } from "../src/core/errors.js";
+import {
+  AgentContractStore,
+  generateAgentContract,
+} from "../src/contract/generator.js";
 
 const PROJECT_ID = "f45b8e3d-e9d8-465b-8489-3bc5e5e5a4dd";
 const TIMESTAMP = "2026-08-19T23:30:00.000Z";
@@ -34,6 +38,67 @@ afterEach(async () => {
       .splice(0)
       .map((directory) => rm(directory, { recursive: true, force: true })),
   );
+});
+
+describe("agent contract on a fresh clone", () => {
+  it("rebuilds the missing contract as a generic one and passes", async () => {
+    const projectRoot = await createProject();
+    await initializeFixture(projectRoot);
+
+    const report = await runDoctor({
+      startDirectory: projectRoot,
+      nodeVersion: "22.19.0",
+    });
+
+    expect(report.checks).toContainEqual(
+      expect.objectContaining({
+        id: "agent-contract",
+        status: "pass",
+        message: expect.stringContaining("generic"),
+      }),
+    );
+    const contract = JSON.parse(
+      await readFile(
+        path.join(projectRoot, ".priozar", "agent-contract.json"),
+        "utf8",
+      ),
+    );
+    expect(contract).toMatchObject({ agentId: "generic", projectRoot });
+  });
+
+  it("does not create a contract in a project that is not initialized", async () => {
+    const projectRoot = await createProject();
+
+    await runDoctor({ startDirectory: projectRoot, nodeVersion: "22.19.0" });
+
+    await expect(
+      readFile(path.join(projectRoot, ".priozar", "agent-contract.json")),
+    ).rejects.toMatchObject({ code: "ENOENT" });
+  });
+
+  it("keeps a contract an agent generated", async () => {
+    const projectRoot = await createProject();
+    await initializeFixture(projectRoot);
+    await new AgentContractStore(projectRoot).write(
+      generateAgentContract({
+        agentId: "claude",
+        projectRoot,
+        validationCommands: ["npm test"],
+      }),
+    );
+
+    const report = await runDoctor({
+      startDirectory: projectRoot,
+      nodeVersion: "22.19.0",
+    });
+
+    expect(report.checks).toContainEqual(
+      expect.objectContaining({
+        id: "agent-contract",
+        message: expect.stringContaining("claude"),
+      }),
+    );
+  });
 });
 
 describe("foundation doctor", () => {

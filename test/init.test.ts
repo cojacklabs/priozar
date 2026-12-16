@@ -13,7 +13,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   initializeProject,
+  classifyInstallation,
   inspectInstallation,
+  recoverInstallation,
   runInitCommand,
 } from "../src/commands/init.js";
 import { parseConfig } from "../src/core/config.js";
@@ -208,6 +210,116 @@ describe("project initialization", () => {
       details: { status: "partial" },
     });
     expect(await readdir(autoforgeDirectory)).toEqual(["config.json"]);
+  });
+});
+
+describe("fresh clone recovery", () => {
+  async function freshClone(): Promise<string> {
+    const projectRoot = await createProject();
+    await initializeFixture(projectRoot);
+    const stateDirectory = path.join(projectRoot, ".priozar", "state");
+    // A clone has the tracked files only: session state is gitignored.
+    await rm(path.join(stateDirectory, "session.json"));
+    await rm(path.join(stateDirectory, "doctrine-session.json"));
+    return projectRoot;
+  }
+
+  it("calls missing session files recoverable, not partial", async () => {
+    const projectRoot = await freshClone();
+
+    await expect(classifyInstallation(projectRoot)).resolves.toMatchObject({
+      status: "recoverable",
+    });
+  });
+
+  it("rebuilds the session files from tracked state with no active session", async () => {
+    const projectRoot = await freshClone();
+
+    const recovered = await recoverInstallation(projectRoot);
+
+    expect(recovered.status).toBe("current");
+    const session = sessionStateEnvelopeSchema.parse(
+      JSON.parse(
+        await readFile(
+          path.join(projectRoot, ".priozar", "state", "session.json"),
+          "utf8",
+        ),
+      ),
+    );
+    expect(session.data.current).toBeNull();
+    await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
+      status: "current",
+    });
+  });
+
+  it("inspection rebuilds a fresh clone on its own", async () => {
+    const projectRoot = await freshClone();
+
+    await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
+      status: "current",
+    });
+  });
+
+  it("rebuilds the session of work in progress", async () => {
+    const projectRoot = await freshClone();
+    const workPath = path.join(projectRoot, ".priozar", "state", "work.json");
+    const work = JSON.parse(await readFile(workPath, "utf8"));
+    work.data.issues.push({
+      id: "issue.x",
+      name: "x",
+      description: "x",
+      status: "active",
+      pauseReason: null,
+      createdAt: TIMESTAMP,
+      updatedAt: TIMESTAMP,
+      scope: { include: ["src/**"], exclude: [] },
+    });
+    work.data.activeWork = {
+      kind: "issue",
+      id: "issue.x",
+      startedAt: TIMESTAMP,
+    };
+    await writeFile(workPath, `${JSON.stringify(work, null, 2)}\n`);
+
+    await expect(classifyInstallation(projectRoot)).resolves.toMatchObject({
+      status: "recoverable",
+    });
+    await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
+      status: "current",
+    });
+    const session = sessionStateEnvelopeSchema.parse(
+      JSON.parse(
+        await readFile(
+          path.join(projectRoot, ".priozar", "state", "session.json"),
+          "utf8",
+        ),
+      ),
+    );
+    expect(session.data.current?.activeWork?.id).toBe("issue.x");
+  });
+
+  it("still reports damage when tracked state is missing", async () => {
+    const projectRoot = await freshClone();
+    await rm(path.join(projectRoot, ".priozar", "state", "work.json"));
+
+    await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
+      status: "partial",
+    });
+    await expect(recoverInstallation(projectRoot)).rejects.toMatchObject({
+      code: "INVALID_STATE",
+    });
+  });
+
+  it("does not recover when the project identity does not match", async () => {
+    const projectRoot = await freshClone();
+    const configPath = path.join(projectRoot, ".priozar", "config.json");
+    const config = JSON.parse(await readFile(configPath, "utf8"));
+    config.projectId = "0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f";
+    await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`);
+
+    await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
+      status: "partial",
+    });
   });
 });
 

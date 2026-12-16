@@ -4,7 +4,13 @@ import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-600.css";
 import "../styles/theme.css";
-import { REPO_URL, SITE_URL, VERSION } from "../data/site.ts";
+import {
+  REPO_URL,
+  SITE_URL,
+  VERSION,
+  VERSION_LABEL,
+  versionAnchor,
+} from "../data/site.ts";
 import { canonicalUrl } from "../lib/seo.ts";
 
 interface Props {
@@ -59,9 +65,11 @@ const canonical = canonicalUrl(Astro.url.pathname);
       <slot />
     </main>
     <footer class="wrap site-footer">
-      <span class="mono">priozar v{VERSION}</span>
       <span>
-        <a href="/privacy">Privacy</a> · <a href={REPO_URL}>Source</a>
+        priozar <a class="mono" href={`/changelog#${versionAnchor(VERSION)}`}>{VERSION_LABEL}</a>
+      </span>
+      <span>
+        <a href="/changelog">Changelog</a> · <a href="/privacy">Privacy</a> · <a href={REPO_URL}>Source</a>
       </span>
     </footer>
     <script>

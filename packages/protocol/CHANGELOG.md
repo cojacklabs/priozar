@@ -1,5 +1,9 @@
 # @cojacklabs/priozar-protocol
 
+## 0.3.0
+
+Version aligned with Priozar 0.3.0. See the root `CHANGELOG.md`.
+
 ## 0.2.1
 
 Version aligned with Priozar 0.2.1. See the root `CHANGELOG.md`.

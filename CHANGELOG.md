@@ -12,9 +12,27 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
+Fresh-clone recovery. A repository cloned from git no longer reports a partial install.
+
 ### Added
 
-- Automated npm publishing behind the owner's approval: a release tag runs the verification, then waits in the protected `npm-release` environment before publishing the five packages with npm trusted publishing (no stored token).
+- `priozar changelog` shows Priozar's release notes in the terminal: the latest release, one release by version (`priozar changelog 0.2.1`), every release (`--all`), or JSON (`--json`). `priozar changelog compile` is unchanged.
+- A changelog page on priozar.sh at `/changelog`, newest release first, with a plain-text copy at `/changelog.md`, a footer link, the footer version, and only the version, linking to that release (`/changelog#v0-3-0`), which on a beta or staging build also shows the short commit it was built from (`v0.3.0 (1fb8de2)`) while production shows the version alone, and an entry in the sitemap and `llms.txt`.
+- The npm package now includes `CHANGELOG.md`.
+
+### Fixed
+
+- A fresh clone has none of the gitignored session files, and `doctor`, `status` and `recap` reported the install as partial. A missing `session.json` or `doctrine-session.json` is now rebuilt from the tracked state when the project identity matches. Work in progress gets its session rebuilt from the tracked work.
+- Missing tracked state (such as `work.json`) or a mismatched project identity is still reported as damage.
+- A fresh clone also lacks the gitignored agent contract, and `doctor` warned that none was found. `doctor` and `workflow start` now rebuild a neutral `generic` contract for an initialized project, and `doctor` says so. `priozar contract generate <agent-id>` still replaces it with one for a specific agent, and an existing contract is never overwritten.
+- An agent contract copied from another machine named that machine's folder as the project root. Reading it now rewrites the root to the real one.
+
+### Changed
+
+- The 0.3 plan puts fresh-clone recovery first as 0.3.0, then legacy migration (0.3.1), stack-agnostic hardening (0.3.2) and the memory and handoff work (0.3.3 to 0.3.8).
+- Work for a version is validated on `dev`, and one `dev` to `main` pull request is opened as the last step of each version.
 
 ## [0.2.1] - 2026-12-16
 
@@ -22,6 +40,7 @@ Search and AI discoverability for priozar.sh. No CLI changes.
 
 ### Added
 
+- Automated npm publishing behind the owner's approval: a release tag runs the verification, then waits in the protected `npm-release` environment before publishing the five packages with npm trusted publishing (no stored token).
 - `robots.txt` that lets search engines and AI search crawlers in, with the sitemap address.
 - `sitemap.xml` listing every public page.
 - A canonical address and link-preview tags (Open Graph, Twitter card) on every page, using the Priozar logo.

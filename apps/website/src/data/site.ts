@@ -9,6 +9,35 @@ export const REPO_URL = "https://github.com/cojacklabs/priozar";
 /** The version published to npm as @cojacklabs/priozar. */
 export const VERSION: string = rootPackage.version;
 
+/**
+ * What the footer shows for the version. A beta or staging build also shows the
+ * short commit it was built from, such as "v0.3.0 (abc1234)". Production, and
+ * any build that does not know its environment or commit, shows the version
+ * alone.
+ */
+export function versionLabel(
+  version: string,
+  environment: string | undefined,
+  commit: string | undefined,
+): string {
+  const short = (commit ?? "").trim().slice(0, 7).toLowerCase();
+  const beta = !!environment && environment.toLowerCase() !== "production";
+  return beta && /^[0-9a-f]{7}$/.test(short)
+    ? `v${version} (${short})`
+    : `v${version}`;
+}
+
+/** The label for this build. Railway sets both values on the beta deployment. */
+export const VERSION_LABEL: string = versionLabel(
+  VERSION,
+  process.env["RAILWAY_ENVIRONMENT_NAME"],
+  process.env["RAILWAY_GIT_COMMIT_SHA"],
+);
+
+/** The changelog page anchor of a release, such as "v0-3-0" for 0.3.0. */
+export const versionAnchor = (version: string): string =>
+  `v${version.replaceAll(".", "-")}`;
+
 /** Starts the local MCP server, which runs a project on the user's machine. */
 export const LOCAL_MCP_COMMAND = "npx -y @cojacklabs/priozar mcp";
 

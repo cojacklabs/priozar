@@ -97,6 +97,8 @@ export function llmsText(): string {
     DOCS.map((doc) =>
       link(doc.title, `docs/${doc.slug}.md`, "from the repository"),
     ).join("\n"),
+    "## Releases",
+    link("Changelog", "changelog.md", "what changed in each release"),
     "",
   ].join("\n\n");
 }

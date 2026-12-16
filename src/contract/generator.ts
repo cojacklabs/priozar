@@ -72,16 +72,32 @@ export class AgentContractStore {
     );
   }
 
-  async read(): Promise<AgentContract> {
+  private async readStored(): Promise<AgentContract> {
     return agentContractSchema.parse(
       JSON.parse(await readFile(this.filePath, "utf8")) as unknown,
     );
   }
 
+  /**
+   * Reads the contract bound to this checkout. A contract copied from another
+   * machine names that machine's folder, so the root is rewritten to the real
+   * one instead of being trusted.
+   */
+  async read(): Promise<AgentContract> {
+    const contract = await this.readStored();
+    const projectRoot = path.dirname(path.dirname(this.filePath));
+    if (path.resolve(contract.projectRoot) === path.resolve(projectRoot))
+      return contract;
+    const rebound = { ...contract, projectRoot };
+    // The rebound copy is what the caller needs, so a read-only checkout still works.
+    await this.write(rebound).catch(() => undefined);
+    return rebound;
+  }
+
   async repairProjectRoot(): Promise<"updated" | "current" | "missing"> {
     let contract: AgentContract;
     try {
-      contract = await this.read();
+      contract = await this.readStored();
     } catch (error) {
       if (error instanceof Error && "code" in error && error.code === "ENOENT")
         return "missing";

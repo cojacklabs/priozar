@@ -150,21 +150,72 @@ describe("workflow command", () => {
     ).toEqual(["feature.a", "feature.z"]);
   });
 
-  it("rejects workflow starts without a valid contract", async () => {
+  it("rebuilds a missing contract when a workflow starts", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-contract-required-"),
+      path.join(os.tmpdir(), "autoforge-workflow-contract-rebuilt-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
     await initializeProject({ projectRoot });
     const output = { stdout: vi.fn(), stderr: vi.fn() };
+
+    await runWorkflowCommand({
+      args: ["start", "feature.missing-contract", "feature-development"],
+      output,
+      startDirectory: projectRoot,
+    });
+
+    await expect(
+      new AgentContractStore(projectRoot).read(),
+    ).resolves.toMatchObject({ agentId: "generic", projectRoot });
+  });
+
+  it("keeps the contract an agent generated when a workflow starts", async () => {
+    const projectRoot = await mkdtemp(
+      path.join(os.tmpdir(), "autoforge-workflow-contract-kept-"),
+    );
+    directories.push(projectRoot);
+    await mkdir(path.join(projectRoot, ".git"));
+    await initializeProject({ projectRoot });
+    await new AgentContractStore(projectRoot).write(
+      generateAgentContract({
+        agentId: "claude",
+        projectRoot,
+        validationCommands: ["npm test"],
+      }),
+    );
+
+    await runWorkflowCommand({
+      args: ["start", "feature.kept-contract", "feature-development"],
+      output: { stdout: vi.fn(), stderr: vi.fn() },
+      startDirectory: projectRoot,
+    });
+
+    await expect(
+      new AgentContractStore(projectRoot).read(),
+    ).resolves.toMatchObject({ agentId: "claude" });
+  });
+
+  it("still rejects workflow starts with a malformed contract", async () => {
+    const projectRoot = await mkdtemp(
+      path.join(os.tmpdir(), "autoforge-workflow-contract-malformed-"),
+    );
+    directories.push(projectRoot);
+    await mkdir(path.join(projectRoot, ".git"));
+    await initializeProject({ projectRoot });
+    await writeFile(
+      path.join(projectRoot, ".priozar", "agent-contract.json"),
+      "{}\n",
+    );
+    const output = { stdout: vi.fn(), stderr: vi.fn() };
+
     await expect(
       runWorkflowCommand({
-        args: ["start", "feature.missing-contract", "feature-development"],
+        args: ["start", "feature.bad-contract", "feature-development"],
         output,
         startDirectory: projectRoot,
       }),
-    ).resolves.toBe(EXIT_CODE.notFound);
+    ).resolves.not.toBe(EXIT_CODE.success);
     expect(output.stderr).toHaveBeenCalledWith(
       expect.stringContaining("Error:"),
     );

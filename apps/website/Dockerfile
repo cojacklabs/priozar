@@ -5,14 +5,22 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
-# The footer version and the docs pages come from outside the app.
+# The footer version, the docs pages and the changelog page come from outside
+# the app: the changelog file and the parser the CLI shares with the site.
 COPY docs docs
+COPY CHANGELOG.md CHANGELOG.md
+COPY src/changelog src/changelog
 COPY apps/website apps/website
 
 RUN pnpm install --frozen-lockfile --filter "@cojacklabs/priozar-website"
 # Optional: the MCP address shown on the site. Railway passes service variables
 # to declared build arguments.
 ARG MCP_PUBLIC_URL
+# The beta footer shows the commit it was built from. Railway sets these on a
+# deployment; production shows the version alone.
+ARG RAILWAY_ENVIRONMENT_NAME
+ARG RAILWAY_GIT_COMMIT_SHA
+RUN echo "footer build: environment=${RAILWAY_ENVIRONMENT_NAME:-none} commit=${RAILWAY_GIT_COMMIT_SHA:-none}"
 RUN pnpm --filter "@cojacklabs/priozar-website" build
 
 FROM caddy:2-alpine

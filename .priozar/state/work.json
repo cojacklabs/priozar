@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 775,
-  "updatedAt": "2026-12-16T05:13:08.763Z",
+  "revision": 808,
+  "updatedAt": "2026-12-16T13:08:31.758Z",
   "data": {
     "features": [
       {
@@ -4995,6 +4995,192 @@
             ".github/workflows/**",
             "test/release-publish.test.ts",
             ".priozar/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Reorder 0.3 with fresh-clone recovery first",
+        "description": "Insert fresh-clone recovery as 0.3.0 and legacy migration as 0.3.1; memory work moves to 0.3.3 to 0.3.8.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T05:25:54.833Z",
+        "updatedAt": "2026-12-16T05:26:02.225Z",
+        "id": "issue.reorder-0-3-with-fresh-clone-recovery-first",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record the one pull request per version workflow",
+        "description": "The owner wants work validated on dev and one dev-to-main pull request as the last step of each version.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T05:29:10.955Z",
+        "updatedAt": "2026-12-16T05:29:11.532Z",
+        "id": "issue.record-the-one-pull-request-per-version-workflow",
+        "scope": {
+          "include": [
+            "docs/PRIOZAR_RELEASE_CHECKLIST.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild gitignored session state on a fresh clone",
+        "description": "Missing session and doctrine-session files in an otherwise intact install are rebuilt instead of reported as partial.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T05:31:35.460Z",
+        "updatedAt": "2026-12-16T05:31:36.088Z",
+        "id": "issue.rebuild-gitignored-session-state-on-a-fresh-clone",
+        "scope": {
+          "include": [
+            "src/commands/init.ts",
+            "test/init.test.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Priozar 0.3.0 fresh-clone recovery",
+        "description": "Version bump, changelog and checklist for 0.3.0, covering the fresh-clone recovery work.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:43:08.113Z",
+        "updatedAt": "2026-12-16T12:43:08.626Z",
+        "id": "issue.priozar-0-3-0-fresh-clone-recovery",
+        "scope": {
+          "include": [
+            "package.json",
+            "packages/**",
+            "CHANGELOG.md",
+            "docs/PRIOZAR_RELEASE_CHECKLIST.md",
+            "pnpm-lock.yaml"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild the agent contract on a fresh clone",
+        "description": "doctor rebuilds a neutral generic agent contract when an initialized project has none.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:48:32.938Z",
+        "updatedAt": "2026-12-16T12:48:33.554Z",
+        "id": "issue.rebuild-the-agent-contract-on-a-fresh-clone",
+        "scope": {
+          "include": [
+            "src/commands/contract.ts",
+            "src/commands/doctor.ts",
+            "test/doctor.test.ts",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Changelog in the CLI and on the website",
+        "description": "priozar changelog shows Priozar's release notes, and priozar.sh gets a changelog page.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:52:33.241Z",
+        "updatedAt": "2026-12-16T12:52:33.770Z",
+        "id": "issue.changelog-in-the-cli-and-on-the-website",
+        "scope": {
+          "include": [
+            "src/changelog/**",
+            "src/commands/changelog.ts",
+            "apps/website/**",
+            "test/changelog-releases.test.ts",
+            "docs/PRIOZAR_CLI_REFERENCE.md",
+            "CHANGELOG.md",
+            "package.json",
+            "packages/mcp/content/bundle.json"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild the agent contract when a workflow starts",
+        "description": "workflow start rebuilds a missing generic agent contract, with the same guards as doctor.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:54:29.302Z",
+        "updatedAt": "2026-12-16T12:54:29.907Z",
+        "id": "issue.rebuild-the-agent-contract-when-a-workflow-starts",
+        "scope": {
+          "include": [
+            "src/commands/workflow.ts",
+            "test/workflow-command.test.ts",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Website image copies the changelog files",
+        "description": "The website Docker build failed because the image lacked CHANGELOG.md and the shared changelog parser.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:55:25.580Z",
+        "updatedAt": "2026-12-16T12:55:26.224Z",
+        "id": "issue.website-image-copies-the-changelog-files",
+        "scope": {
+          "include": [
+            "apps/website/Dockerfile",
+            "apps/website/test/dockerfile.test.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Footer version links to its changelog entry",
+        "description": "The version in the priozar.sh footer links to that release on the changelog page.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:56:42.843Z",
+        "updatedAt": "2026-12-16T12:56:43.400Z",
+        "id": "issue.footer-version-links-to-its-changelog-entry",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Footer links only the version",
+        "description": "The priozar.sh footer shows the name as plain text and links only the version to its changelog entry.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T13:01:23.084Z",
+        "updatedAt": "2026-12-16T13:01:23.663Z",
+        "id": "issue.footer-links-only-the-version",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Beta footer shows the commit",
+        "description": "On a beta or staging build the footer version also shows the short commit hash.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T13:08:31.121Z",
+        "updatedAt": "2026-12-16T13:08:31.742Z",
+        "id": "issue.beta-footer-shows-the-commit",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CHANGELOG.md"
           ],
           "exclude": []
         }

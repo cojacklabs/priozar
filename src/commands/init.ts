@@ -56,9 +56,17 @@ import type { StateEnvelope } from "../state/schemas.js";
 import { AtomicStateStore } from "../state/store.js";
 import type { SessionState, WorkState } from "../work/schemas.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
+import { SessionRecoveryService } from "../guardrails/recovery.js";
 import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
 
 export type InstallationStatus = "absent" | "current" | "legacy" | "partial";
+
+export interface InstallationClassification extends Omit<
+  InstallationInspection,
+  "status"
+> {
+  status: InstallationStatus | "recoverable";
+}
 
 export interface InstallationInspection {
   status: InstallationStatus;
@@ -109,9 +117,13 @@ async function readJson(filePath: string): Promise<unknown> {
   }
 }
 
-export async function inspectInstallation(
+/**
+ * Reads the installation without changing it. A fresh clone that only lacks
+ * its gitignored session files is "recoverable".
+ */
+export async function classifyInstallation(
   projectRoot: string,
-): Promise<InstallationInspection> {
+): Promise<InstallationClassification> {
   const directory = resolveStateDirectoryPath(path.resolve(projectRoot));
   if (!(await pathExists(directory))) {
     return { status: "absent", directory };
@@ -153,16 +165,21 @@ export async function inspectInstallation(
     return { status: "legacy", directory };
   }
 
-  if (
-    !hasConfig ||
-    !hasMetadata ||
-    !hasWork ||
-    !hasSession ||
-    !hasDecisions ||
-    !hasDoctrines ||
-    !hasDoctrineSession
-  ) {
+  const hasTrackedState =
+    hasConfig && hasMetadata && hasWork && hasDecisions && hasDoctrines;
+  if (!hasTrackedState) {
     return { status: "partial", directory };
+  }
+
+  // The session files are gitignored, so a fresh clone never has them. They can
+  // be rebuilt when the tracked state is intact and names the same project.
+  // Work in progress is tracked, so its session is rebuilt from it.
+  if (!hasSession || !hasDoctrineSession) {
+    const config = parseConfig(await readJson(configPath));
+    const metadata = parseProjectMetadataEnvelope(await readJson(metadataPath));
+    const work = parseWorkStateEnvelope(await readJson(workPath));
+    const recoverable = config.projectId === metadata.data.projectId;
+    return { status: recoverable ? "recoverable" : "partial", directory };
   }
 
   const config = parseConfig(await readJson(configPath));
@@ -224,6 +241,68 @@ export async function inspectInstallation(
     doctrines,
     doctrineSession,
   };
+}
+
+/**
+ * Reads the installation, first rebuilding the gitignored session files of a
+ * fresh clone, so every command sees "current" instead of "partial".
+ */
+export async function inspectInstallation(
+  projectRoot: string,
+): Promise<InstallationInspection> {
+  const classification = await classifyInstallation(projectRoot);
+  if (classification.status === "recoverable") {
+    return recoverInstallation(projectRoot);
+  }
+  return classification as InstallationInspection;
+}
+
+export interface RecoverInstallationOptions {
+  now?: () => Date;
+  temporaryId?: () => string;
+}
+
+/**
+ * Rebuilds the gitignored session files of a fresh clone from tracked state.
+ * Missing tracked state or a mismatched project identity is still damage.
+ */
+export async function recoverInstallation(
+  projectRoot: string,
+  options: RecoverInstallationOptions = {},
+): Promise<InstallationInspection> {
+  const root = path.resolve(projectRoot);
+  const inspection = await classifyInstallation(root);
+  if (inspection.status === "current") {
+    return inspection as InstallationInspection;
+  }
+  if (inspection.status !== "recoverable") {
+    throw installationConflict(inspection as InstallationInspection);
+  }
+
+  const storeOptions = {
+    ...(options.now ? { now: options.now } : {}),
+    ...(options.temporaryId ? { temporaryId: options.temporaryId } : {}),
+  };
+  const state = path.join(inspection.directory, "state");
+  if (!(await pathExists(path.join(state, "session.json")))) {
+    await createSessionStateStore(root, storeOptions).initialize(
+      createInitialSessionState(),
+    );
+  }
+  if (!(await pathExists(path.join(state, "doctrine-session.json")))) {
+    await createDoctrineSessionStore(root, storeOptions).initialize(
+      createInitialDoctrineSessionState(),
+    );
+  }
+  const work = parseWorkStateEnvelope(
+    await readJson(path.join(state, "work.json")),
+  );
+  if (work.data.activeWork !== null) {
+    await new SessionRecoveryService(root, {
+      ...(options.now ? { now: options.now } : {}),
+    }).repair();
+  }
+  return classifyInstallation(root) as Promise<InstallationInspection>;
 }
 
 function installationConflict(
