@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 778,
-  "updatedAt": "2026-12-16T05:26:02.244Z",
+  "revision": 781,
+  "updatedAt": "2026-12-16T05:29:11.551Z",
   "data": {
     "features": [
       {
@@ -5010,6 +5010,21 @@
         "scope": {
           "include": [
             "docs/planning/0.26/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record the one pull request per version workflow",
+        "description": "The owner wants work validated on dev and one dev-to-main pull request as the last step of each version.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T05:29:10.955Z",
+        "updatedAt": "2026-12-16T05:29:11.532Z",
+        "id": "issue.record-the-one-pull-request-per-version-workflow",
+        "scope": {
+          "include": [
+            "docs/PRIOZAR_RELEASE_CHECKLIST.md"
           ],
           "exclude": []
         }

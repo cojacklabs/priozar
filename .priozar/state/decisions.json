@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 271,
-  "updatedAt": "2026-12-16T05:26:02.035Z",
+  "revision": 272,
+  "updatedAt": "2026-12-16T05:29:11.342Z",
   "data": {
     "decisions": [
       {
@@ -6470,6 +6470,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-16T05:26:02.029Z",
         "updatedAt": "2026-12-16T05:26:02.029Z"
+      },
+      {
+        "id": "decision.one-dev-to-main-pull-request-per-version-opened-last",
+        "statement": "One dev-to-main pull request per version, opened last",
+        "reasoning": "Owner instruction: validate code and revise docs on dev first; the pull request is the final step of each version.",
+        "consequences": [
+          "No pull request per implementation step; sessions open the dev-to-main PR only when the version is validated and documented."
+        ],
+        "scope": [
+          "workflow"
+        ],
+        "keywords": [
+          "pull-request"
+        ],
+        "relatedWork": [
+          "issue.record-the-one-pull-request-per-version-workflow"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-16T05:29:11.335Z",
+        "updatedAt": "2026-12-16T05:29:11.335Z"
       }
     ]
   }

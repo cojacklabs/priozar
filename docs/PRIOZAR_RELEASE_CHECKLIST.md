@@ -48,6 +48,13 @@ The power-user profile. The steps below apply unchanged with `0.2.0` in place of
 `0.1.0` in the package file names and the tag (`priozar-v0.2.0`). The five public
 packages move together. Production (step 3) needs no change, and step 4 is done.
 
+## Working on a version
+
+Work for a version happens on `dev`. Validate the code and revise the docs
+there first: tests, format, typecheck, planning check and the gates. The pull
+request from `dev` to `main` is the last step of each version, opened once, with
+a plain title. Do not open a pull request for each implementation step.
+
 ## Versions
 
 Every Priozar package starts at 0.1.0. AutoForge ended at 0.25.3. Release tags
