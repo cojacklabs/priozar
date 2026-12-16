@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 268,
-  "updatedAt": "2026-12-16T04:46:54.020Z",
+  "revision": 269,
+  "updatedAt": "2026-12-16T04:57:56.113Z",
   "data": {
     "decisions": [
       {
@@ -6404,6 +6404,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T04:46:54.015Z",
         "updatedAt": "2026-12-16T04:46:54.015Z"
+      },
+      {
+        "id": "decision.every-published-package-names-the-github-repository-and-its-folder-in-package-js",
+        "statement": "Every published package names the GitHub repository and its folder in package.json, and a test guards it.",
+        "reasoning": "npm refused the 0.2.1 publish with E422 because provenance requires repository.url to match the building repository.",
+        "consequences": [
+          "Release must be recreated on the fixed commit; the test fails in the pull request instead of at release time."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "provenance"
+        ],
+        "relatedWork": [
+          "issue.repository-fields-for-npm-provenance"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T04:57:56.106Z",
+        "updatedAt": "2026-12-16T04:57:56.106Z"
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 769,
-  "updatedAt": "2026-12-16T04:47:23.364Z",
+  "revision": 772,
+  "updatedAt": "2026-12-16T04:58:25.629Z",
   "data": {
     "features": [
       {
@@ -4959,6 +4959,24 @@
           "include": [
             ".github/workflows/**",
             "test/release-publish.test.ts",
+            ".priozar/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Repository fields for npm provenance",
+        "description": "npm rejected the 0.2.1 publish because package.json had no repository.url",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T04:57:55.761Z",
+        "updatedAt": "2026-12-16T04:58:25.612Z",
+        "id": "issue.repository-fields-for-npm-provenance",
+        "scope": {
+          "include": [
+            "package.json",
+            "packages/*/package.json",
+            "test/release-ranges.test.ts",
             ".priozar/**"
           ],
           "exclude": []
