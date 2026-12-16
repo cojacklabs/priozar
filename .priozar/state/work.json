@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 763,
-  "updatedAt": "2026-12-16T04:02:03.986Z",
+  "revision": 766,
+  "updatedAt": "2026-12-16T04:33:36.112Z",
   "data": {
     "features": [
       {
@@ -4923,6 +4923,25 @@
             "test/release-publish.test.ts",
             "docs/**",
             "CHANGELOG.md",
+            ".priozar/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Align package ranges with 0.2.1",
+        "description": "Release verification refused tag 0.2.1 because internal ranges were still ^0.2.0; align them and test it in CI",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T04:33:05.816Z",
+        "updatedAt": "2026-12-16T04:33:36.099Z",
+        "id": "issue.align-package-ranges-with-0-2-1",
+        "scope": {
+          "include": [
+            "package.json",
+            "packages/*/package.json",
+            "pnpm-lock.yaml",
+            "test/release-ranges.test.ts",
             ".priozar/**"
           ],
           "exclude": []
