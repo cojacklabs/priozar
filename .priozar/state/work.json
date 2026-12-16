@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 742,
-  "updatedAt": "2026-12-16T03:05:59.592Z",
+  "revision": 745,
+  "updatedAt": "2026-12-16T03:07:59.916Z",
   "data": {
     "features": [
       {
@@ -4798,6 +4798,21 @@
           "include": [
             "docs/planning/**",
             "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the offline copy and sync design to the cloud memory draft",
+        "description": "Cloud-first with a local offline copy: what the copy holds, what works offline, how offline changes sync back, and how same-item conflicts are handled.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:07:28.800Z",
+        "updatedAt": "2026-12-16T03:07:59.902Z",
+        "id": "issue.add-the-offline-copy-and-sync-design-to-the-cloud-memory-draft",
+        "scope": {
+          "include": [
+            "docs/planning/**"
           ],
           "exclude": []
         }

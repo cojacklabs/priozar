@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 258,
-  "updatedAt": "2026-12-16T03:05:59.388Z",
+  "revision": 259,
+  "updatedAt": "2026-12-16T03:07:59.732Z",
   "data": {
     "decisions": [
       {
@@ -6183,6 +6183,29 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:05:59.382Z",
         "updatedAt": "2026-12-16T03:05:59.382Z"
+      },
+      {
+        "id": "decision.the-owner-chose-cloud-first-option-d-with-a-local-offline-copy-the-draft-documen",
+        "statement": "The owner chose cloud-first (option D) with a local offline copy; the draft documents the sync and conflict rules",
+        "reasoning": "People must catch up and act in airplane mode. Offline changes are kept as operations with the revision they were based on, so a clash with a cloud change is detected, surfaced and never silently overwritten.",
+        "consequences": [
+          "The draft adds offline phases 0.4.4 and 0.4.5 (36 phase releases). The adopted North Star stays unchanged until the owner approves the final text."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "cloud-memory-draft",
+          "offline"
+        ],
+        "relatedWork": [
+          "issue.add-the-offline-copy-and-sync-design-to-the-cloud-memory-draft"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:07:59.726Z",
+        "updatedAt": "2026-12-16T03:07:59.726Z"
       }
     ]
   }

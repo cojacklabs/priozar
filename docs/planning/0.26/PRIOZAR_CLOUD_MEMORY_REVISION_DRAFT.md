@@ -1,6 +1,9 @@
 # Priozar Cloud Memory: Revision Draft
 
-Status: **DRAFT for owner approval. Not authoritative.**
+Status: **DRAFT. Not authoritative.** On 2026-12-16 the owner chose option D,
+**cloud-first**, and asked for a **local offline copy** so the CLI works in
+airplane mode. This draft is written around that choice. The North-Star is
+still unchanged until the owner approves the final text.
 Written: 2026-12-16
 Does not change: the [North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md) as revised
 in `3fb8a13`, or the [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md).
@@ -92,7 +95,7 @@ No repository copy; the local CLI is a client of the API.
 - Offline use ends, an outage stops all work, exit is an export button at
   best, and private memory has one place to be breached.
 
-### D. Split by kind of data (recommended)
+### D. Split by kind of data (recommended and chosen)
 
 Choose the source of truth per kind of record:
 
@@ -118,9 +121,10 @@ from the cloud to the repository through review.
 | Conflicts                 | Git handles them                | Needs revisions and a merge rule          | None                     | Revisions for memory; Git for governance                      |
 | Complexity                | Lowest                          | High                                      | Medium                   | Highest                                                       |
 
-## Recommendation
+## Decision and recommendation
 
-**Choose D.** Cloud is the primary store for memory and the project registry,
+**Chosen by the owner on 2026-12-16: D, cloud-first, with a local offline
+copy** (see [Offline copy and sync](#offline-copy-and-sync)). Cloud is the primary store for memory and the project registry,
 the repository stays canonical for governance records, and each project
 carries a mirror so the local core works offline and a team can always leave.
 
@@ -151,6 +155,108 @@ Guardrails that come with it:
    already exists. `priozar link` connects a repository to it. The local list
    of projects becomes a cache.
 
+## Offline copy and sync
+
+The owner's requirement: a person using the Priozar CLI on a laptop in airplane
+mode, or with no connection, can be **caught up on pending tasks and action
+items and can act on them**. The cloud stays the source of truth for shared
+memory. The local copy is a working replica that syncs back.
+
+### What the local copy holds
+
+A snapshot of what one person can see, stored on their machine (not in the
+repository), per organization:
+
+- the projects they belong to and their registry entries;
+- approved and proposed memory items, handoff packs and onboarding briefs;
+- the ranked queue, their own priorities, and the tasks and action items
+  assigned to or claimable by them;
+- recent status for each project.
+
+Every record keeps its **revision** and the time of the last sync, and the CLI
+says how old the copy is. The project mirror in each repository (decisions,
+work, evidence) is unchanged and works offline as it does today.
+
+### What works offline
+
+| Action                                                          | Offline                                                              |
+| --------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Catch up: see pending tasks, action items, queue, recent memory | Yes, from the copy, with its age shown                               |
+| Read memory and handoff packs; build a brief for an AI          | Yes                                                                  |
+| Add a memory item or a note                                     | Yes, saved as `proposed`                                             |
+| Add a request                                                   | Yes                                                                  |
+| Change own priorities, update a task's progress                 | Yes                                                                  |
+| Start or pause work; record a decision; run the gate            | Yes (these already live in the repository)                           |
+| Claim a task                                                    | Tentative: saved as a pending claim, granted or refused on reconnect |
+| Approve a memory item, change a role, set up a connector        | No. It needs the server's authority, and the CLI says so             |
+
+### How changes are kept
+
+Offline changes are not saved as new copies of records. Each one is an
+**operation** in a local append-only outbox: a unique id, the record, the
+**revision it was based on**, the change, the device and the person. Operations
+are applied by id, so sending the same one twice does nothing, and a crash in
+the middle of a sync loses nothing.
+
+### Syncing on reconnect
+
+`priozar sync` runs on request, and the CLI offers it at start-up when it is
+online. It pulls first, then sends the outbox. The server checks every
+operation again, because roles and tokens may have changed while the person
+was offline.
+
+For each operation the server compares the revision it was based on with the
+record's current revision:
+
+| Situation                                                 | Result                                                                                              |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| The record has not changed in the cloud                   | Applied                                                                                             |
+| New records (memory items, notes, comments, evidence)     | Always applied; nothing to clash with                                                               |
+| The record changed in the cloud, but **different fields** | Merged field by field (base, theirs, mine) and applied                                              |
+| The **same field** changed on both sides                  | **Conflict.** Neither side wins. Both versions are kept and the item is marked `conflicted`         |
+| A priority, edited on two of one person's devices         | The later operation to reach the server wins, and the person is told which value was replaced       |
+| Another person's priorities                               | No conflict: priorities are held per person                                                         |
+| A claim made offline, and the task is still free          | Granted                                                                                             |
+| A claim made offline, and someone else claimed it first   | Refused. The person sees who holds it, and their notes are kept as memory so the effort is not lost |
+| The record was **closed** in the cloud                    | Comments and memory still apply; status changes do not, and the person is told                      |
+| The record was **deleted** in the cloud                   | The offline change is not applied and is kept in the person's conflict inbox, never discarded       |
+| The person's role or token no longer allows it            | Refused with the reason, and kept locally                                                           |
+| The CLI is too old for the server's protocol              | Nothing is sent; the person is told to upgrade, and the outbox is kept                              |
+
+Rules that always hold:
+
+1. **Nothing is lost silently.** An operation leaves the outbox only when the
+   server has acknowledged it. Refused or conflicted changes move to a local
+   **conflict inbox**, and the person resolves them with `priozar sync
+resolve`: keep mine, keep theirs, or edit.
+2. **Conflicts on governance records go to Git.** Decisions, work items and
+   evidence are canonical in the repository, so a clash there is a normal Git
+   merge. The cloud catches up after the push.
+3. **Clocks are not trusted.** Order comes from revisions and the server's
+   receipt order, never from the device's time.
+4. **Merging never touches approval.** A merge cannot turn a `proposed` memory
+   item into an approved one. Only a person can, online.
+
+### Security of the offline copy
+
+The copy contains private memory on a laptop, so it is protected:
+
+- it is encrypted with a key held in the operating system's keychain;
+- it **expires**: after an offline grace period (proposed default 14 days, set
+  by the organization) the CLI shows the copy read-only until it syncs, so a
+  revoked person's stale access ends;
+- signing out removes it, and an organization can require removal at the next
+  sync after a member is removed;
+- revocation cannot take effect while a machine is offline, which is what the
+  grace period limits.
+
+### Tests this requires
+
+Airplane-mode runs of catch-up and every offline action; a concurrency matrix
+for each row of the table above; a crash in the middle of a sync; a sync sent
+twice; a clock set wrong on the device; a role removed while offline; and an
+expired copy.
+
 ## Proposed North-Star changes (not applied)
 
 If the owner approves D, these edits would be made to the North-Star:
@@ -167,22 +273,25 @@ If the owner approves D, these edits would be made to the North-Star:
   framework, vendor or package manager, ships no organization's standards,
   and treats every stack as a first-class one.
 - New invariant: AI-written memory is untrusted until a person approves it.
+- New invariant: the CLI works offline from a local copy of what a person
+  can see. Offline changes are kept as operations and synced with conflicts
+  surfaced, never lost.
 
 ## How the roadmap changes
 
 The memory work moves in front of requests and connectors, because it is now
 the core of the product. Phase releases stay `0.x.y`. The previous plan had 29
-phases; this one has 35.
+phases; this one has 36.
 
-| Minor | Theme (new)                        | Phases                                                                                                                                                                                                                                                    | Was                     |
-| ----- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 0.2.0 | Personal profile                   | Ready. Plus the stack-agnostic fix to the dependency check (finding 1), recommended **before** publishing.                                                                                                                                                | 0.2.0                   |
-| 0.3   | Memory and handoff, stack-agnostic | 0.3.0 stack-agnostic hardening. 0.3.1 memory item schema (kind, provenance, trust, scope). 0.3.2 capture with secret scan. 0.3.3 handoff packs by role. 0.3.4 onboarding brief. 0.3.5 manual import of older memory. 0.3.6 memory tools in the local MCP. | new                     |
-| 0.4   | Cloud memory (alpha)               | 0.4.0 tenant model, data rules, memory trust model. 0.4.1 accounts and organizations. 0.4.2 memory API. 0.4.3 remote MCP memory tools. 0.4.4 `link` and sync with the mirror. 0.4.5 cloud project registry. 0.4.6 export, deletion and audit log.         | was 0.7                 |
-| 0.5   | Requests and ranked queue          | 0.5.0 request record. 0.5.1 importance model. 0.5.2 ranked queue. 0.5.3 per-person priorities. 0.5.4 queue over MCP, local and remote.                                                                                                                    | was 0.3                 |
-| 0.6   | Connectors                         | 0.6.0 connector contract. 0.6.1 GitHub App (read-only, per repository, derived data). 0.6.2 Featurebase webhooks into the inbox. 0.6.3 sync and deduplication. 0.6.4 opt-in code facts. Local-token readers become optional.                              | was 0.6 and 0.7.2 to .3 |
-| 0.7   | Many projects and standards layers | 0.7.0 per-project strategy. 0.7.1 portfolio from the cloud registry. 0.7.2 cross-project queue. 0.7.3 layer model. 0.7.4 organization profile served from the cloud. 0.7.5 layer-aware audit and isolation tests.                                         | was 0.4 and 0.5         |
-| 0.8   | Team operations                    | 0.8.0 roles. 0.8.1 shared claims. 0.8.2 team dashboard. 0.8.3 team approvals. 0.8.4 SSO and retention.                                                                                                                                                    | 0.8                     |
+| Minor | Theme (new)                        | Phases                                                                                                                                                                                                                                                                                                                                                                   | Was                     |
+| ----- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
+| 0.2.0 | Personal profile                   | Ready. Plus the stack-agnostic fix to the dependency check (finding 1), recommended **before** publishing.                                                                                                                                                                                                                                                               | 0.2.0                   |
+| 0.3   | Memory and handoff, stack-agnostic | 0.3.0 stack-agnostic hardening. 0.3.1 memory item schema (kind, provenance, trust, scope). 0.3.2 capture with secret scan. 0.3.3 handoff packs by role. 0.3.4 onboarding brief. 0.3.5 manual import of older memory. 0.3.6 memory tools in the local MCP.                                                                                                                | new                     |
+| 0.4   | Cloud memory (alpha)               | 0.4.0 tenant model, data rules, memory trust model. 0.4.1 accounts and organizations. 0.4.2 memory API. 0.4.3 remote MCP memory tools. 0.4.4 local copy and offline catch-up (`priozar catch-up`, read-only offline). 0.4.5 offline outbox and sync with conflict handling (`sync`, `sync resolve`). 0.4.6 cloud project registry. 0.4.7 export, deletion and audit log. | was 0.7                 |
+| 0.5   | Requests and ranked queue          | 0.5.0 request record. 0.5.1 importance model. 0.5.2 ranked queue. 0.5.3 per-person priorities. 0.5.4 queue over MCP, local and remote.                                                                                                                                                                                                                                   | was 0.3                 |
+| 0.6   | Connectors                         | 0.6.0 connector contract. 0.6.1 GitHub App (read-only, per repository, derived data). 0.6.2 Featurebase webhooks into the inbox. 0.6.3 sync and deduplication. 0.6.4 opt-in code facts. Local-token readers become optional.                                                                                                                                             | was 0.6 and 0.7.2 to .3 |
+| 0.7   | Many projects and standards layers | 0.7.0 per-project strategy. 0.7.1 portfolio from the cloud registry. 0.7.2 cross-project queue. 0.7.3 layer model. 0.7.4 organization profile served from the cloud. 0.7.5 layer-aware audit and isolation tests.                                                                                                                                                        | was 0.4 and 0.5         |
+| 0.8   | Team operations                    | 0.8.0 roles. 0.8.1 shared claims. 0.8.2 team dashboard. 0.8.3 team approvals. 0.8.4 SSO and retention.                                                                                                                                                                                                                                                                   | 0.8                     |
 
 What changed and why:
 
@@ -190,7 +299,10 @@ What changed and why:
   proven in files before a service holds them.
 - **The cloud follows immediately** (0.4) and is no longer last, because the
   product depends on it.
-- **The local project registry is retired in 0.4.5**, replaced by the account's
+- **Offline use is its own pair of phases** (0.4.4 and 0.4.5): first a
+  read-only copy so a person can catch up, then offline changes with sync and
+  conflict handling.
+- **The local project registry is retired in 0.4.6**, replaced by the account's
   registry.
 - **Standards layers move after the cloud**, because the organization profile
   is served from it.
@@ -226,23 +338,34 @@ Not found: a built-in rule, doctrine or default that names a vendor or
 framework. The doctrines (`frontend`, `backend`, `design`, `testing` and so on)
 describe practices, not technologies.
 
-## Decisions needed from the owner
+## Decided on 2026-12-16
 
-1. **Which option?** A, B, C or D. Recommended: **D**.
-2. **Is the repository mirror required for every project,** or optional per
-   project? Recommended: on by default, and a project can switch it off.
-3. **Does local-only use stay supported?** Recommended: yes, for Core and
-   gating.
+1. **Cloud-first (option D)**, with a **local offline copy** so the CLI can
+   catch a person up and let them act in airplane mode.
+
+## Decisions still needed from the owner
+
+1. **Do decisions, work items and evidence stay canonical in the repository?**
+   Option D says yes, because they gate `done`, need review and work offline.
+   "Cloud-first" could also be read as cloud for everything. Please confirm.
+   Recommended: they stay in the repository.
+2. **Is the repository mirror of memory required for every project,** or
+   optional per project? Recommended: on by default, and a project can switch
+   it off. The offline copy is separate and stays on the person's machine.
+3. **Can a project be used with no account at all?** Recommended: yes, for Core
+   and gating.
 4. **Is AI-written memory untrusted until a person approves it?** Recommended:
    yes.
-5. **Should finding 1 be fixed inside 0.2.0 before it is published?** It is a
+5. **Offline grace period.** How long may a copy be used without syncing?
+   Recommended: 14 days by default, set by each organization.
+6. **Should finding 1 be fixed inside 0.2.0 before it is published?** It is a
    defect that blocks non-Node teams in strict mode, and 0.2.0 is not
    released. Recommended: yes. This needs a code change, so it waits for
    approval.
-6. **Do you approve the reordered roadmap** (35 phase releases, cloud memory as
-   0.4)?
-7. **Where does the data live, and for how long?** Region, retention, and
+7. **Do you approve the reordered roadmap** (36 phase releases, cloud memory as
+   0.4, offline in 0.4.4 and 0.4.5)?
+8. **Where does the data live, and for how long?** Region, retention, and
    whether any customer needs data kept in a given country. This must be
    settled in 0.4.0 before any customer memory is accepted.
-8. **Should publishing be automated** for the larger number of phase releases,
+9. **Should publishing be automated** for the larger number of phase releases,
    behind an owner approval?
