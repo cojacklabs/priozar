@@ -135,6 +135,16 @@ describe("release workflow", () => {
     expect(code).not.toMatch(/\bpnpm\b/);
   });
 
+  it("waits up to ten minutes for each of the five packages before installing the CLI", () => {
+    for (const [name] of PACKAGES)
+      expect(publishJob).toContain(name.replace("@cojacklabs/", ""));
+    expect(publishJob).toContain("seq 1 30");
+    expect(publishJob).toContain("sleep 20");
+    expect(publishJob.indexOf("npm view")).toBeLessThan(
+      publishJob.indexOf("npm install --no-audit"),
+    );
+  });
+
   it("gives write access to the identity token only in the publish job", () => {
     const before = workflow.slice(0, workflow.indexOf("\n  publish:"));
     expect(before).not.toContain("id-token");
