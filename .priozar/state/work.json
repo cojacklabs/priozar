@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 790,
-  "updatedAt": "2026-12-16T12:48:33.573Z",
+  "revision": 793,
+  "updatedAt": "2026-12-16T12:52:33.786Z",
   "data": {
     "features": [
       {
@@ -5078,6 +5078,28 @@
             "src/commands/doctor.ts",
             "test/doctor.test.ts",
             "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Changelog in the CLI and on the website",
+        "description": "priozar changelog shows Priozar's release notes, and priozar.sh gets a changelog page.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:52:33.241Z",
+        "updatedAt": "2026-12-16T12:52:33.770Z",
+        "id": "issue.changelog-in-the-cli-and-on-the-website",
+        "scope": {
+          "include": [
+            "src/changelog/**",
+            "src/commands/changelog.ts",
+            "apps/website/**",
+            "test/changelog-releases.test.ts",
+            "docs/PRIOZAR_CLI_REFERENCE.md",
+            "CHANGELOG.md",
+            "package.json",
+            "packages/mcp/content/bundle.json"
           ],
           "exclude": []
         }

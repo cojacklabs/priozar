@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 275,
-  "updatedAt": "2026-12-16T12:48:33.368Z",
+  "revision": 276,
+  "updatedAt": "2026-12-16T12:52:33.605Z",
   "data": {
     "decisions": [
       {
@@ -6558,6 +6558,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T12:48:33.359Z",
         "updatedAt": "2026-12-16T12:48:33.359Z"
+      },
+      {
+        "id": "decision.one-changelog-parser-serves-the-cli-and-the-website",
+        "statement": "One changelog parser serves the CLI and the website",
+        "reasoning": "Both read the repository CHANGELOG.md, so they cannot drift; reading stops where the AutoForge history starts.",
+        "consequences": [
+          "The npm package ships CHANGELOG.md; the website imports the parser from src/changelog."
+        ],
+        "scope": [
+          "changelog"
+        ],
+        "keywords": [
+          "release-notes"
+        ],
+        "relatedWork": [
+          "issue.changelog-in-the-cli-and-on-the-website"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-16T12:52:33.599Z",
+        "updatedAt": "2026-12-16T12:52:33.599Z"
       }
     ]
   }

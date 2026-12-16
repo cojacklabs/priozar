@@ -60,6 +60,7 @@
   "files": [
     "dist",
     "bin",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "dependencies": {

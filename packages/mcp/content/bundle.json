@@ -1,5 +1,5 @@
 {
-  "hash": "9cc394a9ff2c579b3ddaaebb0347a4cf03521fbf8e713bd03f3bf39c62e3c3e4",
+  "hash": "255ceaa838a8cff5d6bd68d776a58d7e9d6d5f6c6fdd69a457e35bbfed637198",
   "doctrines": [
     {
       "name": "router",
@@ -1533,6 +1533,11 @@
       "id": "lifecycle",
       "title": "Lifecycle",
       "text": "## Lifecycle\n\n```bash\npriozar attach \"$PWD\"\npriozar doctor\npriozar status\npriozar status --json\npriozar status --view <summary|work|next>\npriozar add task --phase <phase-id> --name \"Task\" --description \"...\" --include \"src/**\"\npriozar start task <task-id>\npriozar context --explain\npriozar check --path src/file.ts\npriozar gate check\npriozar done\npriozar recap\n```\n\nUse `attach` for a persistent project because it initializes local state and\nregisters the repository globally. Use `init` only for a deliberately local-only\ninstallation that should not appear in `priozar projects list`.\n\nBare `priozar` delegates to the separately installed `priozar-agent` only\nin an eligible interactive terminal. CI, pipes, redirected output, recursive\nlaunches, an explicit `PRIOZAR_NO_AGENT=1` (the deprecated `AUTOFORGE_NO_AGENT=1`\nis still honoured), and missing or incompatible Agent\ninstallations retain the concise deterministic status fallback. `priozar\nstatus`, `status --json`, and every explicit Core subcommand remain\ndeterministic. Status views are fixed, bounded projections; `--json` returns the\nprotocol-versioned structured status envelope.\n\nWith active work, `priozar gate check` automatically inspects tracked and\nuntracked Git changes that match the task or issue scope. Use `--path <file>`\nor `--files <file,file>` to validate explicit unchanged files or paths in a\nnon-Git project. Selected source files also receive objective comment-governance\nvalidation: every `TODO` or `FIXME` marker must include a same-line Priozar\n`task.*` or `issue.*` reference. See the\n[Code Commenting Standard](CODE_COMMENTING_STANDARD.md) for the human-review\nrules that intentionally cannot be reduced to a comment-density check.\n\nCore also proxies the explicitly allowlisted Agent-owned credential namespace:\n\n```bash\npriozar credentials set openai\npriozar credentials status openai\npriozar credentials delete openai\n```\n\nThese commands negotiate the Agent launcher protocol and spawn\n`priozar-agent credentials ...`; Core never imports credential or provider\ncode. Unlike bare invocation, a missing or incompatible Agent produces\nactionable guidance rather than status fallback."
+    },
+    {
+      "id": "release-notes",
+      "title": "Release notes",
+      "text": "## Release notes\n\n```bash\npriozar changelog              # the latest Priozar release\npriozar changelog 0.2.1        # one release\npriozar changelog --all        # every release, newest first\npriozar changelog --json       # any of the above as JSON\n```\n\nThese are Priozar's own release notes, the same as <https://priozar.sh/changelog>.\n`priozar changelog compile` is separate: it writes your project's decisions into\nits own `CHANGELOG.md`."
     },
     {
       "id": "memory-and-planning",

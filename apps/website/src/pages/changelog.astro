@@ -1,0 +1,45 @@
+---
+import { marked } from "marked";
+import Layout from "../layouts/Layout.astro";
+import { RELEASES, releaseId } from "../lib/changelog.ts";
+import { releaseBodyMarkdown } from "../../../../src/changelog/releases.ts";
+
+const releases = await Promise.all(
+  RELEASES.map(async (release) => ({
+    release,
+    html: await marked.parse(releaseBodyMarkdown(release)),
+  })),
+);
+---
+
+<Layout
+  title="Changelog · Priozar"
+  description="What changed in each Priozar release: new features, changes and fixes, newest first."
+>
+  <article class="prose">
+    <h1>Changelog</h1>
+    <p>
+      What changed in each release, newest first. In a terminal, run
+      <code>priozar changelog</code>.
+    </p>
+    {
+      releases.map(({ release, html }) => (
+        <section id={releaseId(release)}>
+          <h2>
+            <a href={`#${releaseId(release)}`}>{release.version}</a>
+            {release.date && (
+              <time datetime={release.date} class="muted">
+                {" "}
+                · {release.date}
+              </time>
+            )}
+          </h2>
+          <Fragment set:html={html} />
+        </section>
+      ))
+    }
+  </article>
+  <p class="muted">
+    Plain text: <a href="/changelog.md">changelog.md</a>.
+  </p>
+</Layout>
