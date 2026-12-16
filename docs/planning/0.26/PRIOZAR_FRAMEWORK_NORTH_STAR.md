@@ -159,6 +159,14 @@ Rules for the layer:
 10. **Private memory is protected.** Secrets are scanned for before any write,
     memory is encrypted at rest with per-tenant keys, reads and writes are
     audited, and a project can be exported or deleted completely.
+11. **Customer data location and retention are fixed (new, 2026-12-16).**
+    - **Region:** United States only at launch, in one Railway region. An EU
+      region is added only when a paying customer needs it.
+    - **Retention:** memory is kept while the organization's account is active,
+      until the customer deletes it.
+    - **Deletion:** a deletion request or a closed account takes effect within
+      30 days, and backups clear within a further 30 days.
+    - **Export:** a team can download all of its memory at any time.
 
 The delivery sequence is the
 [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md). The design of cloud

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 754,
-  "updatedAt": "2026-12-16T03:21:04.249Z",
+  "revision": 757,
+  "updatedAt": "2026-12-16T03:26:35.477Z",
   "data": {
     "features": [
       {
@@ -4864,6 +4864,21 @@
           "include": [
             "docs/planning/**",
             "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record the customer data decision",
+        "description": "Record region, retention, deletion and export terms in the North Star and roadmap",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:26:05.059Z",
+        "updatedAt": "2026-12-16T03:26:35.462Z",
+        "id": "issue.record-the-customer-data-decision",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**"
           ],
           "exclude": []
         }

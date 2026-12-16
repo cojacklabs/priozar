@@ -44,9 +44,12 @@ Agreed with the project owner on 2026-12-16:
 11. **Publishing is automated behind the owner's approval.** The plan is in the
     design record; nothing is set up yet.
 
-**Still open:** where customer data lives and how long it is kept (region and
-retention). It must be settled in phase 0.4.0, before any customer memory is
-accepted.
+12. **Customer data (decided 2026-12-16):** United States only at launch, in one
+    Railway region, with an EU region added only when a paying customer needs
+    it. Memory is kept while the organization's account is active. A deletion
+    request or a closed account takes effect within 30 days, and backups clear
+    within a further 30 days. A team can export all of its memory at any time.
+    Phase 0.4.0 builds to these terms.
 
 ## Rules for every phase release
 
@@ -116,16 +119,16 @@ every AI, with offline use. The service deploys on its own schedule; these
 releases ship the matching client and contracts. It builds on the existing
 hosting decisions (Railway, WorkOS AuthKit, `memory.priozar.sh`).
 
-| Release | Phase                           | Includes                                                                                                                                                                                                                            |
-| ------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.4.0   | Tenant model and data rules     | Organization isolation designed and tested first: an organization id on every record, row-level separation, per-tenant keys, and the memory trust model. **Data location and retention decided here**, plus the open WorkOS checks. |
-| 0.4.1   | Accounts and organizations      | WorkOS AuthKit organizations, MCP sign-in for clients, and the signed-in endpoint.                                                                                                                                                  |
-| 0.4.2   | Memory API                      | Authenticated read and propose, scoped to one organization and project, with revisions and an audit record.                                                                                                                         |
-| 0.4.3   | Remote MCP memory tools         | On `memory.priozar.sh`: read the latest memory and status, and propose learnings. Unapproved items are marked as data. No approval tools.                                                                                           |
-| 0.4.4   | Local copy and offline catch-up | An encrypted local copy of what a person can see, `priozar catch-up`, the copy's age, and the grace period. Read-only offline.                                                                                                      |
-| 0.4.5   | Offline outbox and sync         | Offline changes kept as operations, `sync`, field-level merge, conflicts kept for a person to resolve with `sync resolve`, and a conflict inbox. Rules are in the design record.                                                    |
-| 0.4.6   | Cloud project registry          | `priozar link` connects a repository to the account. The local list of registered projects becomes a cache.                                                                                                                         |
-| 0.4.7   | Export, deletion and audit log  | A complete export in the mirror format, complete deletion on request, and an audit log of reads and writes.                                                                                                                         |
+| Release | Phase                           | Includes                                                                                                                                                                                                                                                                                      |
+| ------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.4.0   | Tenant model and data rules     | Organization isolation designed and tested first: an organization id on every record, row-level separation, per-tenant keys, and the memory trust model. **Built to the decided data terms** (US region, 30-day deletion, 30-day backup clearance, full export), plus the open WorkOS checks. |
+| 0.4.1   | Accounts and organizations      | WorkOS AuthKit organizations, MCP sign-in for clients, and the signed-in endpoint.                                                                                                                                                                                                            |
+| 0.4.2   | Memory API                      | Authenticated read and propose, scoped to one organization and project, with revisions and an audit record.                                                                                                                                                                                   |
+| 0.4.3   | Remote MCP memory tools         | On `memory.priozar.sh`: read the latest memory and status, and propose learnings. Unapproved items are marked as data. No approval tools.                                                                                                                                                     |
+| 0.4.4   | Local copy and offline catch-up | An encrypted local copy of what a person can see, `priozar catch-up`, the copy's age, and the grace period. Read-only offline.                                                                                                                                                                |
+| 0.4.5   | Offline outbox and sync         | Offline changes kept as operations, `sync`, field-level merge, conflicts kept for a person to resolve with `sync resolve`, and a conflict inbox. Rules are in the design record.                                                                                                              |
+| 0.4.6   | Cloud project registry          | `priozar link` connects a repository to the account. The local list of registered projects becomes a cache.                                                                                                                                                                                   |
+| 0.4.7   | Export, deletion and audit log  | A complete export in the mirror format, complete deletion on request, and an audit log of reads and writes.                                                                                                                                                                                   |
 
 ## 0.5: Requests and ranked queue
 
@@ -187,7 +190,9 @@ organization's standards its own.
 
 ## Open items
 
-- Data region and retention, to be settled in 0.4.0.
+- Before the first paying customer, a short privacy statement should state the
+  data terms above. This is a recommendation, not legal advice, and is not yet
+  scheduled as a phase.
 - Each phase becomes a Priozar feature and phase with tasks when it is
   scheduled, with a strategy assessment first. This document is the plan, not
   authorization to implement a phase.

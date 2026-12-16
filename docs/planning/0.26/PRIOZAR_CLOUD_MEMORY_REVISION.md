@@ -399,11 +399,13 @@ schedule.
 9. **Publishing is automated behind the owner's approval.** Planned above, not
    set up.
 
+10. **Customer data (decided 2026-12-16):** United States only at launch in one
+    Railway region, with an EU region added only when a paying customer needs
+    it. Memory is kept while the organization's account is active. A deletion
+    request or a closed account takes effect within 30 days, and backups clear
+    within a further 30 days. A team can export all of its memory at any time.
+
 ## Still open
 
-1. **Where customer data lives and how long it is kept.** Region, retention,
-   and whether any customer needs data kept in a given country. Settle it in
-   0.4.0 before any customer memory is accepted.
-
-The owner approved the final North-Star text on 2026-12-16, so it is no longer
-open.
+Nothing is open. The owner approved the final North-Star text and the data
+terms on 2026-12-16.

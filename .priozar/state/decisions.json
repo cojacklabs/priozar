@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 263,
-  "updatedAt": "2026-12-16T03:21:04.064Z",
+  "revision": 264,
+  "updatedAt": "2026-12-16T03:26:05.431Z",
   "data": {
     "decisions": [
       {
@@ -6294,6 +6294,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:21:04.059Z",
         "updatedAt": "2026-12-16T03:21:04.059Z"
+      },
+      {
+        "id": "decision.customer-data-terms-are-fixed-us-only-at-launch-in-one-railway-region-retained-w",
+        "statement": "Customer data terms are fixed: US only at launch in one Railway region, retained while the organization's account is active, deletion within 30 days with backups cleared within a further 30 days, full export any time.",
+        "reasoning": "No EU customers in sight; owner approved on 2026-12-16. An EU region is added only when a paying customer needs it.",
+        "consequences": [
+          "Phase 0.4.0 builds to these terms; a privacy statement is recommended before the first paying customer."
+        ],
+        "scope": [
+          "planning"
+        ],
+        "keywords": [
+          "data-region"
+        ],
+        "relatedWork": [
+          "issue.record-the-customer-data-decision"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:26:05.425Z",
+        "updatedAt": "2026-12-16T03:26:05.425Z"
       }
     ]
   }
