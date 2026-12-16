@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 267,
-  "updatedAt": "2026-12-16T04:33:06.171Z",
+  "revision": 268,
+  "updatedAt": "2026-12-16T04:46:54.020Z",
   "data": {
     "decisions": [
       {
@@ -6382,6 +6382,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T04:33:06.165Z",
         "updatedAt": "2026-12-16T04:33:06.165Z"
+      },
+      {
+        "id": "decision.the-publish-job-turns-off-setup-node-package-manager-caching-because-it-uses-npm",
+        "statement": "The publish job turns off setup-node package-manager caching, because it uses npm only.",
+        "reasoning": "The 0.2.1 publish failed with 'Unable to locate executable file: pnpm': setup-node read the packageManager field and tried to cache for pnpm.",
+        "consequences": [
+          "A workflow test fails if the publish job asks for caching or uses pnpm. The release must be recreated on the fixed commit, since a re-run uses the old workflow."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "publish"
+        ],
+        "relatedWork": [
+          "issue.publish-job-without-pnpm-cache"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T04:46:54.015Z",
+        "updatedAt": "2026-12-16T04:46:54.015Z"
       }
     ]
   }
