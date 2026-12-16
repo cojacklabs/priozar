@@ -65,11 +65,13 @@ application builder, or hosted-only platform.
 
 ### Optional Ecosystem Services and the Organization Layer
 
-Hosted organization accounts, connectors to platforms such as GitHub and
-Featurebase, a shared request inbox, an importance-ranked work queue and team
-views are optional projections around the framework. They must not introduce
-model reasoning into Core, make accounts mandatory, replace repository-owned
-truth, or show one organization's data to another. The
+Hosted organization accounts, cloud memory served to any AI over MCP,
+connectors to platforms such as GitHub and Featurebase, a shared request inbox,
+an importance-ranked work queue and team views are the Organization layer.
+Memory is cloud-first with a local offline copy; decisions, work items and
+evidence stay canonical in the repository. The layer must not introduce model
+reasoning into Core, make accounts mandatory for Core and gating, or show one
+organization's data to another. The
 [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md) sequences them.
 
 ## Reconciled Work Classification

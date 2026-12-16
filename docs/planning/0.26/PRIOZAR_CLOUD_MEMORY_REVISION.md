@@ -1,13 +1,13 @@
-# Priozar Cloud Memory: Revision Draft
+# Priozar Cloud Memory: Revision
 
-Status: **DRAFT. Decisions recorded; final text awaiting approval.**
-On 2026-12-16 the owner chose option D, **cloud-first**, with a **local offline
-copy**, and approved the answers in "Decided on 2026-12-16" below. The proposed
-final North-Star text is in
-[PRIOZAR_FRAMEWORK_NORTH_STAR_PROPOSED.md](./PRIOZAR_FRAMEWORK_NORTH_STAR_PROPOSED.md).
-Does not change: the [North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md) as revised
-in `3fb8a13`, or the [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md).
-Both stay as they are until the owner approves a choice below.
+Status: **Adopted on 2026-12-16 and kept as the design record.** The owner
+chose option D, **cloud-first**, with a **local offline copy**, and approved the
+revised North-Star and the 36-phase roadmap. The authoritative texts are the
+[North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md) and the
+[Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md). This document keeps
+the reasoning: the options, the offline sync rules, the release automation plan
+and the stack-agnostic audit.
+Written: 2026-12-16, as a draft, and approved the same day.
 
 ## Direction in one paragraph
 
@@ -257,9 +257,9 @@ for each row of the table above; a crash in the middle of a sync; a sync sent
 twice; a clock set wrong on the device; a role removed while offline; and an
 expired copy.
 
-## Proposed North-Star changes (not applied)
+## North-Star changes (applied 2026-12-16)
 
-If the owner approves D, these edits would be made to the North-Star:
+The owner approved D, and these edits were made to the North-Star:
 
 - Invariant 3: "The repository root is the canonical boundary for governance
   records. A project's identity is its id, which the cloud registry and the
@@ -394,9 +394,8 @@ schedule.
 6. **Offline grace period: 14 days by default**, set per organization.
 7. **The stack-agnostic dependency fix goes into 0.2.0.** Done in `2f222f0`.
 8. **The reordered roadmap is approved:** 36 phase releases, cloud memory as
-   0.4, offline in 0.4.4 and 0.4.5. The
-   [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md) is replaced by it
-   when the North-Star text is approved.
+   0.4, offline in 0.4.4 and 0.4.5. It replaced the earlier
+   [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md).
 9. **Publishing is automated behind the owner's approval.** Planned above, not
    set up.
 
@@ -405,5 +404,6 @@ schedule.
 1. **Where customer data lives and how long it is kept.** Region, retention,
    and whether any customer needs data kept in a given country. Settle it in
    0.4.0 before any customer memory is accepted.
-2. **Approval of the final North-Star text.** See the proposed file. Until the
-   owner approves it, the adopted North-Star stays as it is.
+
+The owner approved the final North-Star text on 2026-12-16, so it is no longer
+open.

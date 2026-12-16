@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 261,
-  "updatedAt": "2026-12-16T03:15:26.473Z",
+  "revision": 263,
+  "updatedAt": "2026-12-16T03:21:04.064Z",
   "data": {
     "decisions": [
       {
@@ -6179,10 +6179,10 @@
           "issue.draft-the-cloud-memory-revision-and-the-stack-agnostic-audit"
         ],
         "supersedes": null,
-        "status": "active",
+        "status": "superseded",
         "kind": "architecture",
         "createdAt": "2026-12-16T03:05:59.382Z",
-        "updatedAt": "2026-12-16T03:05:59.382Z"
+        "updatedAt": "2026-12-16T03:20:56.402Z"
       },
       {
         "id": "decision.the-owner-chose-cloud-first-option-d-with-a-local-offline-copy-the-draft-documen",
@@ -6251,6 +6251,49 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:15:26.467Z",
         "updatedAt": "2026-12-16T03:15:26.467Z"
+      },
+      {
+        "id": "decision.the-owner-approved-the-revised-north-star-cloud-first-memory-with-a-local-offlin",
+        "statement": "The owner approved the revised North Star: cloud-first memory with a local offline copy, repository-canonical governance records, untrusted AI memory until approved, and stack neutrality",
+        "reasoning": "Teams need one memory that no single AI owns and that every AI reads, with offline use and without weakening reviewable, offline-capable governance records.",
+        "consequences": [
+          "The North Star and the Organization Roadmap are replaced (36 phase releases from 0.3.0). Data region and retention remain open and must be settled in 0.4.0. Publishing automation is planned but not set up."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "north-star",
+          "cloud-memory"
+        ],
+        "relatedWork": [],
+        "supersedes": "decision.the-cloud-memory-direction-is-recorded-as-a-draft-revision-and-the-adopted-north",
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:20:56.402Z",
+        "updatedAt": "2026-12-16T03:20:56.402Z"
+      },
+      {
+        "id": "decision.the-revised-north-star-and-the-36-phase-organization-roadmap-are-adopted-and-the",
+        "statement": "The revised North Star and the 36-phase Organization Roadmap are adopted, and the cloud memory revision is kept as the design record",
+        "reasoning": "The owner approved the revised North Star on 2026-12-16, so the adopted texts are replaced rather than left beside a proposal.",
+        "consequences": [
+          "PRIOZAR_FRAMEWORK_NORTH_STAR.md and PRIOZAR_ORGANIZATION_ROADMAP.md are authoritative; PRIOZAR_CLOUD_MEMORY_REVISION.md holds the options, sync rules, release automation plan and audit."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "north-star"
+        ],
+        "relatedWork": [
+          "issue.adopt-the-revised-north-star-and-the-36-phase-roadmap"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:21:04.059Z",
+        "updatedAt": "2026-12-16T03:21:04.059Z"
       }
     ]
   }

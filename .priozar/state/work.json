@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 751,
-  "updatedAt": "2026-12-16T03:15:26.693Z",
+  "revision": 754,
+  "updatedAt": "2026-12-16T03:21:04.249Z",
   "data": {
     "features": [
       {
@@ -4844,6 +4844,22 @@
         "createdAt": "2026-12-16T03:14:56.548Z",
         "updatedAt": "2026-12-16T03:15:26.675Z",
         "id": "issue.record-the-owner-s-decisions-and-propose-the-final-north-star-text",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Adopt the revised North Star and the 36-phase roadmap",
+        "description": "The owner approved the cloud-first North Star on 2026-12-16. Replace the adopted North Star and the Organization Roadmap, keep the revision as the design record.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:20:26.364Z",
+        "updatedAt": "2026-12-16T03:21:04.234Z",
+        "id": "issue.adopt-the-revised-north-star-and-the-36-phase-roadmap",
         "scope": {
           "include": [
             "docs/planning/**",
