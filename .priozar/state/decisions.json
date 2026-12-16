@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 276,
-  "updatedAt": "2026-12-16T12:52:33.605Z",
+  "revision": 277,
+  "updatedAt": "2026-12-16T12:54:29.706Z",
   "data": {
     "decisions": [
       {
@@ -6580,6 +6580,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-16T12:52:33.599Z",
         "updatedAt": "2026-12-16T12:52:33.599Z"
+      },
+      {
+        "id": "decision.workflow-start-rebuilds-a-missing-generic-agent-contract",
+        "statement": "workflow start rebuilds a missing generic agent contract",
+        "reasoning": "Owner asked for it so a cloud session need not run doctor first.",
+        "consequences": [
+          "A malformed contract still rejects the start; an existing contract is never overwritten."
+        ],
+        "scope": [
+          "contract"
+        ],
+        "keywords": [
+          "fresh-clone"
+        ],
+        "relatedWork": [
+          "issue.rebuild-the-agent-contract-when-a-workflow-starts"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T12:54:29.698Z",
+        "updatedAt": "2026-12-16T12:54:29.698Z"
       }
     ]
   }

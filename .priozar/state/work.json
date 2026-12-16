@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 793,
-  "updatedAt": "2026-12-16T12:52:33.786Z",
+  "revision": 796,
+  "updatedAt": "2026-12-16T12:54:29.927Z",
   "data": {
     "features": [
       {
@@ -5100,6 +5100,23 @@
             "CHANGELOG.md",
             "package.json",
             "packages/mcp/content/bundle.json"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild the agent contract when a workflow starts",
+        "description": "workflow start rebuilds a missing generic agent contract, with the same guards as doctor.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:54:29.302Z",
+        "updatedAt": "2026-12-16T12:54:29.907Z",
+        "id": "issue.rebuild-the-agent-contract-when-a-workflow-starts",
+        "scope": {
+          "include": [
+            "src/commands/workflow.ts",
+            "test/workflow-command.test.ts",
+            "CHANGELOG.md"
           ],
           "exclude": []
         }
