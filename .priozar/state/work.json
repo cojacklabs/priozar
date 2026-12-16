@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 757,
-  "updatedAt": "2026-12-16T03:26:35.477Z",
+  "revision": 760,
+  "updatedAt": "2026-12-16T03:55:10.028Z",
   "data": {
     "features": [
       {
@@ -4879,6 +4879,31 @@
         "scope": {
           "include": [
             "docs/planning/0.26/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Search and AI discoverability",
+        "description": "0.2.1: robots.txt, sitemap, canonical, social tags, JSON-LD, llms.txt summary, docs descriptions, noindex 404 on the website",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:52:56.432Z",
+        "updatedAt": "2026-12-16T03:55:10.014Z",
+        "id": "issue.search-and-ai-discoverability",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CHANGELOG.md",
+            "package.json",
+            "packages/*/package.json",
+            "packages/*/CHANGELOG.md",
+            "pnpm-lock.yaml",
+            "docs/**",
+            "README.md",
+            "packages/mcp/content/bundle.json",
+            ".priozar/**",
+            ".changeset/**"
           ],
           "exclude": []
         }

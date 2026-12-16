@@ -12,6 +12,23 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
+Search and AI discoverability for priozar.sh. No CLI changes.
+
+### Added
+
+- `robots.txt` that lets search engines and AI search crawlers in, with the sitemap address.
+- `sitemap.xml` listing every public page.
+- A canonical address and link-preview tags (Open Graph, Twitter card) on every page, using the Priozar logo.
+- Structured data on the home page: `SoftwareApplication`, `Organization` and `WebSite`.
+- A summary and the sitemap address at the top of `llms.txt`.
+
+### Changed
+
+- Each docs page and the agents page has a description of what it covers.
+- The 404 page asks search engines to leave it out.
+
 ## [0.2.0] - 2026-12-15
 
 A power-user profile: state your standards once, and every project adopts them.

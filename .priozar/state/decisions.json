@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 264,
-  "updatedAt": "2026-12-16T03:26:05.431Z",
+  "revision": 265,
+  "updatedAt": "2026-12-16T03:54:40.175Z",
   "data": {
     "decisions": [
       {
@@ -6316,6 +6316,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:26:05.425Z",
         "updatedAt": "2026-12-16T03:26:05.425Z"
+      },
+      {
+        "id": "decision.release-0-2-1-adds-search-and-ai-discoverability-to-priozar-sh-without-changing",
+        "statement": "Release 0.2.1 adds search and AI discoverability to priozar.sh without changing the CLI or the homepage wording.",
+        "reasoning": "The owner asked for SEO and AEO plumbing first; the new pitch comes after 0.2.1. Only built features are described.",
+        "consequences": [
+          "robots.txt, sitemap, canonical and preview tags, home structured data and llms.txt summary ship in 0.2.1; the pitch, FAQ and preview image wait for the owner."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "seo"
+        ],
+        "relatedWork": [
+          "issue.search-and-ai-discoverability"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:54:40.168Z",
+        "updatedAt": "2026-12-16T03:54:40.168Z"
       }
     ]
   }

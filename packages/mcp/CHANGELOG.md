@@ -1,5 +1,9 @@
 # @cojacklabs/priozar-mcp
 
+## 0.2.1
+
+Version aligned with Priozar 0.2.1. See the root `CHANGELOG.md`.
+
 ## 0.2.0
 
 Adds the power-user profile tools. See the root `CHANGELOG.md`.

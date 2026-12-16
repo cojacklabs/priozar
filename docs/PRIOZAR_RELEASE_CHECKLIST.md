@@ -6,6 +6,11 @@ maintainer with the right credentials performs these in order.
 
 Related: [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
+## Release 0.2.1
+
+Search and AI discoverability for the website. Same steps with `0.2.1` and the tag
+`priozar-v0.2.1`. Search Console and Bing Webmaster Tools verification are owner steps.
+
 ## Release 0.2.0
 
 The power-user profile. The steps below apply unchanged with `0.2.0` in place of
