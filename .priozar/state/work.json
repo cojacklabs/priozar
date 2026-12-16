@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 805,
-  "updatedAt": "2026-12-16T13:01:23.694Z",
+  "revision": 808,
+  "updatedAt": "2026-12-16T13:08:31.758Z",
   "data": {
     "features": [
       {
@@ -5161,6 +5161,22 @@
         "createdAt": "2026-12-16T13:01:23.084Z",
         "updatedAt": "2026-12-16T13:01:23.663Z",
         "id": "issue.footer-links-only-the-version",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Beta footer shows the commit",
+        "description": "On a beta or staging build the footer version also shows the short commit hash.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T13:08:31.121Z",
+        "updatedAt": "2026-12-16T13:08:31.742Z",
+        "id": "issue.beta-footer-shows-the-commit",
         "scope": {
           "include": [
             "apps/website/**",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 280,
-  "updatedAt": "2026-12-16T13:01:23.446Z",
+  "revision": 281,
+  "updatedAt": "2026-12-16T13:08:31.564Z",
   "data": {
     "decisions": [
       {
@@ -6668,6 +6668,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-16T13:01:23.440Z",
         "updatedAt": "2026-12-16T13:01:23.440Z"
+      },
+      {
+        "id": "decision.a-beta-build-shows-the-short-commit-beside-the-version",
+        "statement": "A beta build shows the short commit beside the version",
+        "reasoning": "Owner asked for the Subnetti beta footer, where the version and commit are one link; production shows the version alone.",
+        "consequences": [
+          "The label comes from Railway's environment name and commit variables, declared as Dockerfile build arguments; a build without them shows the version alone."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "footer"
+        ],
+        "relatedWork": [
+          "issue.beta-footer-shows-the-commit"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-16T13:08:31.557Z",
+        "updatedAt": "2026-12-16T13:08:31.557Z"
       }
     ]
   }

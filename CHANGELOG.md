@@ -19,7 +19,7 @@ Fresh-clone recovery. A repository cloned from git no longer reports a partial i
 ### Added
 
 - `priozar changelog` shows Priozar's release notes in the terminal: the latest release, one release by version (`priozar changelog 0.2.1`), every release (`--all`), or JSON (`--json`). `priozar changelog compile` is unchanged.
-- A changelog page on priozar.sh at `/changelog`, newest release first, with a plain-text copy at `/changelog.md`, a footer link, the footer version, and only the version, linking to that release (`/changelog#v0-3-0`), and an entry in the sitemap and `llms.txt`.
+- A changelog page on priozar.sh at `/changelog`, newest release first, with a plain-text copy at `/changelog.md`, a footer link, the footer version, and only the version, linking to that release (`/changelog#v0-3-0`), which on a beta or staging build also shows the short commit it was built from (`v0.3.0 (1fb8de2)`) while production shows the version alone, and an entry in the sitemap and `llms.txt`.
 - The npm package now includes `CHANGELOG.md`.
 
 ### Fixed
