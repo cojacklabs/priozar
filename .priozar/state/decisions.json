@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 272,
-  "updatedAt": "2026-12-16T05:29:11.342Z",
+  "revision": 273,
+  "updatedAt": "2026-12-16T05:31:35.887Z",
   "data": {
     "decisions": [
       {
@@ -6492,6 +6492,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-16T05:29:11.335Z",
         "updatedAt": "2026-12-16T05:29:11.335Z"
+      },
+      {
+        "id": "decision.inspection-rebuilds-missing-session-files-when-tracked-state-is-intact",
+        "statement": "Inspection rebuilds missing session files when tracked state is intact",
+        "reasoning": "Fresh clones never have gitignored session files; reporting them as partial broke doctor, status and recap.",
+        "consequences": [
+          "A missing session file recovers only with matching project id and no active work; anything else stays partial."
+        ],
+        "scope": [
+          "recovery"
+        ],
+        "keywords": [
+          "fresh-clone"
+        ],
+        "relatedWork": [
+          "issue.rebuild-gitignored-session-state-on-a-fresh-clone"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T05:31:35.880Z",
+        "updatedAt": "2026-12-16T05:31:35.880Z"
       }
     ]
   }

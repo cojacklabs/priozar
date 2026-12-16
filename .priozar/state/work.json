@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 781,
-  "updatedAt": "2026-12-16T05:29:11.551Z",
+  "revision": 784,
+  "updatedAt": "2026-12-16T05:31:36.108Z",
   "data": {
     "features": [
       {
@@ -5025,6 +5025,22 @@
         "scope": {
           "include": [
             "docs/PRIOZAR_RELEASE_CHECKLIST.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild gitignored session state on a fresh clone",
+        "description": "Missing session and doctrine-session files in an otherwise intact install are rebuilt instead of reported as partial.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T05:31:35.460Z",
+        "updatedAt": "2026-12-16T05:31:36.088Z",
+        "id": "issue.rebuild-gitignored-session-state-on-a-fresh-clone",
+        "scope": {
+          "include": [
+            "src/commands/init.ts",
+            "test/init.test.ts"
           ],
           "exclude": []
         }
