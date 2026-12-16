@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 279,
-  "updatedAt": "2026-12-16T12:56:43.220Z",
+  "revision": 280,
+  "updatedAt": "2026-12-16T13:01:23.446Z",
   "data": {
     "decisions": [
       {
@@ -6646,6 +6646,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-16T12:56:43.214Z",
         "updatedAt": "2026-12-16T12:56:43.214Z"
+      },
+      {
+        "id": "decision.the-footer-links-only-the-version-not-the-name",
+        "statement": "The footer links only the version, not the name",
+        "reasoning": "Owner asked for the footer to follow the model where only the version number is highlighted.",
+        "consequences": [
+          "The separate Changelog link stays; a test checks that no footer link includes the name."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "footer"
+        ],
+        "relatedWork": [
+          "issue.footer-links-only-the-version"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-16T13:01:23.440Z",
+        "updatedAt": "2026-12-16T13:01:23.440Z"
       }
     ]
   }

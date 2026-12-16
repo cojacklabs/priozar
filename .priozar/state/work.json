@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 802,
-  "updatedAt": "2026-12-16T12:56:43.417Z",
+  "revision": 805,
+  "updatedAt": "2026-12-16T13:01:23.694Z",
   "data": {
     "features": [
       {
@@ -5145,6 +5145,22 @@
         "createdAt": "2026-12-16T12:56:42.843Z",
         "updatedAt": "2026-12-16T12:56:43.400Z",
         "id": "issue.footer-version-links-to-its-changelog-entry",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Footer links only the version",
+        "description": "The priozar.sh footer shows the name as plain text and links only the version to its changelog entry.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T13:01:23.084Z",
+        "updatedAt": "2026-12-16T13:01:23.663Z",
+        "id": "issue.footer-links-only-the-version",
         "scope": {
           "include": [
             "apps/website/**",

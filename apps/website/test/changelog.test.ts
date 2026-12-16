@@ -39,7 +39,16 @@ describe("changelog page", () => {
     for (const route of ["/", "/changelog", "/privacy"]) {
       const link = page(route).querySelector("footer a.mono");
       expect(link?.getAttribute("href")).toBe(`/changelog#${anchor}`);
-      expect(link?.text).toBe(`priozar v${rootPackage.version}`);
+      // Only the version is the link; the name is plain text beside it.
+      expect(link?.text).toBe(`v${rootPackage.version}`);
+      expect(link?.parentNode.text.replace(/\s+/g, " ").trim()).toBe(
+        `priozar v${rootPackage.version}`,
+      );
+      expect(
+        page(route)
+          .querySelectorAll("footer a")
+          .some((anchor) => anchor.text.includes("priozar")),
+      ).toBe(false);
     }
     expect(page("/changelog").querySelector(`section#${anchor}`)).toBeTruthy();
   });
