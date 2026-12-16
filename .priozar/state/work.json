@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 766,
-  "updatedAt": "2026-12-16T04:33:36.112Z",
+  "revision": 769,
+  "updatedAt": "2026-12-16T04:47:23.364Z",
   "data": {
     "features": [
       {
@@ -4942,6 +4942,23 @@
             "packages/*/package.json",
             "pnpm-lock.yaml",
             "test/release-ranges.test.ts",
+            ".priozar/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Publish job without pnpm cache",
+        "description": "The publish job failed because setup-node tried to cache for pnpm, which that job does not install",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T04:46:53.692Z",
+        "updatedAt": "2026-12-16T04:47:23.348Z",
+        "id": "issue.publish-job-without-pnpm-cache",
+        "scope": {
+          "include": [
+            ".github/workflows/**",
+            "test/release-publish.test.ts",
             ".priozar/**"
           ],
           "exclude": []

@@ -124,6 +124,17 @@ describe("release workflow", () => {
     expect(publishJob).not.toContain("pnpm build");
   });
 
+  it("does not ask setup-node to cache for pnpm, which the publish job never installs", () => {
+    const node = publishJob.slice(publishJob.indexOf("actions/setup-node"));
+    const block = node.slice(0, node.indexOf("- name:", 10));
+    expect(block).toContain("package-manager-cache: false");
+    const code = publishJob
+      .split("\n")
+      .filter((line) => !line.trim().startsWith("#"))
+      .join("\n");
+    expect(code).not.toMatch(/\bpnpm\b/);
+  });
+
   it("gives write access to the identity token only in the publish job", () => {
     const before = workflow.slice(0, workflow.indexOf("\n  publish:"));
     expect(before).not.toContain("id-token");
