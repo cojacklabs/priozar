@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 270,
-  "updatedAt": "2026-12-16T05:12:39.215Z",
+  "revision": 271,
+  "updatedAt": "2026-12-16T05:26:02.035Z",
   "data": {
     "decisions": [
       {
@@ -6448,6 +6448,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T05:12:39.210Z",
         "updatedAt": "2026-12-16T05:12:39.210Z"
+      },
+      {
+        "id": "decision.fresh-clone-recovery-ships-first-in-0-3",
+        "statement": "Fresh-clone recovery ships first in 0.3",
+        "reasoning": "Owner approved inserting it as 0.3.0 and legacy migration as 0.3.1.",
+        "consequences": [
+          "Memory work moves to 0.3.3 to 0.3.8; sequence is 38 phases."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "0.3"
+        ],
+        "relatedWork": [
+          "issue.reorder-0-3-with-fresh-clone-recovery-first"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-16T05:26:02.029Z",
+        "updatedAt": "2026-12-16T05:26:02.029Z"
       }
     ]
   }

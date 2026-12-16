@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 775,
-  "updatedAt": "2026-12-16T05:13:08.763Z",
+  "revision": 778,
+  "updatedAt": "2026-12-16T05:26:02.244Z",
   "data": {
     "features": [
       {
@@ -4995,6 +4995,21 @@
             ".github/workflows/**",
             "test/release-publish.test.ts",
             ".priozar/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Reorder 0.3 with fresh-clone recovery first",
+        "description": "Insert fresh-clone recovery as 0.3.0 and legacy migration as 0.3.1; memory work moves to 0.3.3 to 0.3.8.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T05:25:54.833Z",
+        "updatedAt": "2026-12-16T05:26:02.225Z",
+        "id": "issue.reorder-0-3-with-fresh-clone-recovery-first",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**"
           ],
           "exclude": []
         }
