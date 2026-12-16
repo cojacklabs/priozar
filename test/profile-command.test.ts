@@ -33,9 +33,9 @@ const read = async (name = "profile.json") =>
 const rule = {
   id: "stack.auth",
   level: "must",
-  statement: "Use WorkOS.",
+  statement: "Use the approved auth library.",
   appliesWhen: "always",
-  check: { kind: "dependency", anyOf: ["@workos-inc/node"] },
+  check: { kind: "dependency", anyOf: ["example-auth-sdk"] },
 };
 async function proposal(value: unknown): Promise<string> {
   const file = path.join(home, "change.json");

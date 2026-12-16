@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 733,
-  "updatedAt": "2026-12-15T03:57:17.080Z",
+  "revision": 736,
+  "updatedAt": "2026-12-16T02:02:49.834Z",
   "data": {
     "features": [
       {
@@ -4748,6 +4748,24 @@
             "README.md",
             "pnpm-lock.yaml",
             "packages/mcp/content/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Keep one organization's standards out of shipped profile examples",
+        "description": "Replace the WorkOS and Expo examples with neutral ones and add a test that the profile ships no built-in standards.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T02:02:03.845Z",
+        "updatedAt": "2026-12-16T02:02:49.816Z",
+        "id": "issue.keep-one-organization-s-standards-out-of-shipped-profile-examples",
+        "scope": {
+          "include": [
+            "docs/PRIOZAR_CLI_REFERENCE.md",
+            "docs/superpowers/**",
+            "packages/mcp/content/**",
+            "test/profile-*.ts"
           ],
           "exclude": []
         }

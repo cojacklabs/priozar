@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 255,
-  "updatedAt": "2026-12-15T03:57:16.898Z",
+  "revision": 256,
+  "updatedAt": "2026-12-16T02:02:49.627Z",
   "data": {
     "decisions": [
       {
@@ -6117,6 +6117,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-15T03:57:16.892Z",
         "updatedAt": "2026-12-15T03:57:16.892Z"
+      },
+      {
+        "id": "decision.the-profile-ships-no-organization-s-standards-shipped-examples-and-fixtures-are",
+        "statement": "The profile ships no organization's standards; shipped examples and fixtures are neutral",
+        "reasoning": "Standards such as an auth provider belong to one organization. The hosted service will serve every tenant, and the MCP guide is public, so an example that names a real standard shows it to everyone.",
+        "consequences": [
+          "A test fails if the CLI reference, the spec or the MCP bundle names WorkOS or Expo as a profile rule, or if a new profile has rules."
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "neutral-examples"
+        ],
+        "relatedWork": [
+          "issue.keep-one-organization-s-standards-out-of-shipped-profile-examples"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T02:02:49.619Z",
+        "updatedAt": "2026-12-16T02:02:49.619Z"
       }
     ]
   }

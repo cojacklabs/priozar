@@ -46,9 +46,9 @@ and versioned on its own.
     {
       "id": "stack.mobile",
       "level": "prefer",
-      "statement": "Use Expo for mobile apps.",
+      "statement": "Use the approved mobile framework.",
       "appliesWhen": "mobile",
-      "check": { "kind": "dependency", "anyOf": ["expo"] }
+      "check": { "kind": "dependency", "anyOf": ["example-mobile-sdk"] }
     }
   ],
   "askFirst": ["Replacing a working sign-in or database"]

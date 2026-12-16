@@ -19,7 +19,7 @@ const write = async (file: string, value: unknown) => {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, JSON.stringify(value));
 };
-const manifest = { dependencies: { "@workos-inc/node": "1" } };
+const manifest = { dependencies: { "example-auth-sdk": "1" } };
 const results = async () =>
   (await checkProjectProfile(f.project))?.map((item) => item.result);
 const propose = async (rules: ProfileRule[], askFirst: string[] = []) => {

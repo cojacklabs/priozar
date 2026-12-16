@@ -44,7 +44,7 @@ const exception = (status: "proposed" | "approved"): ProfileException => ({
   decisionId: null,
 });
 const none = { dependencies: new Set<string>(), branches: null };
-const met = { dependencies: new Set(["@workos-inc/node"]), branches: null };
+const met = { dependencies: new Set(["example-auth-sdk"]), branches: null };
 const manual: ProfileRule = { ...authRule, check: { kind: "manual" } };
 
 describe("evaluateProfile", () => {
@@ -111,21 +111,21 @@ describe("checking a project", () => {
 
   it("finds a dependency in a nested package.json", async () => {
     await json("apps/api/package.json", {
-      dependencies: { "@workos-inc/node": "1" },
+      dependencies: { "example-auth-sdk": "1" },
     });
     expect(await results()).toEqual(["pass"]);
   });
 
   it("finds a dependency in composer.json", async () => {
     await f.run(["apply"]);
-    await json("composer.json", { require: { "@workos-inc/node": "1" } });
+    await json("composer.json", { require: { "example-auth-sdk": "1" } });
     expect(await results()).toEqual(["pass"]);
   });
 
   it("ignores node_modules and vendor", async () => {
     for (const directory of ["node_modules/x", "vendor/x"]) {
       await json(`${directory}/package.json`, {
-        dependencies: { "@workos-inc/node": "1" },
+        dependencies: { "example-auth-sdk": "1" },
       });
     }
     expect(await results()).toEqual(["fail"]);

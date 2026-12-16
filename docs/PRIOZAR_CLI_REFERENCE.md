@@ -407,9 +407,9 @@ priozar audit                        # check the project
     {
       "id": "stack.auth",
       "level": "must",
-      "statement": "Use WorkOS.",
+      "statement": "Use the approved auth library.",
       "appliesWhen": "always",
-      "check": { "kind": "dependency", "anyOf": ["@workos-inc/node"] }
+      "check": { "kind": "dependency", "anyOf": ["example-auth-sdk"] }
     }
   ],
   "askFirst": ["Replacing a working sign-in or database"]
