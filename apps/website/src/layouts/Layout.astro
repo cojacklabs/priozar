@@ -4,13 +4,17 @@ import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-600.css";
 import "../styles/theme.css";
-import { REPO_URL, VERSION } from "../data/site.ts";
+import { REPO_URL, SITE_URL, VERSION } from "../data/site.ts";
+import { canonicalUrl } from "../lib/seo.ts";
 
 interface Props {
   title: string;
   description: string;
+  /** Asks search engines to leave the page out, such as the 404 page. */
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
+const canonical = canonicalUrl(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -20,6 +24,22 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      !noindex && (
+        <>
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Priozar" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:image" content={`${SITE_URL}/logo.png`} />
+          <meta name="twitter:card" content="summary" />
+        </>
+      )
+    }
+    <slot name="head" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>

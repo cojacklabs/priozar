@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 264,
-  "updatedAt": "2026-12-16T03:26:05.431Z",
+  "revision": 266,
+  "updatedAt": "2026-12-16T04:01:33.126Z",
   "data": {
     "decisions": [
       {
@@ -6316,6 +6316,50 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:26:05.425Z",
         "updatedAt": "2026-12-16T03:26:05.425Z"
+      },
+      {
+        "id": "decision.release-0-2-1-adds-search-and-ai-discoverability-to-priozar-sh-without-changing",
+        "statement": "Release 0.2.1 adds search and AI discoverability to priozar.sh without changing the CLI or the homepage wording.",
+        "reasoning": "The owner asked for SEO and AEO plumbing first; the new pitch comes after 0.2.1. Only built features are described.",
+        "consequences": [
+          "robots.txt, sitemap, canonical and preview tags, home structured data and llms.txt summary ship in 0.2.1; the pitch, FAQ and preview image wait for the owner."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "seo"
+        ],
+        "relatedWork": [
+          "issue.search-and-ai-discoverability"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:54:40.168Z",
+        "updatedAt": "2026-12-16T03:54:40.168Z"
+      },
+      {
+        "id": "decision.publishing-runs-from-a-release-tag-in-ci-waits-for-the-owner-s-approval-in-the-n",
+        "statement": "Publishing runs from a release tag in CI, waits for the owner's approval in the npm-release environment, and uses npm trusted publishing with no stored token.",
+        "reasoning": "Thirty-six phase releases cannot be published by hand, and agents must never hold npm credentials.",
+        "consequences": [
+          "The owner registers trusted publishers for five packages and creates the npm-release environment once; each release then needs one approval."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "npm"
+        ],
+        "relatedWork": [
+          "issue.automated-npm-publishing-behind-owner-approval"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T04:01:33.120Z",
+        "updatedAt": "2026-12-16T04:01:33.120Z"
       }
     ]
   }

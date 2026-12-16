@@ -11,7 +11,7 @@ const html = await renderMarkdown(doc.markdown);
 
 <Layout
   title={`${doc.title} · Priozar`}
-  description={`Priozar ${doc.title.toLowerCase()}.`}
+  description={doc.description}
 >
   <nav aria-label="Documentation" class="doc-nav">
     {
