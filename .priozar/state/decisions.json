@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 273,
-  "updatedAt": "2026-12-16T05:31:35.887Z",
+  "revision": 274,
+  "updatedAt": "2026-12-16T12:43:08.456Z",
   "data": {
     "decisions": [
       {
@@ -6514,6 +6514,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T05:31:35.880Z",
         "updatedAt": "2026-12-16T05:31:35.880Z"
+      },
+      {
+        "id": "decision.fresh-clone-recovery-ships-as-0-3-0",
+        "statement": "Fresh-clone recovery ships as 0.3.0",
+        "reasoning": "Owner approved both picks: rebuild sessions for work in progress, and one PR for the version.",
+        "consequences": [
+          "Packages move to 0.3.0 with ranges at ^0.3.0; the PR is marked ready only when the owner is told the version is done."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "0.3.0"
+        ],
+        "relatedWork": [
+          "issue.priozar-0-3-0-fresh-clone-recovery"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-16T12:43:08.451Z",
+        "updatedAt": "2026-12-16T12:43:08.451Z"
       }
     ]
   }

@@ -16,6 +16,21 @@ All notable changes to this project will be documented in this file.
 
 - Automated npm publishing behind the owner's approval: a release tag runs the verification, then waits in the protected `npm-release` environment before publishing the five packages with npm trusted publishing (no stored token).
 
+## [0.3.0] - 2026-12-16
+
+Fresh-clone recovery. A repository cloned from git no longer reports a partial install.
+
+### Fixed
+
+- A fresh clone has none of the gitignored session files, and `doctor`, `status` and `recap` reported the install as partial. A missing `session.json` or `doctrine-session.json` is now rebuilt from the tracked state when the project identity matches. Work in progress gets its session rebuilt from the tracked work.
+- Missing tracked state (such as `work.json`) or a mismatched project identity is still reported as damage.
+- An agent contract copied from another machine named that machine's folder as the project root. Reading it now rewrites the root to the real one.
+
+### Changed
+
+- The 0.3 plan puts fresh-clone recovery first as 0.3.0, then legacy migration (0.3.1), stack-agnostic hardening (0.3.2) and the memory and handoff work (0.3.3 to 0.3.8).
+- Work for a version is validated on `dev`, and one `dev` to `main` pull request is opened as the last step of each version.
+
 ## [0.2.1] - 2026-12-16
 
 Search and AI discoverability for priozar.sh. No CLI changes.

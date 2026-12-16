@@ -37,6 +37,10 @@ runs the **Release Verification** workflow (`.github/workflows/deploy.yml`):
 
 The manual steps below remain as a fallback.
 
+## Release 0.3.0
+
+Fresh-clone recovery. Same steps with `0.3.0` and the tag `priozar-v0.3.0`.
+
 ## Release 0.2.1
 
 Search and AI discoverability for the website. Same steps with `0.2.1` and the tag

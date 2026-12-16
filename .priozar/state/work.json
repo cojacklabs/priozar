@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 784,
-  "updatedAt": "2026-12-16T05:31:36.108Z",
+  "revision": 787,
+  "updatedAt": "2026-12-16T12:43:08.644Z",
   "data": {
     "features": [
       {
@@ -5041,6 +5041,25 @@
           "include": [
             "src/commands/init.ts",
             "test/init.test.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Priozar 0.3.0 fresh-clone recovery",
+        "description": "Version bump, changelog and checklist for 0.3.0, covering the fresh-clone recovery work.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:43:08.113Z",
+        "updatedAt": "2026-12-16T12:43:08.626Z",
+        "id": "issue.priozar-0-3-0-fresh-clone-recovery",
+        "scope": {
+          "include": [
+            "package.json",
+            "packages/**",
+            "CHANGELOG.md",
+            "docs/PRIOZAR_RELEASE_CHECKLIST.md",
+            "pnpm-lock.yaml"
           ],
           "exclude": []
         }
