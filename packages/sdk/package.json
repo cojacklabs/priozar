@@ -35,8 +35,8 @@
     "boundaries": "node ../config/src/check-boundaries.mjs"
   },
   "dependencies": {
-    "@cojacklabs/priozar-core": "^0.2.0",
-    "@cojacklabs/priozar-protocol": "^0.2.0"
+    "@cojacklabs/priozar-core": "^0.2.1",
+    "@cojacklabs/priozar-protocol": "^0.2.1"
   },
   "devDependencies": {
     "prettier": "^3.3.3",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 266,
-  "updatedAt": "2026-12-16T04:01:33.126Z",
+  "revision": 267,
+  "updatedAt": "2026-12-16T04:33:06.171Z",
   "data": {
     "decisions": [
       {
@@ -6360,6 +6360,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T04:01:33.120Z",
         "updatedAt": "2026-12-16T04:01:33.120Z"
+      },
+      {
+        "id": "decision.internal-package-ranges-are-set-to-the-release-version-and-a-test-now-fails-in-t",
+        "statement": "Internal package ranges are set to the release version, and a test now fails in the pull request when they differ.",
+        "reasoning": "The 0.2.1 release run stopped at the dependency-order check because the ranges were still ^0.2.0. Nothing was published.",
+        "consequences": [
+          "The 0.2.1 tag must be recreated on the fixed commit before publishing."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "ranges"
+        ],
+        "relatedWork": [
+          "issue.align-package-ranges-with-0-2-1"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T04:33:06.165Z",
+        "updatedAt": "2026-12-16T04:33:06.165Z"
       }
     ]
   }
