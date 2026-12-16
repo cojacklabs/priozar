@@ -179,6 +179,30 @@ export function createProjectTools(
       run: (input) => run("why", ...flags("--query", input.query)),
     }),
     defineTool({
+      name: "profile_audit",
+      title: "Check the profile",
+      description:
+        "Check this project against the profile it has adopted. Changes nothing.",
+      inputShape: {},
+      run: () => run("audit"),
+    }),
+    defineTool({
+      name: "propose_profile_exception",
+      title: "Propose an exception",
+      description:
+        "Propose that one profile rule should not apply to this project. It has no effect until the user approves it in a terminal.",
+      inputShape: { ruleId: text, reason: text },
+      writes: true,
+      run: (input) =>
+        run(
+          "profile",
+          "except",
+          String(input.ruleId),
+          "--reason",
+          String(input.reason),
+        ),
+    }),
+    defineTool({
       name: "build_context",
       title: "Build context",
       description:

@@ -51,6 +51,12 @@ next action that another participant needs.
 - [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md)
 - [Changelog](../CHANGELOG.md)
 
+## Direction
+
+- [Priozar Framework North-Star](planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md)
+- [Cloud Memory Revision](planning/0.26/PRIOZAR_CLOUD_MEMORY_REVISION.md): the design record for cloud-first memory, the offline copy and its sync rules, release automation and the stack-agnostic audit
+- [Organization Roadmap](planning/0.26/PRIOZAR_ORGANIZATION_ROADMAP.md): the 36 phases from 0.3 to 0.8, each shipped as its own 0.x.y release
+
 ## v0.25 Architecture and Release
 
 - [Platform Migration Plan](planning/0.25/PLATFORM_MIGRATION_PLAN.md)

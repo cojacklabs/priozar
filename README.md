@@ -306,6 +306,6 @@ pnpm release:status
 The completed release sequence, validation evidence, known exclusions, and
 follow-up work are documented in
 [v0.25 Release Readiness](docs/planning/0.25/RELEASE_READINESS.md) and the
-[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for 0.1.0.
+[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for 0.1.0 and 0.2.0.
 
 Released under the [MIT License](LICENSE).

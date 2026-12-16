@@ -1,0 +1,199 @@
+# Priozar Organization Roadmap
+
+Status: Authoritative delivery sequence from 0.3.0
+Established: 2026-12-16
+Replaces: the 29-phase roadmap of the same date, before the cloud memory
+revision. The owner approved this 36-phase sequence on 2026-12-16.
+Governs: the Organization layer and cloud memory in the
+[Priozar Framework North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md)
+Design record: [Cloud Memory Revision](./PRIOZAR_CLOUD_MEMORY_REVISION.md)
+(options, offline sync rules, release automation plan, stack-agnostic audit)
+Starting point: 0.2.0, the power-user profile (release candidate on `dev`)
+
+## Objective
+
+Make Priozar the primary memory for a team's development projects, served to
+any AI over MCP from an authenticated cloud account, with a local offline copy,
+an importance-ranked work queue, several projects each with their own strategy,
+and organization standards that never reach another tenant. Local use with no
+account keeps working throughout.
+
+## Decisions behind this plan
+
+Agreed with the project owner on 2026-12-16:
+
+1. **Cloud-first memory** with a **local offline copy**. Decisions, work items
+   and evidence stay canonical in the repository.
+2. **The repository mirror of memory is on by default**, and a project can
+   switch it off. A project can be used with no account.
+3. **AI-written memory is untrusted until a person approves it.**
+4. **Offline grace period: 14 days by default**, set per organization.
+5. **Accounts and sync move into Priozar** as an optional Organization layer.
+   The future CoJack Labs AI keeps billing, a personal assistant and general
+   memory.
+6. **"Scheduled tasks" means an importance-ranked work queue.** Timed or
+   recurring jobs are not part of this plan.
+7. **Private code is read narrowly:** a read-only GitHub App, opt-in per
+   repository, storing derived metadata and never source code.
+8. **No organization's standards ship.** CoJack Labs' standards are data in
+   the CoJack Labs organization, like any other tenant's.
+9. **Priozar is stack-agnostic.**
+10. **Each phase ships as its own release.** The first phase of a minor ships
+    as `0.x.0`, and each later phase as `0.x.1`, `0.x.2` and so on. A minor is
+    complete when its last phase ships.
+11. **Publishing is automated behind the owner's approval.** The plan is in the
+    design record; nothing is set up yet.
+
+12. **Customer data (decided 2026-12-16):** United States only at launch, in one
+    Railway region, with an EU region added only when a paying customer needs
+    it. Memory is kept while the organization's account is active. A deletion
+    request or a closed account takes effect within 30 days, and backups clear
+    within a further 30 days. A team can export all of its memory at any time.
+    Phase 0.4.0 builds to these terms.
+
+## Rules for every phase release
+
+A phase is released only when:
+
+- its tests pass, `gate check` passes and the changelog names it;
+- a decision is recorded for it in Priozar;
+- project state written by an older patch still loads (no breaking state
+  change inside a minor; a needed one waits for the next minor, with a
+  migration);
+- new behavior that changes what existing users see is additive or off by
+  default;
+- examples and fixtures use neutral names, and no organization's standards are
+  added;
+- the owner approves the publish and tag steps in the
+  [Release Checklist](../../PRIOZAR_RELEASE_CHECKLIST.md). Agents do not
+  publish, tag or merge to `main`.
+
+Bug fixes take the next `y` as well, labeled **Fix** in the changelog, because
+npm versions have three parts.
+
+## Versioning note: features in patch releases
+
+Shipping a feature phase as `0.x.y` is allowed before 1.0, because semantic
+versioning lets anything change in 0.x. It has costs to plan for:
+
+- **Ranges pull phases in automatically.** `^0.3.0` means `>=0.3.0 <0.4.0`,
+  so every `0.3.y` is installed by anyone using that range, including
+  Priozar's own packages. Each phase must therefore be safe to receive
+  without action: additive, with state that older code can still read.
+- **A patch no longer signals "fix only."** The changelog must label each
+  release as Feature or Fix, and breaking changes wait for a minor.
+- **Release volume.** Five public packages and 36 phases make hand publishing
+  a burden; see the release automation plan in the design record.
+- **Hosted compatibility.** A CLI patch must not require a newer hosted
+  service. The CLI and the service negotiate a protocol version, and a phase
+  never raises the minimum in a patch.
+- **The internal range check** in the release workflow needs updating for each
+  version, so the version bump is scripted.
+- **From 1.0**, features return to minors and patches to fixes.
+
+## 0.2.0: Personal profile (ready)
+
+The user profile, `audit`, strict `done`, the three review fixes, neutral
+examples with a test that no standards ship, and dependency rules that report
+"not verified" for stacks Priozar cannot read. The owner publishes it.
+
+## 0.3: Memory and handoff, local and stack-agnostic
+
+Goal: capture, hand off and onboard from files, for any stack, before a service
+holds anything.
+
+| Release | Phase                    | Includes                                                                                                                                                                                                                                                                                                                   |
+| ------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.3.0   | Stack-agnostic hardening | A neutral ignore set for the non-Git scan, comment syntax chosen by file type with a wider source list, detection of Dart, Swift, Gradle and .NET projects, a project-root fallback on any known manifest, empty code targets by default, and readers for other stacks' dependency manifests so their rules can be judged. |
+| 0.3.1   | Memory item schema       | A typed memory item: kind (learning, convention, how-to, gotcha, decision summary), provenance (a person, or which AI and session), trust status (proposed or approved) and scope. Stored as files in the repository.                                                                                                      |
+| 0.3.2   | Capture                  | `memory add` and `memory propose`, with the secret scan run before any write. Approval is a person's act in a terminal.                                                                                                                                                                                                    |
+| 0.3.3   | Handoff packs            | `handoff pack --role <role>` builds a starting brief for any AI within a context budget. Roles are data an organization defines, such as mobile or API integration; none is built in.                                                                                                                                      |
+| 0.3.4   | Onboarding brief         | `onboard` gives a new person or AI the project's purpose, how the organization works, its stack (from the profile and detected facts) and current priorities.                                                                                                                                                              |
+| 0.3.5   | Import                   | A manual import of older memory (Markdown, JSON, or an AI's own export) that lands as proposed items.                                                                                                                                                                                                                      |
+| 0.3.6   | Memory in the local MCP  | Read and propose tools, with unapproved items marked as data, not instructions. No approval tools.                                                                                                                                                                                                                         |
+
+## 0.4: Cloud memory (alpha)
+
+Goal: the authenticated account becomes the primary home of memory, readable by
+every AI, with offline use. The service deploys on its own schedule; these
+releases ship the matching client and contracts. It builds on the existing
+hosting decisions (Railway, WorkOS AuthKit, `memory.priozar.sh`).
+
+| Release | Phase                           | Includes                                                                                                                                                                                                                                                                                      |
+| ------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.4.0   | Tenant model and data rules     | Organization isolation designed and tested first: an organization id on every record, row-level separation, per-tenant keys, and the memory trust model. **Built to the decided data terms** (US region, 30-day deletion, 30-day backup clearance, full export), plus the open WorkOS checks. |
+| 0.4.1   | Accounts and organizations      | WorkOS AuthKit organizations, MCP sign-in for clients, and the signed-in endpoint.                                                                                                                                                                                                            |
+| 0.4.2   | Memory API                      | Authenticated read and propose, scoped to one organization and project, with revisions and an audit record.                                                                                                                                                                                   |
+| 0.4.3   | Remote MCP memory tools         | On `memory.priozar.sh`: read the latest memory and status, and propose learnings. Unapproved items are marked as data. No approval tools.                                                                                                                                                     |
+| 0.4.4   | Local copy and offline catch-up | An encrypted local copy of what a person can see, `priozar catch-up`, the copy's age, and the grace period. Read-only offline.                                                                                                                                                                |
+| 0.4.5   | Offline outbox and sync         | Offline changes kept as operations, `sync`, field-level merge, conflicts kept for a person to resolve with `sync resolve`, and a conflict inbox. Rules are in the design record.                                                                                                              |
+| 0.4.6   | Cloud project registry          | `priozar link` connects a repository to the account. The local list of registered projects becomes a cache.                                                                                                                                                                                   |
+| 0.4.7   | Export, deletion and audit log  | A complete export in the mirror format, complete deletion on request, and an audit log of reads and writes.                                                                                                                                                                                   |
+
+## 0.5: Requests and ranked queue
+
+Goal: requests and work rank by importance with an explanation, locally and
+through the account.
+
+| Release | Phase                 | Includes                                                                                                                         |
+| ------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 0.5.0   | Request record        | A `request` entity: source, kind (feature, bug, question), title, body, reporter signals, status. `request add`, `list`, `show`. |
+| 0.5.1   | Importance model      | Severity and demand added to the strategy factors. A deterministic score with a written explanation.                             |
+| 0.5.2   | Ranked queue          | `priozar queue` orders requests and work by score, with `--explain` and `--json`.                                                |
+| 0.5.3   | Per-person priorities | Each member's priorities as an overlay. `queue --for <person>`. Conflicts between people are shown, not hidden.                  |
+| 0.5.4   | Queue over MCP        | Read tools for the queue and requests, and one write tool to add a request, in the local and the remote MCP. No approval tools.  |
+
+## 0.6: Connectors
+
+Goal: requests and facts flow in from the team's tools, read-only.
+
+| Release | Phase                     | Includes                                                                                                                                             |
+| ------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.6.0   | Connector contract        | A read-only connector interface: capabilities, rate limits, provenance and an audit record of what was read. Fixtures and tests; no network in Core. |
+| 0.6.1   | GitHub App                | Read-only, opt-in per repository, derived data only. Issues and pull requests become requests. Readers using a person's own token stay optional.     |
+| 0.6.2   | Featurebase and the inbox | Webhooks into a hosted request inbox for the organization, with votes mapped to demand.                                                              |
+| 0.6.3   | Sync and deduplication    | Idempotent sync with deduplication, links from requests to work, and a log of every read.                                                            |
+| 0.6.4   | Code facts                | Optional, opt-in derived facts about a repository (structure, dependencies, tests). Never source text.                                               |
+
+## 0.7: Many projects and standards layers
+
+Goal: manage many projects without mixing their rules, and keep each
+organization's standards its own.
+
+| Release | Phase                       | Includes                                                                                                                                            |
+| ------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.7.0   | Project strategy            | A per-project strategy and behavior setting (for example stability first or ship fast) that changes the weights used in ranking.                    |
+| 0.7.1   | Portfolio from the registry | `priozar portfolio` summarizes the organization's projects from the cloud registry: status, queue head and risks.                                   |
+| 0.7.2   | Cross-project queue         | One ranking over several projects, using each project's own weights, with a per-project cap. It never edits another repository.                     |
+| 0.7.3   | Layer model                 | Built-in, organization, user and project layers with a fixed precedence. The 0.2 project copy migrates in place.                                    |
+| 0.7.4   | Organization profile        | The organization's profile served from the cloud and imported read-only by members. Approval stays a human act.                                     |
+| 0.7.5   | Layer-aware audit           | The project records its organization. `audit` and status name the layer each rule came from. Tests that no layer is shown outside its organization. |
+
+## 0.8: Team operations
+
+| Release | Phase             | Includes                                                                                                        |
+| ------- | ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| 0.8.0   | Members and roles | Owner, admin, member and read-only roles. Per-member priorities held in the account.                            |
+| 0.8.1   | Shared claims     | Claims and leases across people and agents, extending the existing orchestration leases.                        |
+| 0.8.2   | Team dashboard    | A multi-project view of the ranked queue and progress, including opt-in progress sync (metadata only).          |
+| 0.8.3   | Team approvals    | Organization admins approve memory, standards and exceptions in the signed-in web app. Still never an MCP tool. |
+| 0.8.4   | Hardening         | SSO through WorkOS, audit export and retention controls.                                                        |
+
+## Dependencies
+
+```text
+0.2 profile -> 0.3 local memory -> 0.4 cloud memory (0.4.0 tenant model gates every hosted phase)
+0.4 cloud memory -> 0.5 queue over MCP -> 0.8 team views
+0.4.6 registry -> 0.7 portfolio
+0.6 connectors -> 0.7 layers (organization profile)
+```
+
+## Open items
+
+- Before the first paying customer, a short privacy statement should state the
+  data terms above. This is a recommendation, not legal advice, and is not yet
+  scheduled as a phase.
+- Each phase becomes a Priozar feature and phase with tasks when it is
+  scheduled, with a strategy assessment first. This document is the plan, not
+  authorization to implement a phase.
+- Billing and plans are out of scope here.

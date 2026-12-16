@@ -2,6 +2,8 @@
 
 Status: Authoritative framework planning baseline
 Established: 2026-08-30
+Revised: 2026-12-16 (Organization layer; delivery from 0.3.0 follows the
+[Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md))
 
 ## Objective
 
@@ -61,12 +63,16 @@ application builder, or hosted-only platform.
   evaluations, safety rules, and AI observability;
 - repository-native design contracts and implementation traceability.
 
-### Optional Ecosystem Services
+### Optional Ecosystem Services and the Organization Layer
 
-Hosted synchronization, team views, or browser project inspection may be
-considered only as optional projections around the framework. They must not
-introduce model reasoning into Core, make accounts mandatory, or replace
-repository-owned truth.
+Hosted organization accounts, cloud memory served to any AI over MCP,
+connectors to platforms such as GitHub and Featurebase, a shared request inbox,
+an importance-ranked work queue and team views are the Organization layer.
+Memory is cloud-first with a local offline copy; decisions, work items and
+evidence stay canonical in the repository. The layer must not introduce model
+reasoning into Core, make accounts mandatory for Core and gating, or show one
+organization's data to another. The
+[Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md) sequences them.
 
 ## Reconciled Work Classification
 
@@ -88,6 +94,10 @@ repository-owned truth.
 - email, messaging, support, and everyday-assistant actions;
 - prompt-to-product generation and proprietary Agent experiences;
 - consumer subscriptions and AI-usage billing.
+
+Accounts and cloud synchronization for project work are no longer on this
+list. The 2026-12-16 revision moved them into Priozar's optional Organization
+layer.
 
 ### Requires Reframing or Closure
 

@@ -1,4 +1,5 @@
-import { EXIT_CODE, type ExitCode } from "../core/errors.js";
+import { checkProjectProfile } from "../profile/check.js";
+import { EXIT_CODE, PriozarError, type ExitCode } from "../core/errors.js";
 import type { LogWriter } from "../core/logger.js";
 import { discoverProjectRoot } from "../core/project.js";
 import { DecisionService } from "../decisions/service.js";
@@ -37,6 +38,28 @@ function parseDoneArguments(
   return undefined;
 }
 
+/** Why the project's profile stops work from closing, or null. */
+async function profileBlock(
+  projectRoot: string,
+): Promise<{ message: string; exitCode: ExitCode } | null> {
+  let results;
+  try {
+    results = await checkProjectProfile(projectRoot);
+  } catch (error) {
+    if (!(error instanceof PriozarError)) throw error;
+    return { message: error.message, exitCode: error.exitCode };
+  }
+  const broken = results?.filter((item) => item.result === "fail") ?? [];
+  if (broken.length === 0) return null;
+  return {
+    message: [
+      "This project is strict and breaks its profile. Fix it, or propose an exception:",
+      ...broken.map((item) => `  ${item.ruleId}: ${item.reason}`),
+    ].join("\n"),
+    exitCode: EXIT_CODE.invalidState,
+  };
+}
+
 export async function runDoneCommand(
   options: DoneCommandOptions,
 ): Promise<ExitCode> {
@@ -48,6 +71,12 @@ export async function runDoneCommand(
   const project = await discoverProjectRoot({
     startDirectory: options.startDirectory,
   });
+  // Before any write, so a refusal leaves no trace.
+  const blocked = await profileBlock(project.path);
+  if (blocked) {
+    options.output.stderr(blocked.message);
+    return blocked.exitCode;
+  }
   const workStore = createWorkStateStore(project.path);
   const sessionStore = createSessionStateStore(project.path);
   const doctrineSessionStore = createDoctrineSessionStore(project.path);

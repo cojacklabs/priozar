@@ -1,5 +1,5 @@
 {
-  "hash": "cfee8a0d36ce6c9cf7e6cd32f0ce0d60e070efeef0af52909f6145bf1717c352",
+  "hash": "9cc394a9ff2c579b3ddaaebb0347a4cf03521fbf8e713bd03f3bf39c62e3c3e4",
   "doctrines": [
     {
       "name": "router",
@@ -1588,6 +1588,11 @@
       "id": "help-and-deprecated-tui-alias",
       "title": "Help and Deprecated TUI Alias",
       "text": "## Help and Deprecated TUI Alias\n\n```bash\npriozar help\npriozar tui\npriozar tui --snapshot --no-color\n```\n\n`priozar tui` no longer starts an interactive loop. It is a temporary\ncompatibility alias for deterministic `priozar status` output. Bare `tui`\nemits deprecation guidance directing interactive users to the separate\nPriozar Agent; snapshot output retains its legacy heading with a deprecation\nmarker so existing automation is not broken by a new stderr stream.\nLegacy TUI views map onto the bounded `summary`, `work`, or `next` status views.\n\nLegacy commands not shown by `priozar help` are not part of the supported workflow."
+    },
+    {
+      "id": "profile-your-standards-across-projects",
+      "title": "Profile: your standards across projects",
+      "text": "## Profile: your standards across projects\n\nA profile states branch rules, stack choices and ask-first items once. Projects\nadopt a copy of it, commit that copy and are checked against it.\n\n```bash\npriozar profile init                 # create an empty profile\npriozar profile propose change.json  # suggest rules; nothing applies yet\npriozar profile approve              # you confirm, in a terminal\npriozar profile apply --mode strict  # adopt it in the current project\n                                     # (with no --mode, a terminal asks)\npriozar audit                        # check the project\n```\n\n`change.json` holds `rules` and `askFirst`:\n\n```json\n{\n  \"rules\": [\n    {\n      \"id\": \"stack.auth\",\n      \"level\": \"must\",\n      \"statement\": \"Use the approved auth library.\",\n      \"appliesWhen\": \"always\",\n      \"check\": { \"kind\": \"dependency\", \"anyOf\": [\"example-auth-sdk\"] }\n    }\n  ],\n  \"askFirst\": [\"Replacing a working sign-in or database\"]\n}\n```\n\n- Levels: `must`, `should` (warning only) and `prefer` (guidance, not checked).\n- `appliesWhen`: `always`, `mobile` or `payments`. State what applies with\n  `--mobile` and `--payments` when adopting.\n- Checks: `dependency`, `branches` (with `names`, which must exist on `origin`;\n  a branch that exists only on this machine does not count, and a project with\n  no `origin` branches is not verified) or `manual`, which is always reported\n  as not verified.\n- Modes: `legacy` warns. `strict` fails the gate and stops `priozar done` while a\n  `must` rule is broken.\n\nTo skip one rule, run `priozar profile except <rule-id> --reason <text>`, then\napprove it yourself with `priozar profile except approve <rule-id>`.\n\nTwo limits: the terminal confirmation is a guardrail, not a lock, because an\nagent with shell access can edit the files (Git shows changes to the project\ncopy). A dependency check shows that a package is declared, not that it works.\n\nA dependency rule reads `package.json` and `composer.json` files that Git tracks,\nplus the two at the project root. Test, fixture, example and build folders are\nignored. Priozar does not read other stacks' manifests (such as\n`requirements.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`,\n`build.gradle`, `pubspec.yaml`, `Package.swift` or `.csproj`). When it finds\none and the package is not in a manifest it can read, the rule is reported as\nnot verified, never as failed, so it does not block `done`. Reapplying a profile that is older, or that drops or changes a rule,\nneeds your confirmation."
     }
   ],
   "guides": [

@@ -7,6 +7,7 @@ import {
   type ContextPacket,
 } from "../context/packet.js";
 import { ContextResolver } from "../context/resolver.js";
+import { ProjectProfileStore } from "../profile/project-store.js";
 import type { ContextSelection } from "../context/schemas.js";
 import { ContextPacketStore } from "../context/store.js";
 import { SpecificationRegistry } from "../specifications/registry.js";
@@ -92,9 +93,11 @@ export async function compileProjectContext(
       artifact.status !== "superseded",
   );
 
+  const profile = await new ProjectProfileStore(projectRoot).read();
   const enrichedSelection = {
     ...selection,
     artifacts,
+    ...(profile ? { profile } : {}),
     ...(activeAssessment ? { strategy: activeAssessment } : {}),
   };
 

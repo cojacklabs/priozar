@@ -36,6 +36,8 @@ export interface CliDependencies {
     assets?(args: readonly string[]): Promise<ExitCode>;
     bootstrap?(args: readonly string[]): Promise<ExitCode>;
     constitution?(args: readonly string[]): Promise<ExitCode>;
+    profile?(args: readonly string[]): Promise<ExitCode>;
+    audit?(args: readonly string[]): Promise<ExitCode>;
     domain?(args: readonly string[]): Promise<ExitCode>;
     changelog?(args: readonly string[]): Promise<ExitCode>;
     learning?(args: readonly string[]): Promise<ExitCode>;
@@ -149,6 +151,16 @@ export async function runCli(
     case "constitution":
       return dependencies.commands.constitution
         ? dependencies.commands.constitution(commandArgs)
+        : EXIT_CODE.usage;
+
+    case "profile":
+      return dependencies.commands.profile
+        ? dependencies.commands.profile(commandArgs)
+        : EXIT_CODE.usage;
+
+    case "audit":
+      return dependencies.commands.audit
+        ? dependencies.commands.audit(commandArgs)
         : EXIT_CODE.usage;
 
     case "domain":

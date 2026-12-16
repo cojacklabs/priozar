@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 697,
-  "updatedAt": "2026-12-13T19:13:32.553Z",
+  "revision": 757,
+  "updatedAt": "2026-12-16T03:26:35.477Z",
   "data": {
     "features": [
       {
@@ -93,6 +93,15 @@
         "createdAt": "2026-12-12T15:30:37.809Z",
         "updatedAt": "2026-12-12T15:30:37.809Z",
         "id": "feature.priozar-mcp-service-and-website"
+      },
+      {
+        "name": "Power-user profile",
+        "description": "A user-level profile of branch rules, stack choices and ask-first rules that every project adopts and is checked against.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:29.350Z",
+        "updatedAt": "2026-12-15T02:25:29.350Z",
+        "id": "feature.power-user-profile"
       }
     ],
     "phases": [
@@ -370,6 +379,17 @@
         "id": "phase.deploy-operate-and-release",
         "featureId": "feature.priozar-mcp-service-and-website",
         "sequence": 6
+      },
+      {
+        "name": "Local profile and drift check",
+        "description": "Release 0.2.0: local profile, adoption, exceptions, agent visibility, audit and strict completion. No accounts or cloud sync.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:29.863Z",
+        "updatedAt": "2026-12-15T02:25:29.863Z",
+        "id": "phase.local-profile-and-drift-check",
+        "featureId": "feature.power-user-profile",
+        "sequence": 1
       }
     ],
     "tasks": [
@@ -3290,6 +3310,162 @@
           ],
           "exclude": []
         }
+      },
+      {
+        "name": "Write the profile spec",
+        "description": "Design document for the power-user profile, for owner review before any code.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:30.372Z",
+        "updatedAt": "2026-12-15T02:25:51.862Z",
+        "id": "task.write-the-profile-spec",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "docs/superpowers/specs/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Profile schema, store and commands",
+        "description": "Versioned user profile with init, show, propose and approve.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:30.864Z",
+        "updatedAt": "2026-12-15T02:42:12.747Z",
+        "id": "task.profile-schema-store-and-commands",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "src/cli/**",
+            "tests/**",
+            "apps/core-cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Adopt a profile in a project",
+        "description": "profile apply writes the committed project copy and its legacy or strict mode, and status shows when it is behind.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:31.358Z",
+        "updatedAt": "2026-12-15T02:43:37.023Z",
+        "id": "task.adopt-a-profile-in-a-project",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "src/commands/status.ts",
+            "tests/**",
+            "apps/core-cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Profile exceptions",
+        "description": "Record a named rule and reason as an exception linked to a decision.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:31.858Z",
+        "updatedAt": "2026-12-15T02:44:58.385Z",
+        "id": "task.profile-exceptions",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "src/decisions/**",
+            "tests/**",
+            "apps/core-cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Show profile rules to agents",
+        "description": "Rules appear in status, every build context and read-only MCP tools.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:32.367Z",
+        "updatedAt": "2026-12-15T02:46:50.004Z",
+        "id": "task.show-profile-rules-to-agents",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/context/**",
+            "src/mcp/**",
+            "src/commands/status.ts",
+            "tests/**",
+            "apps/core-cli/**",
+            "packages/mcp/**",
+            "src/commands/context.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Audit command and gate check",
+        "description": "priozar audit and the quality gate report pass, warning, fail or not verified for each rule.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:32.848Z",
+        "updatedAt": "2026-12-15T02:45:34.727Z",
+        "id": "task.audit-command-and-gate-check",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/**",
+            "src/quality/**",
+            "tests/**",
+            "apps/core-cli/**",
+            "src/cli/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Block done in strict projects and release 0.2.0",
+        "description": "done refuses on an unexcepted broken must rule in strict projects; docs, changeset and release.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:25:33.350Z",
+        "updatedAt": "2026-12-15T02:51:45.257Z",
+        "id": "task.block-done-in-strict-projects-and-release-0-2-0",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "src/commands/done.ts",
+            "tests/**",
+            "docs/**",
+            ".changeset/**",
+            "CHANGELOG.md",
+            "packages/mcp/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Write the profile build plan",
+        "description": "Detailed task-by-task plan for the power-user profile, for owner approval before code.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:34:35.897Z",
+        "updatedAt": "2026-12-15T02:34:38.784Z",
+        "id": "task.write-the-profile-build-plan",
+        "phaseId": "phase.local-profile-and-drift-check",
+        "scope": {
+          "include": [
+            "docs/superpowers/**"
+          ],
+          "exclude": []
+        }
       }
     ],
     "issues": [
@@ -4510,6 +4686,199 @@
             "src/guardrails/**",
             "src/migrations/**",
             "test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Profile review fixes",
+        "description": "Close the loosening, manifest and approval-race holes found in the final review.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T02:54:29.115Z",
+        "updatedAt": "2026-12-15T02:57:54.369Z",
+        "id": "issue.profile-review-fixes",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "test/**",
+            "docs/**",
+            "packages/mcp/content/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Close the three profile review items",
+        "description": "profile apply asks for the mode, status --json carries the profile line, and branch rules count only branches on origin.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T03:54:43.720Z",
+        "updatedAt": "2026-12-15T03:55:20.264Z",
+        "id": "issue.close-the-three-profile-review-items",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "src/commands/profile.ts",
+            "apps/core-cli/src/status.ts",
+            "test/profile-*.ts",
+            "test/status-command.test.ts",
+            "docs/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Prepare release 0.2.0 on dev",
+        "description": "Set the five public packages to 0.2.0, date the changelog and note the release steps. Publishing, tagging and merging to main stay with the owner.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-15T03:56:42.632Z",
+        "updatedAt": "2026-12-15T03:57:17.065Z",
+        "id": "issue.prepare-release-0-2-0-on-dev",
+        "scope": {
+          "include": [
+            "package.json",
+            "packages/*/package.json",
+            "packages/*/CHANGELOG.md",
+            "CHANGELOG.md",
+            ".changeset/**",
+            "docs/**",
+            "README.md",
+            "pnpm-lock.yaml",
+            "packages/mcp/content/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Keep one organization's standards out of shipped profile examples",
+        "description": "Replace the WorkOS and Expo examples with neutral ones and add a test that the profile ships no built-in standards.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T02:02:03.845Z",
+        "updatedAt": "2026-12-16T02:02:49.816Z",
+        "id": "issue.keep-one-organization-s-standards-out-of-shipped-profile-examples",
+        "scope": {
+          "include": [
+            "docs/PRIOZAR_CLI_REFERENCE.md",
+            "docs/superpowers/**",
+            "packages/mcp/content/**",
+            "test/profile-*.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Revise the North Star for the organization layer and publish the 0.x.y roadmap",
+        "description": "Organization accounts on priozar.sh, connectors, an importance-ranked work queue, multi-project strategies, and a roadmap where each phase ships as its own 0.x.y release.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T02:03:19.835Z",
+        "updatedAt": "2026-12-16T02:05:20.545Z",
+        "id": "issue.revise-the-north-star-for-the-organization-layer-and-publish-the-0-x-y-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Draft the cloud memory revision and the stack-agnostic audit",
+        "description": "A draft for owner approval: cloud as the primary AI memory over MCP, the conflict with repo-canonical state, options and a recommendation, the reordered roadmap, and a read-only audit of gates and detectors for stack assumptions. The North Star stays unchanged until approval.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:05:29.942Z",
+        "updatedAt": "2026-12-16T03:05:59.572Z",
+        "id": "issue.draft-the-cloud-memory-revision-and-the-stack-agnostic-audit",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add the offline copy and sync design to the cloud memory draft",
+        "description": "Cloud-first with a local offline copy: what the copy holds, what works offline, how offline changes sync back, and how same-item conflicts are handled.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:07:28.800Z",
+        "updatedAt": "2026-12-16T03:07:59.902Z",
+        "id": "issue.add-the-offline-copy-and-sync-design-to-the-cloud-memory-draft",
+        "scope": {
+          "include": [
+            "docs/planning/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Report dependency rules as not verified for stacks Priozar cannot read",
+        "description": "A strict must dependency rule failed and blocked done for Python, Go, Rust, Dart, Java and other stacks. It now reports not verified when a manifest of an unreadable stack exists.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:13:14.109Z",
+        "updatedAt": "2026-12-16T03:13:43.294Z",
+        "id": "issue.report-dependency-rules-as-not-verified-for-stacks-priozar-cannot-read",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "test/profile-*.ts",
+            "docs/**",
+            "CHANGELOG.md",
+            "packages/mcp/content/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record the owner's decisions and propose the final North Star text",
+        "description": "Record the nine decisions in the draft, plan release automation, and prepare the proposed North Star for approval. The adopted North Star stays unchanged.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:14:56.548Z",
+        "updatedAt": "2026-12-16T03:15:26.675Z",
+        "id": "issue.record-the-owner-s-decisions-and-propose-the-final-north-star-text",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Adopt the revised North Star and the 36-phase roadmap",
+        "description": "The owner approved the cloud-first North Star on 2026-12-16. Replace the adopted North Star and the Organization Roadmap, keep the revision as the design record.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:20:26.364Z",
+        "updatedAt": "2026-12-16T03:21:04.234Z",
+        "id": "issue.adopt-the-revised-north-star-and-the-36-phase-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record the customer data decision",
+        "description": "Record region, retention, deletion and export terms in the North Star and roadmap",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:26:05.059Z",
+        "updatedAt": "2026-12-16T03:26:35.462Z",
+        "id": "issue.record-the-customer-data-decision",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**"
           ],
           "exclude": []
         }

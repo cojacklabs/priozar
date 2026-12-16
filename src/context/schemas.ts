@@ -1,3 +1,4 @@
+import { projectProfileSchema } from "../profile/schemas.js";
 import { z } from "zod";
 import { projectArtifactSchema } from "@cojacklabs/priozar-protocol";
 
@@ -93,6 +94,7 @@ export const contextSelectionSchema = z
     specs: z.array(specificationRefSchema),
     governance: z.array(governanceEvaluationSchema).default([]),
     domain: z.array(domainConceptSchema).optional(),
+    profile: projectProfileSchema.optional(),
     strategy: strategyAssessmentRefSchema.optional(),
     artifacts: z.array(projectArtifactSchema).optional(),
     exclusions: z.array(contextExclusionSchema),

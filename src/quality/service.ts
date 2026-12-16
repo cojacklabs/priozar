@@ -14,6 +14,7 @@ import {
   type QualityGateCheck,
   type QualityGateReport,
 } from "./schemas.js";
+import { profileGateCheck } from "../profile/gate.js";
 
 const MAX_SCANNED_FILE_BYTES = 1024 * 1024;
 const SOURCE_FILE_PATTERN =
@@ -450,6 +451,9 @@ export async function runQualityGate(
       findings: [],
     });
   }
+
+  const profile = await profileGateCheck(projectRoot);
+  if (profile) checks.push(profile);
 
   return qualityGateReportSchema.parse({
     success: checks.every((check) => check.status !== "fail"),

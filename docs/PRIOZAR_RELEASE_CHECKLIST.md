@@ -6,6 +6,12 @@ maintainer with the right credentials performs these in order.
 
 Related: [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
+## Release 0.2.0
+
+The power-user profile. The steps below apply unchanged with `0.2.0` in place of
+`0.1.0` in the package file names and the tag (`priozar-v0.2.0`). The five public
+packages move together. Production (step 3) needs no change, and step 4 is done.
+
 ## Versions
 
 Every Priozar package starts at 0.1.0. AutoForge ended at 0.25.3. Release tags

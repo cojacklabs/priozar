@@ -395,6 +395,39 @@ function renderStrategy(selection: ContextSelection): string[] {
   ];
 }
 
+/** Always rendered in full: these rules apply whatever the work is. */
+function renderProfile(selection: ContextSelection): string[] {
+  const { profile } = selection;
+  if (!profile) return [];
+  const rules = profile.rules.map((rule) => {
+    const exception = profile.exceptions.find(
+      (item) => item.ruleId === rule.id,
+    );
+    const skipped =
+      rule.appliesWhen !== "always" && !profile.applies[rule.appliesWhen];
+    const note = skipped
+      ? " (does not apply here)"
+      : exception?.status === "approved"
+        ? ` (excepted: ${exception.reason})`
+        : exception
+          ? " (exception proposed, not yet in effect)"
+          : "";
+    return `- [${rule.level}] ${code(rule.id)}: ${rule.statement}${note}`;
+  });
+  return [
+    "## Profile",
+    "",
+    `Version ${profile.profileVersion}, ${profile.mode} mode.`,
+    ...(profile.mode === "legacy"
+      ? ["New features follow the profile wherever nothing old conflicts."]
+      : []),
+    "",
+    ...rules,
+    ...profile.askFirst.map((item) => `- Ask first: ${item}`),
+    "",
+  ];
+}
+
 function renderPacket(selection: ContextSelection): string {
   const packetId = `packet.${selection.work.item.id}`;
   return [
@@ -405,6 +438,7 @@ function renderPacket(selection: ContextSelection): string {
     "",
     ...renderWork(selection),
     "",
+    ...renderProfile(selection),
     ...renderWorkflow(selection),
     ...renderContract(selection),
     ...renderArtifacts(selection),

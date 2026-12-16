@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 244,
-  "updatedAt": "2026-12-13T19:13:32.069Z",
+  "revision": 264,
+  "updatedAt": "2026-12-16T03:26:05.431Z",
   "data": {
     "decisions": [
       {
@@ -5874,6 +5874,448 @@
         "kind": "architecture",
         "createdAt": "2026-12-13T19:13:32.042Z",
         "updatedAt": "2026-12-13T19:13:32.042Z"
+      },
+      {
+        "id": "decision.release-0-2-0-adds-a-local-power-user-profile-that-projects-adopt-with-legacy-pr",
+        "statement": "Release 0.2.0 adds a local power-user profile that projects adopt, with legacy projects warned and strict projects blocked",
+        "reasoning": "The owner approved the plan so power users can set standards once for every project; CoJack Labs standards are the first profile",
+        "consequences": [
+          "Each project commits a copy of the profile; approval and mode changes are not exposed through MCP"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "profile",
+          "standards"
+        ],
+        "relatedWork": [
+          "task.write-the-profile-spec"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:25:51.263Z",
+        "updatedAt": "2026-12-15T02:25:51.263Z"
+      },
+      {
+        "id": "decision.build-the-profile-evaluator-and-audit-before-the-agent-views-choosing-legacy-or",
+        "statement": "Build the profile evaluator and audit before the agent views; choosing legacy or dropping a rule condition needs a terminal",
+        "reasoning": "Both views need the evaluator, and an agent could otherwise avoid must rules at adoption",
+        "consequences": [
+          "The build plan orders audit before agent visibility"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "plan"
+        ],
+        "relatedWork": [
+          "task.write-the-profile-build-plan"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:34:38.270Z",
+        "updatedAt": "2026-12-15T02:34:38.270Z"
+      },
+      {
+        "id": "decision.the-user-profile-is-a-validated-json-file-with-a-separate-proposal-file-approved",
+        "statement": "The user profile is a validated JSON file with a separate proposal file, approved only with a person's confirmation",
+        "reasoning": "Matches the spec and keeps agent changes out until approved",
+        "consequences": [
+          "priozar profile approve refuses without a terminal"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "profile"
+        ],
+        "relatedWork": [
+          "task.profile-schema-store-and-commands"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:42:12.220Z",
+        "updatedAt": "2026-12-15T02:42:12.220Z"
+      },
+      {
+        "id": "decision.anything-that-loosens-a-project-s-profile-needs-a-person-including-leaving-out-a",
+        "statement": "Anything that loosens a project's profile needs a person, including leaving out a rule condition at adoption",
+        "reasoning": "An agent could otherwise avoid mobile or payments rules by never setting the flag",
+        "consequences": [
+          "profile apply refuses those choices without a terminal"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "adoption"
+        ],
+        "relatedWork": [
+          "task.adopt-a-profile-in-a-project"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:43:36.512Z",
+        "updatedAt": "2026-12-15T02:43:36.512Z"
+      },
+      {
+        "id": "decision.profile-exceptions-are-proposed-by-anyone-and-take-effect-only-on-a-person-s-app",
+        "statement": "Profile exceptions are proposed by anyone and take effect only on a person's approval, which records a decision",
+        "reasoning": "The owner changed the spec so agents cannot talk their way past a must rule",
+        "consequences": [
+          "A proposed exception does not satisfy a rule"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "exception"
+        ],
+        "relatedWork": [
+          "task.profile-exceptions"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:44:57.784Z",
+        "updatedAt": "2026-12-15T02:44:57.784Z"
+      },
+      {
+        "id": "decision.one-pure-evaluator-serves-audit-the-gate-and-done-reading-only-the-project-s-com",
+        "statement": "One pure evaluator serves audit, the gate and done, reading only the project's committed copy",
+        "reasoning": "The three cannot disagree, and it works in CI and cloud sessions without a user profile",
+        "consequences": [
+          "Gate output gains a profile check when a copy exists"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "audit"
+        ],
+        "relatedWork": [
+          "task.audit-command-and-gate-check"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:45:34.200Z",
+        "updatedAt": "2026-12-15T02:45:34.200Z"
+      },
+      {
+        "id": "decision.adopted-rules-are-always-in-the-build-context-and-mcp-can-only-audit-and-propose",
+        "statement": "Adopted rules are always in the build context, and MCP can only audit and propose",
+        "reasoning": "Rules must not depend on relevance routing, and agents must not approve their own exceptions",
+        "consequences": [
+          "Two MCP tools are added: profile_audit and propose_profile_exception"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [
+          "task.show-profile-rules-to-agents"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:46:49.482Z",
+        "updatedAt": "2026-12-15T02:46:49.482Z"
+      },
+      {
+        "id": "decision.in-strict-projects-done-refuses-on-a-broken-must-rule-before-writing-anything",
+        "statement": "In strict projects done refuses on a broken must rule before writing anything",
+        "reasoning": "Approved by the owner; a refusal must leave no skip decision behind",
+        "consequences": [
+          "Skipping the decision does not bypass the profile"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "done"
+        ],
+        "relatedWork": [
+          "task.block-done-in-strict-projects-and-release-0-2-0"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:51:44.718Z",
+        "updatedAt": "2026-12-15T02:51:44.718Z"
+      },
+      {
+        "id": "decision.replacing-a-project-s-rules-with-older-or-weaker-ones-needs-a-person-only-tracke",
+        "statement": "Replacing a project's rules with older or weaker ones needs a person, only tracked and root manifests count, and approval covers only what was shown",
+        "reasoning": "The final review reproduced agents emptying rules and satisfying them with a stray manifest",
+        "consequences": [
+          "An uncommitted nested manifest does not count until it is staged"
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "review"
+        ],
+        "relatedWork": [
+          "issue.profile-review-fixes"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T02:57:53.624Z",
+        "updatedAt": "2026-12-15T02:57:53.624Z"
+      },
+      {
+        "id": "decision.profile-apply-asks-for-a-mode-when-none-is-given-branch-rules-count-only-branche",
+        "statement": "profile apply asks for a mode when none is given; branch rules count only branches on origin; status --json carries the profile line",
+        "reasoning": "A silent default let an agent pick legacy; a local-only branch is not shared, so it cannot satisfy a branch rule; JSON consumers need the same profile line the summary shows.",
+        "consequences": [
+          "apply with no --mode refuses without a terminal and says to pass --mode; a project with no origin branches reports branch rules as not verified; status --json gains a profile key only when a copy exists."
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "profile-review"
+        ],
+        "relatedWork": [
+          "issue.close-the-three-profile-review-items"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T03:55:17.568Z",
+        "updatedAt": "2026-12-15T03:55:17.568Z"
+      },
+      {
+        "id": "decision.release-0-2-0-sets-the-five-public-packages-to-0-2-0-directly-and-dates-the-chan",
+        "statement": "Release 0.2.0 sets the five public packages to 0.2.0 directly and dates the changelog, with no changeset bump",
+        "reasoning": "0.1.0 set versions directly and kept an empty changeset; the root CLI is not a workspace package, so changeset version would leave it behind. The date is the preparation date and the owner may change it at release.",
+        "consequences": [
+          "Publishing, the priozar-v0.2.0 tag and the merge to main stay with the owner; dev holds the release candidate."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "release-0-2-0"
+        ],
+        "relatedWork": [
+          "issue.prepare-release-0-2-0-on-dev"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-15T03:57:16.892Z",
+        "updatedAt": "2026-12-15T03:57:16.892Z"
+      },
+      {
+        "id": "decision.the-profile-ships-no-organization-s-standards-shipped-examples-and-fixtures-are",
+        "statement": "The profile ships no organization's standards; shipped examples and fixtures are neutral",
+        "reasoning": "Standards such as an auth provider belong to one organization. The hosted service will serve every tenant, and the MCP guide is public, so an example that names a real standard shows it to everyone.",
+        "consequences": [
+          "A test fails if the CLI reference, the spec or the MCP bundle names WorkOS or Expo as a profile rule, or if a new profile has rules."
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "neutral-examples"
+        ],
+        "relatedWork": [
+          "issue.keep-one-organization-s-standards-out-of-shipped-profile-examples"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T02:02:49.619Z",
+        "updatedAt": "2026-12-16T02:02:49.619Z"
+      },
+      {
+        "id": "decision.priozar-adds-an-optional-organization-layer-and-ships-each-roadmap-phase-as-its",
+        "statement": "Priozar adds an optional Organization layer and ships each roadmap phase as its own 0.x.y release from 0.3.0",
+        "reasoning": "Teams need shared requests, an importance-ranked queue, several projects and organization-scoped standards. The local core must keep working with no account, and no organization's data or standards may reach another tenant. Phase-sized releases give small, reviewable steps.",
+        "consequences": [
+          "Accounts and sync for project work move from the future CoJack Labs AI into Priozar. Phases ship as 0.x.y, so ranges such as ^0.3.0 pull each one in and each must be additive and state-compatible. About thirty releases need publishing automation approved by the owner."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "organization-layer"
+        ],
+        "relatedWork": [
+          "issue.revise-the-north-star-for-the-organization-layer-and-publish-the-0-x-y-roadmap"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T02:05:20.381Z",
+        "updatedAt": "2026-12-16T02:05:20.381Z"
+      },
+      {
+        "id": "decision.the-cloud-memory-direction-is-recorded-as-a-draft-revision-and-the-adopted-north",
+        "statement": "The cloud memory direction is recorded as a draft revision, and the adopted North Star is unchanged until the owner approves an option",
+        "reasoning": "The direction conflicts with the adopted rules that repository files stay canonical and that Core needs no account. The owner must choose between the options before any commitment changes.",
+        "consequences": [
+          "docs/planning/0.26/PRIOZAR_CLOUD_MEMORY_REVISION_DRAFT.md carries the options, a recommendation (split by kind of data), a reordered 35-phase roadmap and seven stack-assumption findings. No code or adopted document changed."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "cloud-memory-draft"
+        ],
+        "relatedWork": [
+          "issue.draft-the-cloud-memory-revision-and-the-stack-agnostic-audit"
+        ],
+        "supersedes": null,
+        "status": "superseded",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:05:59.382Z",
+        "updatedAt": "2026-12-16T03:20:56.402Z"
+      },
+      {
+        "id": "decision.the-owner-chose-cloud-first-option-d-with-a-local-offline-copy-the-draft-documen",
+        "statement": "The owner chose cloud-first (option D) with a local offline copy; the draft documents the sync and conflict rules",
+        "reasoning": "People must catch up and act in airplane mode. Offline changes are kept as operations with the revision they were based on, so a clash with a cloud change is detected, surfaced and never silently overwritten.",
+        "consequences": [
+          "The draft adds offline phases 0.4.4 and 0.4.5 (36 phase releases). The adopted North Star stays unchanged until the owner approves the final text."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "cloud-memory-draft",
+          "offline"
+        ],
+        "relatedWork": [
+          "issue.add-the-offline-copy-and-sync-design-to-the-cloud-memory-draft"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:07:59.726Z",
+        "updatedAt": "2026-12-16T03:07:59.726Z"
+      },
+      {
+        "id": "decision.a-dependency-rule-is-not-verified-not-failed-when-the-project-has-a-manifest-of",
+        "statement": "A dependency rule is not verified, not failed, when the project has a manifest of a stack Priozar cannot read",
+        "reasoning": "Priozar reads package.json and composer.json only. For other stacks a missing package is not evidence that the rule is broken, and failing it blocked done for those teams. A project with no manifest at all still fails, as before.",
+        "consequences": [
+          "The facts gain an unreadable list; evaluateProfile reports not-verified for an unmet dependency rule when it is non-empty. Readers for more ecosystems can follow in 0.3.0 and then judge them properly."
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "stack-agnostic"
+        ],
+        "relatedWork": [
+          "issue.report-dependency-rules-as-not-verified-for-stacks-priozar-cannot-read"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:13:43.120Z",
+        "updatedAt": "2026-12-16T03:13:43.120Z"
+      },
+      {
+        "id": "decision.the-owner-s-cloud-first-decisions-are-recorded-in-the-draft-and-the-final-north",
+        "statement": "The owner's cloud-first decisions are recorded in the draft and the final North Star text is proposed separately; the adopted North Star is unchanged until approval",
+        "reasoning": "The decisions reverse two adopted rules (repository-canonical memory, hosted copy as projection). The owner reviews the full proposed text before it replaces the adopted one.",
+        "consequences": [
+          "PRIOZAR_FRAMEWORK_NORTH_STAR_PROPOSED.md holds the final text. The 36-phase roadmap takes effect with its approval. Publishing automation is planned, not set up. Data region and retention remain open."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "cloud-memory-draft",
+          "release-automation"
+        ],
+        "relatedWork": [
+          "issue.record-the-owner-s-decisions-and-propose-the-final-north-star-text"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:15:26.467Z",
+        "updatedAt": "2026-12-16T03:15:26.467Z"
+      },
+      {
+        "id": "decision.the-owner-approved-the-revised-north-star-cloud-first-memory-with-a-local-offlin",
+        "statement": "The owner approved the revised North Star: cloud-first memory with a local offline copy, repository-canonical governance records, untrusted AI memory until approved, and stack neutrality",
+        "reasoning": "Teams need one memory that no single AI owns and that every AI reads, with offline use and without weakening reviewable, offline-capable governance records.",
+        "consequences": [
+          "The North Star and the Organization Roadmap are replaced (36 phase releases from 0.3.0). Data region and retention remain open and must be settled in 0.4.0. Publishing automation is planned but not set up."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "north-star",
+          "cloud-memory"
+        ],
+        "relatedWork": [],
+        "supersedes": "decision.the-cloud-memory-direction-is-recorded-as-a-draft-revision-and-the-adopted-north",
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:20:56.402Z",
+        "updatedAt": "2026-12-16T03:20:56.402Z"
+      },
+      {
+        "id": "decision.the-revised-north-star-and-the-36-phase-organization-roadmap-are-adopted-and-the",
+        "statement": "The revised North Star and the 36-phase Organization Roadmap are adopted, and the cloud memory revision is kept as the design record",
+        "reasoning": "The owner approved the revised North Star on 2026-12-16, so the adopted texts are replaced rather than left beside a proposal.",
+        "consequences": [
+          "PRIOZAR_FRAMEWORK_NORTH_STAR.md and PRIOZAR_ORGANIZATION_ROADMAP.md are authoritative; PRIOZAR_CLOUD_MEMORY_REVISION.md holds the options, sync rules, release automation plan and audit."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "north-star"
+        ],
+        "relatedWork": [
+          "issue.adopt-the-revised-north-star-and-the-36-phase-roadmap"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:21:04.059Z",
+        "updatedAt": "2026-12-16T03:21:04.059Z"
+      },
+      {
+        "id": "decision.customer-data-terms-are-fixed-us-only-at-launch-in-one-railway-region-retained-w",
+        "statement": "Customer data terms are fixed: US only at launch in one Railway region, retained while the organization's account is active, deletion within 30 days with backups cleared within a further 30 days, full export any time.",
+        "reasoning": "No EU customers in sight; owner approved on 2026-12-16. An EU region is added only when a paying customer needs it.",
+        "consequences": [
+          "Phase 0.4.0 builds to these terms; a privacy statement is recommended before the first paying customer."
+        ],
+        "scope": [
+          "planning"
+        ],
+        "keywords": [
+          "data-region"
+        ],
+        "relatedWork": [
+          "issue.record-the-customer-data-decision"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:26:05.425Z",
+        "updatedAt": "2026-12-16T03:26:05.425Z"
       }
     ]
   }

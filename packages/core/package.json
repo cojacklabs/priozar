@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deterministic, model-independent Priozar project intelligence and orchestration policy.",
   "keywords": [
     "priozar",
@@ -53,7 +53,7 @@
     "boundaries": "node ../config/src/check-boundaries.mjs"
   },
   "dependencies": {
-    "@cojacklabs/priozar-protocol": "^0.1.0",
+    "@cojacklabs/priozar-protocol": "^0.2.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
