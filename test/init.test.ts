@@ -260,7 +260,7 @@ describe("fresh clone recovery", () => {
     });
   });
 
-  it("does not recover while work is active", async () => {
+  it("rebuilds the session of work in progress", async () => {
     const projectRoot = await freshClone();
     const workPath = path.join(projectRoot, ".priozar", "state", "work.json");
     const work = JSON.parse(await readFile(workPath, "utf8"));
@@ -282,8 +282,20 @@ describe("fresh clone recovery", () => {
     await writeFile(workPath, `${JSON.stringify(work, null, 2)}\n`);
 
     await expect(classifyInstallation(projectRoot)).resolves.toMatchObject({
-      status: "partial",
+      status: "recoverable",
     });
+    await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
+      status: "current",
+    });
+    const session = sessionStateEnvelopeSchema.parse(
+      JSON.parse(
+        await readFile(
+          path.join(projectRoot, ".priozar", "state", "session.json"),
+          "utf8",
+        ),
+      ),
+    );
+    expect(session.data.current?.activeWork?.id).toBe("issue.x");
   });
 
   it("still reports damage when tracked state is missing", async () => {

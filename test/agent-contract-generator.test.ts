@@ -88,6 +88,26 @@ describe("agent contract generator", () => {
     await expect(store.repairProjectRoot()).resolves.toBe("current");
   });
 
+  it("rebinds a contract copied from another machine when it is read", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-contract-"));
+    directories.push(root);
+    const currentRoot = path.join(root, "after");
+    await mkdir(path.join(currentRoot, ".priozar"), { recursive: true });
+    const store = new AgentContractStore(currentRoot);
+    await store.write(
+      generateAgentContract({
+        agentId: "generic",
+        projectRoot: "/Users/someone/projects/app",
+        validationCommands: ["npm test"],
+      }),
+    );
+
+    await expect(store.read()).resolves.toMatchObject({
+      projectRoot: currentRoot,
+    });
+    await expect(store.repairProjectRoot()).resolves.toBe("current");
+  });
+
   it("treats an absent optional contract as missing during repair", async () => {
     const projectRoot = await mkdtemp(
       path.join(os.tmpdir(), "autoforge-contract-"),

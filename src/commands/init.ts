@@ -56,6 +56,7 @@ import type { StateEnvelope } from "../state/schemas.js";
 import { AtomicStateStore } from "../state/store.js";
 import type { SessionState, WorkState } from "../work/schemas.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
+import { SessionRecoveryService } from "../guardrails/recovery.js";
 import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
 
 export type InstallationStatus = "absent" | "current" | "legacy" | "partial";
@@ -171,15 +172,13 @@ export async function classifyInstallation(
   }
 
   // The session files are gitignored, so a fresh clone never has them. They can
-  // be rebuilt when the tracked state is intact, names the same project and
-  // has no active work to attach a session to.
+  // be rebuilt when the tracked state is intact and names the same project.
+  // Work in progress is tracked, so its session is rebuilt from it.
   if (!hasSession || !hasDoctrineSession) {
     const config = parseConfig(await readJson(configPath));
     const metadata = parseProjectMetadataEnvelope(await readJson(metadataPath));
     const work = parseWorkStateEnvelope(await readJson(workPath));
-    const recoverable =
-      config.projectId === metadata.data.projectId &&
-      work.data.activeWork === null;
+    const recoverable = config.projectId === metadata.data.projectId;
     return { status: recoverable ? "recoverable" : "partial", directory };
   }
 
@@ -294,6 +293,14 @@ export async function recoverInstallation(
     await createDoctrineSessionStore(root, storeOptions).initialize(
       createInitialDoctrineSessionState(),
     );
+  }
+  const work = parseWorkStateEnvelope(
+    await readJson(path.join(state, "work.json")),
+  );
+  if (work.data.activeWork !== null) {
+    await new SessionRecoveryService(root, {
+      ...(options.now ? { now: options.now } : {}),
+    }).repair();
   }
   return classifyInstallation(root) as Promise<InstallationInspection>;
 }
