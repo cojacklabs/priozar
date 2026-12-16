@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 269,
-  "updatedAt": "2026-12-16T04:57:56.113Z",
+  "revision": 270,
+  "updatedAt": "2026-12-16T05:12:39.215Z",
   "data": {
     "decisions": [
       {
@@ -6426,6 +6426,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T04:57:56.106Z",
         "updatedAt": "2026-12-16T04:57:56.106Z"
+      },
+      {
+        "id": "decision.after-publishing-ci-waits-up-to-ten-minutes-for-all-five-packages-to-appear-on-n",
+        "statement": "After publishing, CI waits up to ten minutes for all five packages to appear on npm before the install check.",
+        "reasoning": "The 0.2.1 publish succeeded but the check failed after two minutes because npm took about five minutes to serve the CLI and mcp packages.",
+        "consequences": [
+          "A slow registry no longer fails a release run; a version missing after ten minutes still does."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "npm"
+        ],
+        "relatedWork": [
+          "issue.wait-longer-for-npm-after-publishing"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T05:12:39.210Z",
+        "updatedAt": "2026-12-16T05:12:39.210Z"
       }
     ]
   }

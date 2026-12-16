@@ -192,16 +192,23 @@ jobs:
         run: |
           node scripts/release-publish.mjs "$RUNNER_TEMP/release-packages" "$GITHUB_REF_NAME"
 
-      # npm can take a short while to serve a new version.
-      - name: Install from npm and check the version
+      # npm says a new version "may take a few minutes to become available",
+      # and in practice it took about five. Wait up to ten minutes for all five
+      # packages before installing.
+      - name: Wait for npm, install the CLI and check the version
         run: |
           VERSION="${GITHUB_REF_NAME#priozar-v}"
+          for name in priozar-protocol priozar-core priozar-sdk priozar priozar-mcp; do
+            package="@cojacklabs/$name"
+            for attempt in $(seq 1 30); do
+              npm view "$package@$VERSION" version >/dev/null 2>&1 && break
+              [ "$attempt" = 30 ] && { echo "$package@$VERSION is still not on npm after ten minutes"; exit 1; }
+              echo "$package@$VERSION is not on npm yet, waiting (attempt $attempt)"; sleep 20
+            done
+          done
           SMOKE_DIR="$RUNNER_TEMP/npm-smoke"
           mkdir -p "$SMOKE_DIR" && cd "$SMOKE_DIR"
           npm init -y >/dev/null
-          for attempt in 1 2 3 4 5 6; do
-            npm install --no-audit --no-fund "@cojacklabs/priozar@$VERSION" && break
-            echo "Not on npm yet, waiting (attempt $attempt)"; sleep 20
-          done
+          npm install --no-audit --no-fund "@cojacklabs/priozar@$VERSION"
           test "$(npx --no-install priozar version)" = "Priozar $VERSION"
           echo "### Published $VERSION to npm" >> "$GITHUB_STEP_SUMMARY"

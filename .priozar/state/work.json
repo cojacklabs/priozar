@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 772,
-  "updatedAt": "2026-12-16T04:58:25.629Z",
+  "revision": 775,
+  "updatedAt": "2026-12-16T05:13:08.763Z",
   "data": {
     "features": [
       {
@@ -4977,6 +4977,23 @@
             "package.json",
             "packages/*/package.json",
             "test/release-ranges.test.ts",
+            ".priozar/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Wait longer for npm after publishing",
+        "description": "The install check gave up after two minutes; npm took about five to show new versions",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T05:12:38.863Z",
+        "updatedAt": "2026-12-16T05:13:08.746Z",
+        "id": "issue.wait-longer-for-npm-after-publishing",
+        "scope": {
+          "include": [
+            ".github/workflows/**",
+            "test/release-publish.test.ts",
             ".priozar/**"
           ],
           "exclude": []
