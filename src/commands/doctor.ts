@@ -7,6 +7,7 @@ import type { LogWriter } from "../core/logger.js";
 import { discoverProjectRoot } from "../core/project.js";
 import { inspectInstallation } from "./init.js";
 import { AgentContractStore } from "../contract/generator.js";
+import { ensureAgentContract } from "./contract.js";
 import { GlobalWorkspaceStore } from "../workspace/global-store.js";
 
 export type DoctorCheckStatus = "pass" | "warning" | "fail";
@@ -116,11 +117,14 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
   }
 
   try {
+    const rebuilt = (await ensureAgentContract(projectRoot)) === "created";
     const contract = await new AgentContractStore(projectRoot).read();
     checks.push({
       id: "agent-contract",
       status: "pass",
-      message: `Agent contract for ${contract.agentId} is valid.`,
+      message: rebuilt
+        ? `Agent contract for ${contract.agentId} was rebuilt for this clone; run "priozar contract generate <agent-id>" for a specific agent.`
+        : `Agent contract for ${contract.agentId} is valid.`,
     });
   } catch {
     checks.push({

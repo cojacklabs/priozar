@@ -24,6 +24,7 @@ Fresh-clone recovery. A repository cloned from git no longer reports a partial i
 
 - A fresh clone has none of the gitignored session files, and `doctor`, `status` and `recap` reported the install as partial. A missing `session.json` or `doctrine-session.json` is now rebuilt from the tracked state when the project identity matches. Work in progress gets its session rebuilt from the tracked work.
 - Missing tracked state (such as `work.json`) or a mismatched project identity is still reported as damage.
+- A fresh clone also lacks the gitignored agent contract, and `doctor` warned that none was found. `doctor` now rebuilds a neutral `generic` contract for an initialized project, and say so. `priozar contract generate <agent-id>` still replaces it with one for a specific agent, and an existing contract is never overwritten.
 - An agent contract copied from another machine named that machine's folder as the project root. Reading it now rewrites the root to the real one.
 
 ### Changed

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 274,
-  "updatedAt": "2026-12-16T12:43:08.456Z",
+  "revision": 275,
+  "updatedAt": "2026-12-16T12:48:33.368Z",
   "data": {
     "decisions": [
       {
@@ -6536,6 +6536,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-16T12:43:08.451Z",
         "updatedAt": "2026-12-16T12:43:08.451Z"
+      },
+      {
+        "id": "decision.doctor-rebuilds-a-generic-agent-contract-on-a-fresh-clone",
+        "statement": "doctor rebuilds a generic agent contract on a fresh clone",
+        "reasoning": "The contract is gitignored and names an agent, so a clone has none; a neutral generic contract avoids the warning without claiming a specific agent.",
+        "consequences": [
+          "Workflow start still requires a valid contract; contract generate replaces the generic one."
+        ],
+        "scope": [
+          "contract"
+        ],
+        "keywords": [
+          "fresh-clone"
+        ],
+        "relatedWork": [
+          "issue.rebuild-the-agent-contract-on-a-fresh-clone"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T12:48:33.359Z",
+        "updatedAt": "2026-12-16T12:48:33.359Z"
       }
     ]
   }

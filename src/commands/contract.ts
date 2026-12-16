@@ -23,6 +23,35 @@ async function resolveValidationCommands(
   return qualityGates.map(({ command, args }) => [command, ...args].join(" "));
 }
 
+/**
+ * A fresh clone has no contract, because it is gitignored and names an agent.
+ * Rebuild a neutral one so agents are not blocked. `contract generate <agent>`
+ * replaces it with one for a specific agent. Only an initialized project gets
+ * one, and an existing contract is never touched.
+ */
+export async function ensureAgentContract(
+  projectRoot: string,
+): Promise<"created" | "present" | "skipped"> {
+  const store = new AgentContractStore(projectRoot);
+  try {
+    await store.read();
+    return "present";
+  } catch (error) {
+    if (!(error instanceof Error && "code" in error && error.code === "ENOENT"))
+      return "skipped";
+  }
+  if ((await inspectInstallation(projectRoot)).status !== "current")
+    return "skipped";
+  await store.write(
+    generateAgentContract({
+      agentId: "generic",
+      projectRoot,
+      validationCommands: await resolveValidationCommands(projectRoot),
+    }),
+  );
+  return "created";
+}
+
 export interface ContractCommandOptions {
   args: readonly string[];
   output: LogWriter;

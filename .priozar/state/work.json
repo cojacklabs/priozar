@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 787,
-  "updatedAt": "2026-12-16T12:43:08.644Z",
+  "revision": 790,
+  "updatedAt": "2026-12-16T12:48:33.573Z",
   "data": {
     "features": [
       {
@@ -5060,6 +5060,24 @@
             "CHANGELOG.md",
             "docs/PRIOZAR_RELEASE_CHECKLIST.md",
             "pnpm-lock.yaml"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild the agent contract on a fresh clone",
+        "description": "doctor rebuilds a neutral generic agent contract when an initialized project has none.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:48:32.938Z",
+        "updatedAt": "2026-12-16T12:48:33.554Z",
+        "id": "issue.rebuild-the-agent-contract-on-a-fresh-clone",
+        "scope": {
+          "include": [
+            "src/commands/contract.ts",
+            "src/commands/doctor.ts",
+            "test/doctor.test.ts",
+            "CHANGELOG.md"
           ],
           "exclude": []
         }
