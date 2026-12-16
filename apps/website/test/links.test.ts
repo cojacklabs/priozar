@@ -58,7 +58,7 @@ describe("built site", () => {
     const local = /^\/(?!\/)/;
     for (const route of pages())
       for (const element of page(route).querySelectorAll(
-        "script, link[href], img[src]",
+        'script:not([type="application/ld+json"]), link[href]:not([rel="canonical"]), img[src]',
       )) {
         const address =
           element.getAttribute("src") ?? element.getAttribute("href");

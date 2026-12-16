@@ -4,12 +4,18 @@ import ConnectPanel from "../components/ConnectPanel.astro";
 import Layout from "../layouts/Layout.astro";
 import { KICKSTART_PROMPT } from "../data/site.ts";
 import { escapeHtml } from "../lib/html.ts";
+import { homeStructuredData } from "../lib/seo.ts";
+
+const description =
+  "Set up Priozar with its CLI or its MCP server and keep your plan, decisions and scope in your repository.";
+const structuredData = JSON.stringify(homeStructuredData(description)).replace(
+  /</g,
+  "\\u003c",
+);
 ---
 
-<Layout
-  title="Priozar: project memory for coding agents"
-  description="Set up Priozar with its CLI or its MCP server and keep your plan, decisions and scope in your repository."
->
+<Layout title="Priozar: project memory for coding agents" {description}>
+  <script slot="head" type="application/ld+json" set:html={structuredData} />
   <section>
     <h1>Give your coding agents a memory that stays in your repo.</h1>
     <p class="lede">

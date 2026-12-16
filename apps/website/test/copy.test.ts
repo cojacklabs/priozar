@@ -89,7 +89,7 @@ describe("copy buttons", () => {
       const route =
         name === "index.html" ? "/" : `/${name.slice(0, -".html".length)}`;
       const sources = page(route)
-        .querySelectorAll("script")
+        .querySelectorAll('script:not([type="application/ld+json"])')
         .map((script) => script.getAttribute("src"));
       expect(sources, route).not.toContain(undefined);
       expect(

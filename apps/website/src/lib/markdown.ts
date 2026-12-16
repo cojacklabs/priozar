@@ -84,6 +84,7 @@ export function llmsText(): string {
   return [
     "# Priozar",
     `> Project memory for coding agents: plan, decisions and scope kept in the repository. Version v${VERSION}.`,
+    `Priozar is open source (MIT) and installs from npm as @cojacklabs/priozar. Sitemap: ${SITE_URL}/sitemap.xml`,
     "## Set up",
     [
       link("Instructions for agents", "agents.md", "start here"),

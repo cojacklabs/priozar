@@ -7,18 +7,24 @@ import { REPO_URL } from "../data/site.js";
 const PUBLISHED = [
   {
     slug: "quickstart",
+    description:
+      "Install Priozar or add its MCP server, set up a project and finish a first validated, resumable work item.",
     title: "Quickstart",
     source: "docs/QUICKSTART.md",
     raw: quickstart,
   },
   {
     slug: "cli",
+    description:
+      "Every Priozar command, with its options and examples, for planning, tasks, decisions and checks.",
     title: "CLI reference",
     source: "docs/PRIOZAR_CLI_REFERENCE.md",
     raw: cli,
   },
   {
     slug: "agent-setup",
+    description:
+      "The procedure a coding agent follows to join a project, resume after a handoff and continue after Priozar updates.",
     title: "Agent setup guide",
     source: "docs/PRIOZAR_AGENT_SETUP_GUIDE.md",
     raw: agentSetup,
