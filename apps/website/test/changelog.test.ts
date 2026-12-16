@@ -34,6 +34,16 @@ describe("changelog page", () => {
     expect(file("llms.txt")).toContain("https://priozar.sh/changelog.md");
   });
 
+  it("links the footer version to that release in the changelog", () => {
+    const anchor = `v${rootPackage.version.replaceAll(".", "-")}`;
+    for (const route of ["/", "/changelog", "/privacy"]) {
+      const link = page(route).querySelector("footer a.mono");
+      expect(link?.getAttribute("href")).toBe(`/changelog#${anchor}`);
+      expect(link?.text).toBe(`priozar v${rootPackage.version}`);
+    }
+    expect(page("/changelog").querySelector(`section#${anchor}`)).toBeTruthy();
+  });
+
   it("serves the same releases as Markdown", () => {
     const markdown = file("changelog.md");
     expect(markdown).toContain("# Priozar changelog");

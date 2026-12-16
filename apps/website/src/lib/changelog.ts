@@ -4,13 +4,13 @@ import {
   releaseBodyMarkdown,
   type Release,
 } from "../../../../src/changelog/releases.ts";
-import { SITE_URL } from "../data/site.js";
+import { SITE_URL, versionAnchor } from "../data/site.js";
 
 /** The Priozar releases, newest first, read from the repository changelog. */
 export const RELEASES: readonly Release[] = parseReleases(changelog);
 
 export const releaseId = (release: Release): string =>
-  `v${release.version.replaceAll(".", "-")}`;
+  versionAnchor(release.version);
 
 /** The changelog as plain Markdown, for agents and the .md route. */
 export function changelogMarkdown(): string {

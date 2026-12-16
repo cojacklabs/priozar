@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 278,
-  "updatedAt": "2026-12-16T12:55:26.034Z",
+  "revision": 279,
+  "updatedAt": "2026-12-16T12:56:43.220Z",
   "data": {
     "decisions": [
       {
@@ -6624,6 +6624,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T12:55:26.027Z",
         "updatedAt": "2026-12-16T12:55:26.027Z"
+      },
+      {
+        "id": "decision.the-footer-version-links-to-its-changelog-entry",
+        "statement": "The footer version links to its changelog entry",
+        "reasoning": "Owner asked that the changelog link carry the version number shown in the footer.",
+        "consequences": [
+          "A test checks the footer link on several pages and that the target anchor exists."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "changelog"
+        ],
+        "relatedWork": [
+          "issue.footer-version-links-to-its-changelog-entry"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-16T12:56:43.214Z",
+        "updatedAt": "2026-12-16T12:56:43.214Z"
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 799,
-  "updatedAt": "2026-12-16T12:55:26.241Z",
+  "revision": 802,
+  "updatedAt": "2026-12-16T12:56:43.417Z",
   "data": {
     "features": [
       {
@@ -5133,6 +5133,22 @@
           "include": [
             "apps/website/Dockerfile",
             "apps/website/test/dockerfile.test.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Footer version links to its changelog entry",
+        "description": "The version in the priozar.sh footer links to that release on the changelog page.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T12:56:42.843Z",
+        "updatedAt": "2026-12-16T12:56:43.400Z",
+        "id": "issue.footer-version-links-to-its-changelog-entry",
+        "scope": {
+          "include": [
+            "apps/website/**",
+            "CHANGELOG.md"
           ],
           "exclude": []
         }

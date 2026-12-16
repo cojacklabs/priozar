@@ -9,6 +9,10 @@ export const REPO_URL = "https://github.com/cojacklabs/priozar";
 /** The version published to npm as @cojacklabs/priozar. */
 export const VERSION: string = rootPackage.version;
 
+/** The changelog page anchor of a release, such as "v0-3-0" for 0.3.0. */
+export const versionAnchor = (version: string): string =>
+  `v${version.replaceAll(".", "-")}`;
+
 /** Starts the local MCP server, which runs a project on the user's machine. */
 export const LOCAL_MCP_COMMAND = "npx -y @cojacklabs/priozar mcp";
 
