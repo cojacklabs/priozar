@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 277,
-  "updatedAt": "2026-12-16T12:54:29.706Z",
+  "revision": 278,
+  "updatedAt": "2026-12-16T12:55:26.034Z",
   "data": {
     "decisions": [
       {
@@ -6602,6 +6602,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T12:54:29.698Z",
         "updatedAt": "2026-12-16T12:54:29.698Z"
+      },
+      {
+        "id": "decision.the-website-dockerfile-copies-every-repository-path-the-site-imports",
+        "statement": "The website Dockerfile copies every repository path the site imports",
+        "reasoning": "The Railway build failed with an unresolved import because the image copied only docs and apps/website.",
+        "consequences": [
+          "A test fails when the site imports a repository path the Dockerfile does not copy."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "docker"
+        ],
+        "relatedWork": [
+          "issue.website-image-copies-the-changelog-files"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T12:55:26.027Z",
+        "updatedAt": "2026-12-16T12:55:26.027Z"
       }
     ]
   }
