@@ -45,6 +45,18 @@ export function evaluateProfile(
       if (met === null) {
         return judged("not-verified", `Cannot check: ${rule.statement}`);
       }
+      // Priozar reads only some dependency manifests. Where the project has
+      // others, an absent package is not evidence that the rule is broken.
+      if (
+        !met &&
+        rule.check.kind === "dependency" &&
+        facts.unreadable.length > 0
+      ) {
+        return judged(
+          "not-verified",
+          `Cannot check ${rule.statement} because Priozar cannot read ${facts.unreadable.slice(0, 3).join(", ")}.`,
+        );
+      }
       if (met) return judged("pass", rule.statement);
       const blocks = rule.level === "must" && profile.mode === "strict";
       return judged(blocks ? "fail" : "warning", `Not met: ${rule.statement}`);

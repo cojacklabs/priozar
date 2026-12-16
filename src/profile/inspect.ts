@@ -5,6 +5,11 @@ import { promisify } from "node:util";
 
 export interface ProjectFacts {
   dependencies: Set<string>;
+  /**
+   * Manifests of stacks that Priozar cannot read, such as `requirements.txt`.
+   * A dependency rule cannot be judged "not met" while one exists.
+   */
+  unreadable: string[];
   /** Null when branches cannot be listed, such as outside Git. */
   branches: Set<string> | null;
 }
@@ -18,7 +23,33 @@ const MANIFESTS: Record<string, readonly string[]> = {
   ],
   "composer.json": ["require", "require-dev"],
 };
+/** Dependency manifests of other stacks. They are detected, not parsed. */
+const UNREADABLE_MANIFESTS = new Set([
+  "pyproject.toml",
+  "requirements.txt",
+  "Pipfile",
+  "go.mod",
+  "Cargo.toml",
+  "pom.xml",
+  "build.gradle",
+  "build.gradle.kts",
+  "Gemfile",
+  "mix.exs",
+  "pubspec.yaml",
+  "Package.swift",
+  "Podfile",
+  "deno.json",
+  "deno.jsonc",
+]);
+const UNREADABLE_EXTENSIONS = [".csproj", ".fsproj", ".vbproj", ".sln"];
 const MAX_DEPTH = 6;
+
+function isUnreadableManifest(name: string): boolean {
+  return (
+    UNREADABLE_MANIFESTS.has(name) ||
+    UNREADABLE_EXTENSIONS.some((extension) => name.endsWith(extension))
+  );
+}
 /** Folders whose manifests describe samples or output, not the project. */
 const IGNORED = new Set([
   "node_modules",
@@ -50,7 +81,7 @@ async function readManifest(file: string, found: Set<string>): Promise<void> {
   }
 }
 
-/** Manifests Git tracks, or null outside Git. */
+/** Manifests and other-stack manifests that Git tracks, or null outside Git. */
 async function trackedManifests(root: string): Promise<string[] | null> {
   try {
     const { stdout } = await promisify(execFile)(
@@ -61,7 +92,7 @@ async function trackedManifests(root: string): Promise<string[] | null> {
     return stdout.split("\0").filter((file) => {
       const parts = file.split("/");
       return (
-        parts.at(-1)! in MANIFESTS &&
+        (parts.at(-1)! in MANIFESTS || isUnreadableManifest(parts.at(-1)!)) &&
         !parts
           .slice(0, -1)
           .some((part) => part.startsWith(".") || IGNORED.has(part))
@@ -76,23 +107,37 @@ async function trackedManifests(root: string): Promise<string[] | null> {
  * In Git only tracked manifests count, plus the root ones so a new project is
  * judged before its first commit. Outside Git every folder is scanned.
  */
-async function collectDependencies(root: string): Promise<Set<string>> {
+async function collectDependencies(
+  root: string,
+): Promise<{ dependencies: Set<string>; unreadable: string[] }> {
   const found = new Set<string>();
+  const unreadable = new Set<string>();
   const tracked = await trackedManifests(root);
   if (tracked === null) {
-    await collect(root, 0, found);
-    return found;
+    await collect(root, 0, found, unreadable, "");
+    return { dependencies: found, unreadable: [...unreadable].sort() };
   }
+  const rootEntries = await readdir(root, { withFileTypes: true }).catch(
+    () => [],
+  );
+  const rootFiles = rootEntries
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name);
   for (const file of new Set([...Object.keys(MANIFESTS), ...tracked])) {
     await readManifest(path.join(root, file), found);
   }
-  return found;
+  for (const file of new Set([...rootFiles, ...tracked])) {
+    if (isUnreadableManifest(path.basename(file))) unreadable.add(file);
+  }
+  return { dependencies: found, unreadable: [...unreadable].sort() };
 }
 
 async function collect(
   directory: string,
   depth: number,
   found: Set<string>,
+  unreadable: Set<string>,
+  relative: string,
 ): Promise<void> {
   const entries = await readdir(directory, { withFileTypes: true }).catch(
     () => [],
@@ -102,9 +147,18 @@ async function collect(
     if (entry.isDirectory()) {
       const skipped = entry.name.startsWith(".") || IGNORED.has(entry.name);
       if (!skipped && depth < MAX_DEPTH) {
-        await collect(full, depth + 1, found);
+        await collect(
+          full,
+          depth + 1,
+          found,
+          unreadable,
+          path.posix.join(relative, entry.name),
+        );
       }
       continue;
+    }
+    if (isUnreadableManifest(entry.name)) {
+      unreadable.add(path.posix.join(relative, entry.name));
     }
     await readManifest(full, found);
   }
@@ -134,9 +188,9 @@ async function listBranches(root: string): Promise<Set<string> | null> {
 }
 
 export async function inspectProject(root: string): Promise<ProjectFacts> {
-  const [branches, dependencies] = await Promise.all([
+  const [branches, { dependencies, unreadable }] = await Promise.all([
     listBranches(root),
     collectDependencies(root),
   ]);
-  return { dependencies, branches };
+  return { dependencies, unreadable, branches };
 }

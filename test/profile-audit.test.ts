@@ -43,8 +43,16 @@ const exception = (status: "proposed" | "approved"): ProfileException => ({
   approvedAt: null,
   decisionId: null,
 });
-const none = { dependencies: new Set<string>(), branches: null };
-const met = { dependencies: new Set(["example-auth-sdk"]), branches: null };
+const none = {
+  dependencies: new Set<string>(),
+  unreadable: [] as string[],
+  branches: null,
+};
+const met = {
+  dependencies: new Set(["example-auth-sdk"]),
+  unreadable: [] as string[],
+  branches: null,
+};
 const manual: ProfileRule = { ...authRule, check: { kind: "manual" } };
 
 describe("evaluateProfile", () => {
@@ -81,6 +89,20 @@ describe("evaluateProfile", () => {
   it("passes a rule with an approved exception", () => {
     const value = profile("strict", [authRule], [exception("approved")]);
     expect(evaluateProfile(value, none)[0]?.result).toBe("pass");
+  });
+
+  it("does not fail a dependency rule when the project declares dependencies in a format it cannot read", () => {
+    const foreign = { ...none, unreadable: ["requirements.txt"] };
+    const [result] = evaluateProfile(profile("strict", [authRule]), foreign);
+    expect(result?.result).toBe("not-verified");
+    expect(result?.reason).toContain("requirements.txt");
+  });
+
+  it("passes a dependency rule that is met even when other manifests cannot be read", () => {
+    const foreign = { ...met, unreadable: ["requirements.txt"] };
+    expect(
+      evaluateProfile(profile("strict", [authRule]), foreign)[0]?.result,
+    ).toBe("pass");
   });
 
   it("passes a mobile rule when the project is not a mobile app", () => {
@@ -168,6 +190,47 @@ describe("checking a project", () => {
     } finally {
       await rm(remote, { recursive: true, force: true });
     }
+  });
+
+  it.each([
+    "requirements.txt",
+    "pyproject.toml",
+    "go.mod",
+    "Cargo.toml",
+    "pom.xml",
+    "build.gradle.kts",
+    "pubspec.yaml",
+    "Package.swift",
+    "Gemfile",
+    "App.csproj",
+  ])(
+    "reports not verified, not failed, for a project with %s",
+    async (file) => {
+      await writeFile(path.join(f.project, file), "");
+      expect(await results()).toEqual(["not-verified"]);
+      expect(await audit()).toBe(EXIT_CODE.success);
+    },
+  );
+
+  it("reports not verified for a tracked manifest of another stack in Git", async () => {
+    await git(f.project, "init", "-q");
+    await mkdir(path.join(f.project, "service"), { recursive: true });
+    await writeFile(path.join(f.project, "service", "go.mod"), "");
+    await git(f.project, "add", "service/go.mod");
+    expect(await results()).toEqual(["not-verified"]);
+  });
+
+  it("still fails when the readable manifests lack the dependency and no other stack is present", async () => {
+    await json("package.json", { dependencies: { other: "1" } });
+    expect(await results()).toEqual(["fail"]);
+  });
+
+  it("ignores manifests of another stack in sample and dependency folders", async () => {
+    for (const directory of ["examples", "node_modules/x", "vendor/y"]) {
+      await mkdir(path.join(f.project, directory), { recursive: true });
+      await writeFile(path.join(f.project, directory, "requirements.txt"), "");
+    }
+    expect(await results()).toEqual(["fail"]);
   });
 
   it("works with no user profile on the machine", async () => {

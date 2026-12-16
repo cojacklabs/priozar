@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 745,
-  "updatedAt": "2026-12-16T03:07:59.916Z",
+  "revision": 748,
+  "updatedAt": "2026-12-16T03:13:43.314Z",
   "data": {
     "features": [
       {
@@ -4813,6 +4813,25 @@
         "scope": {
           "include": [
             "docs/planning/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Report dependency rules as not verified for stacks Priozar cannot read",
+        "description": "A strict must dependency rule failed and blocked done for Python, Go, Rust, Dart, Java and other stacks. It now reports not verified when a manifest of an unreadable stack exists.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:13:14.109Z",
+        "updatedAt": "2026-12-16T03:13:43.294Z",
+        "id": "issue.report-dependency-rules-as-not-verified-for-stacks-priozar-cannot-read",
+        "scope": {
+          "include": [
+            "src/profile/**",
+            "test/profile-*.ts",
+            "docs/**",
+            "CHANGELOG.md",
+            "packages/mcp/content/**"
           ],
           "exclude": []
         }

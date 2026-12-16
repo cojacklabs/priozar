@@ -435,5 +435,9 @@ copy). A dependency check shows that a package is declared, not that it works.
 
 A dependency rule reads `package.json` and `composer.json` files that Git tracks,
 plus the two at the project root. Test, fixture, example and build folders are
-ignored. Reapplying a profile that is older, or that drops or changes a rule,
+ignored. Priozar does not read other stacks' manifests (such as
+`requirements.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`,
+`build.gradle`, `pubspec.yaml`, `Package.swift` or `.csproj`). When it finds
+one and the package is not in a manifest it can read, the rule is reported as
+not verified, never as failed, so it does not block `done`. Reapplying a profile that is older, or that drops or changes a rule,
 needs your confirmation.

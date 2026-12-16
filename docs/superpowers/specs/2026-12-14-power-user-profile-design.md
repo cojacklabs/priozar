@@ -122,6 +122,9 @@ approves a profile or an exception, or changes mode.
 - The terminal requirement is a guardrail, not a lock: an agent with shell
   access can edit the files, and Git shows it for the project copy only.
 - A dependency check shows a package is declared, not that it works.
+- A dependency check reads `package.json` and `composer.json` only. If the
+  project has a manifest of another stack that Priozar cannot read, a missing
+  package is reported as not verified, never as failed.
 
 ## Errors
 

@@ -30,6 +30,9 @@ A power-user profile: state your standards once, and every project adopts them.
   rule is broken.
 - `priozar profile apply` with no `--mode` asks in a terminal, and refuses
   without one, instead of choosing a mode for you.
+- A dependency rule is reported as not verified, not failed, when the project
+  has a manifest of a stack Priozar cannot read (for example `requirements.txt`
+  or `go.mod`), so teams on other stacks are not blocked from `done`.
 - A branch rule counts only branches that exist on `origin`. With no `origin`
   branches it is reported as not verified.
 

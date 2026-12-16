@@ -56,6 +56,13 @@ const finish = async () => {
 };
 
 describe("done with a profile", () => {
+  it("is not blocked in strict by a dependency rule it cannot read in this stack", async () => {
+    await writeFile(path.join(f.project, "go.mod"), "module example\n");
+    await git(f.project, "add", "go.mod");
+    await f.run(["apply", "--mode", "strict"]);
+    expect(await finish()).toBe(EXIT_CODE.success);
+  });
+
   it("refuses in strict with a broken must rule and leaves the work active", async () => {
     await f.run(["apply", "--mode", "strict"]);
     expect(await finish()).toBe(EXIT_CODE.invalidState);

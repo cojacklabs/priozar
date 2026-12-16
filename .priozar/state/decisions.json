@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 259,
-  "updatedAt": "2026-12-16T03:07:59.732Z",
+  "revision": 260,
+  "updatedAt": "2026-12-16T03:13:43.127Z",
   "data": {
     "decisions": [
       {
@@ -6206,6 +6206,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:07:59.726Z",
         "updatedAt": "2026-12-16T03:07:59.726Z"
+      },
+      {
+        "id": "decision.a-dependency-rule-is-not-verified-not-failed-when-the-project-has-a-manifest-of",
+        "statement": "A dependency rule is not verified, not failed, when the project has a manifest of a stack Priozar cannot read",
+        "reasoning": "Priozar reads package.json and composer.json only. For other stacks a missing package is not evidence that the rule is broken, and failing it blocked done for those teams. A project with no manifest at all still fails, as before.",
+        "consequences": [
+          "The facts gain an unreadable list; evaluateProfile reports not-verified for an unmet dependency rule when it is non-empty. Readers for more ecosystems can follow in 0.3.0 and then judge them properly."
+        ],
+        "scope": [
+          "profile"
+        ],
+        "keywords": [
+          "stack-agnostic"
+        ],
+        "relatedWork": [
+          "issue.report-dependency-rules-as-not-verified-for-stacks-priozar-cannot-read"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:13:43.120Z",
+        "updatedAt": "2026-12-16T03:13:43.120Z"
       }
     ]
   }
