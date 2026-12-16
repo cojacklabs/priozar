@@ -19,7 +19,10 @@ The separately named AI may eventually own:
 - cross-application work such as email, messaging, support, and research;
 - personal and organizational assistant experiences;
 - a first-party interactive CLI, TUI, Web application, and other channels;
-- subscriptions, hosted execution, cloud synchronization, and accounts;
+- subscriptions and hosted execution of the AI product (organization accounts
+  and cloud synchronization for project work moved into Priozar's optional
+  Organization layer on 2026-12-16; see the
+  [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md));
 - multimodal understanding and a visual prompt-to-product workspace.
 
 ## Visual Product Studio

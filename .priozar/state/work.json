@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 736,
-  "updatedAt": "2026-12-16T02:02:49.834Z",
+  "revision": 739,
+  "updatedAt": "2026-12-16T02:05:20.558Z",
   "data": {
     "features": [
       {
@@ -4766,6 +4766,22 @@
             "docs/superpowers/**",
             "packages/mcp/content/**",
             "test/profile-*.ts"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Revise the North Star for the organization layer and publish the 0.x.y roadmap",
+        "description": "Organization accounts on priozar.sh, connectors, an importance-ranked work queue, multi-project strategies, and a roadmap where each phase ships as its own 0.x.y release.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T02:03:19.835Z",
+        "updatedAt": "2026-12-16T02:05:20.545Z",
+        "id": "issue.revise-the-north-star-for-the-organization-layer-and-publish-the-0-x-y-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
           ],
           "exclude": []
         }

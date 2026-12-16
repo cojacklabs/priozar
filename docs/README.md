@@ -51,6 +51,11 @@ next action that another participant needs.
 - [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md)
 - [Changelog](../CHANGELOG.md)
 
+## Direction
+
+- [Priozar Framework North-Star](planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md)
+- [Organization Roadmap](planning/0.26/PRIOZAR_ORGANIZATION_ROADMAP.md): the 0.3 to 0.8 phases, each shipped as its own 0.x.y release
+
 ## v0.25 Architecture and Release
 
 - [Platform Migration Plan](planning/0.25/PLATFORM_MIGRATION_PLAN.md)

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 256,
-  "updatedAt": "2026-12-16T02:02:49.627Z",
+  "revision": 257,
+  "updatedAt": "2026-12-16T02:05:20.387Z",
   "data": {
     "decisions": [
       {
@@ -6139,6 +6139,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T02:02:49.619Z",
         "updatedAt": "2026-12-16T02:02:49.619Z"
+      },
+      {
+        "id": "decision.priozar-adds-an-optional-organization-layer-and-ships-each-roadmap-phase-as-its",
+        "statement": "Priozar adds an optional Organization layer and ships each roadmap phase as its own 0.x.y release from 0.3.0",
+        "reasoning": "Teams need shared requests, an importance-ranked queue, several projects and organization-scoped standards. The local core must keep working with no account, and no organization's data or standards may reach another tenant. Phase-sized releases give small, reviewable steps.",
+        "consequences": [
+          "Accounts and sync for project work move from the future CoJack Labs AI into Priozar. Phases ship as 0.x.y, so ranges such as ^0.3.0 pull each one in and each must be additive and state-compatible. About thirty releases need publishing automation approved by the owner."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "organization-layer"
+        ],
+        "relatedWork": [
+          "issue.revise-the-north-star-for-the-organization-layer-and-publish-the-0-x-y-roadmap"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T02:05:20.381Z",
+        "updatedAt": "2026-12-16T02:05:20.381Z"
       }
     ]
   }

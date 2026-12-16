@@ -2,6 +2,7 @@
 
 Status: Authoritative product destination
 Established: 2026-08-30
+Revised: 2026-12-16 (adds the Organization layer; see below)
 Naming status: Priozar is the selected name for the framework formerly called
 AutoForge. The earlier Forger proposal failed identity verification because of
 direct product, framework, executable, state-directory, search, and legal-risk
@@ -85,6 +86,52 @@ Its enduring framework domains are:
 - global project discovery and portable project continuity without silently
   authorizing access across repositories.
 
+## Organization Layer (revised 2026-12-16)
+
+Teams need more than one repository and one person. Priozar adds an
+**Organization layer**: an optional hosted account on priozar.sh that a
+development team or company sets up for itself. The framework stays useful on
+one machine with no account; the layer adds shared context around it.
+
+An organization account can:
+
+- connect third-party platforms such as GitHub and Featurebase, read-only by
+  default;
+- read the organization's requests (feature requests, bug reports, questions)
+  and, with explicit per-repository opt-in, derived facts about its code;
+- hold the organization's own standards, strategies and priorities;
+- serve the same data to AI agents through the MCP, so an agent can read the
+  requests, rank them and act on a person's prompt within that organization.
+
+Rules for the layer:
+
+1. **Tenants are separate.** Everything belongs to one organization. No
+   standard, request, code fact or priority is ever shown to another
+   organization. Priozar ships no organization's standards, and CoJack Labs'
+   standards are data held only in the CoJack Labs organization.
+2. **Local-first stays true.** Core, the CLI and the local MCP work with no
+   account. Hosted features are optional and never required to finish work.
+3. **Repository files stay canonical.** Requests are new input, not project
+   truth. Decisions, work and evidence still live in the repository; the hosted
+   copy is a projection that can be rebuilt.
+4. **Code is read narrowly.** A read-only GitHub App, opt-in per repository,
+   stores derived metadata such as structure and dependencies. It does not
+   store source code.
+5. **Humans approve.** An agent can propose and claim work. Approving a
+   standard, an exception or a mode change stays a human act, never an MCP
+   tool.
+6. **Importance is explainable.** Feature requests, bug reports and each team
+   member's priorities combine into a ranked work queue whose order can always
+   be explained. "Scheduled" here means ordered by importance. Timed or
+   recurring jobs are a separate feature.
+7. **Many projects, own strategies.** A person or team manages several
+   projects at once. Each project keeps its own strategy and development
+   behavior, and cross-project views read only projects that were registered
+   explicitly.
+
+The delivery sequence is the
+[Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md).
+
 ## Canonical Project Model
 
 The repository is the project brain. Priozar maintains one connected project
@@ -136,6 +183,7 @@ Priozar is not:
 - a visual canvas or IDE;
 - the owner of general personal memory, email, messaging, or SaaS actions;
 - dependent on one model, provider, agent, cloud account, or hosted service.
+  The Organization layer is optional and Core never requires it.
 
 Priozar may define contracts, governance, and adapters used by those systems
 without becoming those systems.
@@ -157,6 +205,14 @@ without becoming those systems.
 11. External products consume supported interfaces and cannot create a second
     source of project truth.
 12. Naming changes require a separate compatibility and collision decision.
+13. Organizations are isolated: no data crosses a tenant boundary, and Priozar
+    ships no organization's standards.
+14. The hosted Organization layer is optional, rebuildable from repositories
+    and connected sources, and never the sole copy of project truth.
+15. Code leaves a machine only as derived metadata, only after per-repository
+    opt-in.
+16. Approvals of standards, exceptions and modes are human acts and are not
+    exposed as MCP tools.
 
 ## Success Test
 
@@ -176,3 +232,9 @@ This document supersedes the Priozar-as-an-AI-operator destination. The
 [Framework Roadmap](./PRIOZAR_FRAMEWORK_ROADMAP.md) governs candidate delivery
 sequencing. Historical plans remain evidence, but they are not implementation
 authorization when they conflict with this boundary.
+
+The 2026-12-16 revision moves accounts and cloud synchronization for project
+work from the future CoJack Labs AI into Priozar's optional Organization layer.
+Billing, a personal assistant and general memory remain outside Priozar. The
+[Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md) governs release
+sequencing from 0.3.0.
