@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 760,
-  "updatedAt": "2026-12-16T03:55:10.028Z",
+  "revision": 763,
+  "updatedAt": "2026-12-16T04:02:03.986Z",
   "data": {
     "features": [
       {
@@ -4904,6 +4904,26 @@
             "packages/mcp/content/bundle.json",
             ".priozar/**",
             ".changeset/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Automated npm publishing behind owner approval",
+        "description": "Release workflow: verify, wait in npm-release, publish with trusted publishing",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T04:01:32.765Z",
+        "updatedAt": "2026-12-16T04:02:03.970Z",
+        "id": "issue.automated-npm-publishing-behind-owner-approval",
+        "scope": {
+          "include": [
+            ".github/workflows/**",
+            "scripts/release-publish.mjs",
+            "test/release-publish.test.ts",
+            "docs/**",
+            "CHANGELOG.md",
+            ".priozar/**"
           ],
           "exclude": []
         }

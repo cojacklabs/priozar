@@ -6,6 +6,37 @@ maintainer with the right credentials performs these in order.
 
 Related: [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
+## Automated publishing (preferred)
+
+Pushing a `priozar-v<version>` tag, or creating a GitHub release with that tag,
+runs the **Release Verification** workflow (`.github/workflows/deploy.yml`):
+
+1. It checks the tag against the package versions and the dependency order,
+   runs the gates, packs the five packages, test-installs them and runs
+   `npm publish --dry-run` for each.
+2. It then **waits** in the protected `npm-release` environment. Nothing is
+   published until the required reviewer approves.
+3. After approval it publishes exactly the packed files in order (protocol,
+   core, sdk, CLI, mcp) with `scripts/release-publish.mjs`, using npm trusted
+   publishing. No npm token is stored. A version already on npm is skipped, so a
+   failed run can be started again.
+4. It installs the published CLI from npm and checks `priozar version`.
+
+### One-time setup (owner only)
+
+- **npm:** for each of the five packages, open the package's **Settings** on
+  npmjs.com, then **Trusted publisher**, choose **GitHub Actions** and enter:
+  organization or user `cojacklabs`, repository `priozar`, workflow filename
+  `deploy.yml`, environment `npm-release`.
+  Packages: `@cojacklabs/priozar`, `@cojacklabs/priozar-protocol`,
+  `@cojacklabs/priozar-core`, `@cojacklabs/priozar-sdk`,
+  `@cojacklabs/priozar-mcp`.
+- **GitHub:** in the repository's **Settings**, then **Environments**, create
+  `npm-release`, turn on **Required reviewers** and add yourself. Optionally
+  limit it to tags matching `priozar-v*`.
+
+The manual steps below remain as a fallback.
+
 ## Release 0.2.1
 
 Search and AI discoverability for the website. Same steps with `0.2.1` and the tag

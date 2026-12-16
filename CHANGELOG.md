@@ -12,6 +12,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Automated npm publishing behind the owner's approval: a release tag runs the verification, then waits in the protected `npm-release` environment before publishing the five packages with npm trusted publishing (no stored token).
+
 ## [0.2.1] - 2026-12-16
 
 Search and AI discoverability for priozar.sh. No CLI changes.

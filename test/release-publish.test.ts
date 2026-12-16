@@ -1,0 +1,131 @@
+import { execFile } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+
+import { describe, expect, it } from "vitest";
+
+const run = promisify(execFile);
+const script = fileURLToPath(
+  new URL("../scripts/release-publish.mjs", import.meta.url),
+);
+const workflow = readFileSync(
+  fileURLToPath(new URL("../.github/workflows/deploy.yml", import.meta.url)),
+  "utf8",
+);
+
+const PACKAGES: [string, string][] = [
+  ["@cojacklabs/priozar-protocol", "cojacklabs-priozar-protocol"],
+  ["@cojacklabs/priozar-core", "cojacklabs-priozar-core"],
+  ["@cojacklabs/priozar-sdk", "cojacklabs-priozar-sdk"],
+  ["@cojacklabs/priozar", "cojacklabs-priozar"],
+  ["@cojacklabs/priozar-mcp", "cojacklabs-priozar-mcp"],
+];
+
+async function packed(
+  version: string,
+  overrides: Record<string, string> = {},
+): Promise<string> {
+  const dir = mkdtempSync(path.join(tmpdir(), "priozar-release-"));
+  for (const [name, file] of PACKAGES) {
+    const src = path.join(dir, `src-${file}`, "package");
+    mkdirSync(src, { recursive: true });
+    writeFileSync(
+      path.join(src, "package.json"),
+      JSON.stringify({ name, version: overrides[name] ?? version }),
+    );
+    await run("tar", [
+      "-czf",
+      path.join(dir, `${file}-${version}.tgz`),
+      "-C",
+      path.join(dir, `src-${file}`),
+      "package",
+    ]);
+  }
+  return dir;
+}
+
+const attempt = (...args: string[]) =>
+  run("node", [script, ...args]).then(
+    (done) => ({ ok: true, out: done.stdout, err: "" }),
+    (error: { stdout: string; stderr: string }) => ({
+      ok: false,
+      out: error.stdout,
+      err: error.stderr,
+    }),
+  );
+
+describe("release publish script", () => {
+  it("lists the five packages in dependency order and runs nothing", async () => {
+    const dir = await packed("0.2.1");
+    const result = await attempt(dir, "priozar-v0.2.1", "--print");
+    expect(result.ok).toBe(true);
+    const names = result.out
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => line.split("# ")[1]);
+    expect(names).toEqual([
+      "@cojacklabs/priozar-protocol@0.2.1",
+      "@cojacklabs/priozar-core@0.2.1",
+      "@cojacklabs/priozar-sdk@0.2.1",
+      "@cojacklabs/priozar@0.2.1",
+      "@cojacklabs/priozar-mcp@0.2.1",
+    ]);
+    expect(result.out).toContain("--access public");
+  });
+
+  it("refuses a tag that is not a release tag", async () => {
+    const dir = await packed("0.2.1");
+    for (const tag of ["v0.2.1", "priozar-v0.2", "priozar-v0.2.1-rc1"]) {
+      const result = await attempt(dir, tag, "--print");
+      expect(result.ok, tag).toBe(false);
+      expect(result.err).toContain("is not a release tag");
+    }
+  });
+
+  it("refuses when a package file is missing", async () => {
+    const dir = await packed("0.2.1");
+    const result = await attempt(dir, "priozar-v0.2.2", "--print");
+    expect(result.ok).toBe(false);
+    expect(result.err).toContain("Missing");
+  });
+
+  it("refuses a file that holds another version than the tag", async () => {
+    const dir = await packed("0.2.1", { "@cojacklabs/priozar-mcp": "0.2.0" });
+    const result = await attempt(dir, "priozar-v0.2.1", "--print");
+    expect(result.ok).toBe(false);
+    expect(result.err).toContain(
+      "holds @cojacklabs/priozar-mcp@0.2.0, expected @cojacklabs/priozar-mcp@0.2.1",
+    );
+  });
+});
+
+describe("release workflow", () => {
+  const publishJob = workflow.slice(workflow.indexOf("\n  publish:"));
+
+  it("publishes only from a release tag, after verification, behind the npm-release approval", () => {
+    expect(publishJob).toContain("needs: verify-release");
+    expect(publishJob).toContain(
+      "startsWith(github.ref, 'refs/tags/priozar-v')",
+    );
+    expect(publishJob).toContain("environment: npm-release");
+  });
+
+  it("signs in with the workflow's identity and holds no npm token", () => {
+    expect(publishJob).toContain("id-token: write");
+    expect(workflow).not.toMatch(/NPM_TOKEN|NODE_AUTH_TOKEN|secrets\./);
+  });
+
+  it("publishes the files the verification job built, not a fresh build", () => {
+    expect(workflow).toContain("actions/upload-artifact");
+    expect(publishJob).toContain("actions/download-artifact");
+    expect(publishJob).not.toContain("pnpm build");
+  });
+
+  it("gives write access to the identity token only in the publish job", () => {
+    const before = workflow.slice(0, workflow.indexOf("\n  publish:"));
+    expect(before).not.toContain("id-token");
+  });
+});

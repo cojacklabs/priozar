@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 265,
-  "updatedAt": "2026-12-16T03:54:40.175Z",
+  "revision": 266,
+  "updatedAt": "2026-12-16T04:01:33.126Z",
   "data": {
     "decisions": [
       {
@@ -6338,6 +6338,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T03:54:40.168Z",
         "updatedAt": "2026-12-16T03:54:40.168Z"
+      },
+      {
+        "id": "decision.publishing-runs-from-a-release-tag-in-ci-waits-for-the-owner-s-approval-in-the-n",
+        "statement": "Publishing runs from a release tag in CI, waits for the owner's approval in the npm-release environment, and uses npm trusted publishing with no stored token.",
+        "reasoning": "Thirty-six phase releases cannot be published by hand, and agents must never hold npm credentials.",
+        "consequences": [
+          "The owner registers trusted publishers for five packages and creates the npm-release environment once; each release then needs one approval."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "npm"
+        ],
+        "relatedWork": [
+          "issue.automated-npm-publishing-behind-owner-approval"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T04:01:33.120Z",
+        "updatedAt": "2026-12-16T04:01:33.120Z"
       }
     ]
   }
