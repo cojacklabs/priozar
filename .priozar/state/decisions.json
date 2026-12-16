@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 257,
-  "updatedAt": "2026-12-16T02:05:20.387Z",
+  "revision": 258,
+  "updatedAt": "2026-12-16T03:05:59.388Z",
   "data": {
     "decisions": [
       {
@@ -6161,6 +6161,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-16T02:05:20.381Z",
         "updatedAt": "2026-12-16T02:05:20.381Z"
+      },
+      {
+        "id": "decision.the-cloud-memory-direction-is-recorded-as-a-draft-revision-and-the-adopted-north",
+        "statement": "The cloud memory direction is recorded as a draft revision, and the adopted North Star is unchanged until the owner approves an option",
+        "reasoning": "The direction conflicts with the adopted rules that repository files stay canonical and that Core needs no account. The owner must choose between the options before any commitment changes.",
+        "consequences": [
+          "docs/planning/0.26/PRIOZAR_CLOUD_MEMORY_REVISION_DRAFT.md carries the options, a recommendation (split by kind of data), a reordered 35-phase roadmap and seven stack-assumption findings. No code or adopted document changed."
+        ],
+        "scope": [
+          "roadmap"
+        ],
+        "keywords": [
+          "cloud-memory-draft"
+        ],
+        "relatedWork": [
+          "issue.draft-the-cloud-memory-revision-and-the-stack-agnostic-audit"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-16T03:05:59.382Z",
+        "updatedAt": "2026-12-16T03:05:59.382Z"
       }
     ]
   }

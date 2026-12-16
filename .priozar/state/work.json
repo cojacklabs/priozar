@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 739,
-  "updatedAt": "2026-12-16T02:05:20.558Z",
+  "revision": 742,
+  "updatedAt": "2026-12-16T03:05:59.592Z",
   "data": {
     "features": [
       {
@@ -4778,6 +4778,22 @@
         "createdAt": "2026-12-16T02:03:19.835Z",
         "updatedAt": "2026-12-16T02:05:20.545Z",
         "id": "issue.revise-the-north-star-for-the-organization-layer-and-publish-the-0-x-y-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/**",
+            "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Draft the cloud memory revision and the stack-agnostic audit",
+        "description": "A draft for owner approval: cloud as the primary AI memory over MCP, the conflict with repo-canonical state, options and a recommendation, the reordered roadmap, and a read-only audit of gates and detectors for stack assumptions. The North Star stays unchanged until approval.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T03:05:29.942Z",
+        "updatedAt": "2026-12-16T03:05:59.572Z",
+        "id": "issue.draft-the-cloud-memory-revision-and-the-stack-agnostic-audit",
         "scope": {
           "include": [
             "docs/planning/**",

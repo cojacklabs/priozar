@@ -54,6 +54,7 @@ next action that another participant needs.
 ## Direction
 
 - [Priozar Framework North-Star](planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md)
+- [Cloud Memory Revision Draft](planning/0.26/PRIOZAR_CLOUD_MEMORY_REVISION_DRAFT.md): a draft awaiting owner approval; it changes nothing yet
 - [Organization Roadmap](planning/0.26/PRIOZAR_ORGANIZATION_ROADMAP.md): the 0.3 to 0.8 phases, each shipped as its own 0.x.y release
 
 ## v0.25 Architecture and Release
