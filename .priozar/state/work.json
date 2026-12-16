@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 808,
-  "updatedAt": "2026-12-16T13:08:31.758Z",
+  "revision": 811,
+  "updatedAt": "2026-12-16T16:52:12.638Z",
   "data": {
     "features": [
       {
@@ -5180,6 +5180,23 @@
         "scope": {
           "include": [
             "apps/website/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Legacy migration finds the AutoForge 0.1 folder",
+        "description": "AutoForge 0.1 installed into a visible autoforge folder that migrate reported as absent.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T16:51:33.584Z",
+        "updatedAt": "2026-12-16T16:52:12.622Z",
+        "id": "issue.legacy-migration-finds-the-autoforge-0-1-folder",
+        "scope": {
+          "include": [
+            "src/migrations/**",
+            "test/legacy-migration.test.ts",
             "CHANGELOG.md"
           ],
           "exclude": []

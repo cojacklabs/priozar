@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 281,
-  "updatedAt": "2026-12-16T13:08:31.564Z",
+  "revision": 282,
+  "updatedAt": "2026-12-16T16:52:12.456Z",
   "data": {
     "decisions": [
       {
@@ -6690,6 +6690,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-16T13:08:31.557Z",
         "updatedAt": "2026-12-16T13:08:31.557Z"
+      },
+      {
+        "id": "decision.migrate-treats-autoforge-as-a-legacy-install-only-when-it-holds-the-autoforge-pa",
+        "statement": "Migrate treats autoforge/ as a legacy install only when it holds the AutoForge package file",
+        "reasoning": "AutoForge 0.1.2 installs into a visible autoforge/ folder, which migrate reported as absent; the package file keeps a project's own autoforge/ folder safe.",
+        "consequences": [
+          "migrate backs up the visible folder in full, replaces it with a current install and points to migrate brand as the next step."
+        ],
+        "scope": [
+          "migration"
+        ],
+        "keywords": [
+          "legacy"
+        ],
+        "relatedWork": [
+          "issue.legacy-migration-finds-the-autoforge-0-1-folder"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-16T16:52:12.450Z",
+        "updatedAt": "2026-12-16T16:52:12.450Z"
       }
     ]
   }

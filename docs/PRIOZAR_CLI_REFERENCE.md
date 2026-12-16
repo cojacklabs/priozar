@@ -327,6 +327,14 @@ priozar twin query [--type <type>] [--relationship <name>] [--depth <n>] [--limi
 priozar version
 ```
 
+`priozar migrate` moves a repository that still uses the AutoForge layout onto
+the current state model. It finds the install in `.autoforge/` (AutoForge 0.2 and
+later) or in the visible `autoforge/` folder that AutoForge 0.1 created, but a
+folder named `autoforge/` without the AutoForge package file is left alone. It
+keeps a full backup in `.autoforge.backup-<id>/` and leaves the state in
+`.autoforge/`. Run `priozar migrate brand` next to move it to `.priozar/`. Run
+`priozar migrate --dry-run` first to see the plan.
+
 `evidence list` preserves every recorded gate result as audit history.
 `evidence summary` reports both historical counts and the authoritative
 required results used for current readiness. Its JSON response includes
