@@ -10,6 +10,15 @@
   ],
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cojacklabs/priozar.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://priozar.sh",
+  "bugs": {
+    "url": "https://github.com/cojacklabs/priozar/issues"
+  },
   "sideEffects": false,
   "engines": {
     "node": ">=20"

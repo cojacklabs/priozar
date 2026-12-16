@@ -15,6 +15,14 @@
   "type": "module",
   "private": false,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cojacklabs/priozar.git"
+  },
+  "homepage": "https://priozar.sh",
+  "bugs": {
+    "url": "https://github.com/cojacklabs/priozar/issues"
+  },
   "engines": {
     "node": ">=20"
   },

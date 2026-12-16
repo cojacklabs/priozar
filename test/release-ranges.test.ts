@@ -44,3 +44,28 @@ describe("public package ranges", () => {
       ).toBe(`^${dependency.version}`);
   });
 });
+
+// npm refuses to publish with provenance when this does not match the
+// repository that built the package, and it does so only at release time.
+describe("public package repository fields", () => {
+  const manifests: [string, string | undefined][] = [
+    ["package.json", undefined],
+    ["packages/protocol/package.json", "packages/protocol"],
+    ["packages/core/package.json", "packages/core"],
+    ["packages/sdk/package.json", "packages/sdk"],
+    ["packages/mcp/package.json", "packages/mcp"],
+  ];
+
+  it("name the GitHub repository, and the folder for each workspace package", () => {
+    for (const [file, directory] of manifests) {
+      const manifest = read(file) as Manifest & {
+        repository?: { type?: string; url?: string; directory?: string };
+      };
+      expect(manifest.repository?.type, file).toBe("git");
+      expect(manifest.repository?.url, file).toBe(
+        "git+https://github.com/cojacklabs/priozar.git",
+      );
+      expect(manifest.repository?.directory, file).toBe(directory);
+    }
+  });
+});
