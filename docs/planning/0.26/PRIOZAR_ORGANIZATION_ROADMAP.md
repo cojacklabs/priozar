@@ -7,6 +7,9 @@ revision. The owner approved this 36-phase sequence on 2026-12-16.
 Revised: 2026-12-16. The owner approved two fix releases at the front of
 0.3 (fresh-clone recovery as 0.3.0, legacy migration as 0.3.1), so the
 sequence is 38 phases and the memory work is 0.3.3 to 0.3.8.
+Revised: 2026-12-17. The owner kept this order. Two gaps were closed without
+moving any phase: 0.4.2 adds a person's approval of cloud memory and a minimal
+`priozar link`, so outside teams can share approved memory before 0.8.
 Governs: the Organization layer and cloud memory in the
 [Priozar Framework North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md)
 Design record: [Cloud Memory Revision](./PRIOZAR_CLOUD_MEMORY_REVISION.md)
@@ -53,6 +56,13 @@ Agreed with the project owner on 2026-12-16:
     request or a closed account takes effect within 30 days, and backups clear
     within a further 30 days. A team can export all of its memory at any time.
     Phase 0.4.0 builds to these terms.
+
+13. **Cloud approval and linking come with the memory API (decided
+    2026-12-17).** The owner kept the approved order. Phase 0.4.2 adds approval
+    of cloud memory by a signed-in person in a terminal, and a minimal
+    `priozar link` that connects one repository to one cloud project. Until
+    roles arrive in 0.8.0, any member of the organization can approve. 0.4.6
+    still delivers the full registry, and 0.8.3 adds approval in the web app.
 
 ## Rules for every phase release
 
@@ -124,16 +134,16 @@ every AI, with offline use. The service deploys on its own schedule; these
 releases ship the matching client and contracts. It builds on the existing
 hosting decisions (Railway, WorkOS AuthKit, `memory.priozar.sh`).
 
-| Release | Phase                           | Includes                                                                                                                                                                                                                                                                                      |
-| ------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.4.0   | Tenant model and data rules     | Organization isolation designed and tested first: an organization id on every record, row-level separation, per-tenant keys, and the memory trust model. **Built to the decided data terms** (US region, 30-day deletion, 30-day backup clearance, full export), plus the open WorkOS checks. |
-| 0.4.1   | Accounts and organizations      | WorkOS AuthKit organizations, MCP sign-in for clients, and the signed-in endpoint.                                                                                                                                                                                                            |
-| 0.4.2   | Memory API                      | Authenticated read and propose, scoped to one organization and project, with revisions and an audit record.                                                                                                                                                                                   |
-| 0.4.3   | Remote MCP memory tools         | On `memory.priozar.sh`: read the latest memory and status, and propose learnings. Unapproved items are marked as data. No approval tools.                                                                                                                                                     |
-| 0.4.4   | Local copy and offline catch-up | An encrypted local copy of what a person can see, `priozar catch-up`, the copy's age, and the grace period. Read-only offline.                                                                                                                                                                |
-| 0.4.5   | Offline outbox and sync         | Offline changes kept as operations, `sync`, field-level merge, conflicts kept for a person to resolve with `sync resolve`, and a conflict inbox. Rules are in the design record.                                                                                                              |
-| 0.4.6   | Cloud project registry          | `priozar link` connects a repository to the account. The local list of registered projects becomes a cache.                                                                                                                                                                                   |
-| 0.4.7   | Export, deletion and audit log  | A complete export in the mirror format, complete deletion on request, and an audit log of reads and writes.                                                                                                                                                                                   |
+| Release | Phase                           | Includes                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.4.0   | Tenant model and data rules     | Organization isolation designed and tested first: an organization id on every record, row-level separation, per-tenant keys, and the memory trust model. **Built to the decided data terms** (US region, 30-day deletion, 30-day backup clearance, full export), plus the open WorkOS checks.                                                                                                      |
+| 0.4.1   | Accounts and organizations      | WorkOS AuthKit organizations, MCP sign-in for clients, and the signed-in endpoint.                                                                                                                                                                                                                                                                                                                 |
+| 0.4.2   | Memory API                      | Authenticated read, propose and approve, scoped to one organization and project, with revisions and an audit record. Approval is a signed-in person's act in a terminal, never an MCP tool or an AI's token; any member of the organization can approve until roles arrive in 0.8.0. A minimal `priozar link` connects one repository to one cloud project, so every read and write has a project. |
+| 0.4.3   | Remote MCP memory tools         | On `memory.priozar.sh`: read the latest memory and status, and propose learnings. Unapproved items are marked as data. No approval tools.                                                                                                                                                                                                                                                          |
+| 0.4.4   | Local copy and offline catch-up | An encrypted local copy of what a person can see, `priozar catch-up`, the copy's age, and the grace period. Read-only offline.                                                                                                                                                                                                                                                                     |
+| 0.4.5   | Offline outbox and sync         | Offline changes kept as operations, `sync`, field-level merge, conflicts kept for a person to resolve with `sync resolve`, and a conflict inbox. Rules are in the design record.                                                                                                                                                                                                                   |
+| 0.4.6   | Cloud project registry          | The full registry on top of the 0.4.2 link: list, unlink and relink, several repositories per project, and the local list of registered projects becomes a cache.                                                                                                                                                                                                                                  |
+| 0.4.7   | Export, deletion and audit log  | A complete export in the mirror format, complete deletion on request, and an audit log of reads and writes.                                                                                                                                                                                                                                                                                        |
 
 ## 0.5: Requests and ranked queue
 
@@ -176,19 +186,20 @@ organization's standards its own.
 
 ## 0.8: Team operations
 
-| Release | Phase             | Includes                                                                                                        |
-| ------- | ----------------- | --------------------------------------------------------------------------------------------------------------- |
-| 0.8.0   | Members and roles | Owner, admin, member and read-only roles. Per-member priorities held in the account.                            |
-| 0.8.1   | Shared claims     | Claims and leases across people and agents, extending the existing orchestration leases.                        |
-| 0.8.2   | Team dashboard    | A multi-project view of the ranked queue and progress, including opt-in progress sync (metadata only).          |
-| 0.8.3   | Team approvals    | Organization admins approve memory, standards and exceptions in the signed-in web app. Still never an MCP tool. |
-| 0.8.4   | Hardening         | SSO through WorkOS, audit export and retention controls.                                                        |
+| Release | Phase             | Includes                                                                                                                                                |
+| ------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.8.0   | Members and roles | Owner, admin, member and read-only roles. Per-member priorities held in the account.                                                                    |
+| 0.8.1   | Shared claims     | Claims and leases across people and agents, extending the existing orchestration leases.                                                                |
+| 0.8.2   | Team dashboard    | A multi-project view of the ranked queue and progress, including opt-in progress sync (metadata only).                                                  |
+| 0.8.3   | Team approvals    | Organization admins approve memory, standards and exceptions in the signed-in web app, alongside terminal approval from 0.4.2. Still never an MCP tool. |
+| 0.8.4   | Hardening         | SSO through WorkOS, audit export and retention controls.                                                                                                |
 
 ## Dependencies
 
 ```text
 0.2 profile -> 0.3 local memory -> 0.4 cloud memory (0.4.0 tenant model gates every hosted phase)
 0.4 cloud memory -> 0.5 queue over MCP -> 0.8 team views
+0.4.2 link and approval -> 0.4.6 full registry; 0.4.2 approval -> 0.8.3 web approvals
 0.4.6 registry -> 0.7 portfolio
 0.6 connectors -> 0.7 layers (organization profile)
 ```

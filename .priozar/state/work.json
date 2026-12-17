@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 811,
-  "updatedAt": "2026-12-16T16:52:12.638Z",
+  "revision": 814,
+  "updatedAt": "2026-12-17T01:34:53.423Z",
   "data": {
     "features": [
       {
@@ -5198,6 +5198,21 @@
             "src/migrations/**",
             "test/legacy-migration.test.ts",
             "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add cloud approval and linking to the 0.4 roadmap",
+        "description": "Keep the approved order; add person-only approval and a minimal link to 0.4.2",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-17T01:34:07.418Z",
+        "updatedAt": "2026-12-17T01:34:53.409Z",
+        "id": "issue.add-cloud-approval-and-linking-to-the-0-4-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**"
           ],
           "exclude": []
         }

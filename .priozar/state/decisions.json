@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 282,
-  "updatedAt": "2026-12-16T16:52:12.456Z",
+  "revision": 283,
+  "updatedAt": "2026-12-17T01:34:52.666Z",
   "data": {
     "decisions": [
       {
@@ -6712,6 +6712,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-16T16:52:12.450Z",
         "updatedAt": "2026-12-16T16:52:12.450Z"
+      },
+      {
+        "id": "decision.keep-the-approved-roadmap-order-phase-0-4-2-adds-approval-of-cloud-memory-by-a-s",
+        "statement": "Keep the approved roadmap order; phase 0.4.2 adds approval of cloud memory by a signed-in person in a terminal and a minimal priozar link.",
+        "reasoning": "The owner chose the approved order on 2026-12-17. Without approval and a link in 0.4.2, cloud memory stays unapproved until 0.8.3 and the memory API has no project to scope to.",
+        "consequences": [
+          "Any organization member can approve until roles arrive in 0.8.0; 0.4.6 delivers the full registry; 0.8.3 adds web approvals."
+        ],
+        "scope": [
+          "planning"
+        ],
+        "keywords": [
+          "roadmap"
+        ],
+        "relatedWork": [
+          "issue.add-cloud-approval-and-linking-to-the-0-4-roadmap"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-17T01:34:52.658Z",
+        "updatedAt": "2026-12-17T01:34:52.658Z"
       }
     ]
   }
