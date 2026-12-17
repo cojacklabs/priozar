@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { readProjectStatus, type ProjectStatus } from "@cojacklabs/priozar-sdk";
 
+import { inspectInstallation } from "../../../src/commands/init.js";
 import { EXIT_CODE, type ExitCode } from "../../../src/core/errors.js";
 import type { LogWriter } from "../../../src/core/logger.js";
 import { profileStatusLine } from "../../../src/profile/project-store.js";
@@ -218,6 +219,8 @@ export async function runStatusCommand(
   const project = await discoverProjectRoot({
     startDirectory: options.startDirectory,
   });
+  // A fresh clone has no session files; rebuild them first, as doctor does.
+  await inspectInstallation(project.path);
   const result = await readProjectStatus(() =>
     loadProjectStatus(project.path, options.now),
   );

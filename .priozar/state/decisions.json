@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 283,
-  "updatedAt": "2026-12-17T01:34:52.666Z",
+  "revision": 284,
+  "updatedAt": "2026-12-17T03:03:12.660Z",
   "data": {
     "decisions": [
       {
@@ -6734,6 +6734,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-17T01:34:52.658Z",
         "updatedAt": "2026-12-17T01:34:52.658Z"
+      },
+      {
+        "id": "decision.status-and-recap-run-the-fresh-clone-rebuild-inspectinstallation-before-reading",
+        "statement": "status and recap run the fresh-clone rebuild (inspectInstallation) before reading session state, and the fix ships in 0.3.1.",
+        "reasoning": "0.3.0 wired the rebuild into doctor only, so status and recap failed on a fresh clone. The owner chose to fold the fix into the unreleased 0.3.1 on 2026-12-17.",
+        "consequences": [
+          "The MCP project_status and project_recap tools also work on a fresh clone."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "fresh-clone"
+        ],
+        "relatedWork": [
+          "issue.rebuild-session-files-before-status-and-recap-on-a-fresh-clone"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-17T03:03:12.654Z",
+        "updatedAt": "2026-12-17T03:03:12.654Z"
       }
     ]
   }

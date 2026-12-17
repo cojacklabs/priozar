@@ -6,6 +6,7 @@ import {
   createWorkStateStore,
 } from "../state/kernel.js";
 import { WorkRecapService, type WorkRecap } from "../work/recap.js";
+import { inspectInstallation } from "./init.js";
 
 export interface RecapCommandOptions {
   args: readonly string[];
@@ -72,6 +73,8 @@ export async function runRecapCommand(
   const project = await discoverProjectRoot({
     startDirectory: options.startDirectory,
   });
+  // A fresh clone has no session files; rebuild them first, as doctor does.
+  await inspectInstallation(project.path);
   const recap = await new WorkRecapService(
     createWorkStateStore(project.path),
     createSessionStateStore(project.path),

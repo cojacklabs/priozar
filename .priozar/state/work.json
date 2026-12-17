@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 814,
-  "updatedAt": "2026-12-17T01:34:53.423Z",
+  "revision": 817,
+  "updatedAt": "2026-12-17T03:03:53.023Z",
   "data": {
     "features": [
       {
@@ -5213,6 +5213,24 @@
         "scope": {
           "include": [
             "docs/planning/0.26/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild session files before status and recap on a fresh clone",
+        "description": "status and recap read session.json without the fresh-clone rebuild that doctor uses",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-17T03:01:36.809Z",
+        "updatedAt": "2026-12-17T03:03:53.006Z",
+        "id": "issue.rebuild-session-files-before-status-and-recap-on-a-fresh-clone",
+        "scope": {
+          "include": [
+            "apps/core-cli/src/status.ts",
+            "src/commands/recap.ts",
+            "test/**",
+            "CHANGELOG.md"
           ],
           "exclude": []
         }
