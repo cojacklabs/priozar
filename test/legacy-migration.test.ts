@@ -254,3 +254,70 @@ describe("legacy migration execution", () => {
     expect(output.stderr).not.toHaveBeenCalled();
   });
 });
+
+describe("AutoForge 0.1 visible folder", () => {
+  async function createVisibleFixture(projectRoot: string): Promise<void> {
+    await mkdir(path.join(projectRoot, "autoforge", "ai"), { recursive: true });
+    await writeFile(
+      path.join(projectRoot, "autoforge", "package.json"),
+      `${JSON.stringify({ name: "@cojacklabs/autoforge", version: "0.1.2" })}\n`,
+    );
+    await writeFile(
+      path.join(projectRoot, "autoforge", "ai", "agents.yaml"),
+      "agents: []\n",
+    );
+  }
+
+  it("plans a migration for the visible autoforge folder", async () => {
+    const projectRoot = await createProject();
+    await createVisibleFixture(projectRoot);
+
+    const plan = await planLegacyMigration(projectRoot);
+
+    expect(plan.sourceVersion).toBe("0.1.2");
+    expect(plan.sourceDirectory).toBe(path.join(projectRoot, "autoforge"));
+    expect(plan.artifacts.map(({ path: artifact }) => artifact)).toContain(
+      "autoforge/ai/agents.yaml",
+    );
+  });
+
+  it("backs up and replaces the visible folder with a current install", async () => {
+    const projectRoot = await createProject();
+    await createVisibleFixture(projectRoot);
+
+    const result = await migrateLegacyProject({
+      projectRoot,
+      now: () => new Date(TIMESTAMP),
+      projectId: PROJECT_ID,
+      temporaryId: () => "visible",
+    });
+
+    expect(result.validation).toBe("current");
+    expect((await inspectInstallation(projectRoot)).status).toBe("current");
+    await expect(
+      readFile(
+        path.join(
+          projectRoot,
+          ".autoforge.backup-visible",
+          "ai",
+          "agents.yaml",
+        ),
+        "utf8",
+      ),
+    ).resolves.toBe("agents: []\n");
+    expect(await readdir(projectRoot)).not.toContain("autoforge");
+  });
+
+  it("leaves a project's own autoforge folder alone", async () => {
+    const projectRoot = await createProject();
+    await mkdir(path.join(projectRoot, "autoforge"));
+    await writeFile(path.join(projectRoot, "autoforge", "notes.md"), "mine\n");
+
+    await expect(planLegacyMigration(projectRoot)).rejects.toThrow(
+      /requires a legacy installation; found absent/,
+    );
+    await expect(
+      readFile(path.join(projectRoot, "autoforge", "notes.md"), "utf8"),
+    ).resolves.toBe("mine\n");
+  });
+});

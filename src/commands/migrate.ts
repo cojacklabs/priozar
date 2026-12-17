@@ -29,6 +29,11 @@ function formatResult(result: LegacyMigrationResult): string {
       : "Backup: will be created during migration",
     `Validation: ${result.validation}`,
   ];
+  if (result.status === "migrated") {
+    lines.push(
+      'Next: run "priozar migrate brand" to move the state to .priozar.',
+    );
+  }
   if (skipped.length > 0) {
     lines.push(
       "Skipped details:",

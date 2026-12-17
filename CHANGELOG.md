@@ -12,6 +12,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-16
+
+Legacy migration. Repositories that still use the AutoForge layout can move onto Priozar.
+
+### Fixed
+
+- A repository with AutoForge 0.1, which installed into a visible `autoforge/` folder, was reported as having no installation, so `priozar migrate` refused it. `priozar migrate` now finds that folder when it holds the AutoForge package file, backs it up in full and replaces it with a current install. A folder named `autoforge/` without that file is left alone.
+- `priozar migrate` now says what to run next (`priozar migrate brand`) to move the state from `.autoforge/` to `.priozar/`.
+- On a fresh clone, `priozar status` and `priozar recap` still failed because the session files were missing (0.3.0 fixed only `doctor`). Both now rebuild those files from tracked state before reading, as `doctor` does. The `project_status` and `project_recap` MCP tools run these commands, so they work on a fresh clone too.
+
+### Added
+
+- Migration tests for the AutoForge 0.1 visible-folder layout. The layout was checked by running the AutoForge 0.1.2 and 0.2.0 commands from their git history through `migrate`, `migrate brand` and `doctor`.
+
 ## [0.3.0] - 2026-12-16
 
 Fresh-clone recovery. A repository cloned from git no longer reports a partial install.

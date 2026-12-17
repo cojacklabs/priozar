@@ -227,11 +227,42 @@ async function legacyQualityGates(projectRoot: string): Promise<{
   return { artifacts, qualityGates };
 }
 
+/**
+ * AutoForge 0.1.x installed into a visible `autoforge/` folder. Later versions
+ * moved to the hidden `.autoforge/`. The visible folder only counts when it
+ * holds the AutoForge package file, so a project's own `autoforge/` folder is
+ * never touched.
+ */
+async function findVisibleLegacyDirectory(
+  root: string,
+): Promise<string | undefined> {
+  const directory = path.join(root, "autoforge");
+  try {
+    const parsed = legacyPackageSchema.safeParse(
+      JSON.parse(await readFile(path.join(directory, "package.json"), "utf8")),
+    );
+    return parsed.success ? directory : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+async function locateLegacyDirectory(
+  root: string,
+): Promise<{ status: string; directory: string }> {
+  const inspection = await inspectInstallation(root);
+  if (inspection.status === "absent") {
+    const visible = await findVisibleLegacyDirectory(root);
+    if (visible) return { status: "legacy", directory: visible };
+  }
+  return inspection;
+}
+
 export async function planLegacyMigration(
   projectRoot: string,
 ): Promise<LegacyMigrationPlan> {
   const root = path.resolve(projectRoot);
-  const inspection = await inspectInstallation(root);
+  const inspection = await locateLegacyDirectory(root);
   if (inspection.status !== "legacy") {
     throw new PriozarError(
       "INVALID_STATE",
@@ -272,7 +303,7 @@ export async function planLegacyMigration(
   const quality = await legacyQualityGates(root);
   const artifacts: MigrationArtifact[] = [
     {
-      path: ".autoforge/package.json#version",
+      path: `${path.basename(inspection.directory)}/package.json#version`,
       outcome: "migrated",
       reason: `Detected AutoForge ${legacyPackage.data.version}.`,
     },
@@ -280,7 +311,7 @@ export async function planLegacyMigration(
     ...(await listFiles(inspection.directory))
       .filter((relativePath) => relativePath !== "package.json")
       .map((relativePath) => ({
-        path: `.autoforge/${relativePath}`,
+        path: `${path.basename(inspection.directory)}/${relativePath}`,
         outcome: "skipped" as const,
         reason:
           "Preserved in the complete legacy backup; no safe automatic 0.7 mapping exists.",
@@ -333,6 +364,7 @@ export async function migrateLegacyProject(
     `.autoforge.backup-${operationId}`,
   );
   const targetDirectory = path.join(projectRoot, ".autoforge");
+  const sourceDirectory = plan.sourceDirectory;
   const gitignorePath = path.join(projectRoot, ".gitignore");
   const gitignoreTemporaryPath = path.join(
     projectRoot,
@@ -422,14 +454,14 @@ export async function migrateLegacyProject(
     }
 
     backupStarted = true;
-    await cp(targetDirectory, backupDirectory, {
+    await cp(sourceDirectory, backupDirectory, {
       recursive: true,
       errorOnExist: true,
       force: false,
       verbatimSymlinks: true,
     });
     backupComplete = true;
-    await rename(targetDirectory, displacedLegacy);
+    await rename(sourceDirectory, displacedLegacy);
     legacyDisplaced = true;
     await rename(stagedStateDirectory, targetDirectory);
     currentPublished = true;
@@ -455,7 +487,7 @@ export async function migrateLegacyProject(
       currentPublished = false;
     }
     if (legacyDisplaced) {
-      await rename(displacedLegacy, targetDirectory);
+      await rename(displacedLegacy, sourceDirectory);
       legacyDisplaced = false;
     }
     if (backupStarted && !backupComplete) {

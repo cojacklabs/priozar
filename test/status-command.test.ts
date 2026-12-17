@@ -291,6 +291,20 @@ describe("project status command", () => {
     expect(output.stdout.mock.calls[0]?.[0]).not.toContain("NaN");
   });
 
+  it("rebuilds the session files of a fresh clone before reading", async () => {
+    const projectRoot = await createProject();
+    const stateDirectory = path.join(projectRoot, ".priozar", "state");
+    // A clone has the tracked files only: session state is gitignored.
+    await rm(path.join(stateDirectory, "session.json"));
+    await rm(path.join(stateDirectory, "doctrine-session.json"));
+    const output = { stdout: vi.fn(), stderr: vi.fn() };
+
+    await expect(
+      runStatusCommand({ args: [], output, startDirectory: projectRoot }),
+    ).resolves.toBe(EXIT_CODE.success);
+    expect(output.stdout.mock.calls[0]?.[0]).toContain("Status: idle");
+  });
+
   it("rejects unknown or duplicated options", async () => {
     const projectRoot = await createProject();
     const output = { stdout: vi.fn(), stderr: vi.fn() };

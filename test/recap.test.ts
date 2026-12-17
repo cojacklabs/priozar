@@ -113,6 +113,25 @@ Active: none`);
     );
   });
 
+  it("rebuilds the session files of a fresh clone before reading", async () => {
+    const projectRoot = await mkdtemp(
+      path.join(os.tmpdir(), "autoforge-recap-clone-"),
+    );
+    temporaryDirectories.push(projectRoot);
+    await mkdir(path.join(projectRoot, ".git"));
+    await initializeProject({ projectRoot });
+    const stateDirectory = path.join(projectRoot, ".priozar", "state");
+    // A clone has the tracked files only: session state is gitignored.
+    await rm(path.join(stateDirectory, "session.json"));
+    await rm(path.join(stateDirectory, "doctrine-session.json"));
+    const output = { stdout: vi.fn(), stderr: vi.fn() };
+
+    await expect(
+      runRecapCommand({ args: [], output, startDirectory: projectRoot }),
+    ).resolves.toBe(EXIT_CODE.success);
+    expect(output.stdout.mock.calls[0]?.[0]).toContain("Status: idle");
+  });
+
   it("rejects command arguments", async () => {
     const output = { stdout: vi.fn(), stderr: vi.fn() };
 

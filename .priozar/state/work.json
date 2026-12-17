@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 808,
-  "updatedAt": "2026-12-16T13:08:31.758Z",
+  "revision": 817,
+  "updatedAt": "2026-12-17T03:03:53.023Z",
   "data": {
     "features": [
       {
@@ -5180,6 +5180,56 @@
         "scope": {
           "include": [
             "apps/website/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Legacy migration finds the AutoForge 0.1 folder",
+        "description": "AutoForge 0.1 installed into a visible autoforge folder that migrate reported as absent.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-16T16:51:33.584Z",
+        "updatedAt": "2026-12-16T16:52:12.622Z",
+        "id": "issue.legacy-migration-finds-the-autoforge-0-1-folder",
+        "scope": {
+          "include": [
+            "src/migrations/**",
+            "test/legacy-migration.test.ts",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add cloud approval and linking to the 0.4 roadmap",
+        "description": "Keep the approved order; add person-only approval and a minimal link to 0.4.2",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-17T01:34:07.418Z",
+        "updatedAt": "2026-12-17T01:34:53.409Z",
+        "id": "issue.add-cloud-approval-and-linking-to-the-0-4-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rebuild session files before status and recap on a fresh clone",
+        "description": "status and recap read session.json without the fresh-clone rebuild that doctor uses",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-17T03:01:36.809Z",
+        "updatedAt": "2026-12-17T03:03:53.006Z",
+        "id": "issue.rebuild-session-files-before-status-and-recap-on-a-fresh-clone",
+        "scope": {
+          "include": [
+            "apps/core-cli/src/status.ts",
+            "src/commands/recap.ts",
+            "test/**",
             "CHANGELOG.md"
           ],
           "exclude": []
