@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 817,
-  "updatedAt": "2026-12-17T03:03:53.023Z",
+  "revision": 818,
+  "updatedAt": "2026-12-18T00:41:06.841Z",
   "data": {
     "features": [
       {
@@ -5231,6 +5231,22 @@
             "src/commands/recap.ts",
             "test/**",
             "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add review, staleness and setup phases to the 0.4 roadmap",
+        "description": "Append 0.4.8 memory review inbox, 0.4.9 stale memory check and 0.4.10 workflow setup interview after the approved 0.4 phases",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-18T00:41:06.841Z",
+        "updatedAt": "2026-12-18T00:41:06.841Z",
+        "id": "issue.add-review-staleness-and-setup-phases-to-the-0-4-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**",
+            "docs/README.md"
           ],
           "exclude": []
         }
