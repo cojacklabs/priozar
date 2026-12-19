@@ -25,6 +25,18 @@ const bundleSchema = z.object({
     z.object({ id: z.string(), title: z.string(), text: z.string() }),
   ),
   guides: z.array(z.object({ agent: z.string(), text: z.string() })),
+  upgrades: z.array(
+    z.object({
+      version: z.string(),
+      date: z.string().nullable(),
+      actions: z.array(
+        z.object({
+          level: z.enum(["required", "recommended", "none"]),
+          text: z.string(),
+        }),
+      ),
+    }),
+  ),
   instructions: z.array(
     z.object({
       agent: z.string(),
@@ -46,6 +58,16 @@ const EXCERPT_LENGTH = 300;
 export function loadContentBundle(): ContentBundle {
   const location = new URL("../content/bundle.json", import.meta.url);
   return bundleSchema.parse(JSON.parse(readFileSync(location, "utf8")));
+}
+
+function compareVersions(left: string, right: string): number {
+  const a = left.split(".").map(Number);
+  const b = right.split(".").map(Number);
+  for (let index = 0; index < 3; index += 1) {
+    const difference = (a[index] ?? 0) - (b[index] ?? 0);
+    if (difference !== 0) return difference;
+  }
+  return 0;
 }
 
 export function names(values: string[]): [string, ...string[]] {
@@ -191,6 +213,35 @@ export function createContentTools(bundle: ContentBundle): ToolDefinition[] {
       inputShape: { agent: z.enum(agentIds) },
       run: (input) =>
         find(bundle.guides, (item) => item.agent === input.agent).text,
+    }),
+    defineTool({
+      name: "get_upgrade_guide",
+      title: "Get the upgrade guide",
+      description:
+        "Return what to do to move a project to the latest Priozar, release by release after the version it was last on. Each action is required, recommended or none. Required actions change the project, so ask the user before running them.",
+      inputShape: {
+        from: z
+          .string()
+          .regex(/^v?\d+\.\d+\.\d+$/)
+          .optional(),
+      },
+      run(input) {
+        const from =
+          input.from === undefined
+            ? undefined
+            : String(input.from).replace(/^v/, "");
+        const latest = bundle.upgrades.at(-1)?.version ?? null;
+        const steps = bundle.upgrades.filter((step) =>
+          from === undefined
+            ? step.version === latest
+            : compareVersions(step.version, from) > 0,
+        );
+        return JSON.stringify(
+          { from: from ?? null, to: latest, steps },
+          null,
+          2,
+        );
+      },
     }),
     defineTool({
       name: "search_docs",

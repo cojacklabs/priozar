@@ -35,7 +35,10 @@ import { runConstitutionCommand } from "../commands/constitution.js";
 import { runProfileCommand } from "../commands/profile.js";
 import { runAuditCommand } from "../commands/audit.js";
 import { runDomainCommand } from "../commands/domain.js";
-import { runChangelogCommand } from "../commands/changelog.js";
+import {
+  runChangelogCommand,
+  runUpgradeCommand,
+} from "../commands/changelog.js";
 import { runLearningCommand } from "../commands/learning.js";
 import { runUpdateCommand } from "../commands/update.js";
 import { runTraceabilityCommand } from "../commands/traceability.js";
@@ -294,6 +297,12 @@ export async function main(
           runDomainCommand({ args: commandArgs, output, startDirectory }),
         changelog: (commandArgs) =>
           runChangelogCommand({ args: commandArgs, output, startDirectory }),
+        upgrade: (commandArgs) =>
+          runUpgradeCommand({
+            args: commandArgs,
+            output,
+            installedVersion: findPackageVersion(),
+          }),
         learning: (commandArgs) =>
           runLearningCommand({ args: commandArgs, output, startDirectory }),
         strategy: (commandArgs) =>

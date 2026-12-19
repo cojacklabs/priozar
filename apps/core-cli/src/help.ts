@@ -45,6 +45,7 @@ Commands:
   bootstrap  Inspect project readiness for structured initialization
   migrate    Back up and migrate a legacy Priozar installation
   update     Check, preview, or apply a global Priozar update
+  upgrade    List what an existing project does to take the installed release
   recap      Summarize current work and session state
   resume     Resume paused work and open a new session
   start      Start a task or issue and open a session

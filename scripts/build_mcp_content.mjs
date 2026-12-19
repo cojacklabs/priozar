@@ -38,6 +38,7 @@ const read = (file) => readFile(path.join(root, file), "utf8");
 const content = await buildContent({
   cliReference: await read("docs/PRIOZAR_CLI_REFERENCE.md"),
   setupGuide: await read("docs/PRIOZAR_AGENT_SETUP_GUIDE.md"),
+  changelog: await read("CHANGELOG.md"),
 });
 const hash = createHash("sha256").update(JSON.stringify(content)).digest("hex");
 const serialized = await prettier.format(JSON.stringify({ hash, ...content }), {

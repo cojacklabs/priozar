@@ -6,6 +6,8 @@ import { mkdir, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import { parseReleases } from "../src/changelog/releases.js";
+import { collectUpgrade, type UpgradeStep } from "../src/changelog/upgrade.js";
 import { createDefaultAgentRegistry } from "../src/agents/registry.js";
 import { initializeProject } from "../src/commands/init.js";
 import { createInitialDoctrineRegistry } from "../src/doctrine/builtins.js";
@@ -141,9 +143,18 @@ function setupGuide(agentId: string, setupGuideDocument: string): string {
   ].join("\n");
 }
 
+/** Every release's upgrade actions, oldest first, for the get_upgrade_guide tool. */
+function upgradeSteps(changelog: string): UpgradeStep[] {
+  const releases = parseReleases(changelog);
+  const latest = releases[0]?.version;
+  if (!latest) throw new Error("CHANGELOG.md has no releases.");
+  return collectUpgrade(releases, latest, "0.0.0");
+}
+
 export async function buildContent(documents: {
   cliReference: string;
   setupGuide: string;
+  changelog: string;
 }) {
   const registry = createInitialDoctrineRegistry("2026-01-01T00:00:00.000Z");
   return {
@@ -162,6 +173,7 @@ export async function buildContent(documents: {
       agent,
       text: setupGuide(agent, documents.setupGuide),
     })),
+    upgrades: upgradeSteps(documents.changelog),
     instructions: await instructionFiles(),
   };
 }

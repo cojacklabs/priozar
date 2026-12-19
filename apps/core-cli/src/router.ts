@@ -40,6 +40,7 @@ export interface CliDependencies {
     audit?(args: readonly string[]): Promise<ExitCode>;
     domain?(args: readonly string[]): Promise<ExitCode>;
     changelog?(args: readonly string[]): Promise<ExitCode>;
+    upgrade?(args: readonly string[]): Promise<ExitCode>;
     learning?(args: readonly string[]): Promise<ExitCode>;
     strategy?(args: readonly string[]): Promise<ExitCode>;
     update?(args: readonly string[]): Promise<ExitCode>;
@@ -171,6 +172,11 @@ export async function runCli(
     case "changelog":
       return dependencies.commands.changelog
         ? dependencies.commands.changelog(commandArgs)
+        : EXIT_CODE.usage;
+
+    case "upgrade":
+      return dependencies.commands.upgrade
+        ? dependencies.commands.upgrade(commandArgs)
         : EXIT_CODE.usage;
 
     case "learning":

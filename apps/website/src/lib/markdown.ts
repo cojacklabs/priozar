@@ -99,6 +99,11 @@ export function llmsText(): string {
     ).join("\n"),
     "## Releases",
     link("Changelog", "changelog.md", "what changed in each release"),
+    link(
+      "Upgrading",
+      "upgrade.md",
+      "what to do to bring a project up to date, release by release",
+    ),
     "",
   ].join("\n\n");
 }

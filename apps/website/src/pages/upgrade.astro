@@ -1,0 +1,19 @@
+---
+import { marked } from "marked";
+import Layout from "../layouts/Layout.astro";
+import { upgradeMarkdown } from "../lib/upgrade.ts";
+
+const html = await marked.parse(upgradeMarkdown());
+---
+
+<Layout
+  title="Upgrading · Priozar"
+  description="What to do to bring a project up to date with each Priozar release, and how an AI agent finds out."
+>
+  <article class="prose">
+    <Fragment set:html={html} />
+  </article>
+  <p class="muted">
+    Plain text: <a href="/upgrade.md">upgrade.md</a>.
+  </p>
+</Layout>
