@@ -15,22 +15,11 @@ import {
   type QualityGateReport,
 } from "./schemas.js";
 import { profileGateCheck } from "../profile/gate.js";
+import { commentPortion, commentSyntaxFor } from "./comments.js";
 
 const MAX_SCANNED_FILE_BYTES = 1024 * 1024;
-const SOURCE_FILE_PATTERN =
-  /\.(?:[cm]?[jt]sx?|py|rb|go|rs|java|kt|kts|swift|cs|php|sh|bash|zsh)$/i;
 const FOLLOW_UP_MARKER_PATTERN = /\b(?:TODO|FIXME)\b/i;
 const WORK_ITEM_REFERENCE_PATTERN = /\b(?:task|issue)\.[a-z0-9][a-z0-9._-]*\b/i;
-
-function commentPortion(line: string): string | undefined {
-  const trimmed = line.trimStart();
-  if (trimmed.startsWith("*") || trimmed.startsWith("#")) return trimmed;
-  const starts = [line.indexOf("//"), line.indexOf("/*")].filter(
-    (index) => index >= 0,
-  );
-  const start = starts.length > 0 ? Math.min(...starts) : -1;
-  return start >= 0 ? line.slice(start) : undefined;
-}
 
 const SECRET_PATTERNS: ReadonlyArray<{
   id: string;
@@ -275,7 +264,8 @@ function commentGovernanceCheck(
 ): QualityGateCheck {
   const targets = files.filter(
     (file) =>
-      file.content !== undefined && SOURCE_FILE_PATTERN.test(file.relativePath),
+      file.content !== undefined &&
+      commentSyntaxFor(file.relativePath) !== undefined,
   );
   if (targets.length === 0) {
     return {
@@ -287,10 +277,12 @@ function commentGovernanceCheck(
   }
   const findings: QualityFinding[] = [];
   for (const file of targets) {
+    const syntax = commentSyntaxFor(file.relativePath);
+    if (!syntax) continue;
     for (const [lineIndex, line] of (file.content ?? "")
       .split(/\r?\n/)
       .entries()) {
-      const comment = commentPortion(line);
+      const comment = commentPortion(line, syntax);
       if (
         comment !== undefined &&
         FOLLOW_UP_MARKER_PATTERN.test(comment) &&

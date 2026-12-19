@@ -10,6 +10,10 @@ sequence is 38 phases and the memory work is 0.3.3 to 0.3.8.
 Revised: 2026-12-17. The owner kept this order. Two gaps were closed without
 moving any phase: 0.4.2 adds a person's approval of cloud memory and a minimal
 `priozar link`, so outside teams can share approved memory before 0.8.
+Revised: 2026-12-17. The owner approved three additions to 0.4 from the feature
+brainstorm and placed them after the approved phases: 0.4.8 memory review
+inbox, 0.4.9 stale memory check and 0.4.10 workflow setup interview (project
+layer). 0.4.0 to 0.4.7 keep their numbers, and the sequence is 41 phases.
 Governs: the Organization layer and cloud memory in the
 [Priozar Framework North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md)
 Design record: [Cloud Memory Revision](./PRIOZAR_CLOUD_MEMORY_REVISION.md)
@@ -64,6 +68,14 @@ Agreed with the project owner on 2026-12-16:
     roles arrive in 0.8.0, any member of the organization can approve. 0.4.6
     still delivers the full registry, and 0.8.3 adds approval in the web app.
 
+14. **Review, staleness and setup join 0.4 (decided 2026-12-17).** The owner
+    approved three picks from the feature brainstorm and chose to add them
+    after 0.4.7, so no approved number changes: 0.4.8 memory review inbox,
+    0.4.9 stale memory check and 0.4.10 workflow setup interview for the
+    project layer only. The organization, team and personal layers still wait
+    for 0.7.3. Each pick runs without a model: Priozar stores, validates and
+    shows; the agents do the asking and reasoning.
+
 ## Rules for every phase release
 
 A phase is released only when:
@@ -95,7 +107,7 @@ versioning lets anything change in 0.x. It has costs to plan for:
   without action: additive, with state that older code can still read.
 - **A patch no longer signals "fix only."** The changelog must label each
   release as Feature or Fix, and breaking changes wait for a minor.
-- **Release volume.** Five public packages and 38 phases make hand publishing
+- **Release volume.** Five public packages and 41 phases make hand publishing
   a burden; see the release automation plan in the design record.
 - **Hosted compatibility.** A CLI patch must not require a newer hosted
   service. The CLI and the service negotiate a protocol version, and a phase
@@ -134,16 +146,31 @@ every AI, with offline use. The service deploys on its own schedule; these
 releases ship the matching client and contracts. It builds on the existing
 hosting decisions (Railway, WorkOS AuthKit, `memory.priozar.sh`).
 
-| Release | Phase                           | Includes                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.4.0   | Tenant model and data rules     | Organization isolation designed and tested first: an organization id on every record, row-level separation, per-tenant keys, and the memory trust model. **Built to the decided data terms** (US region, 30-day deletion, 30-day backup clearance, full export), plus the open WorkOS checks.                                                                                                      |
-| 0.4.1   | Accounts and organizations      | WorkOS AuthKit organizations, MCP sign-in for clients, and the signed-in endpoint.                                                                                                                                                                                                                                                                                                                 |
-| 0.4.2   | Memory API                      | Authenticated read, propose and approve, scoped to one organization and project, with revisions and an audit record. Approval is a signed-in person's act in a terminal, never an MCP tool or an AI's token; any member of the organization can approve until roles arrive in 0.8.0. A minimal `priozar link` connects one repository to one cloud project, so every read and write has a project. |
-| 0.4.3   | Remote MCP memory tools         | On `memory.priozar.sh`: read the latest memory and status, and propose learnings. Unapproved items are marked as data. No approval tools.                                                                                                                                                                                                                                                          |
-| 0.4.4   | Local copy and offline catch-up | An encrypted local copy of what a person can see, `priozar catch-up`, the copy's age, and the grace period. Read-only offline.                                                                                                                                                                                                                                                                     |
-| 0.4.5   | Offline outbox and sync         | Offline changes kept as operations, `sync`, field-level merge, conflicts kept for a person to resolve with `sync resolve`, and a conflict inbox. Rules are in the design record.                                                                                                                                                                                                                   |
-| 0.4.6   | Cloud project registry          | The full registry on top of the 0.4.2 link: list, unlink and relink, several repositories per project, and the local list of registered projects becomes a cache.                                                                                                                                                                                                                                  |
-| 0.4.7   | Export, deletion and audit log  | A complete export in the mirror format, complete deletion on request, and an audit log of reads and writes.                                                                                                                                                                                                                                                                                        |
+| Release | Phase                                    | Includes                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.4.0   | Tenant model and data rules              | Organization isolation designed and tested first: an organization id on every record, row-level separation, per-tenant keys, and the memory trust model. **Built to the decided data terms** (US region, 30-day deletion, 30-day backup clearance, full export), plus the open WorkOS checks.                                                                                                                                                         |
+| 0.4.1   | Accounts and organizations               | WorkOS AuthKit organizations, MCP sign-in for clients, and the signed-in endpoint.                                                                                                                                                                                                                                                                                                                                                                    |
+| 0.4.2   | Memory API                               | Authenticated read, propose and approve, scoped to one organization and project, with revisions and an audit record. Approval is a signed-in person's act in a terminal, never an MCP tool or an AI's token; any member of the organization can approve until roles arrive in 0.8.0. A minimal `priozar link` connects one repository to one cloud project, so every read and write has a project.                                                    |
+| 0.4.3   | Remote MCP memory tools                  | On `memory.priozar.sh`: read the latest memory and status, and propose learnings. Unapproved items are marked as data. No approval tools.                                                                                                                                                                                                                                                                                                             |
+| 0.4.4   | Local copy and offline catch-up          | An encrypted local copy of what a person can see, `priozar catch-up`, the copy's age, and the grace period. Read-only offline.                                                                                                                                                                                                                                                                                                                        |
+| 0.4.5   | Offline outbox and sync                  | Offline changes kept as operations, `sync`, field-level merge, conflicts kept for a person to resolve with `sync resolve`, and a conflict inbox. Rules are in the design record.                                                                                                                                                                                                                                                                      |
+| 0.4.6   | Cloud project registry                   | The full registry on top of the 0.4.2 link: list, unlink and relink, several repositories per project, and the local list of registered projects becomes a cache.                                                                                                                                                                                                                                                                                     |
+| 0.4.7   | Export, deletion and audit log           | A complete export in the mirror format, complete deletion on request, and an audit log of reads and writes.                                                                                                                                                                                                                                                                                                                                           |
+| 0.4.8   | Memory review inbox                      | `priozar inbox` in the terminal lists proposed memory from every person and agent, with who proposed it (a person, or which agent and session), shows each item as a diff against its approved revision, and takes approve, reject with a reason, or edit then approve. The 0.4.5 sync conflicts appear in the same inbox; `sync resolve` is unchanged. It works for local-only projects too. Approval stays a person's act and is never an MCP tool. |
+| 0.4.9   | Stale memory check                       | `priozar memory check`, run in the CLI or CI where the code is, flags memory whose referenced file is gone, whose referenced symbol is no longer found, or whose decision was superseded. Flagged items appear in the inbox with the reason. Only the flag (item, reason, path) reaches the cloud, never source, and no model is called, so a renamed symbol is reported as not found.                                                                |
+| 0.4.10  | Workflow setup interview (project layer) | A published question set that any connected agent asks its human over the local or remote MCP. Priozar validates the answers, refuses invalid ones with the reason, and stores them as proposed project rules that a person approves in the inbox. Approved rules are written into the managed Priozar block of each supported agent's instruction file. Running it again with the same answers changes nothing.                                      |
+
+Notes on 0.4.8 to 0.4.10:
+
+- **0.4.8** builds on the 0.3.3 provenance and trust fields, 0.3.4 terminal
+  approval and the 0.4.2 approve call, and receives proposals from 0.4.3.
+- **0.4.9** needs memory items to record what they refer to (file paths,
+  symbols, decision ids). Adding a references field to the 0.3.3 schema is
+  proposed but not yet decided.
+- **0.4.10** submits answers through the 0.3.8 and 0.4.3 propose tools. The CLI
+  on `dev` already keeps a Priozar block in `CLAUDE.md`, `AGENTS.md` (Codex and
+  Grok Build) and `GEMINI.md`; GitHub Copilot has no adapter yet, so the
+  interview reaches only agents with an adapter.
 
 ## 0.5: Requests and ranked queue
 
@@ -201,6 +228,8 @@ organization's standards its own.
 0.4 cloud memory -> 0.5 queue over MCP -> 0.8 team views
 0.4.2 link and approval -> 0.4.6 full registry; 0.4.2 approval -> 0.8.3 web approvals
 0.4.6 registry -> 0.7 portfolio
+0.4.2 approval + 0.4.3 remote tools -> 0.4.8 review inbox -> 0.4.9 stale check, 0.4.10 setup interview
+0.4.10 project-layer rules -> 0.7.3 layer model
 0.6 connectors -> 0.7 layers (organization profile)
 ```
 

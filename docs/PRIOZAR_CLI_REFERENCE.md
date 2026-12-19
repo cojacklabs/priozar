@@ -454,11 +454,13 @@ Two limits: the terminal confirmation is a guardrail, not a lock, because an
 agent with shell access can edit the files (Git shows changes to the project
 copy). A dependency check shows that a package is declared, not that it works.
 
-A dependency rule reads `package.json` and `composer.json` files that Git tracks,
-plus the two at the project root. Test, fixture, example and build folders are
-ignored. Priozar does not read other stacks' manifests (such as
-`requirements.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`,
-`build.gradle`, `pubspec.yaml`, `Package.swift` or `.csproj`). When it finds
-one and the package is not in a manifest it can read, the rule is reported as
-not verified, never as failed, so it does not block `done`. Reapplying a profile that is older, or that drops or changes a rule,
+A dependency rule reads the manifests Git tracks, plus the ones at the project
+root. It reads `package.json`, `composer.json`, `requirements.txt`,
+`pyproject.toml`, `Pipfile`, `go.mod`, `Cargo.toml`, `pubspec.yaml`, `Gemfile`,
+`mix.exs`, `pom.xml`, `build.gradle` and `build.gradle.kts`, `Package.swift`,
+`Podfile` and `.csproj`, `.fsproj` and `.vbproj` files. Test, fixture, example,
+build and installed-package folders (such as `node_modules`, `venv`, `target` and
+`Pods`) are ignored. Where a manifest has no reader yet (`deno.json`), a package
+that is missing from the manifests Priozar can read is reported as not verified,
+never as failed, so it does not block `done`. Reapplying a profile that is older, or that drops or changes a rule,
 needs your confirmation.

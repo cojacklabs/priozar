@@ -1,6 +1,7 @@
-import { stat } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
+import { isManifestName } from "./known-manifests.js";
 import { PriozarError, EXIT_CODE, ProjectNotFoundError } from "./errors.js";
 
 export type ProjectMarker = "autoforge" | "git" | "package";
@@ -36,6 +37,15 @@ async function pathExists(candidatePath: string): Promise<boolean> {
         exitCode: EXIT_CODE.filesystem,
       },
     );
+  }
+}
+
+/** True when the folder holds a manifest of any known stack. */
+async function hasKnownManifest(directory: string): Promise<boolean> {
+  try {
+    return (await readdir(directory)).some(isManifestName);
+  } catch {
+    return false;
   }
 }
 
@@ -79,10 +89,7 @@ export async function discoverProjectRoot(
       return { path: currentDirectory, marker: "git" };
     }
 
-    if (
-      !packageFallback &&
-      (await pathExists(path.join(currentDirectory, "package.json")))
-    ) {
+    if (!packageFallback && (await hasKnownManifest(currentDirectory))) {
       packageFallback = { path: currentDirectory, marker: "package" };
     }
 

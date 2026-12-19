@@ -3,6 +3,8 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
+import { hasManifestReader, readManifestNames } from "./manifests.js";
+
 export interface ProjectFacts {
   dependencies: Set<string>;
   /**
@@ -14,46 +16,40 @@ export interface ProjectFacts {
   branches: Set<string> | null;
 }
 
-const MANIFESTS: Record<string, readonly string[]> = {
-  "package.json": [
-    "dependencies",
-    "devDependencies",
-    "optionalDependencies",
-    "peerDependencies",
-  ],
-  "composer.json": ["require", "require-dev"],
-};
-/** Dependency manifests of other stacks. They are detected, not parsed. */
-const UNREADABLE_MANIFESTS = new Set([
-  "pyproject.toml",
-  "requirements.txt",
-  "Pipfile",
-  "go.mod",
-  "Cargo.toml",
-  "pom.xml",
-  "build.gradle",
-  "build.gradle.kts",
-  "Gemfile",
-  "mix.exs",
-  "pubspec.yaml",
-  "Package.swift",
-  "Podfile",
-  "deno.json",
-  "deno.jsonc",
-]);
-const UNREADABLE_EXTENSIONS = [".csproj", ".fsproj", ".vbproj", ".sln"];
+/**
+ * Dependency manifests that are detected but have no reader yet. A rule cannot
+ * be judged "not met" while one of these exists.
+ */
+const UNREADABLE_MANIFESTS = new Set(["deno.json", "deno.jsonc"]);
 const MAX_DEPTH = 6;
 
 function isUnreadableManifest(name: string): boolean {
-  return (
-    UNREADABLE_MANIFESTS.has(name) ||
-    UNREADABLE_EXTENSIONS.some((extension) => name.endsWith(extension))
-  );
+  return UNREADABLE_MANIFESTS.has(name);
 }
+
+function isManifest(name: string): boolean {
+  return hasManifestReader(name) || isUnreadableManifest(name);
+}
+
 /** Folders whose manifests describe samples or output, not the project. */
 const IGNORED = new Set([
+  // Installed packages and build output, whatever the stack.
   "node_modules",
   "vendor",
+  "venv",
+  "virtualenv",
+  "site-packages",
+  "__pycache__",
+  "target",
+  "Pods",
+  "Carthage",
+  "DerivedData",
+  "obj",
+  "out",
+  "dist",
+  "build",
+  "coverage",
+  // Samples, not the project's own manifests.
   "test",
   "tests",
   "__tests__",
@@ -61,20 +57,13 @@ const IGNORED = new Set([
   "__fixtures__",
   "examples",
   "example",
-  "dist",
-  "build",
 ]);
 
 async function readManifest(file: string, found: Set<string>): Promise<void> {
-  const keys = MANIFESTS[path.basename(file)];
-  if (!keys) return;
+  if (!hasManifestReader(file)) return;
   try {
-    const manifest = JSON.parse(await readFile(file, "utf8")) as Record<
-      string,
-      Record<string, unknown> | undefined
-    >;
-    for (const key of keys) {
-      for (const name of Object.keys(manifest[key] ?? {})) found.add(name);
+    for (const name of readManifestNames(file, await readFile(file, "utf8"))) {
+      found.add(name);
     }
   } catch {
     // A missing or unreadable manifest declares nothing.
@@ -92,7 +81,7 @@ async function trackedManifests(root: string): Promise<string[] | null> {
     return stdout.split("\0").filter((file) => {
       const parts = file.split("/");
       return (
-        (parts.at(-1)! in MANIFESTS || isUnreadableManifest(parts.at(-1)!)) &&
+        isManifest(parts.at(-1)!) &&
         !parts
           .slice(0, -1)
           .some((part) => part.startsWith(".") || IGNORED.has(part))
@@ -123,7 +112,10 @@ async function collectDependencies(
   const rootFiles = rootEntries
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name);
-  for (const file of new Set([...Object.keys(MANIFESTS), ...tracked])) {
+  for (const file of new Set([
+    ...rootFiles.filter((name) => hasManifestReader(name)),
+    ...tracked,
+  ])) {
     await readManifest(path.join(root, file), found);
   }
   for (const file of new Set([...rootFiles, ...tracked])) {

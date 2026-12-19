@@ -15,8 +15,8 @@ inputs:
   - "docs/ai/COMMIT_PLAYBOOK.md"
 constraints:
   - STOP for human approval when an approval_gates condition is met.
-  - Consult the managed ai/code_targets.yaml (generated from priozar.config.json) to determine where application code and tests belong (defaults point to ../src/backend, ../src/frontend, and ../tests).
-  - Commit backend application code under code_targets.backend.path and frontend code under code_targets.frontend.path.
+  - Consult the managed ai/code_targets.yaml (generated from priozar.config.json) to determine where application code and tests belong (no paths are assumed; if it lists none, ask the team where code and tests belong before writing).
+  - Commit application code under the paths the team listed in code_targets, and never outside them.
   - "STRICT: All commits must follow Conventional Commits format (e.g. feat(scope): message) and reference a change request or ticket ID."
   - "STRICT: Zero hardcoded secrets, API keys, or tokens permitted. Pass all credentials via environment variables."
   - "STRICT: Mandatory companion unit/integration test files required for all new logic or bug fixes."

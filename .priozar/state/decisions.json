@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 284,
-  "updatedAt": "2026-12-17T03:03:12.660Z",
+  "revision": 287,
+  "updatedAt": "2026-12-19T16:16:49.913Z",
   "data": {
     "decisions": [
       {
@@ -6756,6 +6756,75 @@
         "kind": "architecture",
         "createdAt": "2026-12-17T03:03:12.654Z",
         "updatedAt": "2026-12-17T03:03:12.654Z"
+      },
+      {
+        "id": "decision.add-memory-review-inbox-stale-memory-check-and-workflow-setup-interview-as-0-4",
+        "statement": "Add the memory review inbox, stale memory check and project-layer workflow setup interview to 0.4 as 0.4.8, 0.4.9 and 0.4.10, after the approved phases.",
+        "reasoning": "The owner approved these three brainstorm picks for 0.4 on 2026-12-17 and chose to place them at the end so the approved 0.4.0 to 0.4.7 numbers stay as written. The inbox needs the 0.4.2 approve call and 0.4.3 proposals; the other two build on the inbox.",
+        "consequences": [
+          "The roadmap has 41 phases.",
+          "The organization, team and personal rule layers still wait for 0.7.3.",
+          "A references field in the 0.3.3 memory schema is proposed for the stale check but not decided."
+        ],
+        "scope": [
+          "planning"
+        ],
+        "keywords": [
+          "roadmap"
+        ],
+        "relatedWork": [
+          "issue.add-review-staleness-and-setup-phases-to-the-0-4-roadmap"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-18T00:41:06.841Z",
+        "updatedAt": "2026-12-18T00:41:06.841Z"
+      },
+      {
+        "id": "decision.priozar-assumes-no-language-or-layout-manifests-comment-syntax-and-code-targets",
+        "statement": "Priozar assumes no language or layout: manifests, comment syntax and code targets are read or set per project",
+        "reasoning": "The stack-agnostic audit found Node and web assumptions in dependency checks, comment governance, ecosystem detection, root discovery and default code targets.",
+        "consequences": [
+          "Dependency rules judge Python, Go, Rust, Dart, Ruby, Elixir, Java, Gradle, Swift and .NET manifests; only a manifest with no reader (deno.json) stays not verified; code targets start empty."
+        ],
+        "scope": [
+          "stack"
+        ],
+        "keywords": [
+          "stack",
+          "manifests"
+        ],
+        "relatedWork": [
+          "issue.stack-agnostic-hardening"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-19T15:39:41.086Z",
+        "updatedAt": "2026-12-19T15:39:41.086Z"
+      },
+      {
+        "id": "decision.the-website-footer-credits-cojack-labs-on-beta-and-production",
+        "statement": "The website footer credits CoJack Labs on beta and production",
+        "reasoning": "The owner asked for a credit line, shown everywhere, with the rest of the footer unchanged.",
+        "consequences": [
+          "A separate credit span links to cojacklabs.com with target _blank and rel noopener; the name, version link and links are untouched."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "footer"
+        ],
+        "relatedWork": [
+          "issue.footer-credit-line"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-19T16:16:49.906Z",
+        "updatedAt": "2026-12-19T16:16:49.906Z"
       }
     ]
   }

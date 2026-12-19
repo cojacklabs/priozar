@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 817,
-  "updatedAt": "2026-12-17T03:03:53.023Z",
+  "revision": 824,
+  "updatedAt": "2026-12-19T16:16:50.114Z",
   "data": {
     "features": [
       {
@@ -5230,6 +5230,57 @@
             "apps/core-cli/src/status.ts",
             "src/commands/recap.ts",
             "test/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Add review, staleness and setup phases to the 0.4 roadmap",
+        "description": "Append 0.4.8 memory review inbox, 0.4.9 stale memory check and 0.4.10 workflow setup interview after the approved 0.4 phases",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-18T00:41:06.841Z",
+        "updatedAt": "2026-12-18T00:41:06.841Z",
+        "id": "issue.add-review-staleness-and-setup-phases-to-the-0-4-roadmap",
+        "scope": {
+          "include": [
+            "docs/planning/0.26/**",
+            "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Stack-agnostic hardening",
+        "description": "Priozar assumes no stack: other stacks' dependency manifests, comment syntax by file type, mobile and .NET detection, root fallback, empty code targets.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-19T15:39:40.680Z",
+        "updatedAt": "2026-12-19T15:39:41.289Z",
+        "id": "issue.stack-agnostic-hardening",
+        "scope": {
+          "include": [
+            "src/**",
+            "test/**",
+            "scripts/apply_config.js",
+            "docs/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Footer credit line",
+        "description": "Add Developed by CoJack Labs to the website footer, linked to cojacklabs.com in a new tab.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-19T16:16:49.524Z",
+        "updatedAt": "2026-12-19T16:16:50.094Z",
+        "id": "issue.footer-credit-line",
+        "scope": {
+          "include": [
+            "apps/website/**",
             "CHANGELOG.md"
           ],
           "exclude": []

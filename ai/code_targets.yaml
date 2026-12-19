@@ -1,16 +1,10 @@
-# AutoForge code-target configuration (managed).
+# Priozar code-target configuration (managed).
 # Edit priozar.config.json instead of modifying this file directly.
-# Paths are relative to the AutoForge directory unless noted otherwise.
+# Paths are relative to the Priozar directory unless noted otherwise.
 
 code_targets:
-  backend:
-    path: ../src/backend
-    description: Default backend location; update via priozar.config.json.
-  frontend:
-    path: ../src/frontend
-    description: Default frontend/UI location; update via priozar.config.json.
-  tests:
-    path: ../tests
-    description: Default tests directory; update via priozar.config.json.
   extra: []
-notes: "- The agents consult these paths when generating application code or tests.\n- Update priozar.config.json and rerun `npx priozar configure` to change them.\n- Keep planning artifacts inside the AutoForge directory."
+notes: |-
+  - The agents consult these paths when generating application code or tests. None are set until the team adds them.
+  - Add targets to codeTargets in priozar.config.json and rerun `npx priozar configure`.
+  - Keep planning artifacts inside the Priozar directory.

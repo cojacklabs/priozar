@@ -59,3 +59,39 @@ describe("changelog page", () => {
     expect(markdown).toContain(`## ${rootPackage.version} (`);
   });
 });
+
+describe("footer credit line", () => {
+  it("credits CoJack Labs on every page, as a new-tab link", () => {
+    for (const route of [
+      "/",
+      "/changelog",
+      "/privacy",
+      "/connect",
+      "/agents",
+      "/404",
+    ]) {
+      const credit = page(route).querySelector("footer .credit");
+      expect(credit?.text.replace(/\s+/g, " ").trim()).toBe(
+        "Developed by CoJack Labs",
+      );
+      const link = credit?.querySelector("a");
+      expect(link?.text).toBe("CoJack Labs");
+      expect(link?.getAttribute("href")).toBe("https://cojacklabs.com");
+      expect(link?.getAttribute("target")).toBe("_blank");
+      expect(link?.getAttribute("rel")).toBe("noopener");
+    }
+  });
+
+  it("leaves the rest of the footer as it was", () => {
+    const footer = page("/").querySelector("footer")!;
+    expect(
+      footer.querySelectorAll("a").map((link) => link.getAttribute("href")),
+    ).toEqual([
+      `/changelog#v${rootPackage.version.replaceAll(".", "-")}`,
+      "/changelog",
+      "/privacy",
+      "https://github.com/cojacklabs/priozar",
+      "https://cojacklabs.com",
+    ]);
+  });
+});

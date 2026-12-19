@@ -57,10 +57,27 @@ const finish = async () => {
 
 describe("done with a profile", () => {
   it("is not blocked in strict by a dependency rule it cannot read in this stack", async () => {
-    await writeFile(path.join(f.project, "go.mod"), "module example\n");
+    await writeFile(path.join(f.project, "deno.json"), "{}");
+    await git(f.project, "add", "deno.json");
+    await f.run(["apply", "--mode", "strict"]);
+    expect(await finish()).toBe(EXIT_CODE.success);
+  });
+
+  it("passes in strict when a Go project declares the dependency", async () => {
+    await writeFile(
+      path.join(f.project, "go.mod"),
+      "module example\nrequire example-auth-sdk v1.0.0\n",
+    );
     await git(f.project, "add", "go.mod");
     await f.run(["apply", "--mode", "strict"]);
     expect(await finish()).toBe(EXIT_CODE.success);
+  });
+
+  it("refuses in strict when a Go project lacks the dependency", async () => {
+    await writeFile(path.join(f.project, "go.mod"), "module example\n");
+    await git(f.project, "add", "go.mod");
+    await f.run(["apply", "--mode", "strict"]);
+    expect(await finish()).toBe(EXIT_CODE.invalidState);
   });
 
   it("refuses in strict with a broken must rule and leaves the work active", async () => {

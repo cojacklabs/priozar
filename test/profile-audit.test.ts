@@ -193,31 +193,50 @@ describe("checking a project", () => {
   });
 
   it.each([
-    "requirements.txt",
-    "pyproject.toml",
-    "go.mod",
-    "Cargo.toml",
-    "pom.xml",
-    "build.gradle.kts",
-    "pubspec.yaml",
-    "Package.swift",
-    "Gemfile",
-    "App.csproj",
-  ])(
-    "reports not verified, not failed, for a project with %s",
-    async (file) => {
-      await writeFile(path.join(f.project, file), "");
-      expect(await results()).toEqual(["not-verified"]);
-      expect(await audit()).toBe(EXIT_CODE.success);
-    },
-  );
+    ["requirements.txt", "example-auth-sdk>=1\n"],
+    ["pyproject.toml", '[project]\ndependencies = ["example-auth-sdk"]\n'],
+    ["go.mod", "module x\nrequire example-auth-sdk v1.0.0\n"],
+    ["Cargo.toml", '[dependencies]\nexample-auth-sdk = "1"\n'],
+    [
+      "pom.xml",
+      "<dependency><artifactId>example-auth-sdk</artifactId></dependency>",
+    ],
+    [
+      "build.gradle.kts",
+      'dependencies { implementation("org.example:example-auth-sdk:1") }',
+    ],
+    ["pubspec.yaml", "dependencies:\n  example-auth-sdk: ^1.0.0\n"],
+    [
+      "Package.swift",
+      '.package(url: "https://example.com/example-auth-sdk.git", from: "1")',
+    ],
+    ["Gemfile", "gem 'example-auth-sdk'\n"],
+    [
+      "App.csproj",
+      '<PackageReference Include="example-auth-sdk" Version="1" />',
+    ],
+  ])("judges a project with %s by what it declares", async (file, declared) => {
+    await writeFile(path.join(f.project, file), "");
+    expect(await results()).toEqual(["fail"]);
+    await writeFile(path.join(f.project, file), declared);
+    expect(await results()).toEqual(["pass"]);
+  });
 
-  it("reports not verified for a tracked manifest of another stack in Git", async () => {
+  it("reports not verified, not failed, for a manifest it cannot read", async () => {
+    await writeFile(path.join(f.project, "deno.json"), "{}");
+    expect(await results()).toEqual(["not-verified"]);
+    expect(await audit()).toBe(EXIT_CODE.success);
+  });
+
+  it("reads a tracked manifest of another stack in Git", async () => {
     await git(f.project, "init", "-q");
     await mkdir(path.join(f.project, "service"), { recursive: true });
-    await writeFile(path.join(f.project, "service", "go.mod"), "");
+    await writeFile(
+      path.join(f.project, "service", "go.mod"),
+      "module x\nrequire example-auth-sdk v1.0.0\n",
+    );
     await git(f.project, "add", "service/go.mod");
-    expect(await results()).toEqual(["not-verified"]);
+    expect(await results()).toEqual(["pass"]);
   });
 
   it("still fails when the readable manifests lack the dependency and no other stack is present", async () => {
@@ -226,9 +245,19 @@ describe("checking a project", () => {
   });
 
   it("ignores manifests of another stack in sample and dependency folders", async () => {
-    for (const directory of ["examples", "node_modules/x", "vendor/y"]) {
+    for (const directory of [
+      "examples",
+      "node_modules/x",
+      "vendor/y",
+      "venv/lib",
+      "target/debug",
+      "Pods/z",
+    ]) {
       await mkdir(path.join(f.project, directory), { recursive: true });
-      await writeFile(path.join(f.project, directory, "requirements.txt"), "");
+      await writeFile(
+        path.join(f.project, directory, "requirements.txt"),
+        "example-auth-sdk\n",
+      );
     }
     expect(await results()).toEqual(["fail"]);
   });

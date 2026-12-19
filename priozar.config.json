@@ -1,17 +1,5 @@
 {
   "codeTargets": {
-    "backend": {
-      "path": "../src/backend",
-      "description": "Default backend location; update via priozar.config.json."
-    },
-    "frontend": {
-      "path": "../src/frontend",
-      "description": "Default frontend/UI location; update via priozar.config.json."
-    },
-    "tests": {
-      "path": "../tests",
-      "description": "Default tests directory; update via priozar.config.json."
-    },
     "extra": []
   },
   "contextTargets": {

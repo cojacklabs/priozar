@@ -12,6 +12,25 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-19
+
+Stack-agnostic hardening. Priozar no longer assumes a Node or web layout.
+
+### Added
+
+- Dependency rules read the manifests of other stacks: `requirements.txt`, `pyproject.toml`, `Pipfile`, `go.mod`, `Cargo.toml`, `pubspec.yaml`, `Gemfile`, `mix.exs`, `pom.xml`, `build.gradle` and `build.gradle.kts`, `Package.swift`, `Podfile`, and `.csproj`, `.fsproj` and `.vbproj` files. A Python, Go, Rust, Dart, Java, Swift or .NET project is judged on what it declares. A manifest with no reader yet (`deno.json`) is still reported as not verified, not failed.
+- Bootstrap detects Dart and Flutter (`pubspec.yaml`), Swift (`Package.swift`, `Podfile`, `.xcodeproj`), Gradle and Android (`build.gradle*`, `settings.gradle*`), and .NET project files.
+- Project-root discovery falls back on any known manifest, not only `package.json`, when there is no `.git` or `.priozar`.
+- The release checklist records the footer and changelog standard for every CoJack Labs app.
+- The priozar.sh footer has a credit line, "Developed by CoJack Labs", where CoJack Labs links to cojacklabs.com and opens in a new tab. It shows on beta and production, and nothing else in the footer changed.
+
+### Changed
+
+- Comment governance picks the comment syntax by file type, so a trailing `# TODO` in Python or Ruby, `-- TODO` in SQL or Lua, `; TODO` in Clojure and `<!-- TODO -->` in HTML or Vue are found, and a marker inside a string is not. It now also reviews Dart, C, C++, Scala, Elixir, SQL, Vue, Svelte and other source types.
+- The dependency scan outside Git skips installed-package and build folders of other stacks (`venv`, `target`, `Pods`, `obj`, `site-packages` and similar), so they cannot contribute manifests that are not the project's own.
+- The generated code targets are empty until the team names them in `priozar.config.json`. They no longer default to `src/backend`, `src/frontend` and `tests`, and the fullstack engineer prompt asks the team where code belongs when none are set. A config that already names targets is unchanged.
+- The bootstrap report lists project files by pattern, such as `*.csproj` and `*.xcodeproj`, as it already did for `*.sln`.
+
 ## [0.3.1] - 2026-12-16
 
 Legacy migration. Repositories that still use the AutoForge layout can move onto Priozar.

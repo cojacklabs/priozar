@@ -52,6 +52,17 @@ The power-user profile. The steps below apply unchanged with `0.2.0` in place of
 `0.1.0` in the package file names and the tag (`priozar-v0.2.0`). The five public
 packages move together. Production (step 3) needs no change, and step 4 is done.
 
+## App footer and changelog standard
+
+This applies to every CoJack Labs app, including Priozar's own website.
+
+1. Every app has a `/changelog` page that lists each version and what changed, newest first.
+2. The footer follows Subnetti's beta footer, for example `© 2026 Subnetti · tagline · v0.9.18 (1fb8de2)`. The app name is plain text. Only the version and short commit are a link, and it goes to `/changelog`.
+3. On a beta build, the footer shows the version and the short commit as that one link.
+4. In production, Subnetti and Priozar show the version only, with no commit. Every other app shows only a "Changelog" link.
+
+Priozar's website footer meets this standard, and `apps/website/test/` checks it: the name is plain text, only the version is a link, the beta label carries the commit, and production does not.
+
 ## Working on a version
 
 Work for a version happens on `dev`. Validate the code and revise the docs
