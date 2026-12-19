@@ -22,6 +22,7 @@ Stack-agnostic hardening. Priozar no longer assumes a Node or web layout.
 - Bootstrap detects Dart and Flutter (`pubspec.yaml`), Swift (`Package.swift`, `Podfile`, `.xcodeproj`), Gradle and Android (`build.gradle*`, `settings.gradle*`), and .NET project files.
 - Project-root discovery falls back on any known manifest, not only `package.json`, when there is no `.git` or `.priozar`.
 - The release checklist records the footer and changelog standard for every CoJack Labs app.
+- The priozar.sh footer has a credit line, "Developed by CoJack Labs", where CoJack Labs links to cojacklabs.com and opens in a new tab. It shows on beta and production, and nothing else in the footer changed.
 
 ### Changed
 

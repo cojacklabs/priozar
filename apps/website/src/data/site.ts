@@ -6,6 +6,9 @@ export const MCP_URL: string =
   process.env["MCP_PUBLIC_URL"] || "https://mcp.priozar.sh/mcp";
 export const REPO_URL = "https://github.com/cojacklabs/priozar";
 
+/** The company credit in the footer, on every build. */
+export const COMPANY_URL = "https://cojacklabs.com";
+
 /** The version published to npm as @cojacklabs/priozar. */
 export const VERSION: string = rootPackage.version;
 

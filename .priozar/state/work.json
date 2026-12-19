@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 821,
-  "updatedAt": "2026-12-19T15:39:41.310Z",
+  "revision": 824,
+  "updatedAt": "2026-12-19T16:16:50.114Z",
   "data": {
     "features": [
       {
@@ -5265,6 +5265,22 @@
             "test/**",
             "scripts/apply_config.js",
             "docs/**",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Footer credit line",
+        "description": "Add Developed by CoJack Labs to the website footer, linked to cojacklabs.com in a new tab.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-19T16:16:49.524Z",
+        "updatedAt": "2026-12-19T16:16:50.094Z",
+        "id": "issue.footer-credit-line",
+        "scope": {
+          "include": [
+            "apps/website/**",
             "CHANGELOG.md"
           ],
           "exclude": []

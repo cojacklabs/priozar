@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 286,
-  "updatedAt": "2026-12-19T15:39:41.093Z",
+  "revision": 287,
+  "updatedAt": "2026-12-19T16:16:49.913Z",
   "data": {
     "decisions": [
       {
@@ -6803,6 +6803,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-19T15:39:41.086Z",
         "updatedAt": "2026-12-19T15:39:41.086Z"
+      },
+      {
+        "id": "decision.the-website-footer-credits-cojack-labs-on-beta-and-production",
+        "statement": "The website footer credits CoJack Labs on beta and production",
+        "reasoning": "The owner asked for a credit line, shown everywhere, with the rest of the footer unchanged.",
+        "consequences": [
+          "A separate credit span links to cojacklabs.com with target _blank and rel noopener; the name, version link and links are untouched."
+        ],
+        "scope": [
+          "website"
+        ],
+        "keywords": [
+          "footer"
+        ],
+        "relatedWork": [
+          "issue.footer-credit-line"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-19T16:16:49.906Z",
+        "updatedAt": "2026-12-19T16:16:49.906Z"
       }
     ]
   }
