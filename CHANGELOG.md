@@ -12,6 +12,27 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-19
+
+Agent upgrade guide. An AI agent can find what changed in Priozar and what a project must do about it.
+
+### Added
+
+- Each release's notes carry an `### Upgrade` block. Every action in it is marked **Required**, **Recommended** or **None**. The block is written for every release since 0.2.0, and a test fails when a release lacks one.
+- `priozar upgrade` lists the upgrade actions of the installed release. `priozar upgrade --from <version>` lists every release after that version, oldest first, and `--json` gives the same as JSON. The command only lists actions and never runs one.
+- The MCP tool `get_upgrade_guide` returns the same steps, with an optional `from` version. It is on the hosted server and the local one.
+- A page at priozar.sh/upgrade, with a plain-text copy at `/upgrade.md`, an entry in the sitemap and a line in `llms.txt`. The footer is unchanged.
+- The tracking prompt has one more line: at the start of a session, run `priozar upgrade` and offer the user any required actions. An agent runs a required action only after the user approves.
+- The release checklist describes the Upgrade block.
+
+### Changed
+
+- The roadmap moves the memory work from 0.3.3 through 0.3.8 to 0.3.4 through 0.3.9.
+
+### Upgrade
+
+- **Recommended:** Add the new line to the tracking prompt in `CLAUDE.md`, `AGENTS.md` or the tool's instruction file: "At the start of a session, check the project status, then run `priozar upgrade` and offer the user any required actions." The current prompt is at priozar.sh/connect.md.
+
 ## [0.3.2] - 2026-12-19
 
 Stack-agnostic hardening. Priozar no longer assumes a Node or web layout.
@@ -31,6 +52,11 @@ Stack-agnostic hardening. Priozar no longer assumes a Node or web layout.
 - The generated code targets are empty until the team names them in `priozar.config.json`. They no longer default to `src/backend`, `src/frontend` and `tests`, and the fullstack engineer prompt asks the team where code belongs when none are set. A config that already names targets is unchanged.
 - The bootstrap report lists project files by pattern, such as `*.csproj` and `*.xcodeproj`, as it already did for `*.sln`.
 
+### Upgrade
+
+- **Required:** If the project adopted a profile in `strict` mode, run `priozar audit`. Python, Go, Rust, Dart, Java, Swift and .NET projects are now judged on their manifests, so `priozar done` refuses while a `must` dependency rule is unmet. Fix the manifest or give the rule an approved exception.
+- **Recommended:** If the project relied on the old default code targets (`src/backend`, `src/frontend`, `tests`), name them under `codeTargets` in `priozar.config.json`. A config that already names targets is unchanged.
+
 ## [0.3.1] - 2026-12-16
 
 Legacy migration. Repositories that still use the AutoForge layout can move onto Priozar.
@@ -44,6 +70,10 @@ Legacy migration. Repositories that still use the AutoForge layout can move onto
 ### Added
 
 - Migration tests for the AutoForge 0.1 visible-folder layout. The layout was checked by running the AutoForge 0.1.2 and 0.2.0 commands from their git history through `migrate`, `migrate brand` and `doctor`.
+
+### Upgrade
+
+- **Required:** If the repository still has an `autoforge/` folder (AutoForge 0.1) or a `.autoforge/` state folder, run `priozar migrate`, then `priozar migrate brand`. Back up the repository first.
 
 ## [0.3.0] - 2026-12-16
 
@@ -67,6 +97,10 @@ Fresh-clone recovery. A repository cloned from git no longer reports a partial i
 - The 0.3 plan puts fresh-clone recovery first as 0.3.0, then legacy migration (0.3.1), stack-agnostic hardening (0.3.2) and the memory and handoff work (0.3.3 to 0.3.8).
 - Work for a version is validated on `dev`, and one `dev` to `main` pull request is opened as the last step of each version.
 
+### Upgrade
+
+- **Recommended:** Run `priozar doctor` once. A fresh clone is now rebuilt on its own, and `doctor` says what it rebuilt.
+
 ## [0.2.1] - 2026-12-16
 
 Search and AI discoverability for priozar.sh. No CLI changes.
@@ -84,6 +118,10 @@ Search and AI discoverability for priozar.sh. No CLI changes.
 
 - Each docs page and the agents page has a description of what it covers.
 - The 404 page asks search engines to leave it out.
+
+### Upgrade
+
+- **None:** No CLI changes. Nothing to do.
 
 ## [0.2.0] - 2026-12-15
 
@@ -108,6 +146,11 @@ A power-user profile: state your standards once, and every project adopts them.
   or `go.mod`), so teams on other stacks are not blocked from `done`.
 - A branch rule counts only branches that exist on `origin`. With no `origin`
   branches it is reported as not verified.
+
+### Upgrade
+
+- **Recommended:** To use the profile, run `priozar profile` and then `priozar profile apply --mode <advisory|strict>` in each project. Without it, nothing changes.
+- **Recommended:** A project adopted in `strict` mode now has `priozar done` refuse while a `must` rule is broken. Choose the mode deliberately.
 
 ## [0.1.0] - 2026-12-12
 

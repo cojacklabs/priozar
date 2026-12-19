@@ -29,6 +29,7 @@ export function publicPaths(): string[] {
     ...CLIENTS.map((client) => `/connect/${client.id}`),
     ...DOCS.map((doc) => `/docs/${doc.slug}`),
     "/changelog",
+    "/upgrade",
     "/privacy",
   ];
 }

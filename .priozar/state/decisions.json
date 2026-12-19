@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 287,
-  "updatedAt": "2026-12-19T16:16:49.913Z",
+  "revision": 289,
+  "updatedAt": "2026-12-19T19:18:38.629Z",
   "data": {
     "decisions": [
       {
@@ -6825,6 +6825,50 @@
         "kind": "feature-note",
         "createdAt": "2026-12-19T16:16:49.906Z",
         "updatedAt": "2026-12-19T16:16:49.906Z"
+      },
+      {
+        "id": "decision.release-notes-carry-an-upgrade-block-per-release-and-priozar-upgrade-the-get-upg",
+        "statement": "Release notes carry an Upgrade block per release, and priozar upgrade, the get_upgrade_guide MCP tool and /upgrade read it; actions are listed and never run.",
+        "reasoning": "Agents need a machine-readable way to learn what to change after an update. Putting the block in CHANGELOG.md reuses the parser, the website and the npm package, and a test keeps every release covered. Listing without running keeps the user in control of project changes.",
+        "consequences": [
+          "Every future release must write an Upgrade block or a test fails. priozar upgrade with no --from shows only the installed release, because projects do not yet record the version they last upgraded from."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "upgrade"
+        ],
+        "relatedWork": [
+          "issue.agent-upgrade-guide"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-19T16:45:35.289Z",
+        "updatedAt": "2026-12-19T16:45:35.289Z"
+      },
+      {
+        "id": "decision.rattle-verification-is-recorded-as-a-research-proposal-with-no-version-no-code-a",
+        "statement": "Rattle verification is recorded as a research proposal with no version, no code and no public claim.",
+        "reasoning": "Every upstream fact is unverified and cannot be read from this environment. A language-neutral evidence record is useful without Rattle, so it comes first and Rattle stays one optional adapter.",
+        "consequences": [
+          "Phase 0 needs someone who can read the upstream repository. Nothing about Rattle appears in the README, on priozar.sh or in a changelog until a phase shows it."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "rattle"
+        ],
+        "relatedWork": [
+          "issue.rattle-research-proposal"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-19T19:18:38.622Z",
+        "updatedAt": "2026-12-19T19:18:38.622Z"
       }
     ]
   }

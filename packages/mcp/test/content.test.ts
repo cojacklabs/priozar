@@ -98,7 +98,7 @@ describe("content bundle", () => {
 
   it("keeps every response well under the client token cap", async () => {
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(8);
+    expect(tools).toHaveLength(9);
     const largest = Math.max(
       ...bundle.guides.map((guide) => guide.text.length),
       ...bundle.cliReference.map((section) => section.text.length),
@@ -118,5 +118,32 @@ describe("content bundle", () => {
     expect(read.contents[0]).toMatchObject({
       text: bundle.doctrines[0]?.content,
     });
+  });
+});
+
+describe("get_upgrade_guide", () => {
+  it("returns the latest release without a version", async () => {
+    const result = JSON.parse((await call("get_upgrade_guide")).text) as {
+      from: null;
+      to: string;
+      steps: { version: string }[];
+    };
+    expect(result.from).toBeNull();
+    expect(result.steps.map((step) => step.version)).toEqual([result.to]);
+  });
+
+  it("returns the releases after a version, oldest first", async () => {
+    const result = JSON.parse(
+      (await call("get_upgrade_guide", { from: "v0.3.0" })).text,
+    ) as { steps: { version: string; actions: { level: string }[] }[] };
+    expect(result.steps[0]?.version).toBe("0.3.1");
+    expect(result.steps.some((step) => step.version === "0.3.0")).toBe(false);
+    expect(result.steps[0]?.actions[0]?.level).toBe("required");
+  });
+
+  it("refuses a version that is not a version", async () => {
+    expect((await call("get_upgrade_guide", { from: "latest" })).isError).toBe(
+      true,
+    );
   });
 });

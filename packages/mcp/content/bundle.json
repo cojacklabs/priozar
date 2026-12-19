@@ -1,5 +1,5 @@
 {
-  "hash": "756cfa7f7a5c5e71bf130f7c07b58a3bd13b21270865cbeb9c0237828f60fe71",
+  "hash": "d32720ecedf483afee447954de74337c984237690f65039111bbdae7ce312d78",
   "doctrines": [
     {
       "name": "router",
@@ -1540,6 +1540,11 @@
       "text": "## Release notes\n\n```bash\npriozar changelog              # the latest Priozar release\npriozar changelog 0.2.1        # one release\npriozar changelog --all        # every release, newest first\npriozar changelog --json       # any of the above as JSON\n```\n\nThese are Priozar's own release notes, the same as <https://priozar.sh/changelog>.\n`priozar changelog compile` is separate: it writes your project's decisions into\nits own `CHANGELOG.md`."
     },
     {
+      "id": "upgrading",
+      "title": "Upgrading",
+      "text": "## Upgrading\n\n```bash\npriozar upgrade                    # the upgrade actions of the installed release\npriozar upgrade --from 0.2.0       # every release after 0.2.0, oldest first\npriozar upgrade --json             # either of the above as JSON\n```\n\nEach release's notes carry an Upgrade block. Every action in it is marked\n**required**, **recommended** or **none**. `priozar upgrade` only lists them: it\nnever runs one. An agent runs a required action only after the user approves.\nThe same guide is at <https://priozar.sh/upgrade> (plain text:\n`/upgrade.md`) and in the MCP tool `get_upgrade_guide`."
+    },
+    {
       "id": "memory-and-planning",
       "title": "Memory and Planning",
       "text": "## Memory and Planning\n\n```bash\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope project --keyword architecture\npriozar why --query \"...\"\npriozar doctrine\npriozar changelog compile [--since <git-tag>]\npriozar intent assess <json-file> --kind implementation\npriozar intent register <json-file>\npriozar research register <json-file>\npriozar knowledge list\npriozar planning list --source <intent.json>\npriozar planning handoff <kind> --phase <phase-id> --include \"docs/**\"\npriozar artifact register <json-file>\npriozar artifact import <file> --id <artifact-id> --kind <kind> --title <title> --agent <agent-id> --work <work-id>\npriozar artifact list\npriozar artifact show <artifact-id>\npriozar artifact approve <artifact-id> --by <actor>\npriozar artifact supersede <artifact-id> <json-file>\n```\n\nUse `artifact import` to register an existing repository document by reference.\nThe command records its project-relative path and current Git revision without\nmoving, rewriting, or copying the document. Agent-produced planning belongs in\nthe canonical artifact registry by default; product documentation such as\n`README.md` and `docs/` may remain in place and be registered by reference.\nApproved artifacts are immutable and must be replaced through `artifact\nsupersede` so approval provenance remains auditable."
@@ -1624,6 +1629,72 @@
     {
       "agent": "generic",
       "text": "# Priozar setup for generic\n\nGuardrail enforcement for this agent: none.\n\nRun from the root of your Git repository:\n\n```bash\nnpm install -g @cojacklabs/priozar\npriozar attach \"$PWD\"\npriozar contract generate generic\npriozar doctor\npriozar recap\n```\n\n# Priozar Agent Setup Guide\n\nUse this procedure whenever a repository-aware coding agent joins a project,\nresumes after a handoff, or continues after Priozar is updated.\n\n## Choose a Setup\n\nThis guide covers the full setup with the installed CLI. If the CLI is not\ninstalled and the human does not want it installed, add the MCP server instead:\n`claude mcp add priozar -- npx -y @cojacklabs/priozar mcp`, then call\n`project_attach`. It tracks plans, tasks and decisions, but does not block edits.\n\n## Canonical Startup Prompt\n\n> Use the globally installed Priozar CLI for this repository. Review `README.md` and follow the current documentation walkthrough in `docs/README.md` to use Priozar continuously throughout brainstorming, planning, documentation, design, bootstrapping, development, validation, decision-making, and handoff; follow every applicable `AGENTS.md` and summarize the project's current Priozar state before making changes.\n\n## Required Procedure\n\n### 1. Establish authority and project identity\n\n1. Resolve the Git repository root. Priozar treats the whole repository as\n   one project unless the path belongs to an independent submodule.\n2. Read applicable `AGENTS.md` files from the repository root toward the files\n   in scope.\n3. Read [`docs/README.md`](README.md) and use the\n   [CLI reference](PRIOZAR_CLI_REFERENCE.md) for current syntax.\n4. Run:\n\n   ```bash\n   priozar version\n   priozar --project \"$PWD\" doctor\n   priozar --project \"$PWD\" bootstrap status\n   priozar --project \"$PWD\" recap\n   ```\n\nIf neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach \"$PWD\"`. `attach` both\ninitializes the repository and registers it in the machine-wide workspace. Do\nnot use `init` unless the human deliberately wants local-only state.\n\n### 2. Load only the relevant context\n\nWhen `recap` reports active work:\n\n```bash\npriozar --project \"$PWD\" context --explain\npriozar --project \"$PWD\" contract validate\n```\n\nGenerate a missing contract with the canonical adapter identity:\n\n```bash\npriozar --project \"$PWD\" agents list\npriozar --project \"$PWD\" contract generate <agent-id>\npriozar --project \"$PWD\" contract validate\n```\n\nBefore editing, summarize:\n\n- objective and active work ID;\n- allowed and excluded file patterns;\n- applicable governance and doctrines;\n- relevant decisions and evidence;\n- risks, unknowns, and approval requirements;\n- validation commands and completion conditions.\n\nDo not replace a bounded Priozar packet with an unrestricted repository scan.\n\n### 3. Turn an unstructured request into durable work\n\nIf no work is active, do not silently treat a long conversation as the plan.\nInspect the schema and assess the request:\n\n```bash\npriozar intent assess --schema\npriozar intent assess intent.json --kind <implementation|research|architecture|design|planning|data|security>\n```\n\nUse the recommended workflow, or create a feature/phase/task or issue with\nexplicit include and exclude patterns. Ask the human about genuinely material\nambiguity; persist resolved choices with `decide`.\n\n### 4. Keep Priozar synchronized while working\n\n- Refresh `context --explain` after work, governance, design, or decision state\n  changes materially.\n- Run `check --path <file>` before or during scoped edits.\n- Record research, specifications, trace links, hypotheses, and evidence in the\n  corresponding Priozar domain instead of leaving them only in chat.\n- Apply the [Code Commenting Standard](CODE_COMMENTING_STANDARD.md): preserve\n  non-obvious intent, avoid narrative noise, and link `TODO`/`FIXME` markers to\n  durable Priozar work.\n- Use `gate check` for retained validation.\n- Record a decision linked to the active work before `done`.\n- Use a structured handoff when another agent will continue.\n\n### 5. Finish or hand off cleanly\n\nFor completion:\n\n```bash\npriozar gate check\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope <scope> --keyword <keyword> --work <work-id>\npriozar done\n```\n\nFor continuation, provide a recap or protocol handoff containing changed files,\nGit state, decisions, validation, risks, open questions, and one next action.\nRaw transcripts and provider messages are not the handoff contract.\n\n## Safety Boundaries\n\nAgents must not silently:\n\n- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;\n- broaden active file scope;\n- edit generated context or orchestration lease state as source material;\n- store API keys in project files;\n- claim remote CI, publication, deployment, or approval that did not occur;\n- use historical documentation as current command authority.\n\nAfter a Priozar update, rerun version, doctor, recap, contract validation,\nand context resolution before continuing."
+    }
+  ],
+  "upgrades": [
+    { "version": "0.1.0", "date": "2026-12-12", "actions": [] },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-15",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "To use the profile, run `priozar profile` and then `priozar profile apply --mode <advisory|strict>` in each project. Without it, nothing changes."
+        },
+        {
+          "level": "recommended",
+          "text": "A project adopted in `strict` mode now has `priozar done` refuse while a `must` rule is broken. Choose the mode deliberately."
+        }
+      ]
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-12-16",
+      "actions": [{ "level": "none", "text": "No CLI changes. Nothing to do." }]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-16",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "Run `priozar doctor` once. A fresh clone is now rebuilt on its own, and `doctor` says what it rebuilt."
+        }
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-16",
+      "actions": [
+        {
+          "level": "required",
+          "text": "If the repository still has an `autoforge/` folder (AutoForge 0.1) or a `.autoforge/` state folder, run `priozar migrate`, then `priozar migrate brand`. Back up the repository first."
+        }
+      ]
+    },
+    {
+      "version": "0.3.2",
+      "date": "2026-12-19",
+      "actions": [
+        {
+          "level": "required",
+          "text": "If the project adopted a profile in `strict` mode, run `priozar audit`. Python, Go, Rust, Dart, Java, Swift and .NET projects are now judged on their manifests, so `priozar done` refuses while a `must` dependency rule is unmet. Fix the manifest or give the rule an approved exception."
+        },
+        {
+          "level": "recommended",
+          "text": "If the project relied on the old default code targets (`src/backend`, `src/frontend`, `tests`), name them under `codeTargets` in `priozar.config.json`. A config that already names targets is unchanged."
+        }
+      ]
+    },
+    {
+      "version": "0.3.3",
+      "date": "2026-12-19",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "Add the new line to the tracking prompt in `CLAUDE.md`, `AGENTS.md` or the tool's instruction file: \"At the start of a session, check the project status, then run `priozar upgrade` and offer the user any required actions.\" The current prompt is at priozar.sh/connect.md."
+        }
+      ]
     }
   ],
   "instructions": [

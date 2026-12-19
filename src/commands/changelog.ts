@@ -18,6 +18,7 @@ import {
   parseReleases,
   type Release,
 } from "../changelog/releases.js";
+import { collectUpgrade, formatUpgrade } from "../changelog/upgrade.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -35,7 +36,7 @@ function usage(output: LogWriter): ExitCode {
 }
 
 /** Priozar's own release notes ship with the package, next to its package.json. */
-function priozarChangelogPath(): string | undefined {
+export function priozarChangelogPath(): string | undefined {
   let directory = path.dirname(fileURLToPath(import.meta.url));
   for (let depth = 0; depth < 5; depth += 1) {
     const candidate = path.join(directory, "CHANGELOG.md");
@@ -193,6 +194,54 @@ export async function runChangelogCommand(
     section
       ? "Compiled changelog entries into CHANGELOG.md."
       : "No qualifying decisions found; CHANGELOG.md unchanged.",
+  );
+  return EXIT_CODE.success;
+}
+
+export interface UpgradeCommandOptions {
+  args: readonly string[];
+  output: LogWriter;
+  installedVersion: string;
+}
+
+/**
+ * Lists the upgrade actions for the installed Priozar. It never runs them: an
+ * agent applies the required ones only after the user approves.
+ */
+export async function runUpgradeCommand(
+  options: UpgradeCommandOptions,
+): Promise<ExitCode> {
+  const usage = (): ExitCode => {
+    options.output.stderr("Usage: priozar upgrade [--from <version>] [--json]");
+    return EXIT_CODE.usage;
+  };
+  let from: string | undefined;
+  let json = false;
+  for (let index = 0; index < options.args.length; index += 1) {
+    const argument = options.args[index]!;
+    if (argument === "--json") json = true;
+    else if (argument === "--from") {
+      const value = options.args[(index += 1)]?.replace(/^v/, "");
+      if (!value || !/^\d+\.\d+\.\d+$/.test(value) || from !== undefined)
+        return usage();
+      from = value;
+    } else return usage();
+  }
+
+  const changelogPath = priozarChangelogPath();
+  const releases = changelogPath
+    ? parseReleases(await readFile(changelogPath, "utf8"))
+    : [];
+  if (releases.length === 0) {
+    options.output.stderr("The Priozar release notes were not found.");
+    return EXIT_CODE.notFound;
+  }
+  const to = options.installedVersion;
+  const steps = collectUpgrade(releases, to, from);
+  options.output.stdout(
+    json
+      ? JSON.stringify({ from: from ?? null, to, steps }, null, 2)
+      : formatUpgrade(steps, to, from),
   );
   return EXIT_CODE.success;
 }

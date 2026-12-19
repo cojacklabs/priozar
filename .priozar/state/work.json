@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 824,
-  "updatedAt": "2026-12-19T16:16:50.114Z",
+  "revision": 830,
+  "updatedAt": "2026-12-19T19:18:38.833Z",
   "data": {
     "features": [
       {
@@ -5282,6 +5282,41 @@
           "include": [
             "apps/website/**",
             "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Agent upgrade guide",
+        "description": "Upgrade blocks per release, priozar upgrade, get_upgrade_guide, /upgrade page and a tracking prompt line, so an agent can find what changed and apply it.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-19T16:45:29.389Z",
+        "updatedAt": "2026-12-19T16:45:35.455Z",
+        "id": "issue.agent-upgrade-guide",
+        "scope": {
+          "include": [
+            "src/changelog",
+            "src/commands",
+            "packages/mcp",
+            "apps/website",
+            "docs",
+            "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rattle research proposal",
+        "description": "Record the Rattle verification research as a proposal, with no code and no version.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-19T19:18:33.013Z",
+        "updatedAt": "2026-12-19T19:18:38.815Z",
+        "id": "issue.rattle-research-proposal",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
           ],
           "exclude": []
         }

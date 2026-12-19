@@ -100,6 +100,20 @@ These are Priozar's own release notes, the same as <https://priozar.sh/changelog
 `priozar changelog compile` is separate: it writes your project's decisions into
 its own `CHANGELOG.md`.
 
+## Upgrading
+
+```bash
+priozar upgrade                    # the upgrade actions of the installed release
+priozar upgrade --from 0.2.0       # every release after 0.2.0, oldest first
+priozar upgrade --json             # either of the above as JSON
+```
+
+Each release's notes carry an Upgrade block. Every action in it is marked
+**required**, **recommended** or **none**. `priozar upgrade` only lists them: it
+never runs one. An agent runs a required action only after the user approves.
+The same guide is at <https://priozar.sh/upgrade> (plain text:
+`/upgrade.md`) and in the MCP tool `get_upgrade_guide`.
+
 ## Memory and Planning
 
 ```bash

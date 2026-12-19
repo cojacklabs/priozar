@@ -124,7 +124,7 @@ Add this to `CLAUDE.md`, `AGENTS.md` or your tool's instruction file:
 
 Track this project with Priozar.
 
-- At the start of a session, check the project status.
+- At the start of a session, check the project status, then run `priozar upgrade` and offer the user any required actions.
 - Before editing files, add a task and start it.
 - Record each decision and why it was made.
 - Before finishing, run the quality gate, then finish the task.

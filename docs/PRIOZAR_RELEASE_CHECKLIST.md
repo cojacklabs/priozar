@@ -63,6 +63,16 @@ This applies to every CoJack Labs app, including Priozar's own website.
 
 Priozar's website footer meets this standard, and `apps/website/test/` checks it: the name is plain text, only the version is a link, the beta label carries the commit, and production does not.
 
+## Upgrade block
+
+Every release since 0.2.0 has an `### Upgrade` section in `CHANGELOG.md`, and a
+test fails when one is missing. Each line starts with **Required:**,
+**Recommended:** or **None:**, and says what an existing project does to take
+the release. Mark an action required only when leaving it undone breaks the
+project or changes what a command does. `priozar upgrade`, the `/upgrade` page
+and the `get_upgrade_guide` tool read these lines, so write each one as an
+instruction an agent can follow after the user approves.
+
 ## Working on a version
 
 Work for a version happens on `dev`. Validate the code and revise the docs
