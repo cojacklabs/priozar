@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 827,
-  "updatedAt": "2026-12-19T16:45:35.472Z",
+  "revision": 830,
+  "updatedAt": "2026-12-19T19:18:38.833Z",
   "data": {
     "features": [
       {
@@ -5302,6 +5302,21 @@
             "apps/website",
             "docs",
             "CHANGELOG.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Rattle research proposal",
+        "description": "Record the Rattle verification research as a proposal, with no code and no version.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-19T19:18:33.013Z",
+        "updatedAt": "2026-12-19T19:18:38.815Z",
+        "id": "issue.rattle-research-proposal",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
           ],
           "exclude": []
         }

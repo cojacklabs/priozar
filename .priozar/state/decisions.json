@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 288,
-  "updatedAt": "2026-12-19T16:45:35.295Z",
+  "revision": 289,
+  "updatedAt": "2026-12-19T19:18:38.629Z",
   "data": {
     "decisions": [
       {
@@ -6847,6 +6847,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-19T16:45:35.289Z",
         "updatedAt": "2026-12-19T16:45:35.289Z"
+      },
+      {
+        "id": "decision.rattle-verification-is-recorded-as-a-research-proposal-with-no-version-no-code-a",
+        "statement": "Rattle verification is recorded as a research proposal with no version, no code and no public claim.",
+        "reasoning": "Every upstream fact is unverified and cannot be read from this environment. A language-neutral evidence record is useful without Rattle, so it comes first and Rattle stays one optional adapter.",
+        "consequences": [
+          "Phase 0 needs someone who can read the upstream repository. Nothing about Rattle appears in the README, on priozar.sh or in a changelog until a phase shows it."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "rattle"
+        ],
+        "relatedWork": [
+          "issue.rattle-research-proposal"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-19T19:18:38.622Z",
+        "updatedAt": "2026-12-19T19:18:38.622Z"
       }
     ]
   }
