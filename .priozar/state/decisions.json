@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 285,
-  "updatedAt": "2026-12-18T00:41:06.841Z",
+  "revision": 286,
+  "updatedAt": "2026-12-19T15:39:41.093Z",
   "data": {
     "decisions": [
       {
@@ -6780,6 +6780,29 @@
         "kind": "architecture",
         "createdAt": "2026-12-18T00:41:06.841Z",
         "updatedAt": "2026-12-18T00:41:06.841Z"
+      },
+      {
+        "id": "decision.priozar-assumes-no-language-or-layout-manifests-comment-syntax-and-code-targets",
+        "statement": "Priozar assumes no language or layout: manifests, comment syntax and code targets are read or set per project",
+        "reasoning": "The stack-agnostic audit found Node and web assumptions in dependency checks, comment governance, ecosystem detection, root discovery and default code targets.",
+        "consequences": [
+          "Dependency rules judge Python, Go, Rust, Dart, Ruby, Elixir, Java, Gradle, Swift and .NET manifests; only a manifest with no reader (deno.json) stays not verified; code targets start empty."
+        ],
+        "scope": [
+          "stack"
+        ],
+        "keywords": [
+          "stack",
+          "manifests"
+        ],
+        "relatedWork": [
+          "issue.stack-agnostic-hardening"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-19T15:39:41.086Z",
+        "updatedAt": "2026-12-19T15:39:41.086Z"
       }
     ]
   }

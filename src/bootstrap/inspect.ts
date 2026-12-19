@@ -1,7 +1,11 @@
-import { access, mkdir, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { discoverProjectRoot, type ProjectMarker } from "../core/project.js";
+import {
+  isManifestName,
+  MANIFEST_EXTENSIONS,
+} from "../core/known-manifests.js";
 import { inspectInstallation } from "../commands/init.js";
 import { BOOTSTRAP_ARTIFACT_IDS, bootstrapManifestSchema } from "./manifest.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
@@ -20,19 +24,6 @@ export interface BootstrapReport {
   };
 }
 
-const MANIFESTS = [
-  "package.json",
-  "pyproject.toml",
-  "requirements.txt",
-  "Cargo.toml",
-  "go.mod",
-  "pom.xml",
-  "Gemfile",
-  "composer.json",
-  "mix.exs",
-  "*.sln",
-] as const;
-
 export async function inspectBootstrap(
   startDirectory: string,
 ): Promise<BootstrapReport> {
@@ -42,46 +33,30 @@ export async function inspectBootstrap(
   } catch {
     project = { path: path.resolve(startDirectory), marker: "none" };
   }
-  const manifests: string[] = [];
-  for (const manifest of MANIFESTS) {
-    if (manifest === "*.sln") {
-      const entries = await readdir(project.path, { withFileTypes: true });
-      if (
-        entries.some((entry) => entry.isFile() && entry.name.endsWith(".sln"))
-      ) {
-        manifests.push(manifest);
-      }
-      continue;
-    }
-    try {
-      await access(path.join(project.path, manifest));
-      manifests.push(manifest);
-    } catch {
-      // Manifest is not present.
-    }
-  }
+  const entries = await readdir(project.path, { withFileTypes: true }).catch(
+    () => [],
+  );
+  const manifests = entries
+    .filter(
+      (entry) =>
+        (entry.isFile() || entry.name.endsWith(".xcodeproj")) &&
+        isManifestName(entry.name),
+    )
+    // Project files are reported as a pattern, such as "*.sln", as before.
+    .map((entry) => {
+      const extension = MANIFEST_EXTENSIONS.find((suffix) =>
+        entry.name.endsWith(suffix),
+      );
+      return extension ? `*${extension}` : entry.name;
+    })
+    .sort()
+    .filter((name, index, all) => all.indexOf(name) === index);
   const installation = await inspectInstallation(project.path);
   const legacyInventory =
     installation.status === "legacy"
       ? await listLegacyFiles(installation.directory)
       : [];
-  const projectTypes = [
-    ...new Set(
-      manifests.flatMap((manifest) => {
-        if (["package.json"].includes(manifest)) return ["node"];
-        if (["pyproject.toml", "requirements.txt"].includes(manifest))
-          return ["python"];
-        if (manifest === "Cargo.toml") return ["rust"];
-        if (manifest === "go.mod") return ["go"];
-        if (manifest === "pom.xml") return ["java"];
-        if (manifest === "Gemfile") return ["ruby"];
-        if (manifest === "composer.json") return ["php"];
-        if (manifest === "mix.exs") return ["elixir"];
-        if (manifest === "*.sln") return ["dotnet"];
-        return [];
-      }),
-    ),
-  ];
+  const projectTypes = await detectProjectTypes(project.path, manifests);
   const nextAction =
     installation.status === "absent"
       ? "initialize"
@@ -109,6 +84,66 @@ export async function inspectBootstrap(
                 "Legacy package metadata is missing; manual review is required.",
             },
   };
+}
+
+async function readText(file: string): Promise<string> {
+  try {
+    return await readFile(file, "utf8");
+  } catch {
+    return "";
+  }
+}
+
+/** The stacks a project's manifests point to, such as "flutter" or "android". */
+async function detectProjectTypes(
+  root: string,
+  manifests: readonly string[],
+): Promise<string[]> {
+  const types = new Set<string>();
+  for (const manifest of manifests) {
+    if (["package.json", "deno.json", "deno.jsonc"].includes(manifest)) {
+      types.add(manifest === "package.json" ? "node" : "deno");
+    } else if (
+      ["pyproject.toml", "requirements.txt", "Pipfile", "setup.py"].includes(
+        manifest,
+      )
+    ) {
+      types.add("python");
+    } else if (manifest === "Cargo.toml") types.add("rust");
+    else if (manifest === "go.mod") types.add("go");
+    else if (manifest === "pom.xml") types.add("java");
+    else if (manifest === "Gemfile") types.add("ruby");
+    else if (manifest === "composer.json") types.add("php");
+    else if (manifest === "mix.exs") types.add("elixir");
+    else if (manifest === "pubspec.yaml") {
+      types.add("dart");
+      if (
+        /^\s+flutter:\s*$|sdk:\s*flutter/m.test(
+          await readText(path.join(root, manifest)),
+        )
+      ) {
+        types.add("flutter");
+      }
+    } else if (
+      ["Package.swift", "Podfile"].includes(manifest) ||
+      manifest === "*.xcodeproj"
+    ) {
+      types.add("swift");
+    } else if (/^(build|settings)\.gradle(\.kts)?$/.test(manifest)) {
+      types.add("gradle");
+      if (
+        manifest.startsWith("build.") &&
+        /com\.android|android\s*\{/.test(
+          await readText(path.join(root, manifest)),
+        )
+      ) {
+        types.add("android");
+      }
+    } else if (/^\*\.(sln|csproj|fsproj|vbproj)$/.test(manifest)) {
+      types.add("dotnet");
+    }
+  }
+  return [...types];
 }
 
 async function listLegacyFiles(directory: string): Promise<string[]> {

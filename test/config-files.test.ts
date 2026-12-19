@@ -58,6 +58,24 @@ describe("apply_config project configuration file", () => {
     expect(written).toContain("priozar.config.json");
   });
 
+  it("assumes no layout when the config names no code targets", () => {
+    const dir = project(".priozar");
+    writeFileSync(path.join(dir, "priozar.config.json"), JSON.stringify({}));
+    const result = applyConfig(dir);
+    expect(result.status, result.stderr).toBe(0);
+    const written = targets(dir, ".priozar");
+    expect(written).not.toMatch(/src\/(backend|frontend)|\.\.\/tests/);
+    expect(written).toMatch(/code_targets:\s+extra: \[\]/);
+  });
+
+  it("writes only the targets the team names", () => {
+    const dir = project(".priozar", "priozar.config.json");
+    applyConfig(dir);
+    const written = targets(dir, ".priozar");
+    expect(written).toContain("backend:");
+    expect(written).not.toContain("frontend:");
+  });
+
   it("still reads the legacy autoforge.config.json", () => {
     const dir = project(".autoforge", "autoforge.config.json");
     const result = applyConfig(dir);

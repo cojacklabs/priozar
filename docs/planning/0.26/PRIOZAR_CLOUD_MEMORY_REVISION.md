@@ -334,6 +334,8 @@ Read-only review of the code on `dev` at `3fb8a13`. No code was changed.
 | 6   | Low      | The generated config's code targets default to `src/backend` and `src/frontend`, which assumes a web-style layout.                                                                                                                                                                                                                                                               | `priozar.config.json` defaults                                     | Leave targets empty until the team sets them.                                                                                                                                                                                    | 0.3.2 |
 | 7   | Low      | Priozar itself is installed through npm and needs Node 20 or later. A team on another stack must install Node to use the CLI or the local MCP.                                                                                                                                                                                                                                   | packaging                                                          | The hosted MCP needs no install. Consider a standalone binary later.                                                                                                                                                             | 0.4   |
 
+Findings 1 to 6 were fixed in 0.3.2. Finding 7 stays with 0.4.
+
 Not found: a built-in rule, doctrine or default that names a vendor or
 framework. The doctrines (`frontend`, `backend`, `design`, `testing` and so on)
 describe practices, not technologies.

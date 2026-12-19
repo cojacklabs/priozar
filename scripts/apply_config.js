@@ -45,27 +45,14 @@ function normaliseTargetEntry(value, fallback = {}) {
 }
 
 function writeCodeTargets(autoforgeDir, codeTargetsConfig = {}) {
-  const defaults = {
-    backend: {
-      path: "../src/backend",
-      description: "Default backend location; update via priozar.config.json.",
-    },
-    frontend: {
-      path: "../src/frontend",
-      description:
-        "Default frontend/UI location; update via priozar.config.json.",
-    },
-    tests: {
-      path: "../tests",
-      description: "Default tests directory; update via priozar.config.json.",
-    },
-  };
+  // Priozar assumes no layout. Targets stay empty until the team names them.
+  const defaults = {};
 
   const doc = {
     code_targets: {},
     notes: [
-      "- The agents consult these paths when generating application code or tests.",
-      "- Update priozar.config.json and rerun `npx priozar configure` to change them.",
+      "- The agents consult these paths when generating application code or tests. None are set until the team adds them.",
+      "- Add targets to codeTargets in priozar.config.json and rerun `npx priozar configure`.",
       "- Keep planning artifacts inside the Priozar directory.",
     ].join("\n"),
   };

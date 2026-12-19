@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 818,
-  "updatedAt": "2026-12-18T00:41:06.841Z",
+  "revision": 821,
+  "updatedAt": "2026-12-19T15:39:41.310Z",
   "data": {
     "features": [
       {
@@ -5247,6 +5247,25 @@
           "include": [
             "docs/planning/0.26/**",
             "docs/README.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Stack-agnostic hardening",
+        "description": "Priozar assumes no stack: other stacks' dependency manifests, comment syntax by file type, mobile and .NET detection, root fallback, empty code targets.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-19T15:39:40.680Z",
+        "updatedAt": "2026-12-19T15:39:41.289Z",
+        "id": "issue.stack-agnostic-hardening",
+        "scope": {
+          "include": [
+            "src/**",
+            "test/**",
+            "scripts/apply_config.js",
+            "docs/**",
+            "CHANGELOG.md"
           ],
           "exclude": []
         }
