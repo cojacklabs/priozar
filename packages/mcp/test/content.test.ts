@@ -98,7 +98,7 @@ describe("content bundle", () => {
 
   it("keeps every response well under the client token cap", async () => {
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(8);
+    expect(tools).toHaveLength(9);
     const largest = Math.max(
       ...bundle.guides.map((guide) => guide.text.length),
       ...bundle.cliReference.map((section) => section.text.length),

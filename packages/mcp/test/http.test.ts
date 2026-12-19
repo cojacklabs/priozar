@@ -59,7 +59,7 @@ describe("Streamable HTTP handler", () => {
     await client.connect(transport);
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
-    expect(names).toHaveLength(10);
+    expect(names).toHaveLength(11);
     for (const local of [
       "project_status",
       "project_recap",
