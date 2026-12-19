@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 289,
-  "updatedAt": "2026-12-19T19:18:38.629Z",
+  "revision": 290,
+  "updatedAt": "2026-12-19T20:24:21.579Z",
   "data": {
     "decisions": [
       {
@@ -6869,6 +6869,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-19T19:18:38.622Z",
         "updatedAt": "2026-12-19T19:18:38.622Z"
+      },
+      {
+        "id": "decision.0-3-4-is-upgrade-tracking-the-project-records-the-priozar-version-it-last-review",
+        "statement": "0.3.4 is upgrade tracking: the project records the Priozar version it last reviewed, and the memory phases move to 0.3.5 through 0.3.10.",
+        "reasoning": "priozar upgrade with no --from shows only the installed release, so an agent cannot see releases a project skipped. Recording the version in the tracked project metadata fixes that with an optional field and no schema change.",
+        "consequences": [
+          "The only write is an explicit priozar upgrade --acknowledge. The roadmap has 40 phases and the memory work is 0.3.5 to 0.3.10."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "upgrade"
+        ],
+        "relatedWork": [
+          "issue.plan-0-3-4-upgrade-tracking"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-19T20:24:21.573Z",
+        "updatedAt": "2026-12-19T20:24:21.573Z"
       }
     ]
   }
