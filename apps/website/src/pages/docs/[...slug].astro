@@ -1,11 +1,16 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { DOCS, renderMarkdown } from "../../lib/docs.ts";
+import { ALL_DOCS, COMMAND_PAGES, DOCS, renderMarkdown } from "../../lib/docs.ts";
 
 export function getStaticPaths() {
-  return DOCS.map((doc) => ({ params: { slug: doc.slug }, props: { doc } }));
+  return ALL_DOCS.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
 }
-const { doc } = Astro.props as { doc: (typeof DOCS)[number] };
+const { doc } = Astro.props as { doc: (typeof ALL_DOCS)[number] };
+const commandsSlug = "cli/commands";
+const inCommands = doc.slug.startsWith("cli/");
 const html = await renderMarkdown(doc.markdown);
 ---
 
@@ -24,6 +29,12 @@ const html = await renderMarkdown(doc.markdown);
         </a>
       ))
     }
+    <a
+      href={`/docs/${commandsSlug}`}
+      aria-current={inCommands ? "page" : undefined}
+    >
+      CLI commands
+    </a>
   </nav>
   <article class="prose" set:html={html} />
 </Layout>

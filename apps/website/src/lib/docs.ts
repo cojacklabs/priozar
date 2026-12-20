@@ -35,12 +35,43 @@ const PUBLISHED = [
  * Makes a doc's relative links work on the site: published docs link to their
  * pages, everything else to the file on GitHub.
  */
+const COMMAND_FILES = import.meta.glob("../../../../docs/cli/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+/** One page per command, generated into docs/cli from the CLI help registry. */
+export const CLI_PAGES = Object.entries(COMMAND_FILES)
+  .map(([path, raw]) => {
+    const file = path.split("/").pop() as string;
+    const name = file.replace(/\.md$/, "");
+    const index = name === "README";
+    const source = `docs/cli/${file}`;
+    const summary = raw.split("\n").find((line, i) => i > 1 && line.trim());
+    return {
+      slug: index ? "cli/commands" : `cli/${name}`,
+      title: index ? "CLI commands" : `priozar ${name}`,
+      description: index
+        ? "Every Priozar command, grouped, with a page for each subcommand and switch."
+        : `${summary ?? name}. Subcommands, switches and examples.`,
+      source,
+      index,
+      raw,
+    };
+  })
+  .sort(
+    (a, b) => Number(b.index) - Number(a.index) || a.slug.localeCompare(b.slug),
+  );
+
 export function rewriteLinks(markdown: string, sourcePath: string): string {
   return markdown.replace(/\]\(([^)\s]+)\)/g, (match, target: string) => {
     if (target.startsWith("#") || /^[a-z]+:/i.test(target)) return match;
     const url = new URL(target, `file:///${sourcePath}`);
     const path = url.pathname.slice(1);
-    const page = PUBLISHED.find((doc) => doc.source === path);
+    const page = [...PUBLISHED, ...CLI_PAGES].find(
+      (doc) => doc.source === path,
+    );
     return page
       ? `](/docs/${page.slug}${url.hash})`
       : `](${REPO_URL}/blob/main/${path}${url.hash})`;
@@ -70,3 +101,11 @@ export const DOCS = PUBLISHED.map(({ raw, ...doc }) => ({
   ...doc,
   markdown: rewriteLinks(raw, doc.source),
 }));
+
+export const COMMAND_PAGES = CLI_PAGES.map(({ raw, ...doc }) => ({
+  ...doc,
+  markdown: rewriteLinks(raw, doc.source),
+}));
+
+/** Every page under /docs, for routes and the sitemap. */
+export const ALL_DOCS = [...DOCS, ...COMMAND_PAGES];

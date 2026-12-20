@@ -8,7 +8,7 @@ import {
   SITE_URL,
   VERSION,
 } from "../data/site.js";
-import { DOCS } from "./docs.js";
+import { COMMAND_PAGES, DOCS } from "./docs.js";
 
 const fence = (code: string, language: string) =>
   ["```" + language, code, "```"].join("\n");
@@ -96,6 +96,14 @@ export function llmsText(): string {
     "## Docs",
     DOCS.map((doc) =>
       link(doc.title, `docs/${doc.slug}.md`, "from the repository"),
+    ).join("\n"),
+    "## Commands",
+    COMMAND_PAGES.map((doc) =>
+      link(
+        doc.title,
+        `docs/${doc.slug}.md`,
+        doc.index ? "every command, grouped" : "subcommands and switches",
+      ),
     ).join("\n"),
     "## Releases",
     link("Changelog", "changelog.md", "what changed in each release"),

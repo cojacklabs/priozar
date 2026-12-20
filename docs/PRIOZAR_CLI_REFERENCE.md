@@ -1,5 +1,12 @@
 # Priozar CLI Reference
 
+## Command pages
+
+Every command has its own page with each subcommand and every switch: see
+[CLI commands](cli/README.md). `priozar <command> --help` prints the same facts
+in the terminal, and `priozar help --all` lists every usage line. This page
+adds the walkthroughs and the reasoning around them.
+
 ## Project Targeting
 
 ```bash

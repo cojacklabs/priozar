@@ -65,6 +65,18 @@ describe("content bundle", () => {
     }
   });
 
+  it("documents every command, with its switches, as command-<name>", async () => {
+    const strategy = await call("get_cli_reference", {
+      section: "command-strategy",
+    });
+    expect(strategy.text).toContain("## priozar strategy assess");
+    expect(strategy.text).toContain("`--release-constraint`");
+    const ids = bundle.cliReference.map(({ id }) => id);
+    for (const name of ["status", "decide", "memory", "bootstrap"]) {
+      expect(ids).toContain(`command-${name}`);
+    }
+  });
+
   it("installs hooks only for agents with automatic setup", async () => {
     const claude = await call("get_setup_guide", { agent: "claude" });
     expect(claude.text).toContain("priozar check --install --agent claude");

@@ -50,6 +50,7 @@ describe("layout", () => {
         "$TURBO_ROOT$/package.json",
         "$TURBO_ROOT$/docs/QUICKSTART.md",
         "$TURBO_ROOT$/docs/PRIOZAR_CLI_REFERENCE.md",
+        "$TURBO_ROOT$/docs/cli/*.md",
         "$TURBO_ROOT$/docs/PRIOZAR_AGENT_SETUP_GUIDE.md",
       ]),
     );

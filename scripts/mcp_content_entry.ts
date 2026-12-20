@@ -8,6 +8,7 @@ import path from "node:path";
 
 import { parseReleases } from "../src/changelog/releases.js";
 import { collectUpgrade, type UpgradeStep } from "../src/changelog/upgrade.js";
+import { commandDocs } from "../apps/core-cli/src/help/index.js";
 import { createDefaultAgentRegistry } from "../src/agents/registry.js";
 import { initializeProject } from "../src/commands/init.js";
 import { createInitialDoctrineRegistry } from "../src/doctrine/builtins.js";
@@ -151,6 +152,20 @@ function upgradeSteps(changelog: string): UpgradeStep[] {
   return collectUpgrade(releases, latest, "0.0.0");
 }
 
+/** One section per command, from the help registry, as command-<name>. */
+function commandPages(): Section[] {
+  return commandDocs()
+    .filter(({ file }) => file !== "README.md")
+    .map(({ file, content }) => {
+      const name = file.replace(/\.md$/, "");
+      return {
+        id: `command-${name}`,
+        title: `priozar ${name}`,
+        text: content.trim(),
+      };
+    });
+}
+
 export async function buildContent(documents: {
   cliReference: string;
   setupGuide: string;
@@ -168,7 +183,7 @@ export async function buildContent(documents: {
       id,
       schema: inputSchemaJson(id),
     })),
-    cliReference: sections(documents.cliReference),
+    cliReference: [...sections(documents.cliReference), ...commandPages()],
     guides: AGENT_IDS.map((agent) => ({
       agent,
       text: setupGuide(agent, documents.setupGuide),
