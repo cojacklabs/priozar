@@ -23,7 +23,7 @@ Memory item schema. The format for project memory, ahead of capture in 0.3.7.
 - Provenance is a person, or an AI with an agent name and an opaque session id. No transcript or prompt is kept. When a person edits an AI's proposal, the proposer stays and `editedBy` records the editor.
 - Optional `references` list the paths, symbols or decisions an item refers to, so a later release can flag memory whose file is gone.
 - `priozar memory list [--json]` and `priozar memory show <id>` read the items. They change nothing.
-- `priozar memory --help` explains the subcommands, the switches and what the files are. It is the first command with its own help text, and the rest follow in a later release.
+- `priozar memory --help` explains the subcommands, the switches and what the files are. It is the first command with its own help text, and the rest follow in 0.3.6.
 - `priozar doctor` warns when an item file was skipped.
 
 ### Changed
