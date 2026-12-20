@@ -1,6 +1,6 @@
 import { CLIENTS } from "../data/clients.js";
 import { REPO_URL, SITE_URL, VERSION } from "../data/site.js";
-import { DOCS } from "./docs.js";
+import { ALL_DOCS } from "./docs.js";
 
 /** Search engines, and the crawlers that feed AI search and assistants. */
 export const CRAWLERS = [
@@ -27,7 +27,7 @@ export function publicPaths(): string[] {
     "/agents",
     "/connect",
     ...CLIENTS.map((client) => `/connect/${client.id}`),
-    ...DOCS.map((doc) => `/docs/${doc.slug}`),
+    ...ALL_DOCS.map((doc) => `/docs/${doc.slug}`),
     "/changelog",
     "/upgrade",
     "/privacy",

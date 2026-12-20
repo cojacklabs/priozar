@@ -73,6 +73,14 @@ project or changes what a command does. `priozar upgrade`, the `/upgrade` page
 and the `get_upgrade_guide` tool read these lines, so write each one as an
 instruction an agent can follow after the user approves.
 
+## Generated command docs
+
+The `docs/cli/` pages, the full `priozar help --all` text and the MCP
+`command-<name>` sections all come from the help registry in
+`apps/core-cli/src/help/`. When a command or switch changes, edit the registry,
+then run `node scripts/build_cli_docs.mjs` and `node scripts/build_mcp_content.mjs`.
+`node scripts/build_cli_docs.mjs --check` and the tests fail when a page is stale.
+
 ## Working on a version
 
 Work for a version happens on `dev`. Validate the code and revise the docs

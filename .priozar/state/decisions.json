@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 296,
-  "updatedAt": "2026-12-20T04:21:27.414Z",
+  "revision": 299,
+  "updatedAt": "2026-12-20T05:31:38.492Z",
   "data": {
     "decisions": [
       {
@@ -7024,6 +7024,75 @@
         "kind": "architecture",
         "createdAt": "2026-12-20T04:21:27.407Z",
         "updatedAt": "2026-12-20T04:21:27.407Z"
+      },
+      {
+        "id": "decision.issue-clean-up-cli-help-for-users-and-ais-strategic-assessment-recommends-now",
+        "statement": "issue.clean-up-cli-help-for-users-and-ais: strategic assessment recommends now",
+        "reasoning": "Colton asked for this directly and scheduled it ahead of capture. Value is high: today most commands answer --help with a usage error (exit 2), so an AI or a new user cannot learn a command from the CLI, and 0.3.7 capture would add switches nobody can discover. Risk is low because help text is additive, with one behaviour change: --help after a command becomes exit 0 with help text instead of exit 2. Cost is high because there are about 50 commands, and the fix is a single help registry feeding --help, the CLI reference doc and the MCP get_cli_reference tool, plus a guard test so a new command cannot ship without help. Evidence is strong: the gap is observable today. Decision is now.",
+        "consequences": [
+          "alignment=high, value=high, risk=low, cost=high, evidenceStrength=high, dependencyPressure=medium, complexity=medium, releaseConstraint=low"
+        ],
+        "scope": [
+          "strategy"
+        ],
+        "keywords": [
+          "strategy",
+          "now"
+        ],
+        "relatedWork": [
+          "issue.clean-up-cli-help-for-users-and-ais"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-20T04:53:09.587Z",
+        "updatedAt": "2026-12-20T04:53:09.587Z"
+      },
+      {
+        "id": "decision.build-0-3-6-around-one-typed-help-registry-that-generates-every-command-help-the",
+        "statement": "Build 0.3.6 around one typed help registry that generates every command help, the top-level help, the CLI reference sections and the MCP get_cli_reference content.",
+        "reasoning": "Hand-written help for about 50 commands drifts from the parsers, and the reference doc and MCP tool would drift from both. A single registry plus a guard test keeps the three outputs and the code in step, so 0.3.7 capture cannot ship switches without help.",
+        "consequences": [
+          "Help requests exit 0 for every command instead of exit 2. Plain priozar help may become a short grouped list with help --all for the full dump, pending Colton's answer. Adds a registry module, generated reference sections and a guard test."
+        ],
+        "scope": [
+          "cli"
+        ],
+        "keywords": [
+          "help",
+          "cli"
+        ],
+        "relatedWork": [
+          "issue.clean-up-cli-help-for-users-and-ais"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T04:53:47.037Z",
+        "updatedAt": "2026-12-20T04:53:47.037Z"
+      },
+      {
+        "id": "decision.publish-the-generated-command-pages-on-the-website-in-llms-txt-and-in-mcp-get-cl",
+        "statement": "Publish the generated command pages on the website, in llms.txt and in MCP get_cli_reference, all from the one help registry",
+        "reasoning": "Humans and AI agents need the same switch-level reference that help prints. Generating every surface from the registry means they cannot drift, and guard tests enforce it.",
+        "consequences": [
+          "Adding or changing a command switch means editing the registry and regenerating docs/cli and the MCP bundle. Tests fail on stale pages."
+        ],
+        "scope": [
+          "help"
+        ],
+        "keywords": [
+          "docs",
+          "registry"
+        ],
+        "relatedWork": [
+          "issue.clean-up-cli-help-for-users-and-ais"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T05:31:38.485Z",
+        "updatedAt": "2026-12-20T05:31:38.485Z"
       }
     ]
   }

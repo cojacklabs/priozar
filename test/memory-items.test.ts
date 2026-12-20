@@ -212,17 +212,6 @@ describe("priozar memory", () => {
     );
   });
 
-  it("explains itself with --help, -h and help, and exits cleanly", async () => {
-    const root = await project();
-    for (const args of [["--help"], ["-h"], ["help"], ["list", "--help"]]) {
-      const result = await run(root, args);
-      expect(result.code).toBe(EXIT_CODE.success);
-      expect(result.out).toContain("priozar memory list [--json]");
-      expect(result.out).toContain("--json");
-      expect(result.out).toContain("--help");
-    }
-  });
-
   it("is read-only and refuses unknown usage", async () => {
     const root = await project();
     expect((await run(root, [])).code).toBe(EXIT_CODE.usage);

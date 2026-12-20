@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 846,
-  "updatedAt": "2026-12-20T04:21:27.616Z",
+  "revision": 848,
+  "updatedAt": "2026-12-20T05:31:38.668Z",
   "data": {
     "features": [
       {
@@ -5388,10 +5388,10 @@
       {
         "name": "Clean up CLI help for users and AIs",
         "description": "Give every command and subcommand its own --help with an overview, subcommands and every switch, so users and AIs can learn the CLI from the CLI itself (for example priozar memory --help). Replace the usage-error response to --help.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-12-20T04:14:35.643Z",
-        "updatedAt": "2026-12-20T04:14:35.643Z",
+        "updatedAt": "2026-12-20T05:31:38.650Z",
         "id": "issue.clean-up-cli-help-for-users-and-ais",
         "scope": {
           "include": [

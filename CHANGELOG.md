@@ -12,6 +12,29 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-20
+
+CLI help clean-up. Every command and subcommand explains itself, for people and for AI agents.
+
+### Added
+
+- `priozar <command> --help` and `-h` print help for every command and subcommand: what it does, its arguments, every switch, and what it changes.
+- `priozar help <command> [subcommand]` prints the same help.
+- `priozar help --all` prints the full reference that plain `priozar help` used to print.
+- A generated page for every command in `docs/cli/`, with an index. They are published on the website at `/docs/cli/commands` and `/docs/cli/<command>`, and listed in `llms.txt` and the sitemap.
+- The MCP tool `get_cli_reference` returns a `command-<name>` section for every command, including its switches.
+
+### Changed
+
+- `priozar help`, `-h` and `--help` now print a short list of commands in groups. The full text moved to `priozar help --all`.
+- `--help` exits 0 for a command that has help. It used to exit 2 as an unknown option. An unknown help topic still exits 2.
+- `priozar memory` drops its own help text and uses the shared help, so its usage error now points to `priozar memory --help`.
+- One typed registry in `apps/core-cli/src/help/` is the single source for command help, the full reference, the `docs/cli/` pages, the MCP sections and the website pages. Tests fail if any of them drifts from it.
+
+### Upgrade
+
+- **None:** Nothing to do. A script that relied on `--help` exiting 2 should check for 0 instead.
+
 ## [0.3.5] - 2026-12-20
 
 Memory item schema. The format for project memory, ahead of capture in 0.3.7.
@@ -23,7 +46,7 @@ Memory item schema. The format for project memory, ahead of capture in 0.3.7.
 - Provenance is a person, or an AI with an agent name and an opaque session id. No transcript or prompt is kept. When a person edits an AI's proposal, the proposer stays and `editedBy` records the editor.
 - Optional `references` list the paths, symbols or decisions an item refers to, so a later release can flag memory whose file is gone.
 - `priozar memory list [--json]` and `priozar memory show <id>` read the items. They change nothing.
-- `priozar memory --help` explains the subcommands, the switches and what the files are. It is the first command with its own help text, and the rest follow in a later release.
+- `priozar memory --help` explains the subcommands, the switches and what the files are. It is the first command with its own help text, and the rest follow in 0.3.6.
 - `priozar doctor` warns when an item file was skipped.
 
 ### Changed

@@ -194,7 +194,7 @@ export function createContentTools(bundle: ContentBundle): ToolDefinition[] {
       name: "get_cli_reference",
       title: "Get the CLI reference",
       description:
-        "Return the Priozar command reference, or one section of it. Without a section, returns the list of sections.",
+        "Return the Priozar command reference, or one section of it. Sections named command-<name> (for example command-strategy) document one command with every subcommand and switch. Without a section, returns the list of sections.",
       inputShape: { section: z.enum(sectionIds).optional() },
       run: (input) =>
         input.section === undefined
