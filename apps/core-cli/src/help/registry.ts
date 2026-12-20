@@ -1,3 +1,4 @@
+import { PLANNING_COMMANDS } from "./planning.js";
 import { INSTALLATION_COMMANDS } from "./installation.js";
 import { GUARDRAIL_COMMANDS } from "./guardrails.js";
 import { LIFECYCLE_COMMANDS } from "./lifecycle.js";
@@ -24,6 +25,7 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
   ...LIFECYCLE_COMMANDS,
   ...GUARDRAIL_COMMANDS,
   ...INSTALLATION_COMMANDS,
+  ...PLANNING_COMMANDS,
   {
     name: "status",
     summary: "Show concise project status and relevant next commands",

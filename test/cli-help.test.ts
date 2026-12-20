@@ -30,21 +30,8 @@ function run(args: string[]) {
   }));
 }
 
-/** Commands that still lack a registry entry. 0.3.6 empties this list. */
-const PENDING = [
-  "artifact",
-  "design",
-  "intent",
-  "learning",
-  "research",
-  "knowledge",
-  "planning",
-  "workflow",
-  "orchestrate",
-  "schemas",
-  "contract",
-  "bootstrap",
-];
+/** Commands that still lack a registry entry. Empty: every command has one. */
+const PENDING: string[] = [];
 
 /** Flags in a command's source that are not its own switches. */
 const IGNORED: Record<string, string[]> = {
@@ -153,6 +140,22 @@ describe("command help registry", () => {
       upgrade: ["src/commands/changelog.ts"],
       tui: ["src/commands/tui.ts"],
       twin: ["src/commands/twin.ts"],
+      artifact: ["src/commands/artifact.ts"],
+      design: ["src/commands/design.ts"],
+      intent: ["src/commands/intent.ts"],
+      research: ["src/commands/research.ts"],
+      knowledge: ["src/commands/knowledge.ts"],
+      planning: ["src/commands/planning.ts"],
+      workflow: ["src/commands/workflow.ts"],
+      orchestrate: ["src/commands/orchestrate.ts"],
+      schemas: ["src/commands/schemas.ts"],
+      contract: ["src/commands/contract.ts"],
+      bootstrap: ["src/commands/bootstrap.ts"],
+      learning: [
+        "src/commands/learning-hypothesis.ts",
+        "src/commands/learning-experiment.ts",
+        "src/commands/learning-evidence.ts",
+      ],
     };
     for (const [name, files] of Object.entries(sources)) {
       const command = HELP_REGISTRY.find((entry) => entry.name === name);
