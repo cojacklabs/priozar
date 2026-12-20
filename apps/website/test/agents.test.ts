@@ -33,6 +33,17 @@ describe("agent-readable files", () => {
     expect(page("/agents").text).toContain("Ask the user before installing");
   });
 
+  it("publishes local memory tools in both formats and separates hosted setup", () => {
+    for (const route of ["/agents", "/docs/cli", "/changelog"]) {
+      for (const text of [page(route).text, file(route.slice(1) + ".md")]) {
+        for (const tool of ["list_memory", "get_memory", "propose_memory"])
+          expect(text).toContain(tool);
+      }
+    }
+    expect(file("agents.md")).toContain("Verify with priozar_about");
+    expect(file("agents.md")).toContain("Verify with project_status");
+  });
+
   it("says what is recorded", () => {
     const text = page("/privacy").text.replace(/\s+/g, " ");
     expect(text).toContain(

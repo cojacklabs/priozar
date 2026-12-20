@@ -28,6 +28,7 @@ function fakeDocument(text: string) {
   };
   const block = {
     textContent: text,
+    hasAttribute: () => false,
     replaceWith: (node: unknown) => added.push(node),
   };
   const root = {

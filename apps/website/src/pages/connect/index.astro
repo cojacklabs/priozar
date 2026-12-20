@@ -1,5 +1,5 @@
 ---
-import { CLIENTS } from "../../data/clients.ts";
+import ConnectPanel from "../../components/ConnectPanel.astro";
 import Choices from "../../components/Choices.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
@@ -14,14 +14,5 @@ import Layout from "../../layouts/Layout.astro";
     account is needed.
   </p>
   <Choices />
-  <h2>Settings for your tool</h2>
-  <ul>
-    {
-      CLIENTS.map((client) => (
-        <li>
-          <a href={`/connect/${client.id}`}>{client.name}</a>
-        </li>
-      ))
-    }
-  </ul>
+  <ConnectPanel />
 </Layout>

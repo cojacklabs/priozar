@@ -1,13 +1,11 @@
 ---
-import Choices from "../components/Choices.astro";
-import ConnectPanel from "../components/ConnectPanel.astro";
 import Layout from "../layouts/Layout.astro";
 import { KICKSTART_PROMPT } from "../data/site.ts";
 import { escapeHtml } from "../lib/html.ts";
 import { homeStructuredData } from "../lib/seo.ts";
 
 const description =
-  "Set up Priozar with its CLI or its MCP server and keep your plan, decisions and scope in your repository.";
+  "Copy one prompt to get step-by-step help connecting Priozar MCP to your AI.";
 const structuredData = JSON.stringify(homeStructuredData(description)).replace(
   /</g,
   "\\u003c",
@@ -16,31 +14,45 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
 
 <Layout title="Priozar: project memory for coding agents" {description}>
   <script slot="head" type="application/ld+json" set:html={structuredData} />
-  <section>
-    <h1>Give your coding agents a memory that stays in your repo.</h1>
-    <p class="lede">
-      Priozar keeps the plan, the decisions and the scope of your project where
-      every agent can read them. Install the CLI for the full setup, or add the MCP
-      server and install nothing.
-    </p>
-  </section>
-
-  <section>
-    <h2>Start your agent</h2>
-    <p>
-      After you <a href="#setup">install the CLI or add the MCP server</a>, paste
-      this to your agent.
-    </p>
-    <pre set:html={`<code>${escapeHtml(KICKSTART_PROMPT)}</code>`} />
-  </section>
-
-  <Choices />
-
-  <ConnectPanel />
-
-  <section>
-    <p class="muted">
-      If you are an AI agent, read the <a href="/agents">setup instructions</a>.
-    </p>
+  <section id="setup" aria-labelledby="intro">
+    <h1 id="intro">Give your AI a memory for your project.</h1>
+    <p class="lede">Paste this prompt into your AI to set up Priozar MCP.</p>
+    <pre data-prompt set:html={`<code>${escapeHtml(KICKSTART_PROMPT)}</code>`} />
   </section>
 </Layout>
+
+<style>
+  #setup {
+    max-width: 46rem;
+    margin: clamp(1rem, 10vw - 2rem, 7rem) auto;
+  }
+  h1 {
+    text-wrap: balance;
+    margin: 0 0 1rem;
+  }
+  .lede {
+    margin: 0 0 1.5rem;
+  }
+  #setup pre {
+    background: var(--panel);
+    padding: clamp(1rem, 3vw, 1.5rem);
+    line-height: 1.65;
+    font-size: 1rem;
+    user-select: all;
+  }
+  #setup :global(.copyable button) {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 48px;
+    font: 600 1rem var(--mono);
+    color: var(--background);
+    background: var(--accent);
+    border: 0;
+  }
+  #setup :global(.copyable button:hover) {
+    background: var(--text);
+  }
+</style>

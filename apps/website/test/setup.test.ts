@@ -22,9 +22,8 @@ describe("choosing a setup", () => {
     ]);
   });
 
-  it("explains both on the home page, the connect page and for agents", () => {
+  it("explains both on the connect page and for agents", () => {
     const texts = [
-      page("/").text,
       page("/connect").text,
       file("connect.md"),
       file("agents.md"),
@@ -38,7 +37,7 @@ describe("choosing a setup", () => {
   });
 
   it("says how to tell an agent to keep track", () => {
-    expect(page("/").text).toContain(TRACKING_PROMPT);
+    expect(page("/connect").text).toContain(TRACKING_PROMPT);
     expect(file("agents.md")).toContain(TRACKING_PROMPT);
   });
 
@@ -52,19 +51,21 @@ describe("choosing a setup", () => {
 });
 
 describe("getting started", () => {
-  it("shows the kickstart prompt on the home page above the setup choices", () => {
-    expect(KICKSTART_PROMPT).toBe(
-      "Use Priozar to manage this project. Check where things stand, then help me get started.",
-    );
-    const blocks = page("/")
-      .querySelectorAll("pre")
-      .map((pre) => pre.text);
-    expect(blocks[0]).toBe(KICKSTART_PROMPT);
+  it("offers exactly one setup prompt without requiring scripts or a terminal", () => {
+    const home = page("/");
+    expect(home.querySelectorAll("pre").map((block) => block.text)).toEqual([
+      KICKSTART_PROMPT,
+    ]);
+    expect(home.querySelector("pre[data-prompt]")).toBeTruthy();
+    expect(home.querySelector("#connect")).toBeNull();
+    expect(KICKSTART_PROMPT).toContain("https://priozar.sh/agents.md");
+    expect(KICKSTART_PROMPT).toContain("verify the connection");
+    expect(KICKSTART_PROMPT).toContain("alternative");
   });
 });
 
 describe("header", () => {
-  it("has an install link that lands on the setup choices", () => {
+  it("has an install link that lands on the prompt", () => {
     const home = page("/");
     const href = home
       .querySelector('header a[href*="#"]')!
