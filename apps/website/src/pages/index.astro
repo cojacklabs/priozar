@@ -15,10 +15,10 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
 <Layout title="Priozar: project memory for coding agents" {description}>
   <script slot="head" type="application/ld+json" set:html={structuredData} />
   <section id="setup" aria-labelledby="intro">
-    <h1 id="intro">Give your AI a memory for your project.</h1>
-    <p class="lede">Paste this prompt into your AI to set up Priozar MCP.</p>
+    <h1 id="intro">Start a project or pick up where you left off.</h1>
+    <p class="lede">Paste this into your AI to connect Priozar MCP.</p>
     <pre data-prompt set:html={`<code>${escapeHtml(KICKSTART_PROMPT)}</code>`} />
-    <p class="muted">If your AI can’t open the link, share the <a href="/agents">setup guide</a>.</p>
+    <p class="muted">If your AI can’t open links, share the <a href="/agents">agent guide</a> and <a href="/connect.md">connection settings</a>.</p>
   </section>
 </Layout>
 

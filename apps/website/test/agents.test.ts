@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CLIENTS } from "../src/data/clients.js";
 import {
+  GUIDE_URL,
   LOCAL_MCP_COMMAND,
   MCP_URL,
   TRACKING_PROMPT,
@@ -16,7 +17,7 @@ describe("agent-readable files", () => {
       );
     for (const doc of DOCS)
       expect(file(`docs/${doc.slug}.md`)).toBe(doc.markdown);
-    expect(file("connect.md")).toContain("does not remember your project");
+    expect(file("connect.md")).toContain("does not remember projects");
   });
 
   it("lists only files that exist in llms.txt, with the version", () => {
@@ -44,13 +45,38 @@ describe("agent-readable files", () => {
         "Grok chat",
         "Perplexity",
       ])
-        expect(text).toContain(client);
+        expect(file("connect.md")).toContain(client);
       expect(text).not.toContain(TRACKING_PROMPT);
       expect(text).not.toContain("npm install -g");
     }
     expect(markdown).toContain("Ask the user before installing");
     expect(markdown).toContain("does not remember projects");
     expect(page("/agents").text).toContain("Ask the user before installing");
+  });
+
+  it("links both guides and handles new, returning and hosted-only projects", () => {
+    const agent = file("agents.md");
+    const connect = file("connect.md");
+    expect(agent).toContain(`${GUIDE_URL}/connect.md`);
+    expect(connect).toContain(`${GUIDE_URL}/agents.md`);
+    for (const guide of [agent, connect]) {
+      for (const term of [
+        MCP_URL,
+        LOCAL_MCP_COMMAND,
+        "priozar_about",
+        "project_status",
+        "project_attach",
+        "project_recap",
+        "handoff",
+      ])
+        expect(guide).toContain(term);
+      expect(guide).not.toContain("npm install -g");
+    }
+    expect(agent).toMatch(
+      /New project[\s\S]*add_work[\s\S]*Existing project[\s\S]*resume_work/,
+    );
+    for (const { id } of CLIENTS)
+      expect(connect).toContain(`${GUIDE_URL}/connect/${id}.md`);
   });
 
   it("publishes local memory tools in both formats and separates hosted setup", () => {

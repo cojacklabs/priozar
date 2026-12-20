@@ -23,19 +23,18 @@ describe("choosing a setup", () => {
     ]);
   });
 
-  it("explains both in the connect guides", () => {
-    const texts = [page("/connect").text, file("connect.md")];
-    for (const text of texts)
-      for (const choice of CHOICES) {
-        expect(flat(text)).toContain(choice.title);
-        expect(flat(text)).toContain(flat(choice.gets));
-        for (const step of choice.steps) expect(text).toContain(step.command);
-      }
+  it("keeps manual setup on the connect page", () => {
+    const text = page("/connect").text;
+    for (const choice of CHOICES) {
+      expect(flat(text)).toContain(choice.title);
+      expect(flat(text)).toContain(flat(choice.gets));
+      for (const step of choice.steps) expect(text).toContain(step.command);
+    }
   });
 
   it("says how to tell an agent to keep track", () => {
     expect(page("/connect").text).toContain(TRACKING_PROMPT);
-    expect(file("connect.md")).toContain(TRACKING_PROMPT);
+    expect(file("connect.md")).not.toContain(TRACKING_PROMPT);
   });
 
   it("tells CLI users how to adapt the no-install settings", () => {
@@ -56,7 +55,7 @@ describe("getting started", () => {
     expect(home.querySelector("pre[data-prompt]")).toBeTruthy();
     expect(home.querySelector("#connect")).toBeNull();
     expect(KICKSTART_PROMPT).toBe(
-      `Help me connect with the Priozar MCP. Use ${GUIDE_URL}/agents.md as a reference to help me get started with the Priozar MCP.`,
+      `Use ${GUIDE_URL}/agents.md and ${GUIDE_URL}/connect.md to help me connect Priozar MCP and start or resume my project.`,
     );
     expect(home.querySelector('main a[href="/agents"]')).toBeTruthy();
   });

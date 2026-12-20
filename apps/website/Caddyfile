@@ -42,11 +42,11 @@
 
 	@markdown {
 		path *.md
-		not path /agents.md
+		not path /agents.md /connect.md
 	}
 	header @markdown Content-Type "text/markdown; charset=utf-8"
-	# Keep the short Markdown guide readable inline in clients that download text/markdown.
-	@plain path *.txt /agents.md
+	# Keep the Markdown guides readable inline in clients that download text/markdown.
+	@plain path *.txt /agents.md /connect.md
 	header @plain Content-Type "text/plain; charset=utf-8"
 
 	handle_errors {
