@@ -8,9 +8,10 @@ import { runMemoryCommand } from "../src/commands/memory.js";
 import { runDoctor } from "../src/commands/doctor.js";
 import { initializeProject } from "../src/commands/init.js";
 import { EXIT_CODE } from "../src/core/errors.js";
-import { memoryItemSchema } from "../src/memory/schema.js";
+import { memoryItemSchema, type MemoryItem } from "../src/memory/schema.js";
 import {
   createMemoryItem,
+  transitionMemory,
   loadMemoryItems,
   memoryDirectory,
 } from "../src/memory/store.js";
@@ -179,6 +180,156 @@ describe("memory store", () => {
 });
 
 describe("priozar memory", () => {
+  const fields = [
+    "--kind",
+    "learning",
+    "--title",
+    "Safe Review",
+    "--body",
+    "Run checks",
+  ];
+  const proposal = [
+    "propose",
+    "--agent",
+    "codex",
+    "--session",
+    "s1",
+    ...fields,
+  ];
+  it("captures unique proposals with references, filters status and counts pending items", async () => {
+    const root = await project();
+    expect(
+      (
+        await run(root, [
+          ...proposal,
+          "--ref",
+          "path:a:b",
+          "--ref",
+          "symbol:run",
+          "--scope",
+          "organization",
+        ])
+      ).code,
+    ).toBe(0);
+    expect((await run(root, proposal)).out).toContain("memory.safe-review-2");
+    const list = JSON.parse(
+      (await run(root, ["list", "--status", "proposed", "--json"])).out,
+    );
+    expect(list.items).toHaveLength(2);
+    expect(
+      list.items.find((i: MemoryItem) => i.id === "memory.safe-review"),
+    ).toMatchObject({
+      scope: "organization",
+      references: [
+        { type: "path", value: "a:b" },
+        { type: "symbol", value: "run" },
+      ],
+      provenance: { type: "ai", agent: "codex", session: "s1" },
+    });
+    expect((await run(root, ["list", "--status", "approved"])).out).toBe(
+      "No memory items.",
+    );
+    expect((await run(root, ["list", "--status", "wrong"])).code).toBe(2);
+    expect(
+      (await runDoctor({ startDirectory: root })).checks.find(
+        (c) => c.id === "memory-proposals",
+      )?.message,
+    ).toMatch(/^2 /);
+  });
+
+  it("requires terminal input and output, rejects bypasses and invalid body sources", async () => {
+    const root = await project();
+    await run(root, proposal);
+    for (const args of [
+      ["add", ...fields],
+      ["approve", "memory.safe-review"],
+      ["reject", "memory.safe-review", "--reason", "old"],
+    ]) {
+      expect((await run(root, [...args, "--yes"])).code).toBe(2);
+      const old = Object.getOwnPropertyDescriptor(process.stdin, "isTTY");
+      try {
+        Object.defineProperty(process.stdin, "isTTY", {
+          value: false,
+          configurable: true,
+        });
+        expect((await run(root, args)).err).toContain("terminal");
+      } finally {
+        if (old) Object.defineProperty(process.stdin, "isTTY", old);
+        else Reflect.deleteProperty(process.stdin, "isTTY");
+      }
+    }
+    for (const args of [
+      [...proposal, "--stdin"],
+      [...proposal, "--skip-scan"],
+      ["propose", ...fields],
+      ["reject", "memory.safe-review"],
+    ]) {
+      expect((await run(root, args)).code).toBe(2);
+    }
+    expect((await loadMemoryItems(root)).items.map((i) => i.status)).toEqual([
+      "proposed",
+    ]);
+  });
+
+  it("blocks secrets in every input before persistence and redacts diagnostics", async () => {
+    const root = await project();
+    const secret = "sk-" + "x".repeat(30);
+    for (const flag of ["--title", "--body", "--session", "--agent", "--ref"]) {
+      const args = [...proposal];
+      if (flag === "--ref") args.push(flag, "path:" + secret);
+      else args[args.indexOf(flag) + 1] = secret;
+      const result = await run(root, args);
+      expect(result.err).toContain("openai-key");
+      expect(JSON.stringify(result)).not.toContain(secret);
+    }
+    expect((await loadMemoryItems(root)).items).toEqual([]);
+  });
+
+  it("preserves proposal attribution and refuses a stale review or secret reason", async () => {
+    const root = await project();
+    const before = await createMemoryItem(root, item());
+    const approved = {
+      ...before,
+      status: "approved" as const,
+      approvedBy: "Colt",
+    };
+    await expect(
+      transitionMemory(root, before, {
+        ...before,
+        status: "rejected",
+        rejectionReason: "sk-" + "a".repeat(25),
+      }),
+    ).rejects.toThrow(/rejectionReason/);
+    await transitionMemory(root, before, approved);
+    await expect(transitionMemory(root, before, approved)).rejects.toThrow(
+      /changed/,
+    );
+    expect((await loadMemoryItems(root)).items).toEqual([approved]);
+  });
+
+  it("keeps the old item on replacement collision and links a new replacement", async () => {
+    const root = await project();
+    const before = await createMemoryItem(root, item({ status: "approved" }));
+    const fresh = { ...before, id: "memory.next" };
+    const after = {
+      ...before,
+      status: "superseded" as const,
+      supersededBy: fresh.id,
+    };
+    await expect(
+      transitionMemory(
+        root,
+        before,
+        { ...after, supersededBy: before.id },
+        before,
+      ),
+    ).rejects.toThrow();
+    expect((await loadMemoryItems(root)).items).toEqual([before]);
+    await transitionMemory(root, before, after, fresh);
+    expect((await loadMemoryItems(root)).items).toEqual(
+      expect.arrayContaining([after, fresh]),
+    );
+  });
   async function run(root: string, args: string[]) {
     const out: string[] = [];
     const err: string[] = [];
@@ -212,7 +363,7 @@ describe("priozar memory", () => {
     );
   });
 
-  it("is read-only and refuses unknown usage", async () => {
+  it("refuses unknown usage", async () => {
     const root = await project();
     expect((await run(root, [])).code).toBe(EXIT_CODE.usage);
     expect((await run(root, ["add"])).code).toBe(EXIT_CODE.usage);
