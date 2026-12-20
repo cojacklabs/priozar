@@ -40,7 +40,26 @@ a release, because a strict schema makes an older Priozar refuse a newer file.
    session. How is the session identified without recording more than needed,
    and what does an item record when a person edits an AI's proposal?
 
+## Assessment, 2026-12-20
+
+The strategy call for 0.3.5 is **next**, not now: alignment high, value high,
+dependency pressure high, risk, cost, complexity, evidence and release
+constraint medium. It becomes now when the owner confirms the answers below.
+These are recommendations, not decisions.
+
+| #   | Recommendation                                                                                                                                                                                                                                     |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Add an optional `references` list in 0.3.5. Each entry has a type (path, symbol or decision) and a value. 0.4.9 cannot flag stale memory without it, and adding it later forces a second schema change.                                            |
+| 2   | Reserve `person` as a scope value, and have the repository store refuse it until question 5 is settled. This keeps the enum from changing later without storing personal items in a shared place.                                                  |
+| 3   | Do not add a `working-preference` kind yet. Keep the five kinds in the roadmap, and make the kind list extendable under question 6, so a kind can be added in a later release without breaking older installs.                                     |
+| 4   | Add an optional `sensitivity` field, `normal` by default and `personal` as the other value. Capture in 0.3.6 refuses to write a `personal` item to the repository store. It is a label only and detects nothing.                                   |
+| 5   | Out of 0.3.5. Repository items live in the repository. A store for personal items is part of the personal memory proposals and needs the customer question answered first.                                                                         |
+| 6   | Most important. Every item file carries its own `schemaVersion`. Priozar tolerates unknown fields. It skips an item with a newer schema version, with a warning that names the file, and does not fail the command. This avoids the 0.3.4 problem. |
+| 7   | Add `rejected` and `superseded` now. A rejected item keeps a reason, and a superseded one names its replacement, so the 0.4.8 inbox can show history. Adding a status later is a breaking change for older installs.                               |
+| 8   | Record `{ type: "ai", agent, session }`, where the session is an opaque identifier and no transcript or prompt is kept. When a person edits an AI proposal, keep the proposer and add `editedBy`, so the original author is never overwritten.     |
+
 ## Next step
 
-Run the strategy assessment for 0.3.5 with these questions as its agenda, then
-record the decisions before the schema is built.
+The owner confirms or changes the recommendations above. Then the decisions are
+recorded, the 0.3.5 row of the roadmap is updated to match, and the schema is
+built.

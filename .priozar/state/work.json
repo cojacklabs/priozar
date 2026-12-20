@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 839,
-  "updatedAt": "2026-12-20T03:52:30.041Z",
+  "revision": 840,
+  "updatedAt": "2026-12-20T03:58:53.132Z",
   "data": {
     "features": [
       {
@@ -5363,6 +5363,21 @@
         "createdAt": "2026-12-20T03:52:23.595Z",
         "updatedAt": "2026-12-20T03:52:30.026Z",
         "id": "issue.record-personal-memory-research-and-0-3-5-questions",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Memory item schema (0.3.5)",
+        "description": "A typed memory item with kind, provenance, trust status, scope and references, stored as repository files. Phase 0.3.5 of the organization roadmap.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T03:58:53.125Z",
+        "updatedAt": "2026-12-20T03:58:53.125Z",
+        "id": "issue.memory-item-schema-0-3-5",
         "scope": {
           "include": [
             "docs/planning/0.26"
