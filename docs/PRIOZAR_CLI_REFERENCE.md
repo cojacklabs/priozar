@@ -123,6 +123,27 @@ never runs one. An agent runs a required action only after the user approves.
 The same guide is at <https://priozar.sh/upgrade> (plain text:
 `/upgrade.md`) and in the MCP tool `get_upgrade_guide`.
 
+## Memory items
+
+```bash
+priozar memory list [--json]       # the project's memory items
+priozar memory show <id>           # one item as JSON
+```
+
+A memory item is one file in `.priozar/memory/`, such as
+`memory.use-short-steps.json`. It has a kind (learning, convention, how-to,
+gotcha or decision-summary), a title and body, a scope, a trust status
+(proposed, approved, rejected with a reason, or superseded by another item),
+provenance (a person, or an AI with an agent name and an opaque session id),
+and optional references (path, symbol or decision) and `sensitivity`.
+
+The repository store holds project and organization items only. It refuses a
+`person` scope and a `personal` sensitivity. Each file carries its own
+`schemaVersion`, and unknown fields are kept. A file this Priozar cannot read,
+from a newer version or with an unknown kind, is skipped with a reason, and
+`priozar doctor` warns about it. The commands here only read. Capture arrives in
+0.3.6.
+
 ## Memory and Planning
 
 ```bash

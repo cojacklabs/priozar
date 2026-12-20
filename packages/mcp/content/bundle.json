@@ -1,5 +1,5 @@
 {
-  "hash": "4ab05e61f9166b81d323edd37dc70adbf7379abf8ccd98ed7df972f444e7b737",
+  "hash": "6f13bac2eaeaed226b0a33a5af4df70040ee3c6888804eead2230e6233ba48d6",
   "doctrines": [
     {
       "name": "router",
@@ -1545,6 +1545,11 @@
       "text": "## Upgrading\n\n```bash\npriozar upgrade                    # every release since the version this project last reviewed\npriozar upgrade --from 0.2.0       # every release after 0.2.0, oldest first\npriozar upgrade --json             # either of the above as JSON\npriozar upgrade --acknowledge      # record that the installed version has been reviewed\n```\n\nA project records the version it last reviewed in `.priozar/upgrade.json`.\n`priozar init` sets it for a new project. Without a record, `priozar upgrade`\nshows only the installed release and says so. `--acknowledge` is the only\ncommand that writes, and an agent runs it only after the user has handled the\nactions. `priozar doctor` warns when required actions were added since the\nrecorded version. The MCP tool `project_upgrade` runs `priozar upgrade` in the\ncurrent project.\n\nEach release's notes carry an Upgrade block. Every action in it is marked\n**required**, **recommended** or **none**. `priozar upgrade` only lists them: it\nnever runs one. An agent runs a required action only after the user approves.\nThe same guide is at <https://priozar.sh/upgrade> (plain text:\n`/upgrade.md`) and in the MCP tool `get_upgrade_guide`."
     },
     {
+      "id": "memory-items",
+      "title": "Memory items",
+      "text": "## Memory items\n\n```bash\npriozar memory list [--json]       # the project's memory items\npriozar memory show <id>           # one item as JSON\n```\n\nA memory item is one file in `.priozar/memory/`, such as\n`memory.use-short-steps.json`. It has a kind (learning, convention, how-to,\ngotcha or decision-summary), a title and body, a scope, a trust status\n(proposed, approved, rejected with a reason, or superseded by another item),\nprovenance (a person, or an AI with an agent name and an opaque session id),\nand optional references (path, symbol or decision) and `sensitivity`.\n\nThe repository store holds project and organization items only. It refuses a\n`person` scope and a `personal` sensitivity. Each file carries its own\n`schemaVersion`, and unknown fields are kept. A file this Priozar cannot read,\nfrom a newer version or with an unknown kind, is skipped with a reason, and\n`priozar doctor` warns about it. The commands here only read. Capture arrives in\n0.3.6."
+    },
+    {
       "id": "memory-and-planning",
       "title": "Memory and Planning",
       "text": "## Memory and Planning\n\n```bash\npriozar decide --statement \"...\" --reasoning \"...\" --consequence \"...\" --scope project --keyword architecture\npriozar why --query \"...\"\npriozar doctrine\npriozar changelog compile [--since <git-tag>]\npriozar intent assess <json-file> --kind implementation\npriozar intent register <json-file>\npriozar research register <json-file>\npriozar knowledge list\npriozar planning list --source <intent.json>\npriozar planning handoff <kind> --phase <phase-id> --include \"docs/**\"\npriozar artifact register <json-file>\npriozar artifact import <file> --id <artifact-id> --kind <kind> --title <title> --agent <agent-id> --work <work-id>\npriozar artifact list\npriozar artifact show <artifact-id>\npriozar artifact approve <artifact-id> --by <actor>\npriozar artifact supersede <artifact-id> <json-file>\n```\n\nUse `artifact import` to register an existing repository document by reference.\nThe command records its project-relative path and current Git revision without\nmoving, rewriting, or copying the document. Agent-produced planning belongs in\nthe canonical artifact registry by default; product documentation such as\n`README.md` and `docs/` may remain in place and be registered by reference.\nApproved artifacts are immutable and must be replaced through `artifact\nsupersede` so approval provenance remains auditable."
@@ -1703,6 +1708,16 @@
         {
           "level": "recommended",
           "text": "In each existing project, run `priozar upgrade`, handle any required actions with the user's approval, then run `priozar upgrade --acknowledge`. From then on, `priozar upgrade` shows only what is new."
+        }
+      ]
+    },
+    {
+      "version": "0.3.5",
+      "date": "2026-12-20",
+      "actions": [
+        {
+          "level": "none",
+          "text": "Nothing to do. There are no memory items until capture arrives in 0.3.6, and `priozar memory list` reports \"No memory items.\""
         }
       ]
     }

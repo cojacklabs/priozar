@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 293,
-  "updatedAt": "2026-12-20T03:59:02.902Z",
+  "revision": 295,
+  "updatedAt": "2026-12-20T04:05:55.226Z",
   "data": {
     "decisions": [
       {
@@ -6958,6 +6958,50 @@
         "kind": "feature-note",
         "createdAt": "2026-12-20T03:59:02.896Z",
         "updatedAt": "2026-12-20T03:59:02.896Z"
+      },
+      {
+        "id": "decision.the-0-3-5-memory-item-schema-follows-the-eight-accepted-recommendations-optional",
+        "statement": "The 0.3.5 memory item schema follows the eight accepted recommendations: optional references, a reserved person scope, no new kind yet, a sensitivity label, per-file schemaVersion with tolerated unknown fields, rejected and superseded statuses, and an AI provenance with an opaque session.",
+        "reasoning": "A strict schema makes an older Priozar refuse a newer file, as 0.3.4 showed, so the compatibility rule and the statuses are fixed before release. The references field is needed by 0.4.9.",
+        "consequences": [
+          "The repository store refuses person scope and personal sensitivity until personal storage is decided. A kind can be added later without breaking older installs, which skip what they cannot read."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "memory"
+        ],
+        "relatedWork": [
+          "issue.memory-item-schema-0-3-5"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T04:04:01.563Z",
+        "updatedAt": "2026-12-20T04:04:01.563Z"
+      },
+      {
+        "id": "decision.priozar-memory-is-read-only-in-0-3-5-and-item-files-tolerate-unknown-fields-and",
+        "statement": "priozar memory is read-only in 0.3.5, and item files tolerate unknown fields and are skipped, not fatal, when a newer Priozar wrote them.",
+        "reasoning": "Capture belongs to 0.3.6 with the secret scan, so 0.3.5 ships only the format and read commands. Skipping instead of failing avoids the 0.3.4 problem where a strict schema breaks older installs.",
+        "consequences": [
+          "No way to add items from the CLI until 0.3.6. Doctor warns about skipped files."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "memory"
+        ],
+        "relatedWork": [
+          "issue.memory-item-schema-0-3-5"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-20T04:05:55.219Z",
+        "updatedAt": "2026-12-20T04:05:55.219Z"
       }
     ]
   }

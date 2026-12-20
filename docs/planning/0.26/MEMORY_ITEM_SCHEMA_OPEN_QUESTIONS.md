@@ -1,6 +1,6 @@
 # Open questions for the 0.3.5 memory item schema
 
-Status: Input to the 0.3.5 strategy assessment. Nothing here is decided.
+Status: Decided on 2026-12-20. The owner accepted all eight recommendations in the assessment below.
 Date: 2026-12-20
 Roadmap row: 0.3.5 Memory item schema, in `PRIOZAR_ORGANIZATION_ROADMAP.md`.
 
@@ -44,8 +44,8 @@ a release, because a strict schema makes an older Priozar refuse a newer file.
 
 The strategy call for 0.3.5 is **next**, not now: alignment high, value high,
 dependency pressure high, risk, cost, complexity, evidence and release
-constraint medium. It becomes now when the owner confirms the answers below.
-These are recommendations, not decisions.
+constraint medium. The owner accepted the answers below on 2026-12-20, so the
+call moves to now.
 
 | #   | Recommendation                                                                                                                                                                                                                                     |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -12,6 +12,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-20
+
+Memory item schema. The format for project memory, ahead of capture in 0.3.6.
+
+### Added
+
+- A memory item is one file in `.priozar/memory/`. It has a kind (learning, convention, how-to, gotcha or decision-summary), a title and body, a scope, a trust status, provenance, and optional references and sensitivity.
+- Trust status is proposed, approved, rejected (with a reason) or superseded (naming the item that replaces it).
+- Provenance is a person, or an AI with an agent name and an opaque session id. No transcript or prompt is kept. When a person edits an AI's proposal, the proposer stays and `editedBy` records the editor.
+- Optional `references` list the paths, symbols or decisions an item refers to, so a later release can flag memory whose file is gone.
+- `priozar memory list [--json]` and `priozar memory show <id>` read the items. They change nothing.
+- `priozar doctor` warns when an item file was skipped.
+
+### Changed
+
+- The repository store refuses a `person` scope and a `personal` sensitivity. They are reserved until storage for personal items is decided.
+- Each item file carries its own `schemaVersion`, and unknown fields are kept. A file written by a newer Priozar, with an unknown kind, or damaged is skipped with a reason and does not stop a command, so an older install keeps working.
+
+### Upgrade
+
+- **None:** Nothing to do. There are no memory items until capture arrives in 0.3.6, and `priozar memory list` reports "No memory items."
+
 ## [0.3.4] - 2026-12-20
 
 Upgrade tracking. A project remembers which Priozar version it last reviewed, so `priozar upgrade` shows every release it skipped.

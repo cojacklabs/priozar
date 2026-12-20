@@ -10,6 +10,7 @@ import { parseReleases } from "../changelog/releases.js";
 import { collectUpgrade, compareVersions } from "../changelog/upgrade.js";
 import { readUpgradeRecord } from "../changelog/upgrade-record.js";
 import { priozarChangelogPath } from "./changelog.js";
+import { loadMemoryItems } from "../memory/store.js";
 import { AgentContractStore } from "../contract/generator.js";
 import { ensureAgentContract } from "./contract.js";
 import { GlobalWorkspaceStore } from "../workspace/global-store.js";
@@ -270,6 +271,16 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
           status: "pass",
           message: "Config and metadata project identities match.",
         });
+        if (projectRoot) {
+          const memory = await loadMemoryItems(projectRoot);
+          if (memory.skipped.length > 0) {
+            checks.push({
+              id: "memory-items",
+              status: "warning",
+              message: `${memory.skipped.length} memory item file(s) were skipped. Run: priozar memory list`,
+            });
+          }
+        }
         if (options.installedVersion !== undefined && projectRoot) {
           const upgrade = await upgradeCheck(
             projectRoot,
