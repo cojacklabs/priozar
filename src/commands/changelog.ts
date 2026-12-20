@@ -19,6 +19,11 @@ import {
   type Release,
 } from "../changelog/releases.js";
 import { collectUpgrade, formatUpgrade } from "../changelog/upgrade.js";
+import {
+  readUpgradeRecord,
+  writeUpgradeRecord,
+} from "../changelog/upgrade-record.js";
+import { resolveStateDirectoryPath } from "../core/state-directory.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -202,30 +207,66 @@ export interface UpgradeCommandOptions {
   args: readonly string[];
   output: LogWriter;
   installedVersion: string;
+  startDirectory: string;
 }
 
 /**
  * Lists the upgrade actions for the installed Priozar. It never runs them: an
- * agent applies the required ones only after the user approves.
+ * agent applies the required ones only after the user approves. The one write is
+ * `--acknowledge`, which records the installed version once the user has
+ * handled the actions.
  */
 export async function runUpgradeCommand(
   options: UpgradeCommandOptions,
 ): Promise<ExitCode> {
   const usage = (): ExitCode => {
-    options.output.stderr("Usage: priozar upgrade [--from <version>] [--json]");
+    options.output.stderr(
+      "Usage: priozar upgrade [--from <version>] [--json] | priozar upgrade --acknowledge",
+    );
     return EXIT_CODE.usage;
   };
   let from: string | undefined;
   let json = false;
+  let acknowledge = false;
   for (let index = 0; index < options.args.length; index += 1) {
     const argument = options.args[index]!;
     if (argument === "--json") json = true;
+    else if (argument === "--acknowledge") acknowledge = true;
     else if (argument === "--from") {
       const value = options.args[(index += 1)]?.replace(/^v/, "");
       if (!value || !/^\d+\.\d+\.\d+$/.test(value) || from !== undefined)
         return usage();
       from = value;
     } else return usage();
+  }
+  if (acknowledge && (from !== undefined || json)) return usage();
+
+  const to = options.installedVersion;
+  let projectRoot: string | undefined;
+  try {
+    projectRoot = (
+      await discoverProjectRoot({ startDirectory: options.startDirectory })
+    ).path;
+  } catch {
+    projectRoot = undefined;
+  }
+
+  if (acknowledge) {
+    if (!projectRoot || !existsSync(resolveStateDirectoryPath(projectRoot))) {
+      options.output.stderr(
+        "No Priozar project found here. Run this inside an attached project.",
+      );
+      return EXIT_CODE.invalidState;
+    }
+    await writeUpgradeRecord(projectRoot, to);
+    options.output.stdout(`Recorded that this project has reviewed ${to}.`);
+    return EXIT_CODE.success;
+  }
+
+  let recorded: string | undefined;
+  if (from === undefined && projectRoot) {
+    recorded = (await readUpgradeRecord(projectRoot))?.reviewedVersion;
+    if (recorded !== undefined) from = recorded;
   }
 
   const changelogPath = priozarChangelogPath();
@@ -236,12 +277,29 @@ export async function runUpgradeCommand(
     options.output.stderr("The Priozar release notes were not found.");
     return EXIT_CODE.notFound;
   }
-  const to = options.installedVersion;
   const steps = collectUpgrade(releases, to, from);
-  options.output.stdout(
-    json
-      ? JSON.stringify({ from: from ?? null, to, steps }, null, 2)
-      : formatUpgrade(steps, to, from),
-  );
+  if (json) {
+    options.output.stdout(
+      JSON.stringify(
+        { from: from ?? null, to, recorded: recorded ?? null, steps },
+        null,
+        2,
+      ),
+    );
+    return EXIT_CODE.success;
+  }
+  const lines = [formatUpgrade(steps, to, from)];
+  if (recorded !== undefined) {
+    lines.push(
+      steps.length === 0
+        ? `This project last reviewed ${recorded}, so it is up to date.`
+        : `This project last reviewed ${recorded}. After the actions are handled, run: priozar upgrade --acknowledge`,
+    );
+  } else if (from === undefined && projectRoot) {
+    lines.push(
+      "This project has not recorded a reviewed version. After reviewing the actions, run: priozar upgrade --acknowledge",
+    );
+  }
+  options.output.stdout(lines.join("\n\n"));
   return EXIT_CODE.success;
 }

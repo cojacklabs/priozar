@@ -206,6 +206,7 @@ export async function main(
             args: commandArgs,
             output,
             startDirectory,
+            installedVersion: findPackageVersion(),
           }),
         done: (commandArgs) =>
           runDoneCommand({
@@ -224,6 +225,7 @@ export async function main(
             args: commandArgs,
             output,
             startDirectory,
+            installedVersion: findPackageVersion(),
           }),
         intent: (commandArgs) =>
           runIntentCommand({
@@ -302,6 +304,7 @@ export async function main(
             args: commandArgs,
             output,
             installedVersion: findPackageVersion(),
+            startDirectory,
           }),
         learning: (commandArgs) =>
           runLearningCommand({ args: commandArgs, output, startDirectory }),

@@ -89,7 +89,9 @@ export function formatUpgrade(
     ? `Upgrade from ${from} to ${to}`
     : `Upgrade notes for ${to}`;
   if (steps.length === 0) {
-    return `${heading}\nNo releases to apply. Priozar ${to} is the latest this install knows.`;
+    return from === to
+      ? `Nothing to apply. Priozar ${to} is the version this project last reviewed.`
+      : `${heading}\nNo releases to apply. Priozar ${to} is the latest this install knows.`;
   }
   const lines = [heading, ""];
   for (const step of steps) {

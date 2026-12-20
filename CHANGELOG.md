@@ -12,6 +12,27 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-20
+
+Upgrade tracking. A project remembers which Priozar version it last reviewed, so `priozar upgrade` shows every release it skipped.
+
+### Added
+
+- A project records the Priozar version its upgrade actions were last reviewed at, in `.priozar/upgrade.json`. It is a file of its own because the state metadata schema is strict and an older Priozar would refuse an extra field.
+- `priozar upgrade` with no `--from` now lists every release since the recorded version. `--from` still overrides it. With no record, it shows only the installed release and says how to start tracking.
+- `priozar upgrade --acknowledge` records the installed version after the user has handled the actions. It is the only write, and it refuses with `--from` or `--json`.
+- `priozar init` records the installed version for a new project.
+- `priozar doctor` warns when required upgrade actions were added since the recorded version. A project with no record is not judged.
+- The MCP tool `project_upgrade` on the local server runs `priozar upgrade` in the current project. It only lists actions.
+
+### Changed
+
+- The `--json` output of `priozar upgrade` adds a `recorded` field.
+
+### Upgrade
+
+- **Recommended:** In each existing project, run `priozar upgrade`, handle any required actions with the user's approval, then run `priozar upgrade --acknowledge`. From then on, `priozar upgrade` shows only what is new.
+
 ## [0.3.3] - 2026-12-19
 
 Agent upgrade guide. An AI agent can find what changed in Priozar and what a project must do about it.

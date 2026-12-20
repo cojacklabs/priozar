@@ -140,6 +140,14 @@ export function createLocalTools(options: LocalToolOptions): ToolDefinition[] {
       run: () => runCli(options, ["recap"]),
     }),
     defineTool({
+      name: "project_upgrade",
+      title: "Project upgrade actions",
+      description:
+        "List the Priozar upgrade actions that apply to the current project since the version it last reviewed. It only lists them. Ask the user before running a required action.",
+      inputShape: {},
+      run: () => runCli(options, ["upgrade"]),
+    }),
+    defineTool({
       name: "project_context",
       title: "Current context packet",
       description:

@@ -1,5 +1,5 @@
 {
-  "hash": "d32720ecedf483afee447954de74337c984237690f65039111bbdae7ce312d78",
+  "hash": "4ab05e61f9166b81d323edd37dc70adbf7379abf8ccd98ed7df972f444e7b737",
   "doctrines": [
     {
       "name": "router",
@@ -1542,7 +1542,7 @@
     {
       "id": "upgrading",
       "title": "Upgrading",
-      "text": "## Upgrading\n\n```bash\npriozar upgrade                    # the upgrade actions of the installed release\npriozar upgrade --from 0.2.0       # every release after 0.2.0, oldest first\npriozar upgrade --json             # either of the above as JSON\n```\n\nEach release's notes carry an Upgrade block. Every action in it is marked\n**required**, **recommended** or **none**. `priozar upgrade` only lists them: it\nnever runs one. An agent runs a required action only after the user approves.\nThe same guide is at <https://priozar.sh/upgrade> (plain text:\n`/upgrade.md`) and in the MCP tool `get_upgrade_guide`."
+      "text": "## Upgrading\n\n```bash\npriozar upgrade                    # every release since the version this project last reviewed\npriozar upgrade --from 0.2.0       # every release after 0.2.0, oldest first\npriozar upgrade --json             # either of the above as JSON\npriozar upgrade --acknowledge      # record that the installed version has been reviewed\n```\n\nA project records the version it last reviewed in `.priozar/upgrade.json`.\n`priozar init` sets it for a new project. Without a record, `priozar upgrade`\nshows only the installed release and says so. `--acknowledge` is the only\ncommand that writes, and an agent runs it only after the user has handled the\nactions. `priozar doctor` warns when required actions were added since the\nrecorded version. The MCP tool `project_upgrade` runs `priozar upgrade` in the\ncurrent project.\n\nEach release's notes carry an Upgrade block. Every action in it is marked\n**required**, **recommended** or **none**. `priozar upgrade` only lists them: it\nnever runs one. An agent runs a required action only after the user approves.\nThe same guide is at <https://priozar.sh/upgrade> (plain text:\n`/upgrade.md`) and in the MCP tool `get_upgrade_guide`."
     },
     {
       "id": "memory-and-planning",
@@ -1693,6 +1693,16 @@
         {
           "level": "recommended",
           "text": "Add the new line to the tracking prompt in `CLAUDE.md`, `AGENTS.md` or the tool's instruction file: \"At the start of a session, check the project status, then run `priozar upgrade` and offer the user any required actions.\" The current prompt is at priozar.sh/connect.md."
+        }
+      ]
+    },
+    {
+      "version": "0.3.4",
+      "date": "2026-12-20",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "In each existing project, run `priozar upgrade`, handle any required actions with the user's approval, then run `priozar upgrade --acknowledge`. From then on, `priozar upgrade` shows only what is new."
         }
       ]
     }
