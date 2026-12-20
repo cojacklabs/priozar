@@ -4,6 +4,11 @@ export const SITE_URL = "https://priozar.sh";
 /** A staging build sets MCP_PUBLIC_URL; production uses the default. */
 export const MCP_URL: string =
   process.env["MCP_PUBLIC_URL"] || "https://mcp.priozar.sh/mcp";
+/** Keep the setup journey on beta without changing canonical SEO URLs. */
+export const GUIDE_URL =
+  MCP_URL === "https://beta.priozar.sh/mcp"
+    ? "https://beta.priozar.sh"
+    : SITE_URL;
 export const REPO_URL = "https://github.com/cojacklabs/priozar";
 
 /** The company credit in the footer, on every build. */
@@ -103,7 +108,7 @@ export const CLI_SWAP_NOTE =
 /** One starting point even when the client cannot run commands. */
 export const KICKSTART_PROMPT = [
   "Help me connect Priozar MCP to my AI.",
-  `Use ${SITE_URL}/agents.md and ask which app and device I use if needed.`,
+  `Use ${GUIDE_URL}/agents.md and ask which app and device I use if needed.`,
   "Walk me through the simplest supported setup one step at a time.",
   "Ask before making changes, then help me verify the connection.",
   "If this app can’t connect, suggest the easiest alternative.",

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   CHOICES,
   CLI_SWAP_NOTE,
+  GUIDE_URL,
   KICKSTART_PROMPT,
   TRACKING_PROMPT,
 } from "../src/data/site.js";
@@ -58,7 +59,7 @@ describe("getting started", () => {
     ]);
     expect(home.querySelector("pre[data-prompt]")).toBeTruthy();
     expect(home.querySelector("#connect")).toBeNull();
-    expect(KICKSTART_PROMPT).toContain("https://priozar.sh/agents.md");
+    expect(KICKSTART_PROMPT).toContain(`${GUIDE_URL}/agents.md`);
     expect(KICKSTART_PROMPT).toContain("verify the connection");
     expect(KICKSTART_PROMPT).toContain("alternative");
   });
