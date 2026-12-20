@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 833,
-  "updatedAt": "2026-12-19T20:24:21.751Z",
+  "revision": 836,
+  "updatedAt": "2026-12-20T01:50:31.114Z",
   "data": {
     "features": [
       {
@@ -5332,6 +5332,25 @@
         "scope": {
           "include": [
             "docs/planning/0.26"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Upgrade tracking",
+        "description": "Record the Priozar version a project last reviewed upgrade actions at, list releases since it, add upgrade --acknowledge, set it on init/attach/migrate, report it in doctor, and add a read-only local MCP tool.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T01:47:59.009Z",
+        "updatedAt": "2026-12-20T01:50:31.095Z",
+        "id": "issue.upgrade-tracking",
+        "scope": {
+          "include": [
+            "src",
+            "packages/mcp",
+            "docs",
+            "CHANGELOG.md",
+            "test"
           ],
           "exclude": []
         }

@@ -1,11 +1,15 @@
 import { constants } from "node:fs";
-import { access } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { EXIT_CODE, type ExitCode } from "../core/errors.js";
 import type { LogWriter } from "../core/logger.js";
 import { discoverProjectRoot } from "../core/project.js";
 import { inspectInstallation } from "./init.js";
+import { parseReleases } from "../changelog/releases.js";
+import { collectUpgrade, compareVersions } from "../changelog/upgrade.js";
+import { readUpgradeRecord } from "../changelog/upgrade-record.js";
+import { priozarChangelogPath } from "./changelog.js";
 import { AgentContractStore } from "../contract/generator.js";
 import { ensureAgentContract } from "./contract.js";
 import { GlobalWorkspaceStore } from "../workspace/global-store.js";
@@ -29,6 +33,8 @@ export interface DoctorOptions {
   homeDirectory?: string;
   nodeVersion?: string;
   checkAccess?: (candidatePath: string, mode: number) => Promise<void>;
+  /** The installed Priozar version, to report a project that is behind. */
+  installedVersion?: string;
 }
 
 export interface DoctorCommandOptions extends DoctorOptions {
@@ -53,6 +59,39 @@ function report(checks: DoctorCheck[], projectRoot?: string): DoctorReport {
     healthy: checks.every((check) => check.status !== "fail"),
     checks,
     ...(projectRoot ? { projectRoot } : {}),
+  };
+}
+
+/**
+ * Reports a project whose recorded reviewed version is behind the installed
+ * Priozar. A project with no record is not judged.
+ */
+async function upgradeCheck(
+  projectRoot: string,
+  installedVersion: string,
+): Promise<DoctorCheck | undefined> {
+  const record = await readUpgradeRecord(projectRoot);
+  if (!record || compareVersions(record.reviewedVersion, installedVersion) >= 0)
+    return undefined;
+  const changelogPath = priozarChangelogPath();
+  const releases = changelogPath
+    ? parseReleases(await readFile(changelogPath, "utf8"))
+    : [];
+  const steps = collectUpgrade(
+    releases,
+    installedVersion,
+    record.reviewedVersion,
+  );
+  const required = steps.flatMap((step) =>
+    step.actions.filter((action) => action.level === "required"),
+  ).length;
+  return {
+    id: "upgrade-review",
+    status: required > 0 ? "warning" : "pass",
+    message:
+      required > 0
+        ? `This project last reviewed Priozar ${record.reviewedVersion} and ${required} required upgrade action(s) have been added since. Run: priozar upgrade`
+        : `This project last reviewed Priozar ${record.reviewedVersion}. No required upgrade actions since. Run priozar upgrade --acknowledge to record ${installedVersion}.`,
   };
 }
 
@@ -231,6 +270,13 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
           status: "pass",
           message: "Config and metadata project identities match.",
         });
+        if (options.installedVersion !== undefined && projectRoot) {
+          const upgrade = await upgradeCheck(
+            projectRoot,
+            options.installedVersion,
+          );
+          if (upgrade) checks.push(upgrade);
+        }
         break;
     }
   } catch (error) {

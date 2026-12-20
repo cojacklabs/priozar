@@ -13,12 +13,13 @@ export function upgradeMarkdown(): string {
   const steps = collectUpgrade(RELEASES, VERSION, "0.0.0").reverse();
   return [
     "# Upgrading Priozar (for AI agents)",
-    `The latest release is ${VERSION}. To see what applies to a project, run \`priozar upgrade --from <version the project was last on>\`. With the MCP server, call \`get_upgrade_guide\` with the same version. Without a version it shows only the latest release.`,
+    `The latest release is ${VERSION}. In a project, run \`priozar upgrade\`. It lists every release since the version the project last reviewed, which it records in \`.priozar/upgrade.json\`. A project with no record shows only the latest release, and \`--from <version>\` shows what came after a given version. With the MCP server, call \`project_upgrade\` in a project, or \`get_upgrade_guide\` with a version.`,
     "## Rules",
     [
       "- **Required** actions change the project. Ask the user before running one.",
       "- **Recommended** actions are worth doing. Offer them, and do not run them unprompted.",
       "- **None** means nothing to do for that release.",
+      "- After the user has handled the actions, run `priozar upgrade --acknowledge`. It records the version and is the only command here that writes.",
       "- Updating the installed CLI (`npm install --global @cojacklabs/priozar`) is separate from these actions. `priozar upgrade` only lists them and never runs them.",
     ].join("\n"),
     "## Releases",

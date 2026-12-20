@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 290,
-  "updatedAt": "2026-12-19T20:24:21.579Z",
+  "revision": 291,
+  "updatedAt": "2026-12-20T01:50:30.936Z",
   "data": {
     "decisions": [
       {
@@ -6891,6 +6891,28 @@
         "kind": "architecture",
         "createdAt": "2026-12-19T20:24:21.573Z",
         "updatedAt": "2026-12-19T20:24:21.573Z"
+      },
+      {
+        "id": "decision.the-reviewed-priozar-version-is-recorded-in-priozar-upgrade-json-not-in-the-stat",
+        "statement": "The reviewed Priozar version is recorded in .priozar/upgrade.json, not in the state metadata.",
+        "reasoning": "The metadata schema is strict, so an older Priozar would refuse a project that has an extra field. A file of its own keeps older installs working and keeps the one write explicit through priozar upgrade --acknowledge.",
+        "consequences": [
+          "A project with no record is not judged by doctor and sees only the installed release. Only init writes it automatically."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "upgrade"
+        ],
+        "relatedWork": [
+          "issue.upgrade-tracking"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-20T01:50:30.930Z",
+        "updatedAt": "2026-12-20T01:50:30.930Z"
       }
     ]
   }

@@ -103,10 +103,19 @@ its own `CHANGELOG.md`.
 ## Upgrading
 
 ```bash
-priozar upgrade                    # the upgrade actions of the installed release
+priozar upgrade                    # every release since the version this project last reviewed
 priozar upgrade --from 0.2.0       # every release after 0.2.0, oldest first
 priozar upgrade --json             # either of the above as JSON
+priozar upgrade --acknowledge      # record that the installed version has been reviewed
 ```
+
+A project records the version it last reviewed in `.priozar/upgrade.json`.
+`priozar init` sets it for a new project. Without a record, `priozar upgrade`
+shows only the installed release and says so. `--acknowledge` is the only
+command that writes, and an agent runs it only after the user has handled the
+actions. `priozar doctor` warns when required actions were added since the
+recorded version. The MCP tool `project_upgrade` runs `priozar upgrade` in the
+current project.
 
 Each release's notes carry an Upgrade block. Every action in it is marked
 **required**, **recommended** or **none**. `priozar upgrade` only lists them: it

@@ -150,7 +150,7 @@ describe("priozar-mcp executable", () => {
     );
     cleanup.push(() => client.close());
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(15);
+    expect(tools).toHaveLength(16);
     expect(tools.every((tool) => tool.annotations?.readOnlyHint)).toBe(true);
     const about = await client.callTool({
       name: "priozar_about",

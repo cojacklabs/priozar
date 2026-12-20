@@ -58,6 +58,7 @@ import type { SessionState, WorkState } from "../work/schemas.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
 import { SessionRecoveryService } from "../guardrails/recovery.js";
 import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
+import { writeUpgradeRecord } from "../changelog/upgrade-record.js";
 
 export type InstallationStatus = "absent" | "current" | "legacy" | "partial";
 
@@ -91,6 +92,8 @@ export interface InitCommandOptions {
   args: readonly string[];
   output: LogWriter;
   startDirectory: string;
+  /** When given, a new project records it as the version it has reviewed. */
+  installedVersion?: string;
 }
 
 async function pathExists(candidatePath: string): Promise<boolean> {
@@ -488,6 +491,9 @@ export async function runInitCommand(
     startDirectory: options.startDirectory,
   });
   const installation = await initializeProject({ projectRoot: project.path });
+  if (options.installedVersion !== undefined) {
+    await writeUpgradeRecord(project.path, options.installedVersion);
+  }
   options.output.stdout(`Initialized Priozar in ${installation.directory}`);
   return EXIT_CODE.success;
 }
