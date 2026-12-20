@@ -22,6 +22,6 @@ describe("upgrade page", () => {
   });
 
   it("puts the upgrade line in the tracking prompt", () => {
-    expect(file("agents.md")).toContain("run `priozar upgrade`");
+    expect(file("connect.md")).toContain("run `priozar upgrade`");
   });
 });

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { CLIENTS } from "../src/data/clients.js";
-import { SETUP_COMMANDS } from "../src/data/site.js";
+import {
+  LOCAL_MCP_COMMAND,
+  MCP_URL,
+  TRACKING_PROMPT,
+} from "../src/data/site.js";
 import { DOCS } from "../src/lib/docs.js";
 import { distFiles, file, page, rootPackage } from "./dist.js";
 
@@ -27,7 +31,23 @@ describe("agent-readable files", () => {
 
   it("tells an agent how to set up, and what to ask first", () => {
     const markdown = file("agents.md");
-    for (const command of SETUP_COMMANDS) expect(markdown).toContain(command);
+    for (const text of [markdown, page("/agents").text]) {
+      expect(text).toContain(MCP_URL);
+      expect(text).toContain(LOCAL_MCP_COMMAND);
+      expect(text).toContain("ask only one question");
+      expect(text).toContain("Skip installation on success");
+      expect(text).toMatch(/Environment[\s\S]*Connect[\s\S]*Verify/);
+      for (const client of [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Grok chat",
+        "Perplexity",
+      ])
+        expect(text).toContain(client);
+      expect(text).not.toContain(TRACKING_PROMPT);
+      expect(text).not.toContain("npm install -g");
+    }
     expect(markdown).toContain("Ask the user before installing");
     expect(markdown).toContain("does not remember projects");
     expect(page("/agents").text).toContain("Ask the user before installing");

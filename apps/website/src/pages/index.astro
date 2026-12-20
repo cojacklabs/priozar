@@ -18,6 +18,7 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
     <h1 id="intro">Give your AI a memory for your project.</h1>
     <p class="lede">Paste this prompt into your AI to set up Priozar MCP.</p>
     <pre data-prompt set:html={`<code>${escapeHtml(KICKSTART_PROMPT)}</code>`} />
+    <p class="muted">If your AI can’t open the link, share the <a href="/agents">setup guide</a>.</p>
   </section>
 </Layout>
 
