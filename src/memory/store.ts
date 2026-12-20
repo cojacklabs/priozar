@@ -130,7 +130,8 @@ export function checkedMemoryItem(input: unknown): MemoryItem {
   const parsed = memoryItemSchema.safeParse(input);
   if (!parsed.success)
     throw new MemoryRefusal(
-      "Invalid memory field: " + (parsed.error.issues[0]?.path[0] ?? "item"),
+      "Invalid memory field: " +
+        String(parsed.error.issues[0]?.path[0] ?? "item"),
     );
   const item = parsed.data;
   const refusal = repositoryStoreRefusal(item);
