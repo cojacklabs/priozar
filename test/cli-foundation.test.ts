@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { PRIOZAR_HELP as APP_AUTOFORGE_HELP } from "../apps/core-cli/src/help.js";
 import { runCli as runAppCli } from "../apps/core-cli/src/router.js";
-import { PRIOZAR_HELP } from "../src/cli/help.js";
+import { PRIOZAR_HELP, PRIOZAR_OVERVIEW } from "../src/cli/help.js";
 import { findPackageVersion, main } from "../src/cli/index.js";
 import { runCli } from "../src/cli/router.js";
 import { EXIT_CODE } from "../src/core/errors.js";
@@ -83,13 +83,13 @@ describe("foundation CLI router", () => {
   });
 
   it.each([{ args: ["help"] }, { args: ["-h"] }, { args: ["--help"] }])(
-    "prints canonical help for %j",
+    "prints the command overview for %j",
     async ({ args }) => {
       const dependencies = createDependencies();
 
       await expect(runCli(args, dependencies)).resolves.toBe(EXIT_CODE.success);
       expect(dependencies.output.stdout).toHaveBeenCalledOnce();
-      expect(dependencies.output.stdout).toHaveBeenCalledWith(PRIOZAR_HELP);
+      expect(dependencies.output.stdout).toHaveBeenCalledWith(PRIOZAR_OVERVIEW);
       expect(dependencies.output.stderr).not.toHaveBeenCalled();
     },
   );

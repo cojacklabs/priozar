@@ -1,4 +1,5 @@
 import { HELP_REGISTRY } from "./registry.js";
+import { HELP_GROUPS } from "./types.js";
 import type {
   HelpArgument,
   HelpCommand,
@@ -203,4 +204,58 @@ export function helpFor(
   const candidate = rest.find((argument) => !argument.startsWith("-"));
   const sub = command.subcommands?.find((entry) => entry.name === candidate);
   return sub ? renderSubcommandHelp(command, sub) : renderCommandHelp(command);
+}
+
+const TITLE = "Priozar — AI development context and control plane";
+
+const GLOBAL_OPTIONS = `Options:
+  -h, --help        Show help. After a command, show that command's help.
+  --project <path>  Run a project-scoped command in another repository.
+  -v, --version     Show the installed Priozar version.`;
+
+function commandRows(commands: readonly HelpCommand[]): string {
+  const width = Math.max(...commands.map((command) => command.name.length)) + 2;
+  return commands
+    .map((command) => `  ${command.name.padEnd(width)}${command.summary}`)
+    .join("\n");
+}
+
+/** The short help: commands by group, and how to get to the details. */
+export function renderOverview(
+  registry: readonly HelpCommand[] = HELP_REGISTRY,
+): string {
+  const groups = HELP_GROUPS.map((group) => {
+    const commands = registry.filter((command) => command.group === group);
+    return commands.length > 0 ? `${group}:\n${commandRows(commands)}` : "";
+  }).filter(Boolean);
+  return [
+    TITLE,
+    "Usage:\n  priozar <command> [subcommand] [switches]\n  priozar <command> --help      Show everything about one command\n  priozar help <command>        The same\n  priozar help --all            Every command with its usage lines",
+    ...groups,
+    GLOBAL_OPTIONS,
+  ].join("\n\n");
+}
+
+/** The complete reference: every command with every usage line. */
+export function renderFullHelp(
+  registry: readonly HelpCommand[] = HELP_REGISTRY,
+): string {
+  const ordered = HELP_GROUPS.flatMap((group) =>
+    registry.filter((command) => command.group === group),
+  );
+  const usage = HELP_GROUPS.map((group) => {
+    const commands = registry.filter((command) => command.group === group);
+    if (commands.length === 0) return "";
+    return `${group}:\n${commands
+      .flatMap((command) => command.usage.map((line) => `  ${line}`))
+      .join("\n")}`;
+  }).filter(Boolean);
+  return [
+    TITLE,
+    "Usage:\n  priozar [command]",
+    `Commands:\n${commandRows(ordered)}`,
+    ...usage,
+    GLOBAL_OPTIONS,
+    'Run "priozar <command> --help" for what each switch does.',
+  ].join("\n\n");
 }

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { PRIOZAR_HELP } from "../apps/core-cli/src/help.js";
+import { PRIOZAR_HELP, PRIOZAR_OVERVIEW } from "../apps/core-cli/src/help.js";
 import {
   HELP_REGISTRY,
   helpFor,
@@ -101,6 +101,29 @@ describe("command help registry", () => {
     const result = await run(["help", "--all"]);
     expect(result.code).toBe(EXIT_CODE.success);
     expect(result.out).toBe(PRIOZAR_HELP);
+  });
+
+  it("prints a short grouped overview for plain help", async () => {
+    const result = await run(["help"]);
+    expect(result.code).toBe(EXIT_CODE.success);
+    expect(result.out).toBe(PRIOZAR_OVERVIEW);
+    expect(result.out.split("\n").length).toBeLessThan(90);
+    for (const command of HELP_REGISTRY) {
+      expect(result.out).toMatch(new RegExp(`^  ${command.name}\\s`, "m"));
+    }
+    expect(result.out).toContain("priozar help --all");
+  });
+
+  it("explains an unknown help topic and exits 2", async () => {
+    const result = await run(["help", "no-such-command"]);
+    expect(result.code).toBe(EXIT_CODE.usage);
+    expect(result.err).toContain('No help for "no-such-command"');
+  });
+
+  it("puts every usage line of every command in help --all", () => {
+    for (const command of HELP_REGISTRY) {
+      for (const line of command.usage) expect(PRIOZAR_HELP).toContain(line);
+    }
   });
 
   it("does not read a help switch after -- as a request for help", () => {

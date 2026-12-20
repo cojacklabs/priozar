@@ -1,6 +1,6 @@
 import { EXIT_CODE, type ExitCode } from "../../../src/core/errors.js";
 import type { LogWriter } from "../../../src/core/logger.js";
-import { PRIOZAR_HELP } from "./help.js";
+import { PRIOZAR_HELP, PRIOZAR_OVERVIEW } from "./help.js";
 import { findCommand, helpFor, wantsHelp } from "./help/index.js";
 
 export type CliOutput = LogWriter;
@@ -78,7 +78,7 @@ export async function runCli(
 ): Promise<ExitCode> {
   const [command, ...commandArgs] = args;
 
-  if (command === "help" && commandArgs.length > 0) {
+  if (command === "help" && commandArgs.length > 0 && !wantsHelp(commandArgs)) {
     const [topic, ...rest] = commandArgs;
     if (topic === "--all" && rest.length === 0) {
       dependencies.output.stdout(PRIOZAR_HELP);
@@ -89,6 +89,9 @@ export async function runCli(
       dependencies.output.stdout(text);
       return EXIT_CODE.success;
     }
+    dependencies.output.stderr(`No help for "${commandArgs.join(" ")}".`);
+    dependencies.output.stderr('Run "priozar help" for the command list.');
+    return EXIT_CODE.usage;
   }
 
   const entry = command ? findCommand(command) : undefined;
@@ -110,7 +113,7 @@ export async function runCli(
         return rejected;
       }
 
-      dependencies.output.stdout(PRIOZAR_HELP);
+      dependencies.output.stdout(PRIOZAR_OVERVIEW);
       return EXIT_CODE.success;
     }
 
