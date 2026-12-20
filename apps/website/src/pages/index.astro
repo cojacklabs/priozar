@@ -4,7 +4,7 @@ import { PROMPT_LINES } from "../data/site.ts";
 import { homeStructuredData } from "../lib/seo.ts";
 
 const description =
-  "Copy one prompt to get step-by-step help connecting Priozar MCP to your AI.";
+  "Priozar keeps your plan, decisions and progress in your repository so you can switch AI tools without explaining the project all over again.";
 const structuredData = JSON.stringify(homeStructuredData(description)).replace(
   /</g,
   "\\u003c",
@@ -13,16 +13,21 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
 
 <Layout title="Priozar: project memory for coding agents" {description}>
   <script slot="head" type="application/ld+json" set:html={structuredData} />
-  <section id="setup" aria-labelledby="intro">
-    <h1 id="intro">Start a project or pick up where you left off.</h1>
-    <p class="lede">Paste this into your AI to connect Priozar MCP.</p>
-    <pre data-prompt><span class="prompt-text" role="region" aria-label="Priozar setup prompt" tabindex="0">{PROMPT_LINES.map((line, index) => <span class="line">{index ? " " : ""}{line}</span>)}</span></pre>
-    <p class="muted">If your AI can’t open links, share the <a href="/agents">agent guide</a> and <a href="/connect.md">connection settings</a>.</p>
-  </section>
+  <div class="home">
+    <section class="hero" aria-labelledby="intro">
+      <h1 id="intro">Start a project or pick up where you left off.</h1>
+      <p class="intro">{description}</p>
+    </section>
+    <section id="setup" aria-labelledby="action">
+      <p class="lede" id="action">Paste this into your AI to connect Priozar MCP.</p>
+      <pre data-prompt><span class="prompt-text" role="region" aria-label="Priozar setup prompt" tabindex="0">{PROMPT_LINES.map((line, index) => <span class="line">{index ? " " : ""}{line}</span>)}</span></pre>
+      <p class="muted">If your AI can’t open links, share the <a href="/agents">agent guide</a> and <a href="/connect.md">connection settings</a>.</p>
+    </section>
+  </div>
 </Layout>
 
 <style>
-  #setup {
+  .home {
     max-width: 46rem;
     margin: clamp(1rem, 10vw - 2rem, 7rem) auto;
   }
@@ -31,7 +36,15 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
     text-wrap: balance;
     margin: 0 0 1rem;
   }
+  .intro {
+    color: var(--muted);
+    font-size: clamp(1rem, 0.9rem + 0.45vw, 1.2rem);
+    text-wrap: pretty;
+    margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+  }
   .lede {
+    color: var(--text);
+    font-weight: 600;
     text-wrap: balance;
     font-size: 1rem;
     margin: 0 0 1rem;

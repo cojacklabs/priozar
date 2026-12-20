@@ -47,6 +47,14 @@ describe("choosing a setup", () => {
 });
 
 describe("getting started", () => {
+  it("introduces project memory before the single prompt without scroll instructions", () => {
+    const home = page("/").querySelector("main")!;
+    expect(flat(home.text)).toMatch(
+      /Priozar keeps your plan.*repository.*Paste this into your AI/,
+    );
+    expect(home.text).not.toMatch(/scroll to read/i);
+  });
+
   it("offers exactly one setup prompt without requiring scripts or a terminal", () => {
     const home = page("/");
     expect(home.querySelectorAll("pre").map((block) => block.text)).toEqual([
