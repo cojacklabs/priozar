@@ -32,20 +32,16 @@ function run(args: string[]) {
 
 /** Commands that still lack a registry entry. 0.3.6 empties this list. */
 const PENDING = [
-  "add",
   "artifact",
   "changelog",
   "check",
   "constitution",
-  "context",
   "credentials",
   "design",
   "doctrine",
-  "doctor",
   "profile",
   "audit",
   "domain",
-  "done",
   "evidence",
   "gate",
   "help",
@@ -57,7 +53,6 @@ const PENDING = [
   "planning",
   "workflow",
   "orchestrate",
-  "pause",
   "schemas",
   "contract",
   "projects",
@@ -71,14 +66,10 @@ const PENDING = [
   "migrate",
   "update",
   "upgrade",
-  "recap",
-  "resume",
-  "start",
   "trace",
   "tui",
   "twin",
   "version",
-  "why",
 ];
 
 function listedCommands(): string[] {
@@ -163,6 +154,10 @@ describe("command help registry", () => {
       decide: ["src/commands/decide.ts"],
       strategy: ["src/commands/strategy.ts"],
       memory: ["src/commands/memory.ts"],
+      add: ["src/commands/add.ts"],
+      done: ["src/commands/done.ts"],
+      why: ["src/commands/why.ts"],
+      context: ["src/commands/context.ts"],
     };
     for (const [name, files] of Object.entries(sources)) {
       const command = HELP_REGISTRY.find((entry) => entry.name === name);

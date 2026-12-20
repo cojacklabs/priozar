@@ -1,3 +1,4 @@
+import { LIFECYCLE_COMMANDS } from "./lifecycle.js";
 import type { HelpCommand, HelpOption } from "./types.js";
 
 const JSON_OPTION: HelpOption = {
@@ -18,6 +19,7 @@ function factor(flag: string, meaning: string): HelpOption {
 }
 
 export const HELP_REGISTRY: readonly HelpCommand[] = [
+  ...LIFECYCLE_COMMANDS,
   {
     name: "status",
     summary: "Show concise project status and relevant next commands",
