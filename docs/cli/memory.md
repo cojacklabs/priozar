@@ -1,42 +1,127 @@
 # priozar memory
 
-List and show the project memory items
+Capture, review and inspect project memory
 
 Reads the project's memory items: durable learnings, conventions, how-tos and gotchas kept as files in .priozar/memory/, such as memory.use-short-steps.json. A file this Priozar cannot read is listed as skipped, with the reason.
 
 ## Usage
 
 ```text
-priozar memory list [--json]
+priozar memory add --kind <kind> --title <text> <body-source>
+priozar memory propose --kind <kind> --title <text> <body-source> --agent <name> --session <id>
+priozar memory approve <id>
+priozar memory reject <id> --reason <text>
+priozar memory list [--status <status>] [--json]
 priozar memory show <id>
 ```
 
 ## Subcommands
 
-| Subcommand                     | What it does                                         |
-| ------------------------------ | ---------------------------------------------------- |
-| [`list`](#priozar-memory-list) | One line per item: id, status, kind, scope and title |
-| [`show`](#priozar-memory-show) | Print one item as JSON                               |
+| Subcommand                           | What it does                                         |
+| ------------------------------------ | ---------------------------------------------------- |
+| [`add`](#priozar-memory-add)         | Record a human-approved item                         |
+| [`propose`](#priozar-memory-propose) | Submit untrusted AI memory for human review          |
+| [`approve`](#priozar-memory-approve) | Accept a pending proposal                            |
+| [`reject`](#priozar-memory-reject)   | Decline a pending proposal                           |
+| [`list`](#priozar-memory-list)       | One line per item: id, status, kind, scope and title |
+| [`show`](#priozar-memory-show)       | Print one item as JSON                               |
 
 ## What it does to the project
 
-Reads only. These commands never change an item or the project. Adding items arrives in 0.3.7.
+Writes local item files after scanning. List and show are read-only. Commit and push items to share across clones.
 
 ## Notes
 
+- Choose exactly one of --body, --body-file or --stdin. Piped input is for propose only.
+- Add, approve and reject require terminal input and output. This prevents accidental approvals but cannot stop deliberate pseudo-terminal automation.
+- The mandatory pattern scan can miss secrets. Check content before sharing. There is no override.
 - Exit status 0 on success, 2 for a usage error, not-found for an unknown id.
+
+## priozar memory add
+
+Record a human-approved item
+
+```text
+priozar memory add --kind <kind> --title <text> <body-source> [options]
+```
+
+| Switch         | Value                                                  | Required | Description                                                                    |
+| -------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------ |
+| `--kind`       | learning, convention, how-to, gotcha, decision-summary | yes      | Type of memory.                                                                |
+| `--title`      | `<text>`                                               | yes      | Short title used to generate a unique id.                                      |
+| `--body`       | `<text>`                                               | no       | Inline body. Choose exactly one body source.                                   |
+| `--body-file`  | `<path>`                                               | no       | Read a UTF-8 body from a file.                                                 |
+| `--stdin`      | none                                                   | no       | Read the body from stdin. In a terminal end with a line containing only a dot. |
+| `--ref`        | `<type:value>`                                         | no       | Reference a path, symbol or decision, e.g. path:README.md. Can be repeated.    |
+| `--scope`      | project, organization                                  | no       | Defaults to project.                                                           |
+| `--author`     | `<name>`                                               | no       | Override git config user.name for this human action.                           |
+| `--supersedes` | `<id>`                                                 | no       | Mark a previous approved item superseded.                                      |
+
+**What it does:** Shows the item and requires typed confirmation before writing approved memory.
+
+## priozar memory propose
+
+Submit untrusted AI memory for human review
+
+```text
+priozar memory propose --kind <kind> --title <text> <body-source> --agent <name> --session <id> [options]
+```
+
+| Switch        | Value                                                  | Required | Description                                                                    |
+| ------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------ |
+| `--kind`      | learning, convention, how-to, gotcha, decision-summary | yes      | Type of memory.                                                                |
+| `--title`     | `<text>`                                               | yes      | Short title used to generate a unique id.                                      |
+| `--body`      | `<text>`                                               | no       | Inline body. Choose exactly one body source.                                   |
+| `--body-file` | `<path>`                                               | no       | Read a UTF-8 body from a file.                                                 |
+| `--stdin`     | none                                                   | no       | Read the body from stdin. In a terminal end with a line containing only a dot. |
+| `--ref`       | `<type:value>`                                         | no       | Reference a path, symbol or decision, e.g. path:README.md. Can be repeated.    |
+| `--scope`     | project, organization                                  | no       | Defaults to project.                                                           |
+| `--agent`     | `<name>`                                               | yes      | Proposing agent.                                                               |
+| `--session`   | `<id>`                                                 | yes      | Opaque session identifier. Never include a transcript.                         |
+
+**What it does:** Creates a proposed item only.
+
+## priozar memory approve
+
+Accept a pending proposal
+
+```text
+priozar memory approve <id> [--author <name>]
+```
+
+| Switch     | Value    | Required | Description                                          |
+| ---------- | -------- | -------- | ---------------------------------------------------- |
+| `--author` | `<name>` | no       | Override git config user.name for this human action. |
+
+**What it does:** Requires typed confirmation and records the reviewer while preserving the proposer.
+
+## priozar memory reject
+
+Decline a pending proposal
+
+```text
+priozar memory reject <id> --reason <text> [--author <name>]
+```
+
+| Switch     | Value    | Required | Description                                          |
+| ---------- | -------- | -------- | ---------------------------------------------------- |
+| `--author` | `<name>` | no       | Override git config user.name for this human action. |
+| `--reason` | `<text>` | yes      | Why the proposal was rejected.                       |
+
+**What it does:** Requires typed confirmation and records rejection, reviewer and reason.
 
 ## priozar memory list
 
 One line per item: id, status, kind, scope and title
 
 ```text
-priozar memory list [--json]
+priozar memory list [--status <status>] [--json]
 ```
 
-| Switch   | Value | Required | Description                       |
-| -------- | ----- | -------- | --------------------------------- |
-| `--json` | none  | no       | Print { items, skipped } as JSON. |
+| Switch     | Value                                    | Required | Description                       |
+| ---------- | ---------------------------------------- | -------- | --------------------------------- |
+| `--status` | proposed, approved, rejected, superseded | no       | Filter items by review status.    |
+| `--json`   | none                                     | no       | Print { items, skipped } as JSON. |
 
 **What it does:** Reads only.
 

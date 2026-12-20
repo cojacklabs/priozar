@@ -1,3 +1,4 @@
+import { secretRules } from "./secrets.js";
 import { spawn } from "node:child_process";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -20,24 +21,6 @@ import { commentPortion, commentSyntaxFor } from "./comments.js";
 const MAX_SCANNED_FILE_BYTES = 1024 * 1024;
 const FOLLOW_UP_MARKER_PATTERN = /\b(?:TODO|FIXME)\b/i;
 const WORK_ITEM_REFERENCE_PATTERN = /\b(?:task|issue)\.[a-z0-9][a-z0-9._-]*\b/i;
-
-const SECRET_PATTERNS: ReadonlyArray<{
-  id: string;
-  pattern: RegExp;
-}> = [
-  {
-    id: "private-key",
-    pattern: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
-  },
-  { id: "aws-access-key", pattern: /\bAKIA[0-9A-Z]{16}\b/ },
-  { id: "github-token", pattern: /\bgh[opsu]_[A-Za-z0-9]{36,255}\b/ },
-  { id: "openai-key", pattern: /\bsk-[A-Za-z0-9_-]{20,}\b/ },
-  {
-    id: "credential-assignment",
-    pattern:
-      /["']?(?:api[_-]?key|auth[_-]?token|password|secret|token)["']?\s*[:=]\s*["'][^"'\s]{16,}["']/i,
-  },
-];
 
 export interface QualityCommandResult {
   exitCode: number | null;
@@ -191,14 +174,8 @@ function secretCheck(files: readonly ScannedFile[]): QualityGateCheck {
       continue;
     }
     for (const [lineIndex, line] of file.content.split(/\r?\n/).entries()) {
-      for (const secretPattern of SECRET_PATTERNS) {
-        if (secretPattern.pattern.test(line)) {
-          findings.push({
-            ruleId: secretPattern.id,
-            path: file.relativePath,
-            line: lineIndex + 1,
-          });
-        }
+      for (const ruleId of secretRules(line)) {
+        findings.push({ ruleId, path: file.relativePath, line: lineIndex + 1 });
       }
     }
   }

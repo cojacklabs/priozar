@@ -4,6 +4,52 @@ import { GUARDRAIL_COMMANDS } from "./guardrails.js";
 import { LIFECYCLE_COMMANDS } from "./lifecycle.js";
 import type { HelpCommand, HelpOption } from "./types.js";
 
+const authorOption: HelpOption = {
+  flag: "--author",
+  value: "<name>",
+  description: "Override git config user.name for this human action.",
+};
+const captureOptions: HelpOption[] = [
+  {
+    flag: "--kind",
+    required: true,
+    values: ["learning", "convention", "how-to", "gotcha", "decision-summary"],
+    description: "Type of memory.",
+  },
+  {
+    flag: "--title",
+    required: true,
+    value: "<text>",
+    description: "Short title used to generate a unique id.",
+  },
+  {
+    flag: "--body",
+    value: "<text>",
+    description: "Inline body. Choose exactly one body source.",
+  },
+  {
+    flag: "--body-file",
+    value: "<path>",
+    description: "Read a UTF-8 body from a file.",
+  },
+  {
+    flag: "--stdin",
+    description:
+      "Read the body from stdin. In a terminal end with a line containing only a dot.",
+  },
+  {
+    flag: "--ref",
+    value: "<type:value>",
+    repeatable: true,
+    description: "Reference a path, symbol or decision, e.g. path:README.md.",
+  },
+  {
+    flag: "--scope",
+    values: ["project", "organization"],
+    description: "Defaults to project.",
+  },
+];
+
 const JSON_OPTION: HelpOption = {
   flag: "--json",
   description: "Print the result as JSON instead of text.",
@@ -256,19 +302,96 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
   },
   {
     name: "memory",
-    summary: "List and show the project memory items",
+    summary: "Capture, review and inspect project memory",
     group: "Decisions and memory",
     description:
       "Reads the project's memory items: durable learnings, conventions, how-tos and gotchas kept as files in .priozar/memory/, such as memory.use-short-steps.json. A file this Priozar cannot read is listed as skipped, with the reason.",
-    usage: ["priozar memory list [--json]", "priozar memory show <id>"],
+    usage: [
+      "priozar memory add --kind <kind> --title <text> <body-source>",
+      "priozar memory propose --kind <kind> --title <text> <body-source> --agent <name> --session <id>",
+      "priozar memory approve <id>",
+      "priozar memory reject <id> --reason <text>",
+      "priozar memory list [--status <status>] [--json]",
+      "priozar memory show <id>",
+    ],
     effects:
-      "Reads only. These commands never change an item or the project. Adding items arrives in 0.3.7.",
+      "Writes local item files after scanning. List and show are read-only. Commit and push items to share across clones.",
     subcommands: [
+      {
+        name: "add",
+        summary: "Record a human-approved item",
+        usage:
+          "priozar memory add --kind <kind> --title <text> <body-source> [options]",
+        options: [
+          ...captureOptions,
+          authorOption,
+          {
+            flag: "--supersedes",
+            value: "<id>",
+            description: "Mark a previous approved item superseded.",
+          },
+        ],
+        effects:
+          "Shows the item and requires typed confirmation before writing approved memory.",
+      },
+      {
+        name: "propose",
+        summary: "Submit untrusted AI memory for human review",
+        usage:
+          "priozar memory propose --kind <kind> --title <text> <body-source> --agent <name> --session <id> [options]",
+        options: [
+          ...captureOptions,
+          {
+            flag: "--agent",
+            value: "<name>",
+            required: true,
+            description: "Proposing agent.",
+          },
+          {
+            flag: "--session",
+            value: "<id>",
+            required: true,
+            description:
+              "Opaque session identifier. Never include a transcript.",
+          },
+        ],
+        effects: "Creates a proposed item only.",
+      },
+      {
+        name: "approve",
+        summary: "Accept a pending proposal",
+        usage: "priozar memory approve <id> [--author <name>]",
+        options: [authorOption],
+        effects:
+          "Requires typed confirmation and records the reviewer while preserving the proposer.",
+      },
+      {
+        name: "reject",
+        summary: "Decline a pending proposal",
+        usage: "priozar memory reject <id> --reason <text> [--author <name>]",
+        options: [
+          authorOption,
+          {
+            flag: "--reason",
+            value: "<text>",
+            required: true,
+            description: "Why the proposal was rejected.",
+          },
+        ],
+        effects:
+          "Requires typed confirmation and records rejection, reviewer and reason.",
+      },
+
       {
         name: "list",
         summary: "One line per item: id, status, kind, scope and title",
-        usage: "priozar memory list [--json]",
+        usage: "priozar memory list [--status <status>] [--json]",
         options: [
+          {
+            flag: "--status",
+            values: ["proposed", "approved", "rejected", "superseded"],
+            description: "Filter items by review status.",
+          },
           {
             flag: "--json",
             description: "Print { items, skipped } as JSON.",
@@ -290,6 +413,10 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
       },
     ],
     notes: [
+      "Choose exactly one of --body, --body-file or --stdin. Piped input is for propose only.",
+      "Add, approve and reject require terminal input and output. This prevents accidental approvals but cannot stop deliberate pseudo-terminal automation.",
+      "The mandatory pattern scan can miss secrets. Check content before sharing. There is no override.",
+
       "Exit status 0 on success, 2 for a usage error, not-found for an unknown id.",
     ],
   },

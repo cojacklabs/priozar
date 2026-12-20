@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 848,
-  "updatedAt": "2026-12-20T05:31:38.668Z",
+  "revision": 850,
+  "updatedAt": "2026-12-20T06:49:17.546Z",
   "data": {
     "features": [
       {
@@ -5417,8 +5417,32 @@
           ],
           "exclude": []
         }
+      },
+      {
+        "name": "Add memory capture with a secret scan",
+        "description": "memory add, propose, approve and reject, with a secret scan before any write, list --status, and a doctor count of proposed items. Plan: docs/planning/0.26/MEMORY_CAPTURE_PLAN.md",
+        "status": "active",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T06:49:17.331Z",
+        "updatedAt": "2026-12-20T06:49:17.520Z",
+        "id": "issue.add-memory-capture-with-a-secret-scan",
+        "scope": {
+          "include": [
+            "src/memory/**",
+            "src/commands/memory.ts",
+            "src/quality/**",
+            "apps/core-cli/src/help/**",
+            "test/**",
+            "docs/**"
+          ],
+          "exclude": []
+        }
       }
     ],
-    "activeWork": null
+    "activeWork": {
+      "kind": "issue",
+      "id": "issue.add-memory-capture-with-a-secret-scan",
+      "startedAt": "2026-12-20T06:49:17.520Z"
+    }
   }
 }

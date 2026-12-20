@@ -1,4 +1,16 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  readdir,
+  readFile,
+  writeFile,
+  rename,
+  rm,
+  lstat,
+  open,
+} from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
+import { secretRules } from "../quality/secrets.js";
+import { resolveContainedProjectPath } from "../core/paths.js";
 import path from "node:path";
 
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
@@ -98,15 +110,103 @@ export async function createMemoryItem(
   projectRoot: string,
   input: unknown,
 ): Promise<MemoryItem> {
-  const item = memoryItemSchema.parse(input);
-  const refusal = repositoryStoreRefusal(item);
-  if (refusal) throw new Error(refusal);
+  const item = checkedMemoryItem(input);
   const directory = memoryDirectory(projectRoot);
+  await resolveContainedProjectPath(projectRoot, directory);
   await mkdir(directory, { recursive: true });
-  await writeFile(
-    path.join(directory, `${item.id}.json`),
-    `${JSON.stringify(item, null, 2)}\n`,
-    { encoding: "utf8", flag: "wx" },
-  );
+  await writeFile(path.join(directory, `${item.id}.json`), serialize(item), {
+    flag: "wx",
+  });
   return item;
+}
+
+function serialize(item: MemoryItem) {
+  return JSON.stringify(item, null, 2) + "\n";
+}
+
+export class MemoryRefusal extends Error {}
+
+export function checkedMemoryItem(input: unknown): MemoryItem {
+  const parsed = memoryItemSchema.safeParse(input);
+  if (!parsed.success)
+    throw new MemoryRefusal(
+      "Invalid memory field: " +
+        String(parsed.error.issues[0]?.path[0] ?? "item"),
+    );
+  const item = parsed.data;
+  const refusal = repositoryStoreRefusal(item);
+  if (refusal) throw new MemoryRefusal(refusal);
+  for (const [field, value] of Object.entries(item)) {
+    const rule = scan(value) ?? secretRules(field)[0];
+    if (rule)
+      throw new MemoryRefusal(
+        `Secret detected in ${Object.hasOwn(memoryItemSchema.shape, field) ? field : "extension"} (${rule}). Reword the item.`,
+      );
+  }
+  return item;
+}
+
+// Inspect decoded strings, including references, provenance and future fields.
+function scan(value: unknown): string | undefined {
+  if (typeof value === "string") return secretRules(value)[0];
+  if (value && typeof value === "object") {
+    for (const [key, child] of Object.entries(value)) {
+      const rule = secretRules(key)[0] ?? scan(child);
+      if (rule) return rule;
+    }
+  }
+  return undefined;
+}
+
+/** Serialize reviews of the same item and reject changes made during confirmation. */
+export async function transitionMemory(
+  root: string,
+  before: MemoryItem,
+  after: MemoryItem,
+  replacement?: MemoryItem,
+) {
+  const next = checkedMemoryItem(after);
+  const fresh = replacement && checkedMemoryItem(replacement);
+  if (
+    before.id !== next.id ||
+    (fresh
+      ? before.status !== "approved" ||
+        next.status !== "superseded" ||
+        next.supersededBy !== fresh.id ||
+        fresh.status !== "approved"
+      : before.status !== "proposed" ||
+        !["approved", "rejected"].includes(next.status))
+  ) {
+    throw new MemoryRefusal("Invalid memory transition.");
+  }
+  const directory = memoryDirectory(root);
+  const file = path.join(directory, before.id + ".json");
+  await resolveContainedProjectPath(root, file);
+  const temp = file + ".pending";
+  const lock = await open(temp, "wx");
+  try {
+    if (
+      !(await lstat(file)).isFile() ||
+      !isDeepStrictEqual(
+        memoryItemSchema.parse(JSON.parse(await readFile(file, "utf8"))),
+        before,
+      )
+    ) {
+      throw new MemoryRefusal(
+        "Memory changed during review. Reload and try again.",
+      );
+    }
+    await lock.writeFile(serialize(next));
+    await lock.close();
+    if (fresh) await createMemoryItem(root, fresh);
+    try {
+      await rename(temp, file);
+    } catch (error) {
+      if (fresh) await rm(path.join(directory, fresh.id + ".json"));
+      throw error;
+    }
+  } finally {
+    await lock.close();
+    await rm(temp, { force: true });
+  }
 }

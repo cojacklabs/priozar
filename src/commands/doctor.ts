@@ -273,6 +273,14 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
         });
         if (projectRoot) {
           const memory = await loadMemoryItems(projectRoot);
+          const waiting = memory.items.filter(
+            (item) => item.status === "proposed",
+          ).length;
+          checks.push({
+            id: "memory-proposals",
+            status: "pass",
+            message: waiting + " memory proposal(s) awaiting approval.",
+          });
           if (memory.skipped.length > 0) {
             checks.push({
               id: "memory-items",
