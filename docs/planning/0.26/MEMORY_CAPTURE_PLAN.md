@@ -1,6 +1,6 @@
 # 0.3.7 Memory capture: plan
 
-Status: Proposed.
+Status: Implemented for 0.3.7 on dev.
 Work item: `issue.add-memory-capture-with-a-secret-scan`.
 
 ## The problem
@@ -33,11 +33,11 @@ Work item: `issue.add-memory-capture-with-a-secret-scan`.
 - **Item sprawl.** Many low-value proposals could bury the useful ones. `list --status proposed` and the doctor count make the queue visible. Pruning waits for 0.4.9.
 - **Shared module change.** Moving the patterns must not change what `gate check` flags. The existing tests pin it.
 
-## Questions for Colton
+## Capture decisions
 
-1. Should `memory add` land `approved` directly? Recommendation: yes. A person who types the lesson has approved it, and a second step would make people skip capture.
-2. Where does the person's name come from? Recommendation: `git config user.name`, with `--author <name>` to override, and a refusal with a clear message when neither exists. No Priozar-level profile field yet.
-3. Is a typed confirmation with no bypass flag acceptable for `approve`? Recommendation: yes, for 0.3.7. It is inconvenient in scripts, which is the point until the server-side approval exists.
+1. Human add requires the same typed terminal confirmation as approve and reject. Only then does it land approved.
+2. Use `git config user.name` with an explicit `--author` override. Refuse when neither is available.
+3. No bypass flag. A deliberate pseudo-terminal can emulate confirmation. Server-side approval follows in 0.4.x.
 
 ## Not in scope
 

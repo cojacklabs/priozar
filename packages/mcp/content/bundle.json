@@ -1,5 +1,5 @@
 {
-  "hash": "ca1d0a3cb79d7c01f7c1d8012db795b78adc6770dd8e9350daaa9c19e5594785",
+  "hash": "6f1530bd38d27a29aa4b1e4cf4643fc8cdad73475a0987caaa41e1453ac82b7e",
   "doctrines": [
     {
       "name": "router",
@@ -1988,6 +1988,16 @@
         {
           "level": "none",
           "text": "Nothing to do. A script that relied on `--help` exiting 2 should check for 0 instead."
+        }
+      ]
+    },
+    {
+      "version": "0.3.7",
+      "date": "2026-12-20",
+      "actions": [
+        {
+          "level": "none",
+          "text": "Existing memory files remain readable. Use `priozar memory list --status proposed` to find pending reviews."
         }
       ]
     }

@@ -12,6 +12,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-20
+
+Local memory capture and review.
+
+- Record human memory with `memory add` or submit untrusted agent proposals with `memory propose`.
+- Review pending items with `memory list --status proposed` and `doctor`. Approve or reject with a reason while retaining the original proposer.
+- Add, approve and reject require interactive confirmation. This guards against accidental automation. A pseudo-terminal can still simulate input.
+- Memory writes use the quality gate's secret patterns. Review files before committing because pattern matching can miss secrets.
+
+### Upgrade
+
+- **None:** Existing memory files remain readable. Use `priozar memory list --status proposed` to find pending reviews.
+
 ## [0.3.6] - 2026-12-20
 
 CLI help clean-up. Every command and subcommand explains itself, for people and for AI agents.
