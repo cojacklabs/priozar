@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 30,
-  "updatedAt": "2026-09-14T00:21:39.288Z",
+  "revision": 31,
+  "updatedAt": "2026-12-20T03:59:02.914Z",
   "data": {
     "assessments": [
       {
@@ -663,6 +663,28 @@
         "status": "active",
         "createdAt": "2026-09-14T00:21:39.179Z",
         "updatedAt": "2026-09-14T00:21:39.179Z"
+      },
+      {
+        "id": "strategy.issue-memory-item-schema-0-3-5",
+        "workId": "issue.memory-item-schema-0-3-5",
+        "factors": {
+          "alignment": "high",
+          "value": "high",
+          "risk": "medium",
+          "cost": "medium",
+          "evidenceStrength": "medium",
+          "dependencyPressure": "high",
+          "complexity": "medium",
+          "releaseConstraint": "medium"
+        },
+        "decision": "next",
+        "rationale": "The schema is the foundation of 0.3.6 to 0.3.10 and 0.4.2 to 0.4.10, so it is high value and highly depended on. Risk is medium because a strict file schema makes an older Priozar refuse a newer file, and a wrong field is costly to change after release. Evidence is medium: the design is in the roadmap and the 0.3.4 record showed the strictness problem, but nothing has been tested with real memory. Decision is next, not now, until the eight open questions in MEMORY_ITEM_SCHEMA_OPEN_QUESTIONS.md are answered.",
+        "evidenceIds": [],
+        "resultingDecision": "decision.issue-memory-item-schema-0-3-5-strategic-assessment-recommends-next",
+        "supersedes": null,
+        "status": "active",
+        "createdAt": "2026-12-20T03:59:02.885Z",
+        "updatedAt": "2026-12-20T03:59:02.885Z"
       }
     ]
   }

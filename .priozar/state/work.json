@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 836,
-  "updatedAt": "2026-12-20T01:50:31.114Z",
+  "revision": 846,
+  "updatedAt": "2026-12-20T04:21:27.616Z",
   "data": {
     "features": [
       {
@@ -5351,6 +5351,69 @@
             "docs",
             "CHANGELOG.md",
             "test"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record personal memory research and 0.3.5 questions",
+        "description": "Record the three personal memory ideas as research proposals and list the open questions for the 0.3.5 schema assessment.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T03:52:23.595Z",
+        "updatedAt": "2026-12-20T03:52:30.026Z",
+        "id": "issue.record-personal-memory-research-and-0-3-5-questions",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Memory item schema (0.3.5)",
+        "description": "A typed memory item with kind, provenance, trust status, scope and references, stored as repository files. Phase 0.3.5 of the organization roadmap.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T03:58:53.125Z",
+        "updatedAt": "2026-12-20T04:05:55.386Z",
+        "id": "issue.memory-item-schema-0-3-5",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Clean up CLI help for users and AIs",
+        "description": "Give every command and subcommand its own --help with an overview, subcommands and every switch, so users and AIs can learn the CLI from the CLI itself (for example priozar memory --help). Replace the usage-error response to --help.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T04:14:35.643Z",
+        "updatedAt": "2026-12-20T04:14:35.643Z",
+        "id": "issue.clean-up-cli-help-for-users-and-ais",
+        "scope": {
+          "include": [
+            "apps/core-cli",
+            "src/commands",
+            "docs",
+            "test"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Schedule CLI help as 0.3.6",
+        "description": "Put the CLI help clean-up before capture and move the capture and later memory phases up by one.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T04:21:27.038Z",
+        "updatedAt": "2026-12-20T04:21:27.597Z",
+        "id": "issue.schedule-cli-help-as-0-3-6",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
           ],
           "exclude": []
         }

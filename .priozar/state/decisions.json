@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 291,
-  "updatedAt": "2026-12-20T01:50:30.936Z",
+  "revision": 296,
+  "updatedAt": "2026-12-20T04:21:27.414Z",
   "data": {
     "decisions": [
       {
@@ -6913,6 +6913,117 @@
         "kind": "feature-note",
         "createdAt": "2026-12-20T01:50:30.930Z",
         "updatedAt": "2026-12-20T01:50:30.930Z"
+      },
+      {
+        "id": "decision.personal-memory-ideas-are-recorded-as-research-proposals-with-no-version-and-the",
+        "statement": "Personal memory ideas are recorded as research proposals with no version, and the 0.3.5 schema questions are listed for its strategy assessment.",
+        "reasoning": "The ideas are a second product with a different customer and more sensitive data. The 0.3.5 to 0.4.10 memory work is the foundation for them, so the order stays, and the schema questions that are cheap now and costly later are settled first.",
+        "consequences": [
+          "No code, claim or roadmap version for personal memory. The 0.3.5 assessment must answer the open questions before the schema is built."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "memory"
+        ],
+        "relatedWork": [
+          "issue.record-personal-memory-research-and-0-3-5-questions"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T03:52:29.862Z",
+        "updatedAt": "2026-12-20T03:52:29.862Z"
+      },
+      {
+        "id": "decision.issue-memory-item-schema-0-3-5-strategic-assessment-recommends-next",
+        "statement": "issue.memory-item-schema-0-3-5: strategic assessment recommends next",
+        "reasoning": "The schema is the foundation of 0.3.6 to 0.3.10 and 0.4.2 to 0.4.10, so it is high value and highly depended on. Risk is medium because a strict file schema makes an older Priozar refuse a newer file, and a wrong field is costly to change after release. Evidence is medium: the design is in the roadmap and the 0.3.4 record showed the strictness problem, but nothing has been tested with real memory. Decision is next, not now, until the eight open questions in MEMORY_ITEM_SCHEMA_OPEN_QUESTIONS.md are answered.",
+        "consequences": [
+          "alignment=high, value=high, risk=medium, cost=medium, evidenceStrength=medium, dependencyPressure=high, complexity=medium, releaseConstraint=medium"
+        ],
+        "scope": [
+          "strategy"
+        ],
+        "keywords": [
+          "strategy",
+          "next"
+        ],
+        "relatedWork": [
+          "issue.memory-item-schema-0-3-5"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-20T03:59:02.896Z",
+        "updatedAt": "2026-12-20T03:59:02.896Z"
+      },
+      {
+        "id": "decision.the-0-3-5-memory-item-schema-follows-the-eight-accepted-recommendations-optional",
+        "statement": "The 0.3.5 memory item schema follows the eight accepted recommendations: optional references, a reserved person scope, no new kind yet, a sensitivity label, per-file schemaVersion with tolerated unknown fields, rejected and superseded statuses, and an AI provenance with an opaque session.",
+        "reasoning": "A strict schema makes an older Priozar refuse a newer file, as 0.3.4 showed, so the compatibility rule and the statuses are fixed before release. The references field is needed by 0.4.9.",
+        "consequences": [
+          "The repository store refuses person scope and personal sensitivity until personal storage is decided. A kind can be added later without breaking older installs, which skip what they cannot read."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "memory"
+        ],
+        "relatedWork": [
+          "issue.memory-item-schema-0-3-5"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T04:04:01.563Z",
+        "updatedAt": "2026-12-20T04:04:01.563Z"
+      },
+      {
+        "id": "decision.priozar-memory-is-read-only-in-0-3-5-and-item-files-tolerate-unknown-fields-and",
+        "statement": "priozar memory is read-only in 0.3.5, and item files tolerate unknown fields and are skipped, not fatal, when a newer Priozar wrote them.",
+        "reasoning": "Capture belongs to 0.3.6 with the secret scan, so 0.3.5 ships only the format and read commands. Skipping instead of failing avoids the 0.3.4 problem where a strict schema breaks older installs.",
+        "consequences": [
+          "No way to add items from the CLI until 0.3.6. Doctor warns about skipped files."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "memory"
+        ],
+        "relatedWork": [
+          "issue.memory-item-schema-0-3-5"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-20T04:05:55.219Z",
+        "updatedAt": "2026-12-20T04:05:55.219Z"
+      },
+      {
+        "id": "decision.cli-help-is-release-0-3-6-before-capture-and-capture-and-the-later-memory-phases",
+        "statement": "CLI help is release 0.3.6, before capture, and capture and the later memory phases move to 0.3.7 through 0.3.11.",
+        "reasoning": "Capture adds memory add and memory propose with several switches that should ship documented, so users and AIs can learn the CLI from priozar <command> --help.",
+        "consequences": [
+          "The roadmap has 41 phases. Every command needs its own help and a test fails when one lacks it."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "cli"
+        ],
+        "relatedWork": [
+          "issue.schedule-cli-help-as-0-3-6"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T04:21:27.407Z",
+        "updatedAt": "2026-12-20T04:21:27.407Z"
       }
     ]
   }
