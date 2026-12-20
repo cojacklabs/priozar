@@ -133,7 +133,11 @@ The same guide is at <https://priozar.sh/upgrade> (plain text:
 ## Memory items
 
 ```bash
-priozar memory list [--json]       # the project's memory items
+priozar memory add --kind convention --title "Small commits" --body "Keep changes focused."
+priozar memory propose --kind learning --title "Schema" --body-file note.txt --agent codex --session s1
+priozar memory list [--status <status>] [--json]
+priozar memory approve memory.schema
+priozar memory reject memory.other --reason "Already documented"
 priozar memory show <id>           # one item as JSON
 priozar memory --help              # what the command does and every switch
 ```
@@ -149,8 +153,22 @@ The repository store holds project and organization items only. It refuses a
 `person` scope and a `personal` sensitivity. Each file carries its own
 `schemaVersion`, and unknown fields are kept. A file this Priozar cannot read,
 from a newer version or with an unknown kind, is skipped with a reason, and
-`priozar doctor` warns about it. The commands here only read. Capture arrives in
-0.3.7.
+`priozar doctor` warns about it. Doctor also counts pending proposals. Use `memory list --status proposed` to review them.
+Only approved items represent trusted memory. Add records an approved item. Use
+`add --supersedes <id>` to replace a previous approved item while retaining its history.
+Propose records the agent and opaque session ID. Approve and reject preserve that provenance.
+
+Add, approve and reject use `git config user.name` or an explicit `--author`.
+Both input and output must be terminals. Type the displayed action and ID.
+This prevents accidental scripted approval but cannot stop deliberate pseudo-terminal
+automation. There is no confirmation bypass.
+
+Supply exactly one of `--body`, `--body-file` or `--stdin`. End interactive input with a
+single dot on its own line. Only propose accepts piped input. Repeat `--ref path:README.md`,
+`--ref symbol:run` or `--ref decision:decision.example` as needed.
+Every write scans for recognized secret patterns, including references and rejection
+reasons. A match blocks the write without echoing the value. The scan can miss secrets.
+Review files yourself before committing. Other clones see changes only after Git sync.
 
 ## Memory and Planning
 

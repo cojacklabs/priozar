@@ -38,7 +38,7 @@ A value that starts with `--` is read as a switch, so word values so they do not
 | --------------------- | --------------------------------------------- |
 | [`why`](why.md)       | Search decision rationale                     |
 | [`decide`](decide.md) | Record or supersede an architectural decision |
-| [`memory`](memory.md) | List and show the project memory items        |
+| [`memory`](memory.md) | Capture, review and inspect project memory    |
 
 ## Strategy and learning
 
