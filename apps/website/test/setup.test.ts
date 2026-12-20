@@ -50,7 +50,7 @@ describe("getting started", () => {
   it("introduces project memory before the single prompt without scroll instructions", () => {
     const home = page("/").querySelector("main")!;
     expect(flat(home.text)).toMatch(
-      /Priozar keeps your plan.*repository.*Paste this into your AI/,
+      /Priozar keeps your plan.*repository.*Paste this into AI to get started[.]/,
     );
     expect(home.text).not.toMatch(/scroll to read/i);
   });

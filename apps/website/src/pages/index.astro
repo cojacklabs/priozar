@@ -19,7 +19,7 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
       <p class="intro">{description}</p>
     </section>
     <section id="setup" aria-labelledby="action">
-      <p class="lede" id="action">Paste this into your AI to connect Priozar MCP.</p>
+      <p class="lede" id="action">Paste this into AI to get started.</p>
       <pre data-prompt><span class="prompt-text" role="region" aria-label="Priozar setup prompt" tabindex="0">{PROMPT_LINES.map((line, index) => <span class="line">{index ? " " : ""}{line}</span>)}</span></pre>
       <p class="muted">If your AI can’t open links, share the <a href="/agents">agent guide</a> and <a href="/connect.md">connection settings</a>.</p>
     </section>
