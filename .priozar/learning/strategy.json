@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 31,
-  "updatedAt": "2026-12-20T03:59:02.914Z",
+  "revision": 32,
+  "updatedAt": "2026-12-20T04:53:09.604Z",
   "data": {
     "assessments": [
       {
@@ -685,6 +685,28 @@
         "status": "active",
         "createdAt": "2026-12-20T03:59:02.885Z",
         "updatedAt": "2026-12-20T03:59:02.885Z"
+      },
+      {
+        "id": "strategy.issue-clean-up-cli-help-for-users-and-ais",
+        "workId": "issue.clean-up-cli-help-for-users-and-ais",
+        "factors": {
+          "alignment": "high",
+          "value": "high",
+          "risk": "low",
+          "cost": "high",
+          "evidenceStrength": "high",
+          "dependencyPressure": "medium",
+          "complexity": "medium",
+          "releaseConstraint": "low"
+        },
+        "decision": "now",
+        "rationale": "Colton asked for this directly and scheduled it ahead of capture. Value is high: today most commands answer --help with a usage error (exit 2), so an AI or a new user cannot learn a command from the CLI, and 0.3.7 capture would add switches nobody can discover. Risk is low because help text is additive, with one behaviour change: --help after a command becomes exit 0 with help text instead of exit 2. Cost is high because there are about 50 commands, and the fix is a single help registry feeding --help, the CLI reference doc and the MCP get_cli_reference tool, plus a guard test so a new command cannot ship without help. Evidence is strong: the gap is observable today. Decision is now.",
+        "evidenceIds": [],
+        "resultingDecision": "decision.issue-clean-up-cli-help-for-users-and-ais-strategic-assessment-recommends-now",
+        "supersedes": null,
+        "status": "active",
+        "createdAt": "2026-12-20T04:53:09.576Z",
+        "updatedAt": "2026-12-20T04:53:09.576Z"
       }
     ]
   }
