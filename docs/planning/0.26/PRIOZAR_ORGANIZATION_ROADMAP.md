@@ -241,6 +241,17 @@ organization's standards its own.
 
 ## Open items
 
+- **CLI help for users and AIs (reminder, not yet scheduled).** Every command
+  and subcommand needs its own `--help` with an overview, its subcommands and
+  every switch, so a person or an AI can learn the CLI from the CLI itself, for
+  example `priozar memory --help`. Today `--help` after a command is a usage
+  error with exit status 2, and only `priozar memory` has a help text, added in
+  0.3.5. The work is a shared help registry, one entry per command, that also
+  feeds `docs/PRIOZAR_CLI_REFERENCE.md` and the MCP `get_cli_reference` tool so
+  they cannot drift apart, plus a test that fails when a command has no help.
+  Recommended slot: before 0.3.6, because capture adds `memory add` and
+  `memory propose` with several switches that should ship documented. It needs
+  the owner to choose the slot.
 - Before the first paying customer, a short privacy statement should state the
   data terms above. This is a recommendation, not legal advice, and is not yet
   scheduled as a phase.

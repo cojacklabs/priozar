@@ -1,5 +1,5 @@
 {
-  "hash": "6f13bac2eaeaed226b0a33a5af4df70040ee3c6888804eead2230e6233ba48d6",
+  "hash": "1f23c1e3461cea879bea2cab8aa37e814be753da67f3509c7e0c8e7d34411ed8",
   "doctrines": [
     {
       "name": "router",
@@ -1547,7 +1547,7 @@
     {
       "id": "memory-items",
       "title": "Memory items",
-      "text": "## Memory items\n\n```bash\npriozar memory list [--json]       # the project's memory items\npriozar memory show <id>           # one item as JSON\n```\n\nA memory item is one file in `.priozar/memory/`, such as\n`memory.use-short-steps.json`. It has a kind (learning, convention, how-to,\ngotcha or decision-summary), a title and body, a scope, a trust status\n(proposed, approved, rejected with a reason, or superseded by another item),\nprovenance (a person, or an AI with an agent name and an opaque session id),\nand optional references (path, symbol or decision) and `sensitivity`.\n\nThe repository store holds project and organization items only. It refuses a\n`person` scope and a `personal` sensitivity. Each file carries its own\n`schemaVersion`, and unknown fields are kept. A file this Priozar cannot read,\nfrom a newer version or with an unknown kind, is skipped with a reason, and\n`priozar doctor` warns about it. The commands here only read. Capture arrives in\n0.3.6."
+      "text": "## Memory items\n\n```bash\npriozar memory list [--json]       # the project's memory items\npriozar memory show <id>           # one item as JSON\npriozar memory --help              # what the command does and every switch\n```\n\nA memory item is one file in `.priozar/memory/`, such as\n`memory.use-short-steps.json`. It has a kind (learning, convention, how-to,\ngotcha or decision-summary), a title and body, a scope, a trust status\n(proposed, approved, rejected with a reason, or superseded by another item),\nprovenance (a person, or an AI with an agent name and an opaque session id),\nand optional references (path, symbol or decision) and `sensitivity`.\n\nThe repository store holds project and organization items only. It refuses a\n`person` scope and a `personal` sensitivity. Each file carries its own\n`schemaVersion`, and unknown fields are kept. A file this Priozar cannot read,\nfrom a newer version or with an unknown kind, is skipped with a reason, and\n`priozar doctor` warns about it. The commands here only read. Capture arrives in\n0.3.6."
     },
     {
       "id": "memory-and-planning",

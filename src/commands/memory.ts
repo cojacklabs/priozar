@@ -9,6 +9,29 @@ export interface MemoryCommandOptions {
   startDirectory: string;
 }
 
+export const MEMORY_HELP = `priozar memory: read the project's memory items
+
+Usage:
+  priozar memory list [--json]
+  priozar memory show <id>
+  priozar memory --help
+
+Subcommands:
+  list   One line per item: id, status, kind, scope and title. A file this
+         Priozar cannot read is listed as skipped, with the reason.
+  show   Print one item as JSON. It fails if the id is unknown.
+
+Switches:
+  --json        With list, print { items, skipped } as JSON.
+  -h, --help    Show this help.
+
+Items are files in .priozar/memory/, such as memory.use-short-steps.json.
+These commands only read. They never change an item or the project.
+Adding items arrives in a later release.
+
+Exit status: 0 on success, 2 for a usage error, and a not-found status when
+show is given an unknown id.`;
+
 function usage(output: LogWriter): ExitCode {
   output.stderr("Usage: priozar memory list [--json] | memory show <id>");
   return EXIT_CODE.usage;
@@ -19,6 +42,16 @@ export async function runMemoryCommand(
   options: MemoryCommandOptions,
 ): Promise<ExitCode> {
   const [action, ...rest] = options.args;
+  if (
+    action === "--help" ||
+    action === "-h" ||
+    action === "help" ||
+    rest.includes("--help") ||
+    rest.includes("-h")
+  ) {
+    options.output.stdout(MEMORY_HELP);
+    return EXIT_CODE.success;
+  }
   const json = rest.includes("--json");
   const operands = rest.filter((argument) => argument !== "--json");
   const listing = action === "list" && operands.length === 0;

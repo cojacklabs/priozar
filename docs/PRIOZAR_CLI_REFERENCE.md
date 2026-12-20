@@ -128,6 +128,7 @@ The same guide is at <https://priozar.sh/upgrade> (plain text:
 ```bash
 priozar memory list [--json]       # the project's memory items
 priozar memory show <id>           # one item as JSON
+priozar memory --help              # what the command does and every switch
 ```
 
 A memory item is one file in `.priozar/memory/`, such as
