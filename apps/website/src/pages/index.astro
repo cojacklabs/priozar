@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { KICKSTART_PROMPT } from "../data/site.ts";
-import { escapeHtml } from "../lib/html.ts";
+import { GUIDE_URL, SETUP_FILES, SETUP_REQUEST } from "../data/site.ts";
 import { homeStructuredData } from "../lib/seo.ts";
 
 const description =
@@ -15,10 +14,10 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
 <Layout title="Priozar: project memory for coding agents" {description}>
   <script slot="head" type="application/ld+json" set:html={structuredData} />
   <section id="setup" aria-labelledby="intro">
-    <h1 id="intro">Start a project or pick up where you left off.</h1>
-    <p class="lede">Paste this into your AI to connect Priozar MCP.</p>
-    <pre data-prompt set:html={`<code>${escapeHtml(KICKSTART_PROMPT)}</code>`} />
-    <p class="muted">If your AI can’t open links, share the <a href="/agents">agent guide</a> and <a href="/connect.md">connection settings</a>.</p>
+    <h1 id="intro">Start or resume your project.</h1>
+    <p class="lede">Paste this prompt into your AI. <span class="hint">Scroll to read it all.</span></p>
+    <pre data-prompt><span class="prompt-text" role="region" aria-label="Priozar setup prompt" tabindex="0">{SETUP_REQUEST}{"\n"}{SETUP_FILES.map(file => (<>{"\n"}<span class="url">https://<wbr />{new URL(GUIDE_URL).hostname}/<wbr /><span class="filename">{file}</span></span></>))}</span></pre>
+    <p class="muted">Guides: <a href="/agents">For agents</a> · <a href="/connect.md">Connection settings</a></p>
   </section>
 </Layout>
 
@@ -28,18 +27,53 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
     margin: clamp(1rem, 10vw - 2rem, 7rem) auto;
   }
   h1 {
+    font-size: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
     text-wrap: balance;
     margin: 0 0 1rem;
   }
   .lede {
-    margin: 0 0 1.5rem;
+    text-wrap: balance;
+    font-size: 1rem;
+    margin: 0 0 1rem;
   }
   #setup pre {
     background: var(--panel);
-    padding: clamp(1rem, 3vw, 1.5rem);
+    padding: clamp(12px, 3vw, 24px);
+    font-family: var(--sans);
     line-height: 1.65;
     font-size: 1rem;
     user-select: all;
+  }
+  .prompt-text {
+    display: block;
+  }
+  .hint {
+    display: none;
+  }
+  @media (max-width: 599px) {
+    .prompt-text {
+      max-height: 4.95em;
+      max-height: 3lh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--panel);
+    }
+    .hint {
+      display: block;
+      font-size: 0.875rem;
+    }
+  }
+  .url {
+    font-size: 0.875rem;
+    color: var(--accent);
+  }
+  .filename, .muted a {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .muted {
+    font-size: 0.875rem;
   }
   #setup :global(.copyable button) {
     position: static;
@@ -47,7 +81,10 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
     justify-content: center;
     gap: 0.6rem;
     width: 100%;
+    height: auto;
     min-height: 48px;
+    padding: 0.5rem;
+    overflow-wrap: anywhere;
     font: 600 1rem var(--mono);
     color: var(--background);
     background: var(--accent);
