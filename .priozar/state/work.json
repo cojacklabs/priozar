@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 843,
-  "updatedAt": "2026-12-20T04:14:35.652Z",
+  "revision": 846,
+  "updatedAt": "2026-12-20T04:21:27.616Z",
   "data": {
     "features": [
       {
@@ -5399,6 +5399,21 @@
             "src/commands",
             "docs",
             "test"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Schedule CLI help as 0.3.6",
+        "description": "Put the CLI help clean-up before capture and move the capture and later memory phases up by one.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T04:21:27.038Z",
+        "updatedAt": "2026-12-20T04:21:27.597Z",
+        "id": "issue.schedule-cli-help-as-0-3-6",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
           ],
           "exclude": []
         }

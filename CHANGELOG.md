@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.3.5] - 2026-12-20
 
-Memory item schema. The format for project memory, ahead of capture in 0.3.6.
+Memory item schema. The format for project memory, ahead of capture in 0.3.7.
 
 ### Added
 
@@ -33,7 +33,7 @@ Memory item schema. The format for project memory, ahead of capture in 0.3.6.
 
 ### Upgrade
 
-- **None:** Nothing to do. There are no memory items until capture arrives in 0.3.6, and `priozar memory list` reports "No memory items."
+- **None:** Nothing to do. There are no memory items until capture arrives in 0.3.7, and `priozar memory list` reports "No memory items."
 
 ## [0.3.4] - 2026-12-20
 

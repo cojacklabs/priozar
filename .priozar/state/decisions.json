@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 295,
-  "updatedAt": "2026-12-20T04:05:55.226Z",
+  "revision": 296,
+  "updatedAt": "2026-12-20T04:21:27.414Z",
   "data": {
     "decisions": [
       {
@@ -7002,6 +7002,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-20T04:05:55.219Z",
         "updatedAt": "2026-12-20T04:05:55.219Z"
+      },
+      {
+        "id": "decision.cli-help-is-release-0-3-6-before-capture-and-capture-and-the-later-memory-phases",
+        "statement": "CLI help is release 0.3.6, before capture, and capture and the later memory phases move to 0.3.7 through 0.3.11.",
+        "reasoning": "Capture adds memory add and memory propose with several switches that should ship documented, so users and AIs can learn the CLI from priozar <command> --help.",
+        "consequences": [
+          "The roadmap has 41 phases. Every command needs its own help and a test fails when one lacks it."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "cli"
+        ],
+        "relatedWork": [
+          "issue.schedule-cli-help-as-0-3-6"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T04:21:27.407Z",
+        "updatedAt": "2026-12-20T04:21:27.407Z"
       }
     ]
   }

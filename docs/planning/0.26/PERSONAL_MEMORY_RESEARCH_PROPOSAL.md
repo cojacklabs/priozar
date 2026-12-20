@@ -46,7 +46,7 @@ and finds a past finding with a query.
 
 - It sits on top of the memory work. The 0.4.8 review inbox is terminal-only,
   and a web view is not planned.
-- It needs the lessons to exist first, so it comes after 0.3.5 through 0.3.10
+- It needs the lessons to exist first, so it comes after 0.3.5 through 0.3.11
   and the 0.4.2 memory API.
 - A web view of personal memory brings account, sharing and search design that
   the engineering use does not need.

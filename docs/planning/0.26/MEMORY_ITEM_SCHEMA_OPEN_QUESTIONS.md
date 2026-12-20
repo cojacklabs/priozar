@@ -6,7 +6,7 @@ Roadmap row: 0.3.5 Memory item schema, in `PRIOZAR_ORGANIZATION_ROADMAP.md`.
 
 The 0.3.5 schema is a typed memory item with a kind, provenance, a trust status
 and a scope, stored as files in the repository. Later releases depend on it:
-0.3.6 capture, 0.4.2 the memory API, 0.4.8 the review inbox and 0.4.9 the stale
+0.3.7 capture, 0.4.2 the memory API, 0.4.8 the review inbox and 0.4.9 the stale
 check. Each question below is cheap to settle now and expensive to change after
 a release, because a strict schema makes an older Priozar refuse a newer file.
 
@@ -25,7 +25,7 @@ a release, because a strict schema makes an older Priozar refuse a newer file.
    fits none of them. Is it a new kind, or a convention with a person scope?
 4. **Sensitivity.** Should an item carry a sensitivity label, so a health or
    personal item is never written to a shared repository or synced without a
-   person's explicit choice? The capture step in 0.3.6 runs a secret scan, and a
+   person's explicit choice? The capture step in 0.3.7 runs a secret scan, and a
    personal-data check is a separate question.
 5. **Where personal items are stored.** A repository is shared. If a `person`
    scope exists, personal items need a location that is not committed, such as
@@ -52,7 +52,7 @@ call moves to now.
 | 1   | Add an optional `references` list in 0.3.5. Each entry has a type (path, symbol or decision) and a value. 0.4.9 cannot flag stale memory without it, and adding it later forces a second schema change.                                            |
 | 2   | Reserve `person` as a scope value, and have the repository store refuse it until question 5 is settled. This keeps the enum from changing later without storing personal items in a shared place.                                                  |
 | 3   | Do not add a `working-preference` kind yet. Keep the five kinds in the roadmap, and make the kind list extendable under question 6, so a kind can be added in a later release without breaking older installs.                                     |
-| 4   | Add an optional `sensitivity` field, `normal` by default and `personal` as the other value. Capture in 0.3.6 refuses to write a `personal` item to the repository store. It is a label only and detects nothing.                                   |
+| 4   | Add an optional `sensitivity` field, `normal` by default and `personal` as the other value. Capture in 0.3.7 refuses to write a `personal` item to the repository store. It is a label only and detects nothing.                                   |
 | 5   | Out of 0.3.5. Repository items live in the repository. A store for personal items is part of the personal memory proposals and needs the customer question answered first.                                                                         |
 | 6   | Most important. Every item file carries its own `schemaVersion`. Priozar tolerates unknown fields. It skips an item with a newer schema version, with a warning that names the file, and does not fail the command. This avoids the 0.3.4 problem. |
 | 7   | Add `rejected` and `superseded` now. A rejected item keeps a reason, and a superseded one names its replacement, so the 0.4.8 inbox can show history. Adding a status later is a breaking change for older installs.                               |

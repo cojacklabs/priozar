@@ -37,7 +37,7 @@ function usage(output: LogWriter): ExitCode {
   return EXIT_CODE.usage;
 }
 
-/** Read-only for now. Capture arrives in 0.3.6. */
+/** Read-only for now. Capture arrives in 0.3.7. */
 export async function runMemoryCommand(
   options: MemoryCommandOptions,
 ): Promise<ExitCode> {

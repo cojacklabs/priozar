@@ -143,7 +143,7 @@ The repository store holds project and organization items only. It refuses a
 `schemaVersion`, and unknown fields are kept. A file this Priozar cannot read,
 from a newer version or with an unknown kind, is skipped with a reason, and
 `priozar doctor` warns about it. The commands here only read. Capture arrives in
-0.3.6.
+0.3.7.
 
 ## Memory and Planning
 
