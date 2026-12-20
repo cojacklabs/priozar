@@ -1,3 +1,4 @@
+import { GUARDRAIL_COMMANDS } from "./guardrails.js";
 import { LIFECYCLE_COMMANDS } from "./lifecycle.js";
 import type { HelpCommand, HelpOption } from "./types.js";
 
@@ -20,6 +21,7 @@ function factor(flag: string, meaning: string): HelpOption {
 
 export const HELP_REGISTRY: readonly HelpCommand[] = [
   ...LIFECYCLE_COMMANDS,
+  ...GUARDRAIL_COMMANDS,
   {
     name: "status",
     summary: "Show concise project status and relevant next commands",

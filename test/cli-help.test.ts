@@ -34,18 +34,9 @@ function run(args: string[]) {
 const PENDING = [
   "artifact",
   "changelog",
-  "check",
-  "constitution",
   "credentials",
   "design",
-  "doctrine",
-  "profile",
-  "audit",
-  "domain",
-  "evidence",
-  "gate",
   "help",
-  "init",
   "intent",
   "learning",
   "research",
@@ -66,11 +57,14 @@ const PENDING = [
   "migrate",
   "update",
   "upgrade",
-  "trace",
   "tui",
   "twin",
   "version",
 ];
+
+const GIT_FLAGS: Record<string, string[]> = {
+  gate: ["--name-only", "--others", "--exclude-standard"],
+};
 
 function listedCommands(): string[] {
   const block = PRIOZAR_HELP.split("Commands:\n")[1]?.split("\n\n")[0] ?? "";
@@ -158,6 +152,11 @@ describe("command help registry", () => {
       done: ["src/commands/done.ts"],
       why: ["src/commands/why.ts"],
       context: ["src/commands/context.ts"],
+      check: ["src/commands/check.ts"],
+      gate: ["src/commands/gate.ts"],
+      audit: ["src/commands/audit.ts"],
+      trace: ["src/commands/traceability.ts"],
+      evidence: ["src/commands/evidence.ts"],
     };
     for (const [name, files] of Object.entries(sources)) {
       const command = HELP_REGISTRY.find((entry) => entry.name === name);
@@ -176,6 +175,8 @@ describe("command help registry", () => {
           ),
         );
         used.delete("--help");
+        // Arguments the command passes to other programs, not Priozar switches.
+        for (const flag of GIT_FLAGS[name] ?? []) used.delete(flag);
         const undocumented = [...used].filter((flag) => !documented.has(flag));
         expect(undocumented, `${name}: ${file}`).toEqual([]);
       }
