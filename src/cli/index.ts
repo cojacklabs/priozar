@@ -52,6 +52,7 @@ import { runResumeCommand } from "../commands/resume.js";
 import { runTuiCommand } from "../commands/tui.js";
 import { runWhyCommand } from "../commands/why.js";
 import { runStrategyCommand } from "../commands/strategy.js";
+import { wantsHelp } from "../../apps/core-cli/src/help/index.js";
 import { runStatusCommand } from "../../apps/core-cli/src/status.js";
 import { launchPriozarAgent } from "../../apps/core-cli/src/agent-launcher.js";
 import { GlobalWorkspaceStore } from "../workspace/global-store.js";
@@ -106,7 +107,10 @@ export async function main(
 ): Promise<number> {
   try {
     let normalizedArgs = [...args];
-    if (normalizedArgs[0] === "use") {
+    if (
+      normalizedArgs[0] === "use" &&
+      !wantsHelp(normalizedArgs.slice(1), { helpOnlyFirst: true })
+    ) {
       const alias = normalizedArgs[1];
       if (!alias) return EXIT_CODE.usage;
       const config = await new GlobalWorkspaceStore().read();
@@ -138,7 +142,7 @@ export async function main(
       ? path.resolve(projectDirectory)
       : process.cwd();
     // Before the lifecycle guard: each MCP tool call is guarded on its own.
-    if (cliArgs[0] === "mcp") {
+    if (cliArgs[0] === "mcp" && !wantsHelp(cliArgs.slice(1))) {
       const { serveMcp } = await import("../mcp/serve.js");
       return await serveMcp({
         args: cliArgs.slice(1),

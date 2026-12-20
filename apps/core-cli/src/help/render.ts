@@ -179,7 +179,7 @@ export function renderSubcommandHelp(
 /** True when a help switch appears before any `--` terminator. */
 export function wantsHelp(
   args: readonly string[],
-  command?: HelpCommand,
+  command?: Pick<HelpCommand, "helpOnlyFirst">,
 ): boolean {
   if (command?.helpOnlyFirst) {
     return args.length > 0 && HELP_FLAGS.has(args[0] as string);

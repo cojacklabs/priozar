@@ -33,10 +33,7 @@ function run(args: string[]) {
 /** Commands that still lack a registry entry. 0.3.6 empties this list. */
 const PENDING = [
   "artifact",
-  "changelog",
-  "credentials",
   "design",
-  "help",
   "intent",
   "learning",
   "research",
@@ -46,24 +43,16 @@ const PENDING = [
   "orchestrate",
   "schemas",
   "contract",
-  "projects",
-  "attach",
-  "detach",
-  "use",
-  "mcp",
-  "agents",
-  "assets",
   "bootstrap",
-  "migrate",
-  "update",
-  "upgrade",
-  "tui",
-  "twin",
-  "version",
 ];
 
-const GIT_FLAGS: Record<string, string[]> = {
+/** Flags in a command's source that are not its own switches. */
+const IGNORED: Record<string, string[]> = {
+  // Arguments passed to git.
   gate: ["--name-only", "--others", "--exclude-standard"],
+  // changelog.ts also holds the upgrade command, and passes --tags to git.
+  changelog: ["--tags", "--acknowledge", "--from"],
+  upgrade: ["--all", "--since", "--tags"],
 };
 
 function listedCommands(): string[] {
@@ -157,6 +146,13 @@ describe("command help registry", () => {
       audit: ["src/commands/audit.ts"],
       trace: ["src/commands/traceability.ts"],
       evidence: ["src/commands/evidence.ts"],
+      attach: ["src/commands/attach.ts"],
+      projects: ["src/commands/projects.ts"],
+      migrate: ["src/commands/migrate.ts"],
+      changelog: ["src/commands/changelog.ts"],
+      upgrade: ["src/commands/changelog.ts"],
+      tui: ["src/commands/tui.ts"],
+      twin: ["src/commands/twin.ts"],
     };
     for (const [name, files] of Object.entries(sources)) {
       const command = HELP_REGISTRY.find((entry) => entry.name === name);
@@ -176,7 +172,7 @@ describe("command help registry", () => {
         );
         used.delete("--help");
         // Arguments the command passes to other programs, not Priozar switches.
-        for (const flag of GIT_FLAGS[name] ?? []) used.delete(flag);
+        for (const flag of IGNORED[name] ?? []) used.delete(flag);
         const undocumented = [...used].filter((flag) => !documented.has(flag));
         expect(undocumented, `${name}: ${file}`).toEqual([]);
       }
