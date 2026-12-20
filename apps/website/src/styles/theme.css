@@ -93,7 +93,32 @@ td {
   padding-bottom: 1.5rem;
 }
 
+.github-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #3a4d45;
+  border-radius: 8px;
+}
+
+.github-link:hover,
+.github-link:focus-visible {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+@media (max-width: 44rem) {
+  .site-header nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
 .site-header nav {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;

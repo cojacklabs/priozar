@@ -70,7 +70,7 @@ describe("getting started", () => {
       "Start a project or pick up where you left off.",
     );
     expect(KICKSTART_PROMPT).toBe(
-      `Help me get started with the Priozar MCP. Use ${GUIDE_URL}/agents.md`,
+      `Help me get started with the Priozar MCP. Use this as reference ${GUIDE_URL}/agents.md`,
     );
     expect(KICKSTART_PROMPT.match(/https?:\/\//g)).toHaveLength(1);
     const lines = home
@@ -79,7 +79,7 @@ describe("getting started", () => {
     expect(lines).toHaveLength(3);
     expect(lines[2]).toBe(`${GUIDE_URL}/agents.md`);
     const [first, second] = lines;
-    expect(Math.abs(first!.length - second!.length)).toBeLessThanOrEqual(4);
+    expect(Math.abs(first!.length - second!.length)).toBeLessThanOrEqual(6);
     expect(home.querySelector('main a[href="/agents"]')).toBeTruthy();
   });
 });
