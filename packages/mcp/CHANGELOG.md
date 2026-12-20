@@ -1,5 +1,9 @@
 # @cojacklabs/priozar-mcp
 
+## 0.3.8
+
+Version aligned with Priozar 0.3.8. See the root `CHANGELOG.md`.
+
 ## 0.3.7
 
 Version aligned with Priozar 0.3.7. See the root `CHANGELOG.md`.

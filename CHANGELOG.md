@@ -12,6 +12,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-20
+
+Local MCP memory retrieval and proposals.
+
+### Added
+
+- `list_memory` returns paginated summaries, defaulting to approved items. Filter by status or kind.
+- `get_memory` retrieves an item with its source and review details. Both read tools label unapproved records as `UNTRUSTED_DATA`.
+- `propose_memory` submits an AI proposal through the existing local CLI secret scan. Approval and rejection stay in the terminal.
+
+### Changed
+
+- The repository memory reader skips symbolic link files and refuses directories resolving outside the project. The local MCP withholds records flagged by the secret scan.
+
+### Upgrade
+
+- **Recommended:** Restart your local `priozar mcp` server after updating and refresh the client's tool list. Existing memory files require no migration.
+
 ## [0.3.7] - 2026-12-20
 
 Local memory capture and review.
