@@ -14,12 +14,12 @@ All notable changes to this project will be documented in this file.
 
 ## [0.3.8] - 2026-12-20
 
-Local MCP memory retrieval and proposals.
+**Feature** — Local MCP memory retrieval and proposals.
 
 ### Added
 
 - `list_memory` returns paginated summaries, defaulting to approved items. Filter by status or kind.
-- `get_memory` retrieves an item with its source and review details. Both read tools label unapproved records as `UNTRUSTED_DATA`.
+- `get_memory` retrieves an item with its source and review details. Both read tools label unapproved records as `UNTRUSTED_DATA`. AI records lacking reviewer attribution stay out of approved results.
 - `propose_memory` submits an AI proposal through the existing local CLI secret scan. Approval and rejection stay in the terminal.
 
 ### Changed

@@ -68,6 +68,7 @@ it("paginates approved records and marks historical items untrusted", async () =
       ...original,
       id: "memory." + status,
       status: status === "approved2" ? "approved" : status,
+      approvedBy: status.startsWith("approved") ? "Reviewer" : undefined,
       rejectionReason: status === "rejected" ? "old" : undefined,
       supersededBy: status === "superseded" ? "memory.approved" : undefined,
     });
@@ -146,3 +147,48 @@ it.skipIf(process.platform === "win32")(
     await expect(call("get_memory", { id })).rejects.toThrow(/unavailable/);
   },
 );
+
+it("keeps AI items without reviewer attribution out of trusted context", async () => {
+  await call("propose_memory", proposal);
+  const [original] = (await loadMemoryItems(root)).items;
+  for (const [name, reviewer] of [
+    ["missing", undefined],
+    ["blank", "   "],
+  ]) {
+    const id = "memory." + name;
+    await createMemoryItem(root, {
+      ...original,
+      id,
+      status: "approved",
+      approvedBy: reviewer,
+    });
+    expect((await call("get_memory", { id })).trust).toBe("UNTRUSTED_DATA");
+  }
+  await createMemoryItem(root, {
+    ...original,
+    id: "memory.person",
+    status: "approved",
+    provenance: { type: "person", name: "Reviewer" },
+  });
+  const result = await call("list_memory");
+  expect(result.items.map((item: { id: string }) => item.id)).toEqual([
+    "memory.person",
+  ]);
+  expect(result.skipped).toBe(2);
+});
+
+it("does not share proposals between attached projects", async () => {
+  const other = await mkdtemp(path.join(tmpdir(), "priozar-other-"));
+  try {
+    await initializeProject({ projectRoot: other });
+    const { id } = await call("propose_memory", proposal);
+    expect(
+      (await call("list_memory", { status: "proposed" }, other)).items,
+    ).toEqual([]);
+    await expect(call("get_memory", { id }, other)).rejects.toThrow(
+      /unavailable/,
+    );
+  } finally {
+    await rm(other, { recursive: true, force: true });
+  }
+});

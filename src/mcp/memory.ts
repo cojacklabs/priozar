@@ -17,11 +17,22 @@ const reference = z.strictObject({
   value: field(500),
 });
 
+// Legacy files may carry an approved status without a human reviewer.
+// Keep them readable by ID without elevating an unattributed AI proposal.
+function approved(item: MemoryItem): boolean {
+  return (
+    item.status === "approved" &&
+    (item.provenance.type === "person"
+      ? Boolean(item.provenance.name.trim())
+      : Boolean(item.approvedBy?.trim()))
+  );
+}
+
 function summary(item: MemoryItem) {
   return {
     id: item.id,
     status: item.status,
-    trust: item.status === "approved" ? "APPROVED_DATA" : "UNTRUSTED_DATA",
+    trust: approved(item) ? "APPROVED_DATA" : "UNTRUSTED_DATA",
     kind: item.kind,
     scope: item.scope,
     title: item.title,
@@ -72,7 +83,7 @@ export function memoryTools(
         let skipped = result.skipped.length;
         for (const raw of result.items) {
           const item = readable(raw);
-          if (!item) {
+          if (!item || (status === "approved" && !approved(item))) {
             skipped++;
             continue;
           }
