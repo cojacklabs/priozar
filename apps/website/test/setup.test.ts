@@ -70,9 +70,14 @@ describe("getting started", () => {
       "Start a project or pick up where you left off.",
     );
     expect(KICKSTART_PROMPT).toBe(
-      `Use ${GUIDE_URL}/agents.md and ${GUIDE_URL}/connect.md to help me connect Priozar MCP and start or resume my project.`,
+      `Help me connect Priozar MCP and start or resume my project. Use ${GUIDE_URL}/agents.md`,
     );
-    expect(home.querySelectorAll("pre .line")).toHaveLength(3);
+    expect(KICKSTART_PROMPT.match(/https?:\/\//g)).toHaveLength(1);
+    const lengths = home
+      .querySelectorAll("pre .line")
+      .map((line) => line.text.trim().length);
+    expect(lengths).toHaveLength(3);
+    expect(Math.max(...lengths) - Math.min(...lengths)).toBeLessThanOrEqual(4);
     expect(home.querySelector('main a[href="/agents"]')).toBeTruthy();
   });
 });

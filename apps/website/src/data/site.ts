@@ -107,9 +107,9 @@ export const CLI_SWAP_NOTE =
 
 /** One starting point even when the client cannot run commands. */
 export const PROMPT_LINES = [
-  `Use ${GUIDE_URL}/agents.md`,
-  `and ${GUIDE_URL}/connect.md to help me`,
-  "connect Priozar MCP and start or resume my project.",
+  "Help me connect Priozar MCP and",
+  "start or resume my project. Use",
+  `${GUIDE_URL}/agents.md`,
 ] as const;
 export const KICKSTART_PROMPT = PROMPT_LINES.join(" ");
 

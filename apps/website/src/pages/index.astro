@@ -52,13 +52,21 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
   #setup pre {
     background: var(--panel);
     padding: clamp(12px, 3vw, 24px);
-    font-family: var(--mono);
-    line-height: 1.65;
-    font-size: 1rem;
+    font: 400 0.875rem/1.6 var(--mono);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     user-select: all;
   }
   .prompt-text {
     display: block;
+  }
+  .line {
+    font: inherit;
+  }
+  @media (min-width: 600px) {
+    .prompt-text {
+      text-wrap: balance;
+    }
   }
   @media (max-width: 599px) {
     .prompt-text {

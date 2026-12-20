@@ -64,7 +64,7 @@ export function connectMarkdown(): string {
 export function agentsMarkdown(): string {
   return [
     "# Priozar MCP setup and project handoff",
-    `Use ${GUIDE_URL}/connect.md for the current app’s settings. Give one short answer for this app. Keep the other routes out of the reply.`,
+    `Read this guide and ${GUIDE_URL}/connect.md together. Use the connection settings there for the current app. If that link is unavailable, use the verified settings below. Give one short answer for this app. Keep the other routes out of the reply.`,
     "## Connect first",
     [
       "**Environment** — Use reliable client information or the user’s description. Never infer their device from a sandbox or model name. If a missing detail changes setup, ask only one question and wait.",
