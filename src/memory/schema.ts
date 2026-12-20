@@ -57,6 +57,8 @@ export const memoryItemSchema = z
     editedBy: z.array(z.string().min(1).max(200)).default([]),
     sensitivity: z.enum(MEMORY_SENSITIVITIES).default("normal"),
     references: z.array(referenceSchema).default([]),
+    approvedBy: z.string().min(1).max(200).optional(),
+    rejectedBy: z.string().min(1).max(200).optional(),
     rejectionReason: z.string().min(1).max(1000).optional(),
     supersededBy: z.string().min(1).max(200).optional(),
     createdAt: timestamp,
