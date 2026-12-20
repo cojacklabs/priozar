@@ -59,6 +59,11 @@ describe("agent-readable files", () => {
     const connect = file("connect.md");
     expect(agent).toContain(`${GUIDE_URL}/connect.md`);
     expect(connect).toContain(`${GUIDE_URL}/agents.md`);
+    expect(connect).toContain("GitHub or ZIP plugin import");
+    expect(connect).toContain("Add MCP by URL");
+    expect(connect).toContain(
+      "Meta AI: An end-user custom URL field is unverified",
+    );
     for (const guide of [agent, connect]) {
       for (const term of [
         MCP_URL,
