@@ -58,15 +58,13 @@ describe("getting started", () => {
         ?.getAttribute("aria-label"),
     ).toBe("Priozar setup prompt");
     expect(home.querySelector("#connect")).toBeNull();
-    expect(KICKSTART_PROMPT.split("\n")).toEqual([
-      "Use these guides to help me connect Priozar MCP and start or resume my project.",
-      "",
-      `${GUIDE_URL}/agents.md`,
-      `${GUIDE_URL}/connect.md`,
-    ]);
-    expect(
-      home.querySelectorAll("pre .filename").map((node) => node.text),
-    ).toEqual(["agents.md", "connect.md"]);
+    expect(home.querySelector("h1")?.text).toBe(
+      "Start a project or pick up where you left off.",
+    );
+    expect(KICKSTART_PROMPT).toBe(
+      `Use ${GUIDE_URL}/agents.md and ${GUIDE_URL}/connect.md to help me connect Priozar MCP and start or resume my project.`,
+    );
+    expect(home.querySelectorAll("pre .line")).toHaveLength(3);
     expect(home.querySelector('main a[href="/agents"]')).toBeTruthy();
   });
 });

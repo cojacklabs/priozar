@@ -106,14 +106,12 @@ export const CLI_SWAP_NOTE =
   "Installed the CLI already? Use priozar mcp in place of npx -y @cojacklabs/priozar mcp.";
 
 /** One starting point even when the client cannot run commands. */
-export const SETUP_REQUEST =
-  "Use these guides to help me connect Priozar MCP and start or resume my project.";
-export const SETUP_FILES = ["agents.md", "connect.md"] as const;
-export const KICKSTART_PROMPT = [
-  SETUP_REQUEST,
-  "",
-  ...SETUP_FILES.map((file) => `${GUIDE_URL}/${file}`),
-].join("\n");
+export const PROMPT_LINES = [
+  `Use ${GUIDE_URL}/agents.md`,
+  `and ${GUIDE_URL}/connect.md to help me`,
+  "connect Priozar MCP and start or resume my project.",
+] as const;
+export const KICKSTART_PROMPT = PROMPT_LINES.join(" ");
 
 /** What a user adds to CLAUDE.md or AGENTS.md so the agent keeps track. */
 export const TRACKING_PROMPT = [
