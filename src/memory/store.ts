@@ -61,6 +61,7 @@ export async function loadMemoryItems(
   const directory = memoryDirectory(projectRoot);
   let names: string[];
   try {
+    await resolveContainedProjectPath(projectRoot, directory);
     names = (await readdir(directory)).filter((name) => name.endsWith(".json"));
   } catch {
     return { items: [], skipped: [] };
@@ -70,6 +71,10 @@ export async function loadMemoryItems(
   for (const name of names.sort()) {
     let raw: unknown;
     try {
+      if (!(await lstat(path.join(directory, name))).isFile()) {
+        skipped.push({ file: name, reason: "Not a regular memory file." });
+        continue;
+      }
       raw = JSON.parse(await readFile(path.join(directory, name), "utf8"));
     } catch (error) {
       skipped.push({

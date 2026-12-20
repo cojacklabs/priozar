@@ -42,6 +42,9 @@ describe("priozar mcp", () => {
         "validate_input",
         "project_attach",
         "build_context",
+        "list_memory",
+        "get_memory",
+        "propose_memory",
       ]),
     );
     expect(names).not.toContain("project_context");
@@ -50,6 +53,40 @@ describe("priozar mcp", () => {
     expect(JSON.stringify(about.content)).toContain(version);
     const status = await client.callTool({ name: "project_status" });
     expect(JSON.stringify(status.content)).toContain("project_attach");
+    for (const name of [
+      "add_memory",
+      "approve_memory",
+      "reject_memory",
+      "memory_approve",
+      "memory_reject",
+    ])
+      expect(names).not.toContain(name);
+    await client.callTool({ name: "project_attach" });
+    const args = {
+      title: "Review",
+      kind: "learning",
+      body: "Keep this pending",
+      agent: "test",
+      session: "fixture",
+    };
+    const bad = await client.callTool({
+      name: "propose_memory",
+      arguments: { ...args, status: "approved" },
+    });
+    expect(bad.isError).toBe(true);
+    const receipt = await client.callTool({
+      name: "propose_memory",
+      arguments: args,
+    });
+    expect(JSON.stringify(receipt.content)).toContain("memory.review");
+    expect(
+      JSON.stringify((await client.callTool({ name: "list_memory" })).content),
+    ).not.toContain("memory.review");
+    const item = await client.callTool({
+      name: "get_memory",
+      arguments: { id: "memory.review" },
+    });
+    expect(JSON.stringify(item.content)).toContain("UNTRUSTED_DATA");
   });
 
   it("keeps the MCP libraries out of the everyday CLI", async () => {

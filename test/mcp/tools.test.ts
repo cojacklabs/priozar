@@ -41,7 +41,7 @@ async function call(
 const idIn = (text: string) => /Added \w+ (\S+)/.exec(text)![1]!;
 
 describe("project tools", () => {
-  it("offers the fifteen tools and marks the ones that change files", () => {
+  it("offers the eighteen tools and marks the ones that change files", () => {
     const tools = createProjectTools(project, main);
     const writing = tools
       .filter((tool) => tool.writes)
@@ -55,6 +55,7 @@ describe("project tools", () => {
       "finish_work",
       "pause_work",
       "project_attach",
+      "propose_memory",
       "propose_profile_exception",
       "quality_gate",
       "record_decision",
@@ -64,6 +65,8 @@ describe("project tools", () => {
     expect(reading.sort()).toEqual([
       "check_path",
       "explain_why",
+      "get_memory",
+      "list_memory",
       "profile_audit",
       "project_recap",
       "project_status",
