@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 299,
-  "updatedAt": "2026-12-20T05:31:38.492Z",
+  "revision": 301,
+  "updatedAt": "2026-12-20T06:49:23.572Z",
   "data": {
     "decisions": [
       {
@@ -7093,6 +7093,52 @@
         "kind": "architecture",
         "createdAt": "2026-12-20T05:31:38.485Z",
         "updatedAt": "2026-12-20T05:31:38.485Z"
+      },
+      {
+        "id": "decision.issue-add-memory-capture-with-a-secret-scan-strategic-assessment-recommends-now",
+        "statement": "issue.add-memory-capture-with-a-secret-scan: strategic assessment recommends now",
+        "reasoning": "Capture is the first step to ending hand-copied prompts between sessions. 0.3.8 MCP tools and 0.3.9 handoff packs depend on items existing. Medium risk because approval and the secret scan are trust boundaries.",
+        "consequences": [
+          "alignment=high, value=high, risk=medium, cost=medium, evidenceStrength=high, dependencyPressure=high, complexity=medium, releaseConstraint=low"
+        ],
+        "scope": [
+          "strategy"
+        ],
+        "keywords": [
+          "strategy",
+          "now"
+        ],
+        "relatedWork": [
+          "issue.add-memory-capture-with-a-secret-scan"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-20T06:49:23.370Z",
+        "updatedAt": "2026-12-20T06:49:23.370Z"
+      },
+      {
+        "id": "decision.build-0-3-7-capture-with-add-propose-approve-and-reject-one-shared-secret-scan-a",
+        "statement": "Build 0.3.7 capture with add, propose, approve and reject, one shared secret scan, and terminal-only approval",
+        "reasoning": "A person's typed lesson is their approval, an AI proposal stays untrusted until a person approves in a terminal, and every write passes the same secret scan the quality gate uses.",
+        "consequences": [
+          "Memory items can now be written. Approval is a terminal check only, and the server-side approval in 0.4.x is the real boundary. No bypass flag exists."
+        ],
+        "scope": [
+          "memory"
+        ],
+        "keywords": [
+          "capture",
+          "approval"
+        ],
+        "relatedWork": [
+          "issue.add-memory-capture-with-a-secret-scan"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T06:49:23.565Z",
+        "updatedAt": "2026-12-20T06:49:23.565Z"
       }
     ]
   }
