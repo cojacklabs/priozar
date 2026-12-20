@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 298,
-  "updatedAt": "2026-12-20T04:53:47.043Z",
+  "revision": 299,
+  "updatedAt": "2026-12-20T05:31:38.492Z",
   "data": {
     "decisions": [
       {
@@ -7070,6 +7070,29 @@
         "kind": "architecture",
         "createdAt": "2026-12-20T04:53:47.037Z",
         "updatedAt": "2026-12-20T04:53:47.037Z"
+      },
+      {
+        "id": "decision.publish-the-generated-command-pages-on-the-website-in-llms-txt-and-in-mcp-get-cl",
+        "statement": "Publish the generated command pages on the website, in llms.txt and in MCP get_cli_reference, all from the one help registry",
+        "reasoning": "Humans and AI agents need the same switch-level reference that help prints. Generating every surface from the registry means they cannot drift, and guard tests enforce it.",
+        "consequences": [
+          "Adding or changing a command switch means editing the registry and regenerating docs/cli and the MCP bundle. Tests fail on stale pages."
+        ],
+        "scope": [
+          "help"
+        ],
+        "keywords": [
+          "docs",
+          "registry"
+        ],
+        "relatedWork": [
+          "issue.clean-up-cli-help-for-users-and-ais"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T05:31:38.485Z",
+        "updatedAt": "2026-12-20T05:31:38.485Z"
       }
     ]
   }

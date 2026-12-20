@@ -1,5 +1,5 @@
 {
-  "hash": "27bc0569fdf1f73d349fa19a193763f5305aea4b98cc2d69f75d2dede9705ee2",
+  "hash": "e094a29b283f8c8af7b0e15c03b615836ab92cd5f06c3d59ccd2adae0037f2e8",
   "doctrines": [
     {
       "name": "router",
@@ -1978,6 +1978,16 @@
         {
           "level": "none",
           "text": "Nothing to do. There are no memory items until capture arrives in 0.3.7, and `priozar memory list` reports \"No memory items.\""
+        }
+      ]
+    },
+    {
+      "version": "0.3.6",
+      "date": "2026-12-20",
+      "actions": [
+        {
+          "level": "none",
+          "text": "Nothing to do. A script that relied on `--help` exiting 2 should check for 0 instead."
         }
       ]
     }
