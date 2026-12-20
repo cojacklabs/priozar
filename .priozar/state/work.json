@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 836,
-  "updatedAt": "2026-12-20T01:50:31.114Z",
+  "revision": 839,
+  "updatedAt": "2026-12-20T03:52:30.041Z",
   "data": {
     "features": [
       {
@@ -5351,6 +5351,21 @@
             "docs",
             "CHANGELOG.md",
             "test"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Record personal memory research and 0.3.5 questions",
+        "description": "Record the three personal memory ideas as research proposals and list the open questions for the 0.3.5 schema assessment.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-20T03:52:23.595Z",
+        "updatedAt": "2026-12-20T03:52:30.026Z",
+        "id": "issue.record-personal-memory-research-and-0-3-5-questions",
+        "scope": {
+          "include": [
+            "docs/planning/0.26"
           ],
           "exclude": []
         }

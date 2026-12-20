@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 291,
-  "updatedAt": "2026-12-20T01:50:30.936Z",
+  "revision": 292,
+  "updatedAt": "2026-12-20T03:52:29.869Z",
   "data": {
     "decisions": [
       {
@@ -6913,6 +6913,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-20T01:50:30.930Z",
         "updatedAt": "2026-12-20T01:50:30.930Z"
+      },
+      {
+        "id": "decision.personal-memory-ideas-are-recorded-as-research-proposals-with-no-version-and-the",
+        "statement": "Personal memory ideas are recorded as research proposals with no version, and the 0.3.5 schema questions are listed for its strategy assessment.",
+        "reasoning": "The ideas are a second product with a different customer and more sensitive data. The 0.3.5 to 0.4.10 memory work is the foundation for them, so the order stays, and the schema questions that are cheap now and costly later are settled first.",
+        "consequences": [
+          "No code, claim or roadmap version for personal memory. The 0.3.5 assessment must answer the open questions before the schema is built."
+        ],
+        "scope": [
+          "project"
+        ],
+        "keywords": [
+          "memory"
+        ],
+        "relatedWork": [
+          "issue.record-personal-memory-research-and-0-3-5-questions"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T03:52:29.862Z",
+        "updatedAt": "2026-12-20T03:52:29.862Z"
       }
     ]
   }
