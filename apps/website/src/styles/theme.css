@@ -285,20 +285,18 @@ nav a[aria-current],
   color: var(--text);
 }
 
-/* Let the new page receive input while its snapshots fade. */
-::view-transition {
-  pointer-events: none;
+/* Animate the live content only. The header and controls stay interactive. */
+@media (prefers-reduced-motion: no-preference) {
+  main[data-enter] {
+    animation: enter-page 140ms ease-out;
+  }
 }
 
-/* Keep navigation brief and honor the system motion preference. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 140ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
+@keyframes enter-page {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
   }
 }

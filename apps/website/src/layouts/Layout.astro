@@ -92,6 +92,12 @@ const current = (href: string) => {
     </footer>
     <script>
       import { enhancePage } from "../lib/navigation.ts";
+      document.addEventListener("astro:before-swap", (event) => {
+        // Skip the browser snapshot, keeping Astro's history and document swap.
+        event.viewTransition.ready.catch(() => {});
+        event.viewTransition.skipTransition();
+        event.newDocument.querySelector("main")?.setAttribute("data-enter", "");
+      });
       document.addEventListener("astro:page-load", () => {
         enhancePage(document, navigator.clipboard);
       });
