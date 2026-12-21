@@ -4,6 +4,7 @@ import {
   type ToolDefinition,
 } from "../../packages/mcp/src/tools.js";
 import {
+  isApprovedMemory,
   MEMORY_KINDS,
   MEMORY_STATUSES,
   type MemoryItem,
@@ -17,22 +18,11 @@ const reference = z.strictObject({
   value: field(500),
 });
 
-// Legacy files may carry an approved status without a human reviewer.
-// Keep them readable by ID without elevating an unattributed AI proposal.
-function approved(item: MemoryItem): boolean {
-  return (
-    item.status === "approved" &&
-    (item.provenance.type === "person"
-      ? Boolean(item.provenance.name.trim())
-      : Boolean(item.approvedBy?.trim()))
-  );
-}
-
 function summary(item: MemoryItem) {
   return {
     id: item.id,
     status: item.status,
-    trust: approved(item) ? "APPROVED_DATA" : "UNTRUSTED_DATA",
+    trust: isApprovedMemory(item) ? "APPROVED_DATA" : "UNTRUSTED_DATA",
     kind: item.kind,
     scope: item.scope,
     title: item.title,
@@ -83,7 +73,7 @@ export function memoryTools(
         let skipped = result.skipped.length;
         for (const raw of result.items) {
           const item = readable(raw);
-          if (!item || (status === "approved" && !approved(item))) {
+          if (!item || (status === "approved" && !isApprovedMemory(item))) {
             skipped++;
             continue;
           }

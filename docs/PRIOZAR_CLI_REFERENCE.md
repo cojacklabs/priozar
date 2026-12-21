@@ -211,6 +211,43 @@ Every write scans for recognized secret patterns, including references and rejec
 reasons. A match blocks the write without echoing the value. The scan can miss secrets.
 Review files yourself before committing. Other clones see changes only after Git sync.
 
+## Handoff packs
+
+Use a handoff when switching AI tools or starting a fresh session. Choose
+approved items with `priozar memory list --status approved`. Create
+`.priozar/handoff-roles.json` in the project and commit it to share the
+same selections with teammates. The names below are examples.
+
+```json
+{
+  "schemaVersion": 1,
+  "roles": {
+    "api": { "ids": ["memory.api-contract"], "kinds": ["gotcha"] },
+    "review": { "kinds": ["convention", "decision-summary"] }
+  }
+}
+```
+
+```bash
+priozar handoff pack --role api --max-tokens 1500
+```
+
+Review the printed brief before pasting it into another AI. The CLI writes no
+pack file and sends nothing. References are labels. No referenced files are read.
+Roles select context and grant no permissions. Use a case-sensitive role key of
+1–64 letters, digits, dots, underscores or hyphens, starting with a letter or digit.
+Each role needs at least one ID or kind. Explicit IDs come first, then kinds in
+the order listed, sorted by ID within each kind. Each ID appears at most once.
+
+Only approved, attributable, nonpersonal memory that passes the secret scan
+is eligible. Ambiguous duplicate IDs are withheld. Unknown roles fail.
+The project’s `contextBudget.maxTokens` caps the whole brief, including
+the heading and newline. The optional positive integer limit can only lower it.
+The CLI estimates one token per four UTF-16 code units. Actual model counts vary.
+Oversized records are skipped whole with a warning on stderr, leaving room for
+smaller ones. An empty selection prints an explanation if it fits. The local
+brief reflects this checkout only. Push the role file and memory to share them.
+
 ## Memory and Planning
 
 ```bash

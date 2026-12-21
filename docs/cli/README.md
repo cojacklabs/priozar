@@ -34,11 +34,12 @@ A value that starts with `--` is read as a switch, so word values so they do not
 
 ## Decisions and memory
 
-| Command               | What it does                                  |
-| --------------------- | --------------------------------------------- |
-| [`why`](why.md)       | Search decision rationale                     |
-| [`decide`](decide.md) | Record or supersede an architectural decision |
-| [`memory`](memory.md) | Capture, review and inspect project memory    |
+| Command                 | What it does                                     |
+| ----------------------- | ------------------------------------------------ |
+| [`why`](why.md)         | Search decision rationale                        |
+| [`decide`](decide.md)   | Record or supersede an architectural decision    |
+| [`handoff`](handoff.md) | Build a role-specific brief from approved memory |
+| [`memory`](memory.md)   | Capture, review and inspect project memory       |
 
 ## Strategy and learning
 

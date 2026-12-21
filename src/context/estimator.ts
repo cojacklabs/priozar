@@ -4,6 +4,10 @@ export interface ContextTokenEstimator {
 
 export class CharacterTokenEstimator implements ContextTokenEstimator {
   estimate(content: string): number {
-    return Math.max(1, Math.ceil(content.length / 4));
+    return this.estimateLength(content.length);
+  }
+
+  estimateLength(length: number): number {
+    return Math.max(1, Math.ceil(length / 4));
   }
 }

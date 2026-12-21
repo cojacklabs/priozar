@@ -83,3 +83,14 @@ export const memoryItemSchema = z
   });
 
 export type MemoryItem = z.infer<typeof memoryItemSchema>;
+
+// Legacy files may carry an approved status without a human reviewer.
+// Keep them readable by ID without elevating an unattributed AI proposal.
+export function isApprovedMemory(item: MemoryItem): boolean {
+  return (
+    item.status === "approved" &&
+    (item.provenance.type === "person"
+      ? Boolean(item.provenance.name.trim())
+      : Boolean(item.approvedBy?.trim()))
+  );
+}

@@ -12,6 +12,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-21
+
+**Feature** — Role-based handoff packs.
+
+### Added
+
+- Run `priozar handoff pack --role <role>` to print a starting brief from approved memory.
+- Define team roles in `.priozar/handoff-roles.json` with ordered memory IDs and kinds. No roles are built in.
+- Use `--max-tokens` to reduce the project budget. Complete records are selected without truncation.
+
+### Upgrade
+
+- **None:** Existing memory needs no migration. To use handoff packs, define roles in `.priozar/handoff-roles.json` and review the output before sharing it.
+
 ## [0.3.8] - 2026-12-20
 
 **Feature** — Local MCP memory retrieval and proposals.
