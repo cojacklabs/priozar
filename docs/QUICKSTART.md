@@ -20,44 +20,85 @@ anything.
 
 ## Full setup: install the CLI
 
-Install Priozar globally so every project on the machine shares one CLI,
-one global workspace registry, and one update path. Choose one package manager.
+A global install gives all your projects one CLI and one update path. Use a
+local dev dependency for a CI runner or container without a persistent global install.
 
-<div class="install-options">
+<div class="panel install-options">
+<h3 class="prompt">$ install the Priozar CLI</h3>
 
-**npm**
+<div class="client muted">
+
+### npm
+
+Install globally
 
 ```bash
 npm install --global @cojacklabs/priozar
 ```
 
-**Yarn Classic**
+Install as a local dev dependency
+
+```bash
+npm install --save-dev @cojacklabs/priozar
+```
+
+</div>
+
+<div class="client muted">
+
+### yarn
+
+Install globally (Yarn 1 only)
 
 ```bash
 yarn global add @cojacklabs/priozar
 ```
 
-**pnpm**
+Install as a local dev dependency
+
+```bash
+yarn add --dev @cojacklabs/priozar
+```
+
+</div>
+
+<div class="client muted">
+
+### pnpm
+
+Install globally
 
 ```bash
 pnpm add --global @cojacklabs/priozar
 ```
 
-**Bun**
+Install as a local dev dependency
+
+```bash
+pnpm add --save-dev @cojacklabs/priozar
+```
+
+</div>
+
+<div class="client muted">
+
+### bun
+
+Install globally
 
 ```bash
 bun add --global @cojacklabs/priozar
 ```
 
-</div>
-
-Install as a local dev dependency only for environments that cannot hold a
-persistent global install — a dedicated CI runner or container with only
-Node available:
+Install as a local dev dependency
 
 ```bash
-npm install --save-dev @cojacklabs/priozar
+bun add --dev @cojacklabs/priozar
 ```
+
+</div>
+
+</div>
 
 Every command below assumes a global install (bare `priozar`). Prefix each
 one with `npx` instead if you installed locally.

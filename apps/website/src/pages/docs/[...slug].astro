@@ -40,26 +40,20 @@ const html = await renderMarkdown(doc.markdown);
 </Layout>
 
 <script>
-  // Keep the Markdown usable on its own. Each label precedes a code block
-  // or its copy-button wrapper, depending on which script runs first.
+  // Keep each package manager's commands together, even without JavaScript.
   for (const group of document.querySelectorAll<HTMLElement>(".install-options")) {
-    const labels = Array.from(group.querySelectorAll<HTMLElement>(":scope > p"));
-    if (!labels.length || labels.some(label => !label.nextElementSibling?.matches("pre, .copyable"))) continue;
+    const panels = Array.from(group.querySelectorAll<HTMLElement>(".client"));
+    if (!panels.length) continue;
 
     const tabs = document.createElement("div");
     tabs.className = "tabs";
     tabs.setAttribute("role", "group");
     tabs.setAttribute("aria-label", "Package manager");
-    const options = labels.map(label => {
-      const panel = document.createElement("div");
-      const block = label.nextElementSibling!;
-      block.replaceWith(panel);
-      panel.append(block);
+    const options = panels.map(panel => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = label.textContent;
+      button.textContent = panel.querySelector('h3')!.textContent;
       tabs.append(button);
-      label.hidden = true;
       return { button, panel };
     });
     const select = (selected: HTMLButtonElement) => {
@@ -71,7 +65,7 @@ const html = await renderMarkdown(doc.markdown);
     for (const { button } of options)
       button.addEventListener("click", () => select(button));
     select(options[0]!.button);
-    group.prepend(tabs);
+    panels[0]!.before(tabs);
     group.classList.add("enhanced");
   }
 </script>

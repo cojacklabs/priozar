@@ -275,13 +275,6 @@ main > section ~ section {
   height: 20px;
 }
 
-.install-options .tabs button {
-  flex: 1 0 auto;
-  padding-inline: 0.5rem;
-}
-
-@media (max-width: 22rem) {
-  .install-options .tabs button {
-    flex-basis: 40%;
-  }
+.install-options pre {
+  color: var(--text);
 }

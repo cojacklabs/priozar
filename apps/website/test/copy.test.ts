@@ -58,13 +58,34 @@ const shown = (button: { innerHTML: string; title: string }) => ({
 
 describe("copy buttons", () => {
   it("copies each Quickstart install command independently", async () => {
-    const blocks = page("/docs/quickstart").querySelectorAll("pre");
+    const group = page("/docs/quickstart").querySelector(
+      ".panel.install-options",
+    )!;
+    const panels = group.querySelectorAll(".client");
+    expect(panels.map((panel) => panel.querySelector("h3")!.text)).toEqual([
+      "npm",
+      "yarn",
+      "pnpm",
+      "bun",
+    ]);
+    for (const panel of panels) {
+      const blocks = panel.querySelectorAll("pre");
+      expect(blocks).toHaveLength(2);
+      for (const block of blocks)
+        expect(
+          block.textContent.startsWith(panel.querySelector("h3")!.text + " "),
+        ).toBe(true);
+    }
+    const blocks = group.querySelectorAll("pre");
     for (const command of [
       "npm install --global @cojacklabs/priozar",
       "yarn global add @cojacklabs/priozar",
       "pnpm add --global @cojacklabs/priozar",
       "bun add --global @cojacklabs/priozar",
       "npm install --save-dev @cojacklabs/priozar",
+      "yarn add --dev @cojacklabs/priozar",
+      "pnpm add --save-dev @cojacklabs/priozar",
+      "bun add --dev @cojacklabs/priozar",
     ]) {
       const block = blocks.find((item) => item.textContent.includes(command));
       expect(block, command).toBeDefined();
