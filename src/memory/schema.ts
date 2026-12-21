@@ -26,6 +26,12 @@ export const MEMORY_SENSITIVITIES = ["normal", "personal"] as const;
 const timestamp = z.string().datetime({ offset: true });
 
 const provenanceSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("import"),
+    format: z.enum(["markdown", "text", "json", "assistant"]),
+    sourceSha256: z.string().regex(/^[a-f0-9]{64}$/),
+    record: z.number().int().positive(),
+  }),
   z.object({ type: z.literal("person"), name: z.string().min(1).max(200) }),
   z.object({
     type: z.literal("ai"),
@@ -85,7 +91,7 @@ export const memoryItemSchema = z
 export type MemoryItem = z.infer<typeof memoryItemSchema>;
 
 // Legacy files may carry an approved status without a human reviewer.
-// Keep them readable by ID without elevating an unattributed AI proposal.
+// Keep them readable by ID without elevating an unattributed AI or imported proposal.
 export function isApprovedMemory(item: MemoryItem): boolean {
   return (
     item.status === "approved" &&

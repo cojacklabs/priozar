@@ -359,6 +359,7 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
     usage: [
       "priozar memory add --kind <kind> --title <text> <body-source>",
       "priozar memory propose --kind <kind> --title <text> <body-source> --agent <name> --session <id>",
+      "priozar memory import <file> [--message <selector>] [--apply]",
       "priozar memory approve <id>",
       "priozar memory reject <id> --reason <text>",
       "priozar memory list [--status <status>] [--json]",
@@ -367,6 +368,33 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
     effects:
       "Writes local item files after scanning. List and show are read-only. Commit and push items to share across clones.",
     subcommands: [
+      {
+        name: "import",
+        summary: "Preview older memory or submit it for human review",
+        usage: "priozar memory import <file> [--message <selector>] [--apply]",
+        arguments: [
+          {
+            name: "<file>",
+            description:
+              "One UTF-8 Markdown or text note, JSON records or a conversation JSON file up to 2 MiB.",
+          },
+        ],
+        options: [
+          {
+            flag: "--message",
+            value: "<selector>",
+            description:
+              "Select one assistant reply by one-based message number or mapping node ID.",
+          },
+          {
+            flag: "--apply",
+            description:
+              "Write new items as proposals after validation and scanning.",
+          },
+        ],
+        effects:
+          "Previews JSON by default. Applying skips repeat imports and never carries over approvals.",
+      },
       {
         name: "add",
         summary: "Record a human-approved item",
@@ -462,8 +490,12 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
         effects: "Reads only. Fails with a not-found status for an unknown id.",
       },
     ],
+    examples: [
+      "priozar memory import notes.md",
+      "priozar memory import chat.json --message 2 --apply",
+    ],
     notes: [
-      "Choose exactly one of --body, --body-file or --stdin. Piped input is for propose only.",
+      "For add and propose, choose exactly one of --body, --body-file or --stdin. Piped input is for propose only.",
       "Add, approve and reject require terminal input and output. This prevents accidental approvals but cannot stop deliberate pseudo-terminal automation.",
       "The mandatory pattern scan can miss secrets. Check content before sharing. There is no override.",
 

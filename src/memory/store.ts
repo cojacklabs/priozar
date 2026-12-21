@@ -142,7 +142,7 @@ export function checkedMemoryItem(input: unknown): MemoryItem {
   const refusal = repositoryStoreRefusal(item);
   if (refusal) throw new MemoryRefusal(refusal);
   for (const [field, value] of Object.entries(item)) {
-    const rule = scan(value) ?? secretRules(field)[0];
+    const rule = scanMemoryValue(value) ?? secretRules(field)[0];
     if (rule)
       throw new MemoryRefusal(
         `Secret detected in ${Object.hasOwn(memoryItemSchema.shape, field) ? field : "extension"} (${rule}). Reword the item.`,
@@ -152,11 +152,11 @@ export function checkedMemoryItem(input: unknown): MemoryItem {
 }
 
 // Inspect decoded strings, including references, provenance and future fields.
-function scan(value: unknown): string | undefined {
+export function scanMemoryValue(value: unknown): string | undefined {
   if (typeof value === "string") return secretRules(value)[0];
   if (value && typeof value === "object") {
     for (const [key, child] of Object.entries(value)) {
-      const rule = secretRules(key)[0] ?? scan(child);
+      const rule = secretRules(key)[0] ?? scanMemoryValue(child);
       if (rule) return rule;
     }
   }

@@ -1,3 +1,4 @@
+import { importMemory } from "../memory/import.js";
 import { parseArgs } from "node:util";
 import { readFile } from "node:fs/promises";
 import {
@@ -29,7 +30,9 @@ export interface MemoryCommandOptions {
 }
 
 function usage(output: LogWriter): ExitCode {
-  output.stderr("Usage: priozar memory <add|propose|approve|reject|list|show>");
+  output.stderr(
+    "Usage: priozar memory <add|propose|import|approve|reject|list|show>",
+  );
   output.stderr('Run "priozar memory --help" for details.');
   return EXIT_CODE.usage;
 }
@@ -41,6 +44,8 @@ function parse(args: string[]) {
     allowPositionals: true,
     tokens: true,
     options: {
+      apply: { type: "boolean" },
+      message: text,
       kind: text,
       title: text,
       body: text,
@@ -95,6 +100,7 @@ export async function runMemoryCommand(
     "scope",
   ];
   const allowed = new Map<string, string[]>([
+    ["import", ["apply", "message"]],
     ["list", ["json", "status"]],
     ["show", []],
     ["approve", ["author"]],
@@ -117,7 +123,7 @@ export async function runMemoryCommand(
       (value) => typeof value === "string" && !value.trim(),
     ) ||
     positionals.length !==
-      (["approve", "reject", "show"].includes(action) ? 1 : 0)
+      (["approve", "reject", "show", "import"].includes(action) ? 1 : 0)
   )
     return usage(output);
   const project = await discoverProjectRoot({
@@ -164,6 +170,18 @@ export async function runMemoryCommand(
   const root = project.path;
   const now = new Date().toISOString();
   try {
+    if (action === "import") {
+      await importMemory({
+        root,
+        file: positionals[0]!,
+        message: v.message,
+        apply: v.apply === true,
+        existing: all,
+        skipped,
+        output,
+      });
+      return EXIT_CODE.success;
+    }
     let item: MemoryItem;
     if (action === "approve" || action === "reject") {
       if (action === "reject" && !v.reason) return usage(output);
