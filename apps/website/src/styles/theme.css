@@ -284,3 +284,16 @@ nav a[aria-current],
 .install-options pre {
   color: var(--text);
 }
+
+/* Keep navigation brief and honor the system motion preference. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

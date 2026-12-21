@@ -34,21 +34,3 @@ import Settings from "./Settings.astro";
     in your project.
   </p>
 </section>
-
-<script>
-  // Without this script every client stays visible and the tabs stay hidden.
-  const panel = document.querySelector<HTMLElement>("#connect");
-  if (panel) {
-    const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-client]");
-    const show = (id: string) => {
-      for (const button of buttons)
-        button.setAttribute("aria-pressed", String(button.dataset.client === id));
-      for (const block of panel.querySelectorAll<HTMLElement>("[data-panel]"))
-        block.hidden = block.dataset.panel !== id;
-    };
-    for (const button of buttons)
-      button.addEventListener("click", () => show(button.dataset.client!));
-    panel.classList.add("enhanced");
-    show(buttons[0]!.dataset.client!);
-  }
-</script>
