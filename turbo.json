@@ -29,6 +29,10 @@
       "dependsOn": ["build", "^build"],
       "outputs": []
     },
+    "@cojacklabs/priozar-mcp#test": {
+      "dependsOn": ["build", "^build", "@cojacklabs/priozar-core#build"],
+      "outputs": []
+    },
     "test:foundation": {
       "dependsOn": ["build", "^build"],
       "outputs": []
