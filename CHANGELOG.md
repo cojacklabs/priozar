@@ -12,6 +12,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.11] - 2026-12-21
+
+**Feature** — Manual memory import.
+
+### Added
+
+- Preview a Markdown or plain text note, JSON records or one selected assistant response with `priozar memory import <file>`. Use `--apply` to create local proposals for human review.
+- Validate and scan the selected batch before writing. Record the source checksum and record number, skip repeated imports and preserve review decisions.
+- Verify anonymous MCP discovery, upgrade guidance and local project recovery in CI. The connection guides explain how to find upgrade steps if an app omits a tool.
+
+### Upgrade
+
+- **None:** Existing memory needs no migration. Older clients may skip items with import provenance. Upgrade clients before sharing imported records. If the connector lacks `get_upgrade_guide`, read `/upgrade.md` on the guide site or run `priozar upgrade` locally.
+
 ## [0.3.10] - 2026-12-21
 
 **Feature** — Project onboarding briefs.

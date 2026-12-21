@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "description": "Priozar: persistent project intelligence, governance and orchestration for AI-assisted software development (formerly AutoForge).",
   "keywords": [
     "priozar",
@@ -27,6 +27,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "mcp:verify": "node scripts/build_mcp_content.mjs --check && node scripts/verify_mcp.mjs",
+    "test:lifecycle": "node scripts/verify_local_lifecycle.mjs",
     "build": "node ./scripts/clean_dist.js && tsup",
     "changeset": "changeset",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\"",
@@ -64,9 +66,9 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@cojacklabs/priozar-core": "^0.3.10",
-    "@cojacklabs/priozar-protocol": "^0.3.10",
-    "@cojacklabs/priozar-sdk": "^0.3.10",
+    "@cojacklabs/priozar-core": "^0.3.11",
+    "@cojacklabs/priozar-protocol": "^0.3.11",
+    "@cojacklabs/priozar-sdk": "^0.3.11",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "ajv": "^8.17.1",
     "yaml": "^2.9.0",

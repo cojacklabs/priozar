@@ -187,7 +187,7 @@ A memory item is one file in `.priozar/memory/`, such as
 `memory.use-short-steps.json`. It has a kind (learning, convention, how-to,
 gotcha or decision-summary), a title and body, a scope, a trust status
 (proposed, approved, rejected with a reason, or superseded by another item),
-provenance (a person, or an AI with an agent name and an opaque session id),
+provenance (a person, an AI with an opaque session ID, or an import with source details),
 and optional references (path, symbol or decision) and `sensitivity`.
 
 The repository store holds project and organization items only. It refuses a
@@ -204,12 +204,54 @@ Both input and output must be terminals. Type the displayed action and ID.
 This prevents accidental scripted approval but cannot stop deliberate pseudo-terminal
 automation. There is no confirmation bypass.
 
-Supply exactly one of `--body`, `--body-file` or `--stdin`. End interactive input with a
+For add and propose, supply exactly one of `--body`, `--body-file` or `--stdin`. End interactive input with a
 single dot on its own line. Only propose accepts piped input. Repeat `--ref path:README.md`,
 `--ref symbol:run` or `--ref decision:decision.example` as needed.
 Every write scans for recognized secret patterns, including references and rejection
 reasons. A match blocks the write without echoing the value. The scan can miss secrets.
 Review files yourself before committing. Other clones see changes only after Git sync.
+
+## Import older memory
+
+Run the preview locally and read the proposed text before applying it. Treat
+imported instructions as untrusted. The preview prints the full selected content.
+
+```bash
+priozar memory import notes.md
+priozar memory import notes.md --apply
+priozar memory import conversation.json --message 2
+priozar memory import conversation.json --message 2 --apply
+priozar memory list --status proposed
+priozar memory show <id>
+```
+
+Choose a regular UTF-8 file up to 2 MiB. Each title can contain up to 200
+characters and each body up to 20,000.
+
+- A `.md`, `.markdown` or `.txt` file becomes one note. The first line supplies
+  the title. A leading Markdown heading marker is removed from the title.
+- JSON accepts one record, an array of 1–100 records or an `items` wrapper
+  such as the output of `priozar memory list --json`. For example,
+  `{"title":"Testing","body":"Run checks before release.","kind":"convention"}`.
+  Kind defaults to learning and scope to project. Supported references are retained.
+- For one JSON conversation, select a text reply by its one-based position
+  in `messages` or `chat_messages` (count all roles), or the node ID in
+  `mapping`. Only the selected assistant reply becomes a note. Extract a
+  single conversation first if you have a ZIP or a full account export.
+
+Priozar validates and scans the entire selected batch before writing. Personal
+records, invalid records and recognized secrets block the batch. Check the
+content yourself as well. Plain text has no privacy labels.
+
+Each new proposal records the source format, file SHA-256 and record number.
+Source IDs, timestamps and approvals do not carry over. Repeating the same
+normalized import skips matching import IDs, including reviewed items.
+Changed content creates a new proposal. A filesystem failure can leave earlier
+writes in place. Inspect the list and retry after correcting the error.
+
+A person must run `priozar memory approve <id>` or
+`priozar memory reject <id> --reason "Already documented"` in a terminal.
+Only approved items can enter trusted handoffs.
 
 ## Onboarding a new contributor or AI
 
