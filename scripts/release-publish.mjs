@@ -25,9 +25,8 @@ export const PACKAGES = [
 ];
 
 export function versionFromTag(tag) {
-  const match = /^priozar-v(\d+\.\d+\.\d+)$/.exec(tag);
-  if (!match)
-    throw new Error(`"${tag}" is not a release tag like priozar-v0.2.1`);
+  const match = /^v(\d+\.\d+\.\d+)$/.exec(tag);
+  if (!match) throw new Error(`"${tag}" is not a release tag like v0.2.1`);
   return match[1];
 }
 

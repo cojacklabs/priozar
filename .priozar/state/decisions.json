@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 304,
-  "updatedAt": "2026-12-20T21:31:16.656Z",
+  "revision": 305,
+  "updatedAt": "2026-12-21T21:22:22.595Z",
   "data": {
     "decisions": [
       {
@@ -5782,10 +5782,10 @@
           "task.restart-priozar-versioning-at-0-1-0"
         ],
         "supersedes": null,
-        "status": "active",
+        "status": "superseded",
         "kind": "architecture",
         "createdAt": "2026-12-13T03:46:54.853Z",
-        "updatedAt": "2026-12-13T03:46:54.853Z"
+        "updatedAt": "2026-12-21T21:22:22.583Z"
       },
       {
         "id": "decision.skipped-documentation-for-task-fix-the-release-workflow-dependency-check",
@@ -7205,6 +7205,27 @@
         "kind": "architecture",
         "createdAt": "2026-12-20T21:31:16.638Z",
         "updatedAt": "2026-12-20T21:31:16.638Z"
+      },
+      {
+        "id": "decision.priozar-versioning-continues-from-0-1-0-and-release-tags-are-v-version",
+        "statement": "Priozar versioning continues from 0.1.0 and release tags are v<version>",
+        "reasoning": "The owner renamed the release tags to drop the priozar- prefix after 0.3.12 shipped. The publish workflow and script must accept the same tags so v0.3.13 publishes.",
+        "consequences": [
+          "deploy.yml, scripts/release-publish.mjs and the release checklist accept only v<major>.<minor>.<patch> tags. npm provenance for 0.3.12 and earlier still names the old priozar-v tags."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "versioning",
+          "release"
+        ],
+        "relatedWork": [],
+        "supersedes": "decision.priozar-versioning-starts-again-at-0-1-0-and-release-tags-are-priozar-v-version",
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-21T21:22:22.583Z",
+        "updatedAt": "2026-12-21T21:22:22.583Z"
       }
     ]
   }

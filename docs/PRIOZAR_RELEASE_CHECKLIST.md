@@ -8,7 +8,7 @@ Related: [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
 ## Automated publishing (preferred)
 
-Pushing a `priozar-v<version>` tag, or creating a GitHub release with that tag,
+Pushing a `v<version>` tag, or creating a GitHub release with that tag,
 runs the **Release Verification** workflow (`.github/workflows/deploy.yml`):
 
 1. It checks the tag against the package versions and the dependency order,
@@ -33,23 +33,23 @@ runs the **Release Verification** workflow (`.github/workflows/deploy.yml`):
   `@cojacklabs/priozar-mcp`.
 - **GitHub:** in the repository's **Settings**, then **Environments**, create
   `npm-release`, turn on **Required reviewers** and add yourself. Optionally
-  limit it to tags matching `priozar-v*`.
+  limit it to tags matching `v*`.
 
 The manual steps below remain as a fallback.
 
 ## Release 0.3.0
 
-Fresh-clone recovery. Same steps with `0.3.0` and the tag `priozar-v0.3.0`.
+Fresh-clone recovery. Same steps with `0.3.0` and the tag `v0.3.0`.
 
 ## Release 0.2.1
 
 Search and AI discoverability for the website. Same steps with `0.2.1` and the tag
-`priozar-v0.2.1`. Search Console and Bing Webmaster Tools verification are owner steps.
+`v0.2.1`. Search Console and Bing Webmaster Tools verification are owner steps.
 
 ## Release 0.2.0
 
 The power-user profile. The steps below apply unchanged with `0.2.0` in place of
-`0.1.0` in the package file names and the tag (`priozar-v0.2.0`). The five public
+`0.1.0` in the package file names and the tag (`v0.2.0`). The five public
 packages move together. Production (step 3) needs no change, and step 4 is done.
 
 ## App footer and changelog standard
@@ -91,7 +91,9 @@ a plain title. Do not open a pull request for each implementation step.
 ## Versions
 
 Every Priozar package starts at 0.1.0. AutoForge ended at 0.25.3. Release tags
-are `priozar-v<version>`, because plain `v0.1.0` belongs to AutoForge.
+are `v<version>`, such as `v0.3.13`. Tags made before 0.3.13 were renamed
+from `priozar-v<version>`. npm provenance for 0.3.12 and earlier still names
+the old `priozar-v` tag, which pointed to the same commit.
 
 ## Before publishing
 
@@ -136,7 +138,7 @@ autoforge version   # deprecated alias, must still work
 ## 2. Tag
 
 ```bash
-git tag priozar-v0.1.0 && git push origin priozar-v0.1.0
+git tag v0.1.0 && git push origin v0.1.0
 ```
 
 The Release Verification workflow must pass.
