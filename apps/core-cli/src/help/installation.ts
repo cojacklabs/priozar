@@ -449,8 +449,21 @@ export const INSTALLATION_COMMANDS: readonly HelpCommand[] = [
     group: "Projects and installation",
     description:
       "Starts the local MCP server so an AI client can use Priozar's project tools: status, add and start work, check a path, run the quality gate, record decisions, recap and build context. It talks over standard input and output, so start it from the client's configuration, not by hand.",
-    usage: ["priozar mcp [--project <directory>]"],
+    usage: [
+      "priozar mcp [--project <directory>]",
+      "priozar mcp --version",
+      "priozar mcp --verify",
+    ],
     options: [
+      {
+        flag: "--version",
+        description: "Print the local MCP build version and exit.",
+      },
+      {
+        flag: "--verify",
+        description:
+          "Check this build and discover its local tools in memory without running project operations.",
+      },
       {
         flag: "--project",
         value: "<directory>",
@@ -461,6 +474,7 @@ export const INSTALLATION_COMMANDS: readonly HelpCommand[] = [
     effects:
       "Serves tools that can change the project, such as starting and finishing work and recording decisions, whenever the client calls them.",
     notes: [
+      "Both diagnostic flags exit without starting a stdio server or changing the project. Check priozar_about separately in the connected client.",
       "In a linked git worktree with no Priozar state, the tools name the main checkout to use.",
     ],
   },
