@@ -307,7 +307,6 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
     description:
       "Print the project purpose, team practices, declared and detected stack, and current priorities. Run this before choosing a task or a role-specific handoff.",
     usage: ["priozar onboard"],
-    examples: ["priozar onboard"],
     effects:
       "Reads local project files only. Prints a Markdown brief without changing project state or contacting an AI.",
     notes: [

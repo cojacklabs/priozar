@@ -10,12 +10,6 @@ Print the project purpose, team practices, declared and detected stack, and curr
 priozar onboard
 ```
 
-## Examples
-
-```text
-priozar onboard
-```
-
 ## What it does to the project
 
 Reads local project files only. Prints a Markdown brief without changing project state or contacting an AI.

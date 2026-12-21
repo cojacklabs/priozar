@@ -1,5 +1,5 @@
 {
-  "hash": "b9d74aeca4fdb3bffe20e4afe165f816f655dc506bf2405375d1d473e0d6682c",
+  "hash": "7906ae415b8c40343cbede8082602344b8367961d4a9802777fd8cfcd03b20ce",
   "doctrines": [
     {
       "name": "router",
@@ -1782,7 +1782,7 @@
     {
       "id": "command-onboard",
       "title": "priozar onboard",
-      "text": "# priozar onboard\n\nIntroduce a project to a new contributor or AI\n\nPrint the project purpose, team practices, declared and detected stack, and current priorities. Run this before choosing a task or a role-specific handoff.\n\n## Usage\n\n```text\npriozar onboard\n```\n\n## Examples\n\n```text\npriozar onboard\n```\n\n## What it does to the project\n\nReads local project files only. Prints a Markdown brief without changing project state or contacting an AI.\n\n## Notes\n\n- Missing information is labeled. Check repository evidence with the team before acting. Only approved memory is included. Review the brief before sharing.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
+      "text": "# priozar onboard\n\nIntroduce a project to a new contributor or AI\n\nPrint the project purpose, team practices, declared and detected stack, and current priorities. Run this before choosing a task or a role-specific handoff.\n\n## Usage\n\n```text\npriozar onboard\n```\n\n## What it does to the project\n\nReads local project files only. Prints a Markdown brief without changing project state or contacting an AI.\n\n## Notes\n\n- Missing information is labeled. Check repository evidence with the team before acting. Only approved memory is included. Review the brief before sharing.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
     },
     {
       "id": "command-orchestrate",
