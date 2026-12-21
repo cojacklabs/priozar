@@ -19,6 +19,35 @@ Use `use` when operating on a named project from outside its directory.
 
 ## Local MCP Server
 
+### Check the executable your client uses
+
+Run these offline from a terminal. The diagnostic flags leave the project and client configuration untouched.
+
+```bash
+priozar doctor --installations --mcp
+priozar mcp --version
+priozar mcp --verify
+```
+
+The first command lists distinct launchers on PATH and verifies the current executable.
+A wrapper with no traceable package shows an unknown version. No other launcher is run.
+The last command performs the same MCP check alone. It compares the installed package,
+compiled CLI, MCP version and embedded content hashes, then checks tool names using
+a private MCP session. Bare `doctor` also checks build compatibility before project health checks.
+
+For v0.3.12, expect 29 tools from `priozar mcp` including `list_memory`, `get_memory`
+and `propose_memory`. The standalone read-only `priozar-mcp` has 16 tools and
+the anonymous hosted service has 11. A count alone cannot verify the tool set.
+
+If a check fails or an older CLI does not recognize the flags, rebuild a source checkout
+with `pnpm build` or reinstall the intended release with the original package manager.
+Set your client's stdio command to the absolute path of the verified launcher with
+arguments `mcp --project /absolute/path/to/project`. Restart the client and compare
+its `priozar_about` version, tier and tools with the terminal result. A terminal check
+cannot identify a process already running in another app.
+
+### Start the server
+
 ```bash
 priozar mcp [--project <directory>]
 ```

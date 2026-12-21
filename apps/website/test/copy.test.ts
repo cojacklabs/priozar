@@ -38,8 +38,11 @@ function fakeDocument(text: string) {
   return { root, block, added };
 }
 
-function setUp(writeText: (text: string) => Promise<void>) {
-  const { root, block, added } = fakeDocument("priozar recap\n");
+function setUp(
+  writeText: (text: string) => Promise<void>,
+  text = "priozar recap\n",
+) {
+  const { root, block, added } = fakeDocument(text);
   addCopyButtons(root as never, { writeText });
   const wrapper = added[0] as ReturnType<typeof root.createElement>;
   const [kept, button] = wrapper.children as [unknown, typeof wrapper];
@@ -54,6 +57,43 @@ const shown = (button: { innerHTML: string; title: string }) => ({
 });
 
 describe("copy buttons", () => {
+  it("copies each Quickstart install command independently", async () => {
+    const group = page("/setup").querySelector(".panel.install-options")!;
+    const panels = group.querySelectorAll(".client");
+    expect(panels.map((panel) => panel.querySelector("h3")!.text)).toEqual([
+      "npm",
+      "yarn",
+      "pnpm",
+      "bun",
+    ]);
+    for (const panel of panels) {
+      const blocks = panel.querySelectorAll("pre");
+      expect(blocks).toHaveLength(2);
+      for (const block of blocks)
+        expect(
+          block.textContent.startsWith(panel.querySelector("h3")!.text + " "),
+        ).toBe(true);
+    }
+    const blocks = group.querySelectorAll("pre");
+    for (const command of [
+      "npm install --global @cojacklabs/priozar",
+      "yarn global add @cojacklabs/priozar",
+      "pnpm add --global @cojacklabs/priozar",
+      "bun add --global @cojacklabs/priozar",
+      "npm install --save-dev @cojacklabs/priozar",
+      "yarn add --dev @cojacklabs/priozar",
+      "pnpm add --save-dev @cojacklabs/priozar",
+      "bun add --dev @cojacklabs/priozar",
+    ]) {
+      const block = blocks.find((item) => item.textContent.includes(command));
+      expect(block, command).toBeDefined();
+      const writeText = vi.fn(async () => {});
+      const { button } = setUp(writeText, block!.textContent);
+      await button.click();
+      expect(writeText).toHaveBeenCalledExactlyOnceWith(command);
+    }
+  });
+
   it("puts a button beside each block and copies its text", async () => {
     const writeText = vi.fn(async () => {});
     const { block, kept, button } = setUp(writeText);

@@ -1,3 +1,4 @@
+import { compiledVersion, runtimeCommand } from "./runtime.js";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -143,16 +144,27 @@ export async function main(
     const startDirectory = projectDirectory
       ? path.resolve(projectDirectory)
       : process.cwd();
-    // Before the lifecycle guard: each MCP tool call is guarded on its own.
-    if (cliArgs[0] === "mcp" && !wantsHelp(cliArgs.slice(1))) {
-      const { serveMcp } = await import("../mcp/serve.js");
-      return await serveMcp({
-        args: cliArgs.slice(1),
-        output,
-        projectDirectory: startDirectory,
-        version: findPackageVersion(),
+    const installed = findPackageVersion();
+    // Only diagnostics and MCP startup load the MCP bundle. Project tool calls
+    // still go through the lifecycle guard when they re-enter main.
+    if (
+      (cliArgs[0] === "mcp" || cliArgs[0] === "doctor") &&
+      !wantsHelp(cliArgs.slice(1))
+    ) {
+      const result = await runtimeCommand(
+        cliArgs,
+        startDirectory,
+        installed,
         main,
-      });
+        output,
+      );
+      if (result !== undefined) return result;
+    }
+    if (installed !== compiledVersion) {
+      output.stderr(
+        `[FAIL] Package ${installed} differs from compiled CLI ${compiledVersion}. Rebuild or reinstall Priozar and restart your client.`,
+      );
+      return EXIT_CODE.invalidState;
     }
     const projectMetadata = projectDirectory
       ? (await new GlobalWorkspaceStore().read().catch(() => undefined))
@@ -166,7 +178,7 @@ export async function main(
     }
     return await runCli(cliArgs, {
       output,
-      version: findPackageVersion(),
+      version: compiledVersion,
       launchAgent: (agentArgs) =>
         launchPriozarAgent(agentArgs, { output, cwd: startDirectory }),
       commands: {
@@ -213,7 +225,7 @@ export async function main(
             args: commandArgs,
             output,
             startDirectory,
-            installedVersion: findPackageVersion(),
+            installedVersion: compiledVersion,
           }),
         done: (commandArgs) =>
           runDoneCommand({
@@ -232,7 +244,7 @@ export async function main(
             args: commandArgs,
             output,
             startDirectory,
-            installedVersion: findPackageVersion(),
+            installedVersion: compiledVersion,
           }),
         intent: (commandArgs) =>
           runIntentCommand({
@@ -316,7 +328,7 @@ export async function main(
           runUpgradeCommand({
             args: commandArgs,
             output,
-            installedVersion: findPackageVersion(),
+            installedVersion: compiledVersion,
             startDirectory,
           }),
         learning: (commandArgs) =>

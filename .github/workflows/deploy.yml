@@ -124,6 +124,7 @@ jobs:
             "$ARTIFACT_DIR"/cojacklabs-priozar-[0-9]*.tgz
           node --input-type=module -e "await import('@cojacklabs/priozar-protocol'); await import('@cojacklabs/priozar-core'); await import('@cojacklabs/priozar-sdk'); await import('@cojacklabs/priozar-mcp')"
           npx --no-install priozar version
+          npx --no-install priozar mcp --verify
           npx --no-install priozar help >/dev/null
           # The deprecated alias must keep working through the compatibility window.
           npx --no-install autoforge version
@@ -211,4 +212,5 @@ jobs:
           npm init -y >/dev/null
           npm install --no-audit --no-fund "@cojacklabs/priozar@$VERSION"
           test "$(npx --no-install priozar version)" = "Priozar $VERSION"
+          npx --no-install priozar mcp --verify
           echo "### Published $VERSION to npm" >> "$GITHUB_STEP_SUMMARY"

@@ -85,12 +85,30 @@ describe("getting started", () => {
 });
 
 describe("header", () => {
-  it("has an install link that lands on the prompt", () => {
+  it("separates setup from CLI reference and commands", () => {
     const home = page("/");
-    const href = home
-      .querySelector('header a[href*="#"]')!
-      .getAttribute("href")!;
-    expect(href).toBe("/#setup");
-    expect(home.querySelector("#setup")).not.toBeNull();
+    expect(home.querySelector('header a[href="/setup"]')!.text.trim()).toBe(
+      "setup",
+    );
+    expect(home.querySelector('header a[href="/docs"]')!.text.trim()).toBe(
+      "docs",
+    );
+    for (const [path, active] of Object.entries({
+      "/setup": "Quickstart",
+      "/setup/agent-setup": "Agent setup guide",
+      "/docs": "CLI reference",
+      "/docs/cli/commands": "CLI commands",
+      "/docs/cli/status": "CLI commands",
+    })) {
+      const nav = page(path).querySelector(".doc-nav")!;
+      expect(nav.querySelectorAll("a").map((a) => a.text.trim())).toEqual(
+        path.startsWith("/setup")
+          ? ["Quickstart", "Agent setup guide"]
+          : ["CLI reference", "CLI commands"],
+      );
+      expect(nav.querySelector('[aria-current="page"]')!.text.trim()).toBe(
+        active,
+      );
+    }
   });
 });

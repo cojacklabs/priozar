@@ -1,5 +1,9 @@
 # @cojacklabs/priozar-core
 
+## 0.3.12
+
+Version aligned with Priozar 0.3.12. See the root `CHANGELOG.md`.
+
 ## 0.3.11
 
 Version aligned with Priozar 0.3.11. See the root `CHANGELOG.md`.

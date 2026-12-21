@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "public": [
+    "generate_agent_instructions",
+    "get_cli_reference",
+    "get_doctrine",
+    "get_schema",
+    "get_setup_guide",
+    "get_upgrade_guide",
+    "list_doctrines",
+    "list_schemas",
+    "priozar_about",
+    "search_docs",
+    "validate_input"
+  ],
+  "project": [
+    "add_work",
+    "build_context",
+    "check_path",
+    "explain_why",
+    "finish_work",
+    "get_memory",
+    "list_memory",
+    "pause_work",
+    "profile_audit",
+    "project_attach",
+    "project_recap",
+    "project_status",
+    "propose_memory",
+    "propose_profile_exception",
+    "quality_gate",
+    "record_decision",
+    "resume_work",
+    "start_work"
+  ],
+  "standalone": [
+    "check_path",
+    "project_context",
+    "project_recap",
+    "project_status",
+    "project_upgrade"
+  ]
+}

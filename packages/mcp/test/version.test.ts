@@ -1,13 +1,21 @@
-import { describe, expect, it, vi } from "vitest";
+import { loadContentBundle } from "../src/content.js";
+import { describe, expect, it } from "vitest";
+import manifest from "../package.json" with { type: "json" };
+import { PACKAGE_VERSION } from "../src/server.js";
+import capabilities from "../src/capabilities.json" with { type: "json" };
+import { anonymousToolNames } from "../src/standard.js";
+import { createLocalTools } from "../src/local-tools.js";
 
-vi.mock("node:fs", async (original) => ({
-  ...(await original<typeof import("node:fs")>()),
-  readFileSync: () => JSON.stringify({ version: "9.9.9" }),
-}));
-
-describe("PACKAGE_VERSION", () => {
-  it("follows package.json, so a release bump needs no code change", async () => {
-    const { PACKAGE_VERSION } = await import("../src/server.js");
-    expect(PACKAGE_VERSION).toBe("9.9.9");
+describe("server build contract", () => {
+  it("uses this package's release and registered tool sets", () => {
+    expect(PACKAGE_VERSION).toBe(manifest.version);
+    expect(anonymousToolNames(loadContentBundle()).sort()).toEqual(
+      capabilities.public,
+    );
+    expect(
+      createLocalTools({ projectDirectory: process.cwd() })
+        .map((t) => t.name)
+        .sort(),
+    ).toEqual(capabilities.standalone);
   });
 });

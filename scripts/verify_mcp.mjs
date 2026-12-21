@@ -1,3 +1,4 @@
+import capabilities from "../packages/mcp/src/capabilities.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
@@ -28,19 +29,7 @@ for (const dir of [
   const pkg = JSON.parse(readFileSync(dir + "/package.json", "utf8"));
   assert.equal(pkg.version, latest.version, pkg.name);
 }
-const publicTools = [
-  "priozar_about",
-  "list_doctrines",
-  "get_doctrine",
-  "list_schemas",
-  "get_schema",
-  "get_cli_reference",
-  "get_setup_guide",
-  "get_upgrade_guide",
-  "generate_agent_instructions",
-  "validate_input",
-  "search_docs",
-].sort();
+const publicTools = capabilities.public;
 async function verify(url, expectedSchemas) {
   const client = new Client({
     name: "priozar-contract",

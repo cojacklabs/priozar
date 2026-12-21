@@ -12,6 +12,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.12] - 2026-12-21
+
+**Fix** — Runtime integrity and installation diagnostics.
+
+### Fixed
+
+- Detect mismatched package and compiled versions, incompatible MCP content and missing or unexpected local tools before serving a project.
+- Check local discovery with `priozar mcp --verify` or `priozar doctor --mcp`. Inspect the local server version with `priozar mcp --version`.
+- Find competing launchers with `priozar doctor --installations` without executing them or changing client settings.
+
+### Upgrade
+
+- **None:** Existing project memory needs no migration. Restart your MCP client after updating the executable it uses.
+
 ## [0.3.11] - 2026-12-21
 
 **Feature** — Manual memory import.

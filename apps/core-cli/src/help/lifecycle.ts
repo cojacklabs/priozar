@@ -263,12 +263,28 @@ export const LIFECYCLE_COMMANDS: readonly HelpCommand[] = [
     group: "Guardrails and quality",
     description:
       "Checks that Priozar is installed and healthy here: the Node version, the global registry, the project root, the agent contract, file access, the installation state, upgrade review, and memory items. It prints one line per check as PASS, WARN or FAIL.",
-    usage: ["priozar doctor"],
-    examples: ["priozar doctor"],
+    usage: [
+      "priozar doctor",
+      "priozar doctor --mcp [--installations]",
+      "priozar doctor --installations",
+    ],
+    options: [
+      {
+        flag: "--mcp",
+        description:
+          "Verify the local CLI and MCP builds and compare advertised and discovered tool names.",
+      },
+      {
+        flag: "--installations",
+        description:
+          "List distinct Priozar launchers on PATH without running them.",
+      },
+    ],
+    examples: ["priozar doctor --installations --mcp"],
     effects:
       "Reads the installation. On a fresh clone it recreates missing local session files.",
     notes: [
-      "It takes no arguments.",
+      "Either flag runs only the selected read-only diagnostics. No project or internet connection is required.",
       "Exit status 0 when nothing fails (warnings are allowed), and an invalid-state status when a check fails.",
     ],
   },

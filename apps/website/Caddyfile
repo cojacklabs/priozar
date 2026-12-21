@@ -20,6 +20,11 @@
 	@slash path_regexp slash ^/+([A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*)/+$
 	redir @slash /{re.slash.1} 308
 
+	# Preserve published HTML links while keeping the Markdown endpoints stable.
+	redir /docs/quickstart /setup 308
+	redir /docs/agent-setup /setup/agent-setup 308
+	redir /docs/cli /docs 308
+
 	# Where MCP_UPSTREAM is set (staging), /mcp goes to the MCP service.
 	# Elsewhere it is not found.
 	@mcp {

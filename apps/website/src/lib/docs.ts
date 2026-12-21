@@ -64,6 +64,13 @@ export const CLI_PAGES = Object.entries(COMMAND_FILES)
     (a, b) => Number(b.index) - Number(a.index) || a.slug.localeCompare(b.slug),
   );
 
+export function guidePath(slug: string): string {
+  if (slug === "quickstart") return "/setup";
+  if (slug === "agent-setup") return "/setup/agent-setup";
+  if (slug === "cli") return "/docs";
+  return `/docs/${slug}`;
+}
+
 export function rewriteLinks(markdown: string, sourcePath: string): string {
   return markdown.replace(/\]\(([^)\s]+)\)/g, (match, target: string) => {
     if (target.startsWith("#") || /^[a-z]+:/i.test(target)) return match;
@@ -73,7 +80,7 @@ export function rewriteLinks(markdown: string, sourcePath: string): string {
       (doc) => doc.source === path,
     );
     return page
-      ? `](/docs/${page.slug}${url.hash})`
+      ? `](${guidePath(page.slug)}${url.hash})`
       : `](${REPO_URL}/blob/main/${path}${url.hash})`;
   });
 }

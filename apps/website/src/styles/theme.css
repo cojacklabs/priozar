@@ -214,8 +214,14 @@ main > section ~ section {
   font-size: 0.875rem;
 }
 
-.doc-nav a[aria-current="page"] {
+nav a,
+.site-footer a {
   color: var(--text);
+}
+
+nav a[aria-current],
+.site-footer a[aria-current] {
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -273,4 +279,24 @@ main > section ~ section {
 .copyable button svg {
   width: 20px;
   height: 20px;
+}
+
+.install-options pre {
+  color: var(--text);
+}
+
+/* Animate the live content only. The header and controls stay interactive. */
+@media (prefers-reduced-motion: no-preference) {
+  main[data-enter] {
+    animation: enter-page 140ms ease-out;
+  }
+}
+
+@keyframes enter-page {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
 }

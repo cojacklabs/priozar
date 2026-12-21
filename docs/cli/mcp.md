@@ -8,12 +8,16 @@ Starts the local MCP server so an AI client can use Priozar's project tools: sta
 
 ```text
 priozar mcp [--project <directory>]
+priozar mcp --version
+priozar mcp --verify
 ```
 
 ## Switches
 
 | Switch      | Value         | Required | Description                                                                                                                      |
 | ----------- | ------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `--version` | none          | no       | Print the local MCP build version and exit.                                                                                      |
+| `--verify`  | none          | no       | Check this build and discover its local tools in memory without running project operations.                                      |
 | `--project` | `<directory>` | no       | The project the server works on. The default is the folder it starts in. Give it when a desktop app starts the server elsewhere. |
 
 ## What it does to the project
@@ -22,6 +26,7 @@ Serves tools that can change the project, such as starting and finishing work an
 
 ## Notes
 
+- Both diagnostic flags exit without starting a stdio server or changing the project. Check priozar_about separately in the connected client.
 - In a linked git worktree with no Priozar state, the tools name the main checkout to use.
 
 ---

@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
@@ -22,6 +23,12 @@ interface Props {
 }
 const { title, description, noindex = false } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname);
+const pathname = new URL(canonical).pathname;
+const current = (href: string) => {
+  if (pathname === href) return "page";
+  if (pathname.startsWith(href + "/")) return "location";
+  return undefined;
+};
 ---
 
 <!doctype html>
@@ -29,6 +36,7 @@ const canonical = canonicalUrl(Astro.url.pathname);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter fallback="swap" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -56,10 +64,10 @@ const canonical = canonicalUrl(Astro.url.pathname);
         <img src="/logo.png" alt="" width="32" height="32" />priozar<span>_</span>
       </a>
       <nav aria-label="Main">
-        <a href="/connect">connect</a>
-        <a href="/#setup">install</a>
-        <a href="/agents">for agents</a>
-        <a href="/docs/quickstart">docs</a>
+        <a href="/connect" aria-current={current("/connect")}>connect</a>
+        <a href="/setup" aria-current={current("/setup")}>setup</a>
+        <a href="/agents" aria-current={current("/agents")}>for agents</a>
+        <a href="/docs" aria-current={current("/docs")}>docs</a>
       </nav>
       <a class="github-link" href={REPO_URL} target="_blank" rel="noopener noreferrer"
         aria-label="Priozar on GitHub (opens in a new tab)" title="Priozar on GitHub">
@@ -76,15 +84,23 @@ const canonical = canonicalUrl(Astro.url.pathname);
         priozar <a class="mono" href={`/changelog#${versionAnchor(VERSION)}`}>{VERSION_LABEL}</a>
       </span>
       <span>
-        <a href="/changelog">Changelog</a> · <a href="/privacy">Privacy</a> · <a href={REPO_URL}>Source</a>
+        <a href="/changelog" aria-current={current("/changelog")}>Changelog</a> · <a href="/privacy" aria-current={current("/privacy")}>Privacy</a> · <a href={REPO_URL}>Source</a>
       </span>
       <span class="credit">
         Developed by <a href={COMPANY_URL} target="_blank" rel="noopener">CoJack Labs</a>
       </span>
     </footer>
     <script>
-      import { addCopyButtons } from "../lib/copy.ts";
-      addCopyButtons(document, navigator.clipboard);
+      import { enhancePage } from "../lib/navigation.ts";
+      document.addEventListener("astro:before-swap", (event) => {
+        // Skip the browser snapshot, keeping Astro's history and document swap.
+        event.viewTransition.ready.catch(() => {});
+        event.viewTransition.skipTransition();
+        event.newDocument.querySelector("main")?.setAttribute("data-enter", "");
+      });
+      document.addEventListener("astro:page-load", () => {
+        enhancePage(document, navigator.clipboard);
+      });
     </script>
   </body>
 </html>

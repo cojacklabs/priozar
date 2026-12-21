@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import manifest from "../package.json" with { type: "json" };
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
@@ -10,12 +10,8 @@ import {
 } from "./instructions.js";
 import type { McpTier, ResourceDefinition, ToolDefinition } from "./tools.js";
 
-// Read, not written here, so a release bump reaches the server by itself.
-export const PACKAGE_VERSION: string = (
-  JSON.parse(
-    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
-  ) as { version: string }
-).version;
+// Bundled at build time so a later manifest edit cannot relabel compiled code.
+export const PACKAGE_VERSION: string = manifest.version;
 
 export interface PriozarMcpServerOptions {
   tier: McpTier;

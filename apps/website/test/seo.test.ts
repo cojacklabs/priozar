@@ -104,7 +104,7 @@ describe("every public page", () => {
 
 describe("docs pages", () => {
   it("describe what each page covers, not just its name", () => {
-    for (const route of ["/docs/quickstart", "/docs/cli", "/docs/agent-setup"])
+    for (const route of ["/setup", "/docs", "/setup/agent-setup"])
       expect(meta(route, 'meta[name="description"]'), route).not.toMatch(
         /^Priozar [a-z ]+\.$/,
       );
