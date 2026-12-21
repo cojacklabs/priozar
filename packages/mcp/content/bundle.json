@@ -1,5 +1,5 @@
 {
-  "hash": "38a89956dd51f3900c11556abb7c1f446af2b17a6791197fc1b1d897c5abecb7",
+  "hash": "f30bb89afd27dde0b06acca5ba474e978d9e2429296c43566bfd2c2967a5abaf",
   "doctrines": [
     {
       "name": "router",
@@ -2062,7 +2062,7 @@
       "actions": [
         {
           "level": "none",
-          "text": "Existing memory needs no migration. Older clients may skip items with import provenance. Upgrade clients before sharing imported records."
+          "text": "Existing memory needs no migration. Older clients may skip items with import provenance. Upgrade clients before sharing imported records. If the connector lacks `get_upgrade_guide`, read `/upgrade.md` on the guide site or run `priozar upgrade` locally."
         }
       ]
     }

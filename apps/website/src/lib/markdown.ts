@@ -34,12 +34,15 @@ export function clientMarkdown(client: Client): string {
 const hosted = `Name: Priozar. URL: ${MCP_URL}. Transport: Streamable HTTP. Authentication: none. Verify with priozar_about and report the server name and version. This read-only service does not remember projects or access files.`;
 const local = `For project tools, use a client that can start a stdio process in the intended project folder. Configure Priozar to run ${LOCAL_MCP_COMMAND} there. If the working directory differs, append --project with the absolute project path as one argument. Verify with project_status.`;
 
+const upgradeFallback = `If priozar_about lists a tool your app cannot call, compare the configured server URL and version. Ask before changing settings. If supported, refresh the tool list in the app’s connector settings and retry in a new chat. For a managed workspace, ask an admin. If get_upgrade_guide is missing, read ${GUIDE_URL}/upgrade.md or use get_cli_reference with section upgrading. In the project, priozar upgrade lists actions without applying them. Ask before any required change.`;
+
 export function connectMarkdown(): string {
   return [
     "# Priozar MCP connection settings",
     `Use only the route supported by the current app. Check for an existing connection first. Ask before changing settings. After verification, follow ${GUIDE_URL}/agents.md to start or resume work.`,
     "## Hosted chat",
     hosted,
+    upgradeFallback,
     [
       "- ChatGPT: On the web, open Plugins → + → Add custom MCP server. Review the warning before creating the plugin. Workspace permissions apply.",
       "- Claude chat: Use the web or desktop Connectors page → Add → Custom → Web. Review the detected sign-in settings. Claude Code is a separate client.",
@@ -72,6 +75,7 @@ export function agentsMarkdown(): string {
       "**Verify** — Report the actual check result. If unavailable, explain how to test and leave the connection pending. Troubleshoot a failed call before adding another server.",
     ].join("\n\n"),
     hosted,
+    upgradeFallback,
     local,
     "## After verification",
     "Ask whether to start a new project or resume an existing one only if unclear.",

@@ -65,6 +65,10 @@ describe("agent-readable files", () => {
       "Meta AI: An end-user custom URL field is unverified",
     );
     for (const guide of [agent, connect]) {
+      expect(guide).toContain(`${GUIDE_URL}/upgrade.md`);
+      expect(guide).toContain("get_upgrade_guide");
+      expect(guide).toContain("refresh the tool list");
+      expect(guide).toContain("get_cli_reference with section upgrading");
       for (const term of [
         MCP_URL,
         LOCAL_MCP_COMMAND,

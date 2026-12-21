@@ -6,7 +6,7 @@
 export const SERVER_INSTRUCTIONS = [
   "Priozar is a framework that gives AI coding agents persistent project memory, scoped context, decisions and validation.",
   "This server is read-only. It never changes files or stores anything you send.",
-  "Start with priozar_about, then list_doctrines, get_setup_guide and get_cli_reference to learn how to use Priozar. To bring a project up to date, call get_upgrade_guide.",
+  "Start with priozar_about, then list_doctrines, get_setup_guide and get_cli_reference to learn how to use Priozar. For upgrades call get_upgrade_guide. If unavailable, use get_cli_reference with section upgrading, or /upgrade.md on the Priozar guide site.",
 ].join(" ");
 
 /** For the local server, which runs a project on the user's machine. */

@@ -27,6 +27,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "mcp:verify": "node scripts/build_mcp_content.mjs --check && node scripts/verify_mcp.mjs",
+    "test:lifecycle": "node scripts/verify_local_lifecycle.mjs",
     "build": "node ./scripts/clean_dist.js && tsup",
     "changeset": "changeset",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\"",

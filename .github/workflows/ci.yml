@@ -86,6 +86,22 @@ jobs:
           pnpm --filter @cojacklabs/priozar-mcp build
           pnpm build
 
+      - name: Verify anonymous MCP contracts and local project lifecycle
+        run: |
+          pnpm mcp:verify
+          pnpm test:lifecycle
+
+      - name: Verify live beta MCP and guides for the release branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == 'cojacklabs/priozar' && github.head_ref == 'dev' && github.base_ref == 'main'
+        timeout-minutes: 4
+        run: |
+          # Allow the independent Railway deployment to finish.
+          for attempt in 1 2 3 4; do
+            if node scripts/verify_mcp.mjs --beta; then exit 0; fi
+            if [ "$attempt" -lt 4 ]; then sleep 20; fi
+          done
+          exit 1
+
       - name: Smoke test packed public package set
         run: |
           ARTIFACT_DIR="$RUNNER_TEMP/priozar-package-artifacts"
