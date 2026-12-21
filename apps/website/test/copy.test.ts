@@ -58,9 +58,7 @@ const shown = (button: { innerHTML: string; title: string }) => ({
 
 describe("copy buttons", () => {
   it("copies each Quickstart install command independently", async () => {
-    const group = page("/docs/quickstart").querySelector(
-      ".panel.install-options",
-    )!;
+    const group = page("/setup").querySelector(".panel.install-options")!;
     const panels = group.querySelectorAll(".client");
     expect(panels.map((panel) => panel.querySelector("h3")!.text)).toEqual([
       "npm",

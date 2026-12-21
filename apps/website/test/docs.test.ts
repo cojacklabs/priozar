@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { DOCS, rewriteLinks, renderMarkdown } from "../src/lib/docs.js";
+import {
+  DOCS,
+  guidePath,
+  rewriteLinks,
+  renderMarkdown,
+} from "../src/lib/docs.js";
 import { REPO_URL } from "../src/data/site.js";
 import { page } from "./dist.js";
 
@@ -8,7 +13,7 @@ const rewrite = (markdown: string) =>
 
 describe("docs", () => {
   it("points links between published docs at their pages", () => {
-    expect(rewrite("[a](PRIOZAR_CLI_REFERENCE.md#x)")).toBe("[a](/docs/cli#x)");
+    expect(rewrite("[a](PRIOZAR_CLI_REFERENCE.md#x)")).toBe("[a](/docs#x)");
   });
 
   it("points other repository links at GitHub", () => {
@@ -32,7 +37,7 @@ describe("docs", () => {
       "agent-setup",
     ]);
     for (const doc of DOCS) {
-      const headings = page(`/docs/${doc.slug}`).querySelectorAll("h1");
+      const headings = page(guidePath(doc.slug)).querySelectorAll("h1");
       expect(headings).toHaveLength(1);
       expect(headings[0]!.text).toBe(/^# (.+)$/m.exec(doc.markdown)![1]);
     }

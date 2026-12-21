@@ -58,6 +58,16 @@ describe("agent-readable files", () => {
     const agent = file("agents.md");
     const connect = file("connect.md");
     expect(agent).toContain(`${GUIDE_URL}/connect.md`);
+    for (const path of [
+      ...CLIENTS.map((c) => `connect/${c.id}`),
+      "docs/quickstart",
+      "docs/agent-setup",
+      "docs/cli",
+      "docs/cli/commands",
+    ]) {
+      expect(agent).toContain(`${GUIDE_URL}/${path}.md`);
+      expect(file(path + ".md").length).toBeGreaterThan(0);
+    }
     expect(connect).toContain(`${GUIDE_URL}/agents.md`);
     expect(connect).toContain("GitHub or ZIP plugin import");
     expect(connect).toContain("Add MCP by URL");
@@ -90,7 +100,10 @@ describe("agent-readable files", () => {
 
   it("publishes local memory tools in both formats and separates hosted setup", () => {
     for (const route of ["/agents", "/docs/cli", "/changelog"]) {
-      for (const text of [page(route).text, file(route.slice(1) + ".md")]) {
+      for (const text of [
+        page(route === "/docs/cli" ? "/docs" : route).text,
+        file(route.slice(1) + ".md"),
+      ]) {
         for (const tool of ["list_memory", "get_memory", "propose_memory"])
           expect(text).toContain(tool);
       }

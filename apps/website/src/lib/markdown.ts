@@ -74,10 +74,17 @@ export function agentsMarkdown(): string {
       "**Connect** — Check available Priozar tools first. Skip installation on success. Otherwise give up to three steps for one supported route. Ask the user before installing anything or changing settings.",
       "**Verify** — Report the actual check result. If unavailable, explain how to test and leave the connection pending. Troubleshoot a failed call before adding another server.",
     ].join("\n\n"),
+    "## Find the right MCP instructions",
+    `Start with [connection settings](${GUIDE_URL}/connect.md). Match the app and its capabilities. Distinguish ChatGPT from Codex, Claude chat from Claude Code, and Grok chat from Grok Build. Use hosted HTTP for reference access or local stdio for project work when the client supports it.`,
+    CLIENTS.map(
+      (client) => `- [${client.name}](${GUIDE_URL}/connect/${client.id}.md)`,
+    ).join("\n"),
+    "Open only the matching guide. For Codex or another client without a dedicated guide, use the relevant settings in connect.md and verify the registration steps in that client's official documentation. Do not invent menu paths or assume a mobile app supports setup.",
     hosted,
     upgradeFallback,
     local,
     "## After verification",
+    `For local project work, use the [Quickstart](${GUIDE_URL}/docs/quickstart.md) for installation and the first task, or the [Agent setup guide](${GUIDE_URL}/docs/agent-setup.md) to join or resume a project. Consult the [CLI reference](${GUIDE_URL}/docs/cli.md) and [CLI commands](${GUIDE_URL}/docs/cli/commands.md) as needed.`,
     "Ask whether to start a new project or resume an existing one only if unclear.",
     "**Hosted chat only** — Help define the goal or summarize progress the user shares. Give them a short handoff with the goal, current state and next step for a project workspace. Never claim to have attached a folder or saved work.",
     "**Project workspace** — Confirm the intended folder. If project_status reports it is unattached, ask permission before project_attach, then check again. Preserve existing files and work.",
@@ -99,14 +106,19 @@ export function llmsText(): string {
     [
       link("Instructions for agents", "agents.md", "start here"),
       link("Connect your tool", "connect.md", "setup choices and settings"),
+      ...DOCS.filter((doc) => doc.slug !== "cli").map((doc) =>
+        link(doc.title, `docs/${doc.slug}.md`, "project setup"),
+      ),
       ...CLIENTS.map((client) =>
         link(client.name, `connect/${client.id}.md`, "connection settings"),
       ),
     ].join("\n"),
     "## Docs",
-    DOCS.map((doc) =>
-      link(doc.title, `docs/${doc.slug}.md`, "from the repository"),
-    ).join("\n"),
+    DOCS.filter((doc) => doc.slug === "cli")
+      .map((doc) =>
+        link(doc.title, `docs/${doc.slug}.md`, "from the repository"),
+      )
+      .join("\n"),
     "## Commands",
     COMMAND_PAGES.map((doc) =>
       link(

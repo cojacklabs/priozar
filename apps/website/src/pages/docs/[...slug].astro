@@ -1,71 +1,22 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { ALL_DOCS, COMMAND_PAGES, DOCS, renderMarkdown } from "../../lib/docs.ts";
+import { DOCS, COMMAND_PAGES, guidePath, renderMarkdown } from "../../lib/docs.ts";
 
 export function getStaticPaths() {
-  return ALL_DOCS.map((doc) => ({
-    params: { slug: doc.slug },
+  return [...DOCS.filter(doc => doc.slug === "cli"), ...COMMAND_PAGES].map((doc) => ({
+    params: { slug: doc.slug === "cli" ? undefined : doc.slug },
     props: { doc },
   }));
 }
-const { doc } = Astro.props as { doc: (typeof ALL_DOCS)[number] };
-const commandsSlug = "cli/commands";
-const inCommands = doc.slug.startsWith("cli/");
+type Props = ReturnType<typeof getStaticPaths>[number]["props"];
+const { doc } = Astro.props;
 const html = await renderMarkdown(doc.markdown);
 ---
 
-<Layout
-  title={`${doc.title} · Priozar`}
-  description={doc.description}
->
+<Layout title={`${doc.title} · Priozar`} description={doc.description}>
   <nav aria-label="Documentation" class="doc-nav">
-    {
-      DOCS.map((entry) => (
-        <a
-          href={`/docs/${entry.slug}`}
-          aria-current={entry.slug === doc.slug ? "page" : undefined}
-        >
-          {entry.title}
-        </a>
-      ))
-    }
-    <a
-      href={`/docs/${commandsSlug}`}
-      aria-current={inCommands ? "page" : undefined}
-    >
-      CLI commands
-    </a>
+    <a href={guidePath("cli")} aria-current={doc.slug === "cli" ? "page" : undefined}>CLI reference</a>
+    <a href={guidePath("cli/commands")} aria-current={doc.slug.startsWith("cli/") ? "page" : undefined}>CLI commands</a>
   </nav>
   <article class="prose" set:html={html} />
 </Layout>
-
-<script>
-  // Keep each package manager's commands together, even without JavaScript.
-  for (const group of document.querySelectorAll<HTMLElement>(".install-options")) {
-    const panels = Array.from(group.querySelectorAll<HTMLElement>(".client"));
-    if (!panels.length) continue;
-
-    const tabs = document.createElement("div");
-    tabs.className = "tabs";
-    tabs.setAttribute("role", "group");
-    tabs.setAttribute("aria-label", "Package manager");
-    const options = panels.map(panel => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = panel.querySelector('h3')!.textContent;
-      tabs.append(button);
-      return { button, panel };
-    });
-    const select = (selected: HTMLButtonElement) => {
-      for (const { button, panel } of options) {
-        button.setAttribute("aria-pressed", String(button === selected));
-        panel.hidden = button !== selected;
-      }
-    };
-    for (const { button } of options)
-      button.addEventListener("click", () => select(button));
-    select(options[0]!.button);
-    panels[0]!.before(tabs);
-    group.classList.add("enhanced");
-  }
-</script>
