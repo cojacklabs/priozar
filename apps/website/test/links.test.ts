@@ -21,6 +21,43 @@ describe("built site", () => {
     }
   });
 
+  it("keeps words separated from inline links and commands on every page", () => {
+    for (const route of pages()) {
+      const html = page(route).toString();
+      expect(html, route).not.toMatch(
+        /[\p{L}\p{N}]<(?:a\s|code>)|<\/(?:a|code)>[\p{L}\p{N}]|read on\d/u,
+      );
+    }
+    expect(page("/agents").text).toContain("agents.md and llms.txt.");
+  });
+
+  it("marks only the current navigation section, including nested pages", () => {
+    for (const route of pages()) {
+      const section = "/" + route.split("/")[1];
+      const links = page(route).querySelectorAll(
+        "nav[aria-label=Main] a[aria-current], footer a[aria-current]",
+      );
+      const expected = [
+        "/connect",
+        "/setup",
+        "/agents",
+        "/docs",
+        "/privacy",
+        "/changelog",
+      ].includes(section)
+        ? [section]
+        : [];
+      expect(
+        links.map((link) => link.getAttribute("href")),
+        route,
+      ).toEqual(expected);
+      if (links.length)
+        expect(links[0]!.getAttribute("aria-current")).toBe(
+          route === section ? "page" : "location",
+        );
+    }
+  });
+
   it("has no broken internal links", () => {
     const files = new Set(distFiles());
     const broken: string[] = [];

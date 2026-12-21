@@ -22,6 +22,12 @@ interface Props {
 }
 const { title, description, noindex = false } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname);
+const pathname = new URL(canonical).pathname;
+const current = (href: string) => {
+  if (pathname === href) return "page";
+  if (pathname.startsWith(href + "/")) return "location";
+  return undefined;
+};
 ---
 
 <!doctype html>
@@ -56,10 +62,10 @@ const canonical = canonicalUrl(Astro.url.pathname);
         <img src="/logo.png" alt="" width="32" height="32" />priozar<span>_</span>
       </a>
       <nav aria-label="Main">
-        <a href="/connect">connect</a>
-        <a href="/setup">setup</a>
-        <a href="/agents">for agents</a>
-        <a href="/docs">docs</a>
+        <a href="/connect" aria-current={current("/connect")}>connect</a>
+        <a href="/setup" aria-current={current("/setup")}>setup</a>
+        <a href="/agents" aria-current={current("/agents")}>for agents</a>
+        <a href="/docs" aria-current={current("/docs")}>docs</a>
       </nav>
       <a class="github-link" href={REPO_URL} target="_blank" rel="noopener noreferrer"
         aria-label="Priozar on GitHub (opens in a new tab)" title="Priozar on GitHub">
@@ -76,7 +82,7 @@ const canonical = canonicalUrl(Astro.url.pathname);
         priozar <a class="mono" href={`/changelog#${versionAnchor(VERSION)}`}>{VERSION_LABEL}</a>
       </span>
       <span>
-        <a href="/changelog">Changelog</a> · <a href="/privacy">Privacy</a> · <a href={REPO_URL}>Source</a>
+        <a href="/changelog" aria-current={current("/changelog")}>Changelog</a> · <a href="/privacy" aria-current={current("/privacy")}>Privacy</a> · <a href={REPO_URL}>Source</a>
       </span>
       <span class="credit">
         Developed by <a href={COMPANY_URL} target="_blank" rel="noopener">CoJack Labs</a>

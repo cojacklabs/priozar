@@ -214,8 +214,14 @@ main > section ~ section {
   font-size: 0.875rem;
 }
 
-.doc-nav a[aria-current="page"] {
+nav a,
+.site-footer a {
   color: var(--text);
+}
+
+nav a[aria-current],
+.site-footer a[aria-current] {
+  color: var(--accent);
   font-weight: 600;
 }
 

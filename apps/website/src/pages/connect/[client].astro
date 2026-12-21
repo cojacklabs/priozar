@@ -23,7 +23,7 @@ const { client } = Astro.props as { client: Client };
     <h2>Limits</h2>
     <ul>{client.limits.map((limit) => <li>{limit}</li>)}</ul>
     <p class="muted">
-      From <a href={client.source}>the vendor's documentation</a>, read on
+      From <a href={client.source}>the vendor's documentation</a>, read on{" "}
       {client.checked}. These tools change quickly.
     </p>
   </article>
