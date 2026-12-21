@@ -1,5 +1,5 @@
 {
-  "hash": "4f140a7ff36272b1980cf645ac393f0c0d0a55c4d841e4836ddf8482a4e19599",
+  "hash": "1a8c5869dbe2716ab0ea9b712725c7f22ff54405ee15878f1a6dc6b8f704e877",
   "doctrines": [
     {
       "name": "router",
@@ -2073,6 +2073,16 @@
         {
           "level": "none",
           "text": "Existing project memory needs no migration. Restart your MCP client after updating the executable it uses."
+        }
+      ]
+    },
+    {
+      "version": "0.3.13",
+      "date": "2026-12-21",
+      "actions": [
+        {
+          "level": "none",
+          "text": "Existing project memory needs no migration."
         }
       ]
     }
