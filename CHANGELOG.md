@@ -12,6 +12,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Release tags are now `v<version>`, such as `v0.3.13`. Publishing from a tag accepts only this form.
+- The priozar.sh footer stays at the bottom of the window on short pages.
+
 ## [0.3.12] - 2026-12-21
 
 **Fix** — Runtime integrity and installation diagnostics.

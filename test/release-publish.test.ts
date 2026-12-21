@@ -60,7 +60,7 @@ const attempt = (...args: string[]) =>
 describe("release publish script", () => {
   it("lists the five packages in dependency order and runs nothing", async () => {
     const dir = await packed("0.2.1");
-    const result = await attempt(dir, "priozar-v0.2.1", "--print");
+    const result = await attempt(dir, "v0.2.1", "--print");
     expect(result.ok).toBe(true);
     const names = result.out
       .split("\n")
@@ -78,7 +78,7 @@ describe("release publish script", () => {
 
   it("refuses a tag that is not a release tag", async () => {
     const dir = await packed("0.2.1");
-    for (const tag of ["v0.2.1", "priozar-v0.2", "priozar-v0.2.1-rc1"]) {
+    for (const tag of ["priozar-v0.2.1", "v0.2", "v0.2.1-rc1", "0.2.1"]) {
       const result = await attempt(dir, tag, "--print");
       expect(result.ok, tag).toBe(false);
       expect(result.err).toContain("is not a release tag");
@@ -87,14 +87,14 @@ describe("release publish script", () => {
 
   it("refuses when a package file is missing", async () => {
     const dir = await packed("0.2.1");
-    const result = await attempt(dir, "priozar-v0.2.2", "--print");
+    const result = await attempt(dir, "v0.2.2", "--print");
     expect(result.ok).toBe(false);
     expect(result.err).toContain("Missing");
   });
 
   it("refuses a file that holds another version than the tag", async () => {
     const dir = await packed("0.2.1", { "@cojacklabs/priozar-mcp": "0.2.0" });
-    const result = await attempt(dir, "priozar-v0.2.1", "--print");
+    const result = await attempt(dir, "v0.2.1", "--print");
     expect(result.ok).toBe(false);
     expect(result.err).toContain(
       "holds @cojacklabs/priozar-mcp@0.2.0, expected @cojacklabs/priozar-mcp@0.2.1",
@@ -107,9 +107,7 @@ describe("release workflow", () => {
 
   it("publishes only from a release tag, after verification, behind the npm-release approval", () => {
     expect(publishJob).toContain("needs: verify-release");
-    expect(publishJob).toContain(
-      "startsWith(github.ref, 'refs/tags/priozar-v')",
-    );
+    expect(publishJob).toContain("startsWith(github.ref, 'refs/tags/v')");
     expect(publishJob).toContain("environment: npm-release");
   });
 
