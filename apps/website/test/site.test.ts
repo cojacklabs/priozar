@@ -16,5 +16,7 @@ describe("MCP address", () => {
   it("can be set for a staging build", async () => {
     vi.stubEnv("MCP_PUBLIC_URL", "https://beta.priozar.sh/mcp");
     expect(await load()).toBe("https://beta.priozar.sh/mcp");
+    const { KICKSTART_PROMPT } = await import("../src/data/site.js");
+    expect(KICKSTART_PROMPT).toContain("https://beta.priozar.sh/agents.md");
   });
 });

@@ -6,6 +6,7 @@ import {
   defineTool,
   type ToolDefinition,
 } from "../../packages/mcp/src/tools.js";
+import { memoryTools } from "./memory.js";
 import { runPriozar, type CliMain } from "./run.js";
 
 // A value starting with "--" would be read by the CLI as an option.
@@ -39,6 +40,7 @@ export function createProjectTools(
 ): ToolDefinition[] {
   const run = (...args: string[]) => runPriozar(main, projectDirectory, args);
   return [
+    ...memoryTools(run),
     defineTool({
       name: "project_attach",
       title: "Attach this project",

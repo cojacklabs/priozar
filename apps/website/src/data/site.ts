@@ -4,6 +4,11 @@ export const SITE_URL = "https://priozar.sh";
 /** A staging build sets MCP_PUBLIC_URL; production uses the default. */
 export const MCP_URL: string =
   process.env["MCP_PUBLIC_URL"] || "https://mcp.priozar.sh/mcp";
+/** Keep the setup journey on beta without changing canonical SEO URLs. */
+export const GUIDE_URL =
+  MCP_URL === "https://beta.priozar.sh/mcp"
+    ? "https://beta.priozar.sh"
+    : SITE_URL;
 export const REPO_URL = "https://github.com/cojacklabs/priozar";
 
 /** The company credit in the footer, on every build. */
@@ -100,9 +105,13 @@ export const CHOICES: readonly Choice[] = [
 export const CLI_SWAP_NOTE =
   "Installed the CLI already? Use priozar mcp in place of npx -y @cojacklabs/priozar mcp.";
 
-/** The first thing a user says to their agent once Priozar is set up. */
-export const KICKSTART_PROMPT =
-  "Use Priozar to manage this project. Check where things stand, then help me get started.";
+/** One starting point even when the client cannot run commands. */
+export const PROMPT_LINES = [
+  "Help me get started with the",
+  "Priozar MCP. Use this as reference",
+  `${GUIDE_URL}/agents.md`,
+] as const;
+export const KICKSTART_PROMPT = PROMPT_LINES.join(" ");
 
 /** What a user adds to CLAUDE.md or AGENTS.md so the agent keeps track. */
 export const TRACKING_PROMPT = [

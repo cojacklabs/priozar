@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 301,
-  "updatedAt": "2026-12-20T06:49:23.572Z",
+  "revision": 304,
+  "updatedAt": "2026-12-20T21:31:16.656Z",
   "data": {
     "decisions": [
       {
@@ -7139,6 +7139,72 @@
         "kind": "architecture",
         "createdAt": "2026-12-20T06:49:23.565Z",
         "updatedAt": "2026-12-20T06:49:23.565Z"
+      },
+      {
+        "id": "decision.require-typed-terminal-confirmation-for-memory-add-approve-and-reject",
+        "statement": "Require typed terminal confirmation for memory add, approve and reject",
+        "reasoning": "Direct add creates approved memory. Requiring an interactive decision on every human path keeps ordinary scripted proposals pending.",
+        "consequences": [
+          "Use git user.name or --author for attribution. A deliberately driven pseudo-terminal can simulate confirmation until server-side approval arrives."
+        ],
+        "scope": [
+          "memory"
+        ],
+        "keywords": [
+          "approval"
+        ],
+        "relatedWork": [
+          "issue.add-memory-capture-with-a-secret-scan"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T19:58:44.422Z",
+        "updatedAt": "2026-12-20T19:58:44.422Z"
+      },
+      {
+        "id": "decision.limit-local-mcp-memory-to-approved-by-default-reads-and-untrusted-proposals",
+        "statement": "Limit local MCP memory to approved-by-default reads and untrusted proposals",
+        "reasoning": "Agents can retrieve scoped summaries and individual records without granting themselves human review authority.",
+        "consequences": [
+          "Proposals use CLI scanning and provenance. Other statuses require explicit lookup and remain untrusted."
+        ],
+        "scope": [
+          "memory"
+        ],
+        "keywords": [
+          "mcp"
+        ],
+        "relatedWork": [
+          "issue.local-mcp-memory-tools"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T21:23:46.042Z",
+        "updatedAt": "2026-12-20T21:23:46.042Z"
+      },
+      {
+        "id": "decision.require-reviewer-attribution-for-trusted-ai-records-on-local-mcp-reads",
+        "statement": "Require reviewer attribution for trusted AI records on local MCP reads",
+        "reasoning": "AI records can carry an approved status with missing reviewer metadata. Exclude these from default reads and retain untrusted access by ID.",
+        "consequences": [
+          "Legacy files stay readable. Local reviewer attribution depends on trusted repository writes."
+        ],
+        "scope": [
+          "memory"
+        ],
+        "keywords": [
+          "review"
+        ],
+        "relatedWork": [
+          "issue.verify-local-mcp-release-readiness"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-20T21:31:16.638Z",
+        "updatedAt": "2026-12-20T21:31:16.638Z"
       }
     ]
   }

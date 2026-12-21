@@ -40,15 +40,16 @@ export const CLIENTS: readonly Client[] = [
       },
     ],
     steps: [
-      "In claude.ai or Claude Desktop, add a custom connector and paste the address. No sign-in is needed.",
+      "For Claude chat, open Connectors → Add → Custom → Web and paste the address. No sign-in is needed.",
       "In Claude Code, run the local command in your project folder, then check the connection with /mcp.",
       "Use the hosted address where nothing can run on your machine. It only answers questions and checks files you give it.",
     ],
     limits: [
       "Custom connectors are documented for Free (one connector), Pro, Max, Ultra, Team and Enterprise plans.",
     ],
-    source: "https://support.claude.com/en/articles/11175166-custom-connectors",
-    checked: "2026-12-12",
+    source:
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+    checked: "2026-12-20",
   },
   {
     id: "chatgpt",
@@ -61,8 +62,8 @@ export const CLIENTS: readonly Client[] = [
       },
     ],
     steps: [
-      "On ChatGPT web, open Settings and add a custom MCP server.",
-      "Choose No authentication and paste the address.",
+      "On ChatGPT web, open Plugins → + → Add custom MCP server.",
+      "Paste the address, select No authentication and review the warning before creating the plugin.",
     ],
     limits: [
       "Custom MCP connections are documented for Business and Enterprise/Edu workspaces on ChatGPT web. ChatGPT mobile is not supported.",
@@ -70,8 +71,8 @@ export const CLIENTS: readonly Client[] = [
       "In Business workspaces, admins and owners create and publish connections.",
     ],
     source:
-      "https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors",
-    checked: "2026-12-12",
+      "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+    checked: "2026-12-20",
   },
   {
     id: "antigravity",

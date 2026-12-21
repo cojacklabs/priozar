@@ -9,6 +9,10 @@ the reasoning: the options, the offline sync rules, the release automation plan
 and the stack-agnostic audit.
 Written: 2026-12-16, as a draft, and approved the same day.
 
+> Delivery update (2026-12-20). The 0.3 row below records the original order.
+> The [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md) puts local MCP
+> memory in 0.3.8, handoffs in 0.3.9, onboarding in 0.3.10 and import in 0.3.11.
+
 ## Direction in one paragraph
 
 Priozar becomes the primary memory for a team's development projects. Memory,

@@ -4,8 +4,8 @@ import { MCP_URL, SETUP_COMMANDS } from "../src/data/site.js";
 import { page } from "./dist.js";
 
 describe("connect", () => {
-  it("shows every client's settings on the home page without scripts", () => {
-    const panel = page("/").querySelector("#connect")!;
+  it("shows every client's settings on the connect page without scripts", () => {
+    const panel = page("/connect").querySelector("#connect")!;
     for (const client of CLIENTS)
       for (const setting of client.settings)
         expect(panel.text).toContain(setting.code);
@@ -25,14 +25,14 @@ describe("connect", () => {
   });
 
   it("offers each client as a button", () => {
-    expect(page("/").querySelectorAll("#connect button")).toHaveLength(4);
+    expect(page("/connect").querySelectorAll("#connect button")).toHaveLength(
+      4,
+    );
   });
 
   it("shows the headline and the project setup commands", () => {
-    const home = page("/").text;
-    expect(home).toContain(
-      "Give your coding agents a memory that stays in your repo.",
-    );
+    const home = page("/connect").text;
+    expect(home).toContain("Connect your tool");
     for (const command of SETUP_COMMANDS) expect(home).toContain(command);
   });
 

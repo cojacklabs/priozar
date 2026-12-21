@@ -64,6 +64,9 @@ describe("Streamable HTTP handler", () => {
       "project_status",
       "project_recap",
       "project_context",
+      "list_memory",
+      "get_memory",
+      "propose_memory",
       "check_path",
     ]) {
       expect(names).not.toContain(local);

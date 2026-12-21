@@ -115,6 +115,13 @@ claude mcp add priozar -- npx -y @cojacklabs/priozar mcp
 Then ask your agent to attach the project. Settings for other tools are at
 <https://priozar.sh/connect>.
 
+### Local memory over MCP
+
+Ask your agent to use `list_memory` for approved summaries and `get_memory`
+for a specific lesson. It can call `propose_memory` to submit an idea for
+human review. Run `priozar memory list --status proposed` in your terminal
+to review pending items. See the [local MCP examples](docs/PRIOZAR_CLI_REFERENCE.md#local-memory-tools).
+
 ## Tell your agent to keep track
 
 Add this to `CLAUDE.md`, `AGENTS.md` or your tool's instruction file:

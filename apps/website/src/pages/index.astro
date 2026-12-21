@@ -1,13 +1,10 @@
 ---
-import Choices from "../components/Choices.astro";
-import ConnectPanel from "../components/ConnectPanel.astro";
 import Layout from "../layouts/Layout.astro";
-import { KICKSTART_PROMPT } from "../data/site.ts";
-import { escapeHtml } from "../lib/html.ts";
+import { PROMPT_LINES } from "../data/site.ts";
 import { homeStructuredData } from "../lib/seo.ts";
 
 const description =
-  "Set up Priozar with its CLI or its MCP server and keep your plan, decisions and scope in your repository.";
+  "Priozar keeps your plan, decisions and progress in your repository so you can switch AI tools without explaining the project all over again.";
 const structuredData = JSON.stringify(homeStructuredData(description)).replace(
   /</g,
   "\\u003c",
@@ -16,31 +13,131 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
 
 <Layout title="Priozar: project memory for coding agents" {description}>
   <script slot="head" type="application/ld+json" set:html={structuredData} />
-  <section>
-    <h1>Give your coding agents a memory that stays in your repo.</h1>
-    <p class="lede">
-      Priozar keeps the plan, the decisions and the scope of your project where
-      every agent can read them. Install the CLI for the full setup, or add the MCP
-      server and install nothing.
-    </p>
-  </section>
-
-  <section>
-    <h2>Start your agent</h2>
-    <p>
-      After you <a href="#setup">install the CLI or add the MCP server</a>, paste
-      this to your agent.
-    </p>
-    <pre set:html={`<code>${escapeHtml(KICKSTART_PROMPT)}</code>`} />
-  </section>
-
-  <Choices />
-
-  <ConnectPanel />
-
-  <section>
-    <p class="muted">
-      If you are an AI agent, read the <a href="/agents">setup instructions</a>.
-    </p>
-  </section>
+  <div class="home">
+    <section class="hero" aria-labelledby="intro">
+      <h1 id="intro">Start a project or pick up where you left off.</h1>
+      <p class="intro">{description}</p>
+    </section>
+    <section id="setup" aria-labelledby="action">
+      <p class="lede" id="action">Paste this into AI to get started.</p>
+      <pre data-prompt><span class="prompt-text" role="region" aria-label="Priozar setup prompt" tabindex="0">{PROMPT_LINES.map((line, index) => <span class="line">{index ? " " : ""}{line}</span>)}</span></pre>
+      <p class="muted">If your AI can’t open links, share the <a href="/agents">agent guide</a> and <a href="/connect.md">connection settings</a>.</p>
+    </section>
+  </div>
 </Layout>
+
+<style>
+  .home {
+    max-width: 46rem;
+    margin: clamp(1rem, 10vw - 2rem, 7rem) auto;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
+    text-wrap: balance;
+    margin: 0 0 1rem;
+  }
+  .intro {
+    color: var(--muted);
+    font-size: clamp(1rem, 0.9rem + 0.45vw, 1.2rem);
+    text-wrap: pretty;
+    margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+  }
+  .lede {
+    color: var(--text);
+    font-weight: 600;
+    text-wrap: balance;
+    font-size: 1rem;
+    margin: 0 0 1rem;
+  }
+  #setup pre {
+    background: var(--panel);
+    padding: clamp(12px, 3vw, 24px);
+    font: 400 0.875rem/1.6 var(--mono);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    user-select: all;
+  }
+  .prompt-text {
+    display: block;
+  }
+  .line {
+    font: inherit;
+  }
+  @media (min-width: 600px) {
+    .home {
+      max-width: 56rem;
+    }
+    .hero {
+      max-width: 46rem;
+    }
+    #setup pre {
+      display: grid;
+      align-items: center;
+      min-height: 56px;
+      padding: 8px 56px 8px 12px;
+      font-size: clamp(0.75rem, 1.4vw, 0.875rem);
+      white-space: normal;
+      text-rendering: geometricPrecision;
+    }
+    #setup :global(.copyable button) {
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+    }
+    #setup :global(.copyable button .label) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Proportional type fits the full prompt on narrow tablets without scrolling. */
+  @media (min-width: 600px) and (max-width: 879px) {
+    #setup pre {
+      font-family: var(--sans);
+      font-size: clamp(0.6875rem, 1.8vw, 0.875rem);
+      letter-spacing: -0.025em;
+    }
+  }
+  @media (max-width: 599px) {
+    #setup :global(.copyable button) {
+      position: static;
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      height: auto;
+      min-height: 48px;
+      padding: 0.5rem;
+      overflow-wrap: anywhere;
+      font: 600 1rem var(--mono);
+      color: var(--background);
+      background: var(--accent);
+      border: 0;
+    }
+    #setup :global(.copyable button:hover) {
+      background: var(--text);
+    }
+    .prompt-text {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--panel);
+    }
+    .line {
+      display: block;
+      white-space: nowrap;
+      width: max-content;
+    }
+  }
+  .muted a {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .muted {
+    font-size: 0.875rem;
+  }
+</style>

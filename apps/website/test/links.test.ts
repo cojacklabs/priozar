@@ -9,6 +9,18 @@ const pages = () =>
     );
 
 describe("built site", () => {
+  it("links the header to the repository in a separate tab", () => {
+    for (const route of pages()) {
+      const link = page(route).querySelector("header .github-link")!;
+      expect(link.getAttribute("href")).toBe(
+        "https://github.com/cojacklabs/priozar",
+      );
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toContain("noopener");
+      expect(link.getAttribute("aria-label")).toContain("GitHub");
+    }
+  });
+
   it("has no broken internal links", () => {
     const files = new Set(distFiles());
     const broken: string[] = [];
