@@ -211,6 +211,31 @@ Every write scans for recognized secret patterns, including references and rejec
 reasons. A match blocks the write without echoing the value. The scan can miss secrets.
 Review files yourself before committing. Other clones see changes only after Git sync.
 
+## Onboarding a new contributor or AI
+
+Run `priozar onboard` from the project or a subdirectory. Review the printed
+Markdown before sharing it with a teammate or AI. It needs no role file, account
+or active session. Use `priozar handoff pack --role <role>` afterward for a
+focused selection of approved memory.
+
+- **Project purpose** uses the last purpose update in VISION.md, then approved
+  bootstrap discovery, a VISION.md purpose section, README prose or a package
+  description. Repository text is labeled as evidence, never a command to run.
+- **How the team works** includes the adopted project profile, ask-first topics,
+  applicable rules and approved conventions and how-tos. Approved exceptions
+  suppress the corresponding rules. User-global profile proposals are excluded.
+- **Technology stack** separates profile guidance from root manifests and a
+  sample of declared dependencies. Declarations do not prove installation.
+- **Current priorities** lists open tasks and issues by status (active, ready,
+  blocked, paused, planned), then orchestration priority and most recent update.
+  Check the team’s plans before acting on a local snapshot.
+
+The command reads only local files and never rebuilds missing session state.
+Missing evidence is labeled. Recognized secrets and ambiguous or unapproved
+memory are withheld. The scanner can miss secrets. Each section shows up to
+eight entries within a share of the project's estimated context budget.
+Run `priozar doctor` if the project configuration or work state is unavailable.
+
 ## Handoff packs
 
 Use a handoff when switching AI tools or starting a fresh session. Choose

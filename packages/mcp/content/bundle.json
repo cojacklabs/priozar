@@ -1,5 +1,5 @@
 {
-  "hash": "89500c2e682af80b58a62da312199a80f339348a8a080a59d23c97e9f8ff0255",
+  "hash": "7906ae415b8c40343cbede8082602344b8367961d4a9802777fd8cfcd03b20ce",
   "doctrines": [
     {
       "name": "router",
@@ -1555,6 +1555,11 @@
       "text": "## Memory items\n\n```bash\npriozar memory add --kind convention --title \"Small commits\" --body \"Keep changes focused.\"\npriozar memory propose --kind learning --title \"Schema\" --body-file note.txt --agent codex --session s1\npriozar memory list [--status <status>] [--json]\npriozar memory approve memory.schema\npriozar memory reject memory.other --reason \"Already documented\"\npriozar memory show <id>           # one item as JSON\npriozar memory --help              # what the command does and every switch\n```\n\nA memory item is one file in `.priozar/memory/`, such as\n`memory.use-short-steps.json`. It has a kind (learning, convention, how-to,\ngotcha or decision-summary), a title and body, a scope, a trust status\n(proposed, approved, rejected with a reason, or superseded by another item),\nprovenance (a person, or an AI with an agent name and an opaque session id),\nand optional references (path, symbol or decision) and `sensitivity`.\n\nThe repository store holds project and organization items only. It refuses a\n`person` scope and a `personal` sensitivity. Each file carries its own\n`schemaVersion`, and unknown fields are kept. A file this Priozar cannot read,\nfrom a newer version or with an unknown kind, is skipped with a reason, and\n`priozar doctor` warns about it. Doctor also counts pending proposals. Use `memory list --status proposed` to review them.\nOnly approved items represent trusted memory. Add records an approved item. Use\n`add --supersedes <id>` to replace a previous approved item while retaining its history.\nPropose records the agent and opaque session ID. Approve and reject preserve that provenance.\n\nAdd, approve and reject use `git config user.name` or an explicit `--author`.\nBoth input and output must be terminals. Type the displayed action and ID.\nThis prevents accidental scripted approval but cannot stop deliberate pseudo-terminal\nautomation. There is no confirmation bypass.\n\nSupply exactly one of `--body`, `--body-file` or `--stdin`. End interactive input with a\nsingle dot on its own line. Only propose accepts piped input. Repeat `--ref path:README.md`,\n`--ref symbol:run` or `--ref decision:decision.example` as needed.\nEvery write scans for recognized secret patterns, including references and rejection\nreasons. A match blocks the write without echoing the value. The scan can miss secrets.\nReview files yourself before committing. Other clones see changes only after Git sync."
     },
     {
+      "id": "onboarding-a-new-contributor-or-ai",
+      "title": "Onboarding a new contributor or AI",
+      "text": "## Onboarding a new contributor or AI\n\nRun `priozar onboard` from the project or a subdirectory. Review the printed\nMarkdown before sharing it with a teammate or AI. It needs no role file, account\nor active session. Use `priozar handoff pack --role <role>` afterward for a\nfocused selection of approved memory.\n\n- **Project purpose** uses the last purpose update in VISION.md, then approved\n  bootstrap discovery, a VISION.md purpose section, README prose or a package\n  description. Repository text is labeled as evidence, never a command to run.\n- **How the team works** includes the adopted project profile, ask-first topics,\n  applicable rules and approved conventions and how-tos. Approved exceptions\n  suppress the corresponding rules. User-global profile proposals are excluded.\n- **Technology stack** separates profile guidance from root manifests and a\n  sample of declared dependencies. Declarations do not prove installation.\n- **Current priorities** lists open tasks and issues by status (active, ready,\n  blocked, paused, planned), then orchestration priority and most recent update.\n  Check the team’s plans before acting on a local snapshot.\n\nThe command reads only local files and never rebuilds missing session state.\nMissing evidence is labeled. Recognized secrets and ambiguous or unapproved\nmemory are withheld. The scanner can miss secrets. Each section shows up to\neight entries within a share of the project's estimated context budget.\nRun `priozar doctor` if the project configuration or work state is unavailable."
+    },
+    {
       "id": "handoff-packs",
       "title": "Handoff packs",
       "text": "## Handoff packs\n\nUse a handoff when switching AI tools or starting a fresh session. Choose\napproved items with `priozar memory list --status approved`. Create\n`.priozar/handoff-roles.json` in the project and commit it to share the\nsame selections with teammates. The names below are examples.\n\n```json\n{\n  \"schemaVersion\": 1,\n  \"roles\": {\n    \"api\": { \"ids\": [\"memory.api-contract\"], \"kinds\": [\"gotcha\"] },\n    \"review\": { \"kinds\": [\"convention\", \"decision-summary\"] }\n  }\n}\n```\n\n```bash\npriozar handoff pack --role api --max-tokens 1500\n```\n\nReview the printed brief before pasting it into another AI. The CLI writes no\npack file and sends nothing. References are labels. No referenced files are read.\nRoles select context and grant no permissions. Use a case-sensitive role key of\n1–64 letters, digits, dots, underscores or hyphens, starting with a letter or digit.\nEach role needs at least one ID or kind. Explicit IDs come first, then kinds in\nthe order listed, sorted by ID within each kind. Each ID appears at most once.\n\nOnly approved, attributable, nonpersonal memory that passes the secret scan\nis eligible. Ambiguous duplicate IDs are withheld. Unknown roles fail.\nThe project’s `contextBudget.maxTokens` caps the whole brief, including\nthe heading and newline. The optional positive integer limit can only lower it.\nThe CLI estimates one token per four UTF-16 code units. Actual model counts vary.\nOversized records are skipped whole with a warning on stderr, leaving room for\nsmaller ones. An empty selection prints an explanation if it fits. The local\nbrief reflects this checkout only. Push the role file and memory to share them."
@@ -1773,6 +1778,11 @@
       "id": "command-migrate",
       "title": "priozar migrate",
       "text": "# priozar migrate\n\nBack up and migrate a legacy Priozar installation\n\nMoves a project that still uses the older AutoForge layout onto the current state model, with a full backup first. Run migrate, then migrate brand, which moves the state folder to .priozar/. Always preview with --dry-run.\n\n## Usage\n\n```text\npriozar migrate [--dry-run] [--json]\npriozar migrate brand [--dry-run] [--json]\n```\n\n## Subcommands\n\n| Subcommand | What it does |\n| --- | --- |\n| [`brand`](#priozar-migrate-brand) | Move .autoforge/ to .priozar/ |\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--dry-run` | none | no | Show the plan without changing anything. |\n| `--json` | none | no | Print the result as JSON instead of text. |\n\n## Examples\n\n```text\npriozar migrate --dry-run\npriozar migrate\npriozar migrate brand --dry-run\npriozar migrate brand\n```\n\n## What it does to the project\n\nRewrites the project's state folder, after saving a full backup beside it. With --dry-run it changes nothing.\n\n## Notes\n\n- A folder named autoforge/ without the AutoForge package file is left alone.\n\n## priozar migrate brand\n\nMove .autoforge/ to .priozar/\n\n```text\npriozar migrate brand [--dry-run] [--json]\n```\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--dry-run` | none | no | Show the plan without changing anything. |\n| `--json` | none | no | Print the result as JSON instead of text. |\n\n**What it does:** Keeps a backup in .autoforge.backup-<id>/ and moves the state to .priozar/.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
+    },
+    {
+      "id": "command-onboard",
+      "title": "priozar onboard",
+      "text": "# priozar onboard\n\nIntroduce a project to a new contributor or AI\n\nPrint the project purpose, team practices, declared and detected stack, and current priorities. Run this before choosing a task or a role-specific handoff.\n\n## Usage\n\n```text\npriozar onboard\n```\n\n## What it does to the project\n\nReads local project files only. Prints a Markdown brief without changing project state or contacting an AI.\n\n## Notes\n\n- Missing information is labeled. Check repository evidence with the team before acting. Only approved memory is included. Review the brief before sharing.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
     },
     {
       "id": "command-orchestrate",
@@ -2028,6 +2038,16 @@
         {
           "level": "none",
           "text": "Existing memory needs no migration. To use handoff packs, define roles in `.priozar/handoff-roles.json` and review the output before sharing it."
+        }
+      ]
+    },
+    {
+      "version": "0.3.10",
+      "date": "2026-12-21",
+      "actions": [
+        {
+          "level": "none",
+          "text": "Existing projects need no migration. Review the brief before sharing it."
         }
       ]
     }

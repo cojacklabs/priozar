@@ -12,6 +12,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.10] - 2026-12-21
+
+**Feature** — Project onboarding briefs.
+
+### Added
+
+- Run `priozar onboard` for a read-only Markdown introduction to a project, its team practices, technology stack and current priorities.
+- Distinguish profile guidance from repository evidence. Include approved conventions and how-tos without requiring role configuration.
+
+### Upgrade
+
+- **None:** Existing projects need no migration. Review the brief before sharing it.
+
 ## [0.3.9] - 2026-12-21
 
 **Feature** — Role-based handoff packs.

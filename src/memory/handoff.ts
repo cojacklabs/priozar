@@ -25,6 +25,25 @@ export const handoffRoles = z.strictObject({
   roles: z.record(roleName, roleSchema),
 });
 
+/** A duplicate ID cannot unambiguously identify an approved source. */
+export function indexMemory(items: MemoryItem[]) {
+  const byId = new Map<string, MemoryItem | null>();
+  for (const item of items) byId.set(item.id, byId.has(item.id) ? null : item);
+  return byId;
+}
+export function eligibleMemory(
+  item: MemoryItem | null | undefined,
+): item is MemoryItem {
+  if (!item || !isApprovedMemory(item) || item.supersededBy) return false;
+  try {
+    checkedMemoryItem(item);
+  } catch (error) {
+    if (error instanceof MemoryRefusal) return false;
+    throw error;
+  }
+  return true;
+}
+
 /** The full brief, including delimiters and the CLI newline, uses the project's estimator. */
 export function buildHandoff(
   role: string,
@@ -40,8 +59,7 @@ export function buildHandoff(
   const empty =
     "No eligible records fit. Check the role, approved memory and budget.";
 
-  const byId = new Map<string, MemoryItem | null>();
-  for (const item of items) byId.set(item.id, byId.has(item.id) ? null : item);
+  const byId = indexMemory(items);
   const order = new Set(selection.ids);
   for (const kind of selection.kinds) {
     for (const id of [...byId.keys()].sort()) {
@@ -53,13 +71,7 @@ export function buildHandoff(
   let length = header.length + 1;
   for (const id of order) {
     const item = byId.get(id);
-    if (!item || !isApprovedMemory(item) || item.supersededBy) continue;
-    try {
-      checkedMemoryItem(item);
-    } catch (error) {
-      if (error instanceof MemoryRefusal) continue;
-      throw error;
-    }
+    if (!eligibleMemory(item)) continue;
     const line = JSON.stringify({
       id,
       kind: item.kind,
