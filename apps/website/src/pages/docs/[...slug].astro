@@ -38,3 +38,40 @@ const html = await renderMarkdown(doc.markdown);
   </nav>
   <article class="prose" set:html={html} />
 </Layout>
+
+<script>
+  // Keep the Markdown usable on its own. Each label precedes a code block
+  // or its copy-button wrapper, depending on which script runs first.
+  for (const group of document.querySelectorAll<HTMLElement>(".install-options")) {
+    const labels = Array.from(group.querySelectorAll<HTMLElement>(":scope > p"));
+    if (!labels.length || labels.some(label => !label.nextElementSibling?.matches("pre, .copyable"))) continue;
+
+    const tabs = document.createElement("div");
+    tabs.className = "tabs";
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Package manager");
+    const options = labels.map(label => {
+      const panel = document.createElement("div");
+      const block = label.nextElementSibling!;
+      block.replaceWith(panel);
+      panel.append(block);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label.textContent;
+      tabs.append(button);
+      label.hidden = true;
+      return { button, panel };
+    });
+    const select = (selected: HTMLButtonElement) => {
+      for (const { button, panel } of options) {
+        button.setAttribute("aria-pressed", String(button === selected));
+        panel.hidden = button !== selected;
+      }
+    };
+    for (const { button } of options)
+      button.addEventListener("click", () => select(button));
+    select(options[0]!.button);
+    group.prepend(tabs);
+    group.classList.add("enhanced");
+  }
+</script>
