@@ -14,7 +14,16 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--background);
+}
+
+/* Keep the footer at the bottom of the viewport when a page is short. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--background);
   color: var(--text);
@@ -73,6 +82,15 @@ td {
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--border);
   text-align: left;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.site-header,
+.site-footer {
+  flex-shrink: 0;
 }
 
 .wrap {

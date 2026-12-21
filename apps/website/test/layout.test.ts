@@ -29,6 +29,20 @@ describe("layout", () => {
     );
   });
 
+  it("keeps the footer at the bottom of the viewport on short pages", () => {
+    const css = read("src/styles/theme.css").replace(/\s+/g, " ");
+    expect(css).toMatch(
+      /body \{[^}]*display: flex;[^}]*flex-direction: column;[^}]*min-height: 100dvh;/,
+    );
+    expect(css).toMatch(/main \{ flex: 1 0 auto; \}/);
+    expect(css).toMatch(/html \{ background: var\(--background\); \}/);
+    const body = page("/").querySelector("body")!;
+    const children = body.childNodes
+      .filter((node) => "tagName" in node)
+      .map((node) => (node as { tagName: string }).tagName);
+    expect(children.slice(0, 3)).toEqual(["HEADER", "MAIN", "FOOTER"]);
+  });
+
   it("keeps text at 4.5:1 on both surfaces, using the approved colours", () => {
     const css = read("src/styles/theme.css").toUpperCase();
     const text = ["#E6EDE9", "#A9BAB2", "#5EE6A8"];
