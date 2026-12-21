@@ -42,6 +42,7 @@ export interface CliDependencies {
     domain?(args: readonly string[]): Promise<ExitCode>;
     changelog?(args: readonly string[]): Promise<ExitCode>;
     upgrade?(args: readonly string[]): Promise<ExitCode>;
+    onboard?(args: readonly string[]): Promise<ExitCode>;
     handoff?(args: readonly string[]): Promise<ExitCode>;
     memory?(args: readonly string[]): Promise<ExitCode>;
     learning?(args: readonly string[]): Promise<ExitCode>;
@@ -202,6 +203,11 @@ export async function runCli(
     case "upgrade":
       return dependencies.commands.upgrade
         ? dependencies.commands.upgrade(commandArgs)
+        : EXIT_CODE.usage;
+
+    case "onboard":
+      return dependencies.commands.onboard
+        ? dependencies.commands.onboard(commandArgs)
         : EXIT_CODE.usage;
 
     case "handoff":

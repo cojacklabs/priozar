@@ -1,8 +1,9 @@
 import { execFile } from "node:child_process";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, lstat } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
+import { resolveContainedProjectPath } from "../core/paths.js";
 import { hasManifestReader, readManifestNames } from "./manifests.js";
 
 export interface ProjectFacts {
@@ -96,7 +97,7 @@ async function trackedManifests(root: string): Promise<string[] | null> {
  * In Git only tracked manifests count, plus the root ones so a new project is
  * judged before its first commit. Outside Git every folder is scanned.
  */
-async function collectDependencies(
+export async function collectDependencies(
   root: string,
 ): Promise<{ dependencies: Set<string>; unreadable: string[] }> {
   const found = new Set<string>();
@@ -116,7 +117,13 @@ async function collectDependencies(
     ...rootFiles.filter((name) => hasManifestReader(name)),
     ...tracked,
   ])) {
-    await readManifest(path.join(root, file), found);
+    const full = path.join(root, file);
+    try {
+      await resolveContainedProjectPath(root, full);
+      if ((await lstat(full)).isFile()) await readManifest(full, found);
+    } catch {
+      continue;
+    }
   }
   for (const file of new Set([...rootFiles, ...tracked])) {
     if (isUnreadableManifest(path.basename(file))) unreadable.add(file);
@@ -152,7 +159,7 @@ async function collect(
     if (isUnreadableManifest(entry.name)) {
       unreadable.add(path.posix.join(relative, entry.name));
     }
-    await readManifest(full, found);
+    if (entry.isFile()) await readManifest(full, found);
   }
 }
 

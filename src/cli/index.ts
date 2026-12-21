@@ -35,6 +35,7 @@ import { runConstitutionCommand } from "../commands/constitution.js";
 import { runProfileCommand } from "../commands/profile.js";
 import { runAuditCommand } from "../commands/audit.js";
 import { runDomainCommand } from "../commands/domain.js";
+import { runOnboardCommand } from "../commands/onboard.js";
 import { runHandoffCommand } from "../commands/handoff.js";
 import { runMemoryCommand } from "../commands/memory.js";
 import {
@@ -305,6 +306,8 @@ export async function main(
           runDomainCommand({ args: commandArgs, output, startDirectory }),
         changelog: (commandArgs) =>
           runChangelogCommand({ args: commandArgs, output, startDirectory }),
+        onboard: (commandArgs) =>
+          runOnboardCommand({ args: commandArgs, output, startDirectory }),
         handoff: (commandArgs) =>
           runHandoffCommand({ args: commandArgs, output, startDirectory }),
         memory: (commandArgs) =>

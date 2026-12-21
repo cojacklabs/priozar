@@ -301,6 +301,20 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
     ],
   },
   {
+    name: "onboard",
+    summary: "Introduce a project to a new contributor or AI",
+    group: "Decisions and memory",
+    description:
+      "Print the project purpose, team practices, declared and detected stack, and current priorities. Run this before choosing a task or a role-specific handoff.",
+    usage: ["priozar onboard"],
+    examples: ["priozar onboard"],
+    effects:
+      "Reads local project files only. Prints a Markdown brief without changing project state or contacting an AI.",
+    notes: [
+      "Missing information is labeled. Check repository evidence with the team before acting. Only approved memory is included. Review the brief before sharing.",
+    ],
+  },
+  {
     name: "handoff",
     summary: "Build a role-specific brief from approved memory",
     group: "Decisions and memory",
