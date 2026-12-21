@@ -301,6 +301,43 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
     ],
   },
   {
+    name: "handoff",
+    summary: "Build a role-specific brief from approved memory",
+    group: "Decisions and memory",
+    description:
+      "Define roles in .priozar/handoff-roles.json. List memory ids in priority order or select kinds. No roles are built in.",
+    usage: ["priozar handoff pack --role <role> [--max-tokens <count>]"],
+    effects:
+      "Reads project settings and memory. Prints the brief to stdout without saving or sending it.",
+    subcommands: [
+      {
+        name: "pack",
+        summary: "Print complete records within the project context budget",
+        usage: "priozar handoff pack --role <role> [--max-tokens <count>]",
+        options: [
+          {
+            flag: "--role",
+            value: "<role>",
+            required: true,
+            description: "Exact role key from handoff-roles.json.",
+          },
+          {
+            flag: "--max-tokens",
+            value: "<count>",
+            description:
+              "Lower the project token estimate limit for this brief.",
+          },
+        ],
+        effects: "Reads only. Diagnostics go to stderr.",
+        examples: ["priozar handoff pack --role api --max-tokens 1500"],
+      },
+    ],
+    notes: [
+      'Example .priozar/handoff-roles.json: {"schemaVersion":1,"roles":{"api":{"ids":["memory.api-contract"],"kinds":["gotcha"]}}}',
+      "Explicit IDs come first, then kinds in order, sorted by ID within each kind. The estimate uses four characters per token. Review the output before sharing.",
+    ],
+  },
+  {
     name: "memory",
     summary: "Capture, review and inspect project memory",
     group: "Decisions and memory",

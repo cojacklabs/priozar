@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar-sdk",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "description": "Supported programmatic facade over Priozar Core with injected filesystem, Git, clock and storage effects.",
   "keywords": [
     "priozar",
@@ -44,8 +44,8 @@
     "boundaries": "node ../config/src/check-boundaries.mjs"
   },
   "dependencies": {
-    "@cojacklabs/priozar-core": "^0.3.8",
-    "@cojacklabs/priozar-protocol": "^0.3.8"
+    "@cojacklabs/priozar-core": "^0.3.9",
+    "@cojacklabs/priozar-protocol": "^0.3.9"
   },
   "devDependencies": {
     "prettier": "^3.3.3",
