@@ -2,6 +2,10 @@
   "extends": ["//"],
   "tags": ["app"],
   "tasks": {
+    "typecheck": {
+      "dependsOn": ["build", "^build"],
+      "outputs": []
+    },
     "build": {
       "dependsOn": ["^build"],
       "inputs": [
