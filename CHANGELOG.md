@@ -16,6 +16,11 @@ All notable changes to this project will be documented in this file.
 
 - Protocol rules for cloud memory: an approved version stays readable while one proposed change waits for review. No cloud service uses them yet and no memory is collected.
 
+### Changed
+
+- The minimum `zod` version is 4.6.6, which fixes a memory exhaustion flaw. It also requires seconds in timestamps: a hand-edited `2026-01-01T10:00Z` is now rejected, and `2026-01-01T10:00:00Z` is accepted.
+- Removed the unused `repomix` and `glob` development dependencies and upgraded flagged transitive packages.
+
 ## [0.3.14] - 2026-12-22
 
 **Fix** — Saving project state on Windows.
