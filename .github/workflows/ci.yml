@@ -72,7 +72,7 @@ jobs:
       - name: Check Core formatting
         run: pnpm workspace:format:check
 
-      - name: Check planning synchronization
+      - name: Check public documentation
         run: pnpm workspace:planning:check
 
       - name: Check release metadata

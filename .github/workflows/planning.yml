@@ -3,12 +3,9 @@ name: Planning Validation
 on:
   pull_request:
     paths:
-      - "dev/AutoForge_Foundation.md"
-      - "dev/AutoForge_Development_Roadmap_0.8-0.10.md"
-      - "dev/Design_Specification_Standard.md"
-      - "dev/Codex_Implementation_Plan_0.8-0.10.md"
-      - "dev/AutoForge_Planning_Bundle.md"
-      - "scripts/check_planning_bundle.mjs"
+      - "README.md"
+      - "docs/**"
+      - "scripts/check_public_docs.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -16,8 +13,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "dev/**"
-      - "scripts/check_planning_bundle.mjs"
+      - "README.md"
+      - "docs/**"
+      - "scripts/check_public_docs.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
