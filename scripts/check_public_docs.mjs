@@ -49,7 +49,24 @@ const INTERNAL = [
 const isInternal = (resolved) =>
   INTERNAL.some((prefix) => resolved.replaceAll("\\", "/").startsWith(prefix));
 
+/** Package and tooling READMEs may not name an internal path, linked or not. */
+const PACKAGE_READMES = [".changeset/README.md"];
+for (const group of ["apps", "packages"]) {
+  for (const name of await readdir(path.join(root, group))) {
+    const file = `${group}/${name}/README.md`;
+    if (await exists(file)) PACKAGE_READMES.push(file);
+  }
+}
+
 const problems = [];
+for (const file of PACKAGE_READMES) {
+  const text = await readFile(path.join(root, file), "utf8");
+  for (const prefix of ["docs/dev/", "docs/planning/", "docs/superpowers/"]) {
+    if (text.includes(prefix)) {
+      problems.push(`${file}: names an internal path: ${prefix}`);
+    }
+  }
+}
 for (const file of REQUIRED) {
   if (!(await exists(file))) problems.push(`Missing required file: ${file}`);
 }

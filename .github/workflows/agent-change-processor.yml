@@ -11,14 +11,12 @@ on:
       - "src/commands/intent.ts"
       - "src/commands/knowledge.ts"
       - "src/commands/planning.ts"
-      - "docs/planning/0.8/**"
       - "test/intent/**"
       - "test/intent-command.test.ts"
       - "test/planning/**"
       - "test/context-resolver.test.ts"
       - "test/context-packet.test.ts"
       - "test/knowledge-*.test.ts"
-      - "docs/planning/0.14/**"
   push:
     branches: [main]
     paths:
@@ -27,8 +25,6 @@ on:
       - "src/planning/**"
       - "src/specifications/**"
       - "src/knowledge/**"
-      - "docs/planning/0.8/**"
-      - "docs/planning/0.14/**"
   workflow_dispatch:
 
 permissions:

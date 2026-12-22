@@ -5,7 +5,7 @@ export type McpTier = "anonymous" | "local";
 
 /**
  * A tool is read-only unless it declares `writes`. Only the local server has
- * writing tools (see docs/planning/0.26/LOCAL_MCP_DESIGN.md).
+ * writing tools.
  */
 export interface ToolDefinition<Shape extends ZodRawShape = ZodRawShape> {
   name: string;

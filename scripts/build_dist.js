@@ -155,10 +155,6 @@ function shouldIncludeFilePath(src, repoRoot) {
 
   // Special handling for docs/ files
   if (rel.startsWith("docs/")) {
-    // Exclude development-only docs directory from distribution
-    if (rel.startsWith("docs/dev/")) {
-      return false;
-    }
     const filename = path.basename(rel);
     if (EXCLUDE_DOCS_FILES.has(filename)) {
       return false;
@@ -204,12 +200,6 @@ async function build() {
       skippedCount++;
     }
   }
-
-  // Cleanup: ensure docs/dev is not included in dist, even as an empty directory
-  try {
-    const devDocs = path.join(distDir, "docs", "dev");
-    await rm(devDocs, { recursive: true, force: true });
-  } catch {}
 
   // Cleanup: remove root .gitignore if present
   try {
