@@ -10,6 +10,12 @@ All notable changes to this project will be documented in this file.
 <!-- autoforge:changelog:start -->
 <!-- autoforge:changelog:end -->
 
+## [Unreleased]
+
+### Fixed
+
+- On Windows, saving a change over existing project state failed, because the state backup was flushed through a read-only handle.
+
 ## [0.3.13] - 2026-12-21
 
 **Fix** — Release tags and the site footer.
