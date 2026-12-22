@@ -148,6 +148,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Save project state twice on Windows
+        run: |
+          pnpm --filter @cojacklabs/priozar-protocol build
+          pnpm --filter @cojacklabs/priozar-core build
+          pnpm exec vitest run test/state-store.test.ts
+
       - name: Exercise the native Windows Agent command shim
         run: |
           pnpm exec vitest run test/agent-launcher.test.ts
