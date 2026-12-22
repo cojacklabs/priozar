@@ -11,7 +11,8 @@ Related: [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 Pushing a `v<version>` tag, or creating a GitHub release with that tag,
 runs the **Release Verification** workflow (`.github/workflows/deploy.yml`):
 
-1. It checks the tag against the package versions and the dependency order,
+1. It requires the tagged commit to be reachable from `main`. Use a stable
+   `vX.Y.Z` tag without leading zeroes. It checks versions and dependency order,
    runs the gates, packs the five packages, test-installs them and runs
    `npm publish --dry-run` for each.
 2. It then **waits** in the protected `npm-release` environment. Nothing is

@@ -58,8 +58,8 @@ Agreed with the project owner on 2026-12-16:
 10. **Each phase ships as its own release.** The first phase of a minor ships
     as `0.x.0`, and each later phase as `0.x.1`, `0.x.2` and so on. A minor is
     complete when its last phase ships.
-11. **Publishing is automated behind the owner's approval.** The plan is in the
-    design record; nothing is set up yet.
+11. **Publishing is automated behind the owner's approval.** See the
+    [release checklist](../../PRIOZAR_RELEASE_CHECKLIST.md).
 
 12. **Customer data (decided 2026-12-16):** United States only at launch, in one
     Railway region, with an EU region added only when a paying customer needs
@@ -149,6 +149,7 @@ holds anything.
 | 0.3.10  | ~~Onboarding brief~~         | `onboard` gives a new person or AI the project's purpose, how the organization works, its stack (from the profile and detected facts) and current priorities.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 0.3.11  | ~~Import~~                   | A manual import of older memory (Markdown, JSON, or an AI's own export) that lands as proposed items.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 0.3.12  | ~~Runtime integrity~~        | Maintenance patch covering local build identity, MCP tool discovery and launcher diagnostics.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 0.3.13  | ~~Tags and footer~~          | Published using plain version tags. See [closeout](./V0.3.X_CLOSEOUT.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 See the [0.3.x closeout evidence](V0.3.X_CLOSEOUT.md) for each milestone, compatibility limits and release gates. Strikethrough tracks implementation, independently of publication.
 
@@ -175,6 +176,8 @@ The [CLI reference](../../PRIOZAR_CLI_REFERENCE.md#onboarding-a-new-contributor-
 The [memory command](../../cli/memory.md#priozar-memory-import) runs locally. Cloud memory remains open for 0.4.x.
 
 ## 0.4: Cloud memory (alpha)
+
+[0.4.0 implementation and acceptance checks](./V0.4.0_FOUNDATION.md)
 
 Goal: the authenticated account becomes the primary home of memory, readable by
 every AI, with offline use. The service deploys on its own schedule; these

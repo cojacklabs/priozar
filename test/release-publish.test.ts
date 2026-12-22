@@ -78,7 +78,16 @@ describe("release publish script", () => {
 
   it("refuses a tag that is not a release tag", async () => {
     const dir = await packed("0.2.1");
-    for (const tag of ["priozar-v0.2.1", "v0.2", "v0.2.1-rc1", "0.2.1"]) {
+    for (const tag of [
+      "priozar-v0.2.1",
+      "v0.2",
+      "v0.2.1-rc1",
+      "0.2.1",
+      "v00.3.13",
+      "v0.03.13",
+      "v0.3.013",
+      "v0.3.13+build",
+    ]) {
       const result = await attempt(dir, tag, "--print");
       expect(result.ok, tag).toBe(false);
       expect(result.err).toContain("is not a release tag");
@@ -104,6 +113,14 @@ describe("release publish script", () => {
 
 describe("release workflow", () => {
   const publishJob = workflow.slice(workflow.indexOf("\n  publish:"));
+
+  it("requires main ancestry before installing dependencies for a tag", () => {
+    const check = workflow.indexOf(
+      "git merge-base --is-ancestor HEAD refs/remotes/origin/main",
+    );
+    expect(check).toBeGreaterThan(workflow.indexOf("fetch-depth: 0"));
+    expect(check).toBeLessThan(workflow.indexOf("pnpm install"));
+  });
 
   it("publishes only from a release tag, after verification, behind the npm-release approval", () => {
     expect(publishJob).toContain("needs: verify-release");

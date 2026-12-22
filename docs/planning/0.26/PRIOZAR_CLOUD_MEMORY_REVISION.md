@@ -344,17 +344,16 @@ Not found: a built-in rule, doctrine or default that names a vendor or
 framework. The doctrines (`frontend`, `backend`, `design`, `testing` and so on)
 describe practices, not technologies.
 
-## Release automation plan (not set up)
+## Release automation
 
-Thirty-six phase releases of five packages cannot sensibly be published by
-hand. The owner approved automating publishing **behind his approval**. This is
-a plan. Nothing here is configured, and no agent holds or uses an npm
-credential.
+Active as of 0.3.13. See the [release checklist](../../PRIOZAR_RELEASE_CHECKLIST.md)
+for the current workflow. The maintainer controls the release tag and the
+protected npm environment.
 
 **Flow**
 
 1. The owner merges `dev` into `main` through a pull request and pushes the tag
-   `priozar-v<version>`, as the
+   `v<version>`, as the
    [Release Checklist](../../PRIOZAR_RELEASE_CHECKLIST.md) describes today.
 2. A workflow on that tag builds, tests and packs the five packages, checks
    that the tag matches the version, and runs `npm publish --dry-run`. This
@@ -402,8 +401,7 @@ schedule.
 8. **The reordered roadmap is approved:** 36 phase releases, cloud memory as
    0.4, offline in 0.4.4 and 0.4.5. It replaced the earlier
    [Organization Roadmap](./PRIOZAR_ORGANIZATION_ROADMAP.md).
-9. **Publishing is automated behind the owner's approval.** Planned above, not
-   set up.
+9. **Publishing is automated behind the owner's approval.** See the release checklist above.
 
 10. **Customer data (decided 2026-12-16):** United States only at launch in one
     Railway region, with an EU region added only when a paying customer needs

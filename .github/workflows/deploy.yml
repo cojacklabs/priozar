@@ -18,6 +18,11 @@ jobs:
         with:
           fetch-depth: 0
 
+      # A tag with a matching package version can still point to unreleased code.
+      - name: Require a release commit reachable from main
+        if: startsWith(github.ref, 'refs/tags/')
+        run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
+
       # `changeset status` compares with a local main, which a tag lacks.
       - name: Make main available
         run: git rev-parse --verify --quiet main || git branch main origin/main
