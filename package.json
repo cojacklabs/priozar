@@ -34,6 +34,7 @@
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\"",
     "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md,yaml,yml}\"",
     "planning:check": "node ./scripts/check_planning_bundle.mjs",
+    "docs:check": "node ./scripts/check_public_docs.mjs",
     "release:publish": "changeset publish",
     "release:status": "changeset status",
     "release:version": "changeset version",

@@ -28,7 +28,8 @@ describe("the profile ships no built-in standards", () => {
 
   it.each([
     "docs/PRIOZAR_CLI_REFERENCE.md",
-    "docs/superpowers/specs/2026-12-14-power-user-profile-design.md",
+    "docs/QUICKSTART.md",
+    "docs/PRIOZAR_AGENT_SETUP_GUIDE.md",
     "packages/mcp/content/bundle.json",
   ])("keeps one organization's standards out of %s", async (file) => {
     const text = await readFile(path.join(process.cwd(), file), "utf8");
