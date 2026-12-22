@@ -7,3 +7,4 @@ pnpm-lock.yaml
 .priozar/
 .priozar.backup-*/
 .astro/
+dist-standalone/

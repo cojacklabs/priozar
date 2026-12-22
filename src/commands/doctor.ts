@@ -9,7 +9,7 @@ import { inspectInstallation } from "./init.js";
 import { parseReleases } from "../changelog/releases.js";
 import { collectUpgrade, compareVersions } from "../changelog/upgrade.js";
 import { readUpgradeRecord } from "../changelog/upgrade-record.js";
-import { priozarChangelogPath } from "./changelog.js";
+import { priozarChangelog } from "./changelog.js";
 import { loadMemoryItems } from "../memory/store.js";
 import { AgentContractStore } from "../contract/generator.js";
 import { ensureAgentContract } from "./contract.js";
@@ -74,10 +74,8 @@ async function upgradeCheck(
   const record = await readUpgradeRecord(projectRoot);
   if (!record || compareVersions(record.reviewedVersion, installedVersion) >= 0)
     return undefined;
-  const changelogPath = priozarChangelogPath();
-  const releases = changelogPath
-    ? parseReleases(await readFile(changelogPath, "utf8"))
-    : [];
+  const notes = await priozarChangelog();
+  const releases = notes ? parseReleases(notes) : [];
   const steps = collectUpgrade(
     releases,
     installedVersion,

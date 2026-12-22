@@ -62,3 +62,4 @@ REPO*.md
 
 # Astro generated types
 .astro/
+dist-standalone/
