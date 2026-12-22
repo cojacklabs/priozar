@@ -86,9 +86,7 @@ npx priozar doctor
 ```
 
 Upgrading from AutoForge? Read the
-[Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md). Coming
-from v0.24? The [v0.25 migration guide](docs/planning/0.25/MIGRATION_GUIDE.md)
-still applies first.
+[Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
 To block edits outside the active task in Claude Code, run this in your project.
 It then reports that no work is active yet, which is expected until you start a
@@ -290,8 +288,6 @@ See [Local Provider Credentials](docs/LOCAL_PROVIDER_CREDENTIALS.md).
 
 Start with [docs/README.md](docs/README.md). It identifies current operational
 guides, v0.25 and v0.26 release material, specialist references, and historical documents.
-The authoritative product boundary is the
-[Priozar Framework North-Star](docs/planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md).
 The installed command remains the final authority for syntax:
 
 ```bash
@@ -310,9 +306,7 @@ pnpm exec turbo run build typecheck test format:check
 pnpm release:status
 ```
 
-The completed release sequence, validation evidence, known exclusions, and
-follow-up work are documented in
-[v0.25 Release Readiness](docs/planning/0.25/RELEASE_READINESS.md) and the
-[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for 0.1.0 and 0.2.0.
+The release process is documented in the
+[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md).
 
 Released under the [MIT License](LICENSE).
