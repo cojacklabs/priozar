@@ -8,7 +8,7 @@ constraints:
   - Include a prioritized improvement backlog with owners.
   - Summarize metrics: cycle time, defects discovered, deployment outcome.
   - Feed lessons learned back into docs/MASTERMIND_PROMPTING_GUIDE.md when relevant.
-  - Update ai/AGENTS.md (Lessons Learned and Progress & Next Steps) to reflect outcomes and pending tasks for continuity across tools.
+  - Update ai/AGENTS.md (Lessons Learned) with durable insights for continuity across tools.
 deliverables:
   - "ai/reports/retrospective_{{date}}.md"
   - "ai/AGENTS.md"

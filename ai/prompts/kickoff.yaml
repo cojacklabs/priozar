@@ -7,8 +7,8 @@ inputs: []
 constraints:
   - Load ai/context.manifest.yaml and ai/agents.yaml before doing anything else.
   - Review the latest memory entries under ai/memory/ to understand prior sessions.
-  - Check the Progress & Next Steps section in ai/AGENTS.md to align on current status.
-  - After each major handoff, update ai/AGENTS.md (Progress & Next Steps) with status, lessons learned, and pending tasks.
+  - Run `priozar status` to align on current status.
+  - After each major handoff, update ai/AGENTS.md (Lessons Learned) with durable insights.
   - Confirm at least one up-to-date idea file exists; if missing, pause and run idea_conversation or request that the human drops a Markdown brief into ideas/.
   - Ensure all downstream agents have access to docs/ai/COMMIT_PLAYBOOK.md and follow its rules for commits and commands.
   - Begin with the Product Manager agent as step one.
