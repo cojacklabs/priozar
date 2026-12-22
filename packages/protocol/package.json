@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar-protocol",
-  "version": "0.3.13",
+  "version": "0.3.14",
   "description": "Versioned Priozar contracts, capabilities, launch negotiation and handoffs.",
   "keywords": [
     "priozar",

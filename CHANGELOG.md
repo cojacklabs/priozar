@@ -10,11 +10,17 @@ All notable changes to this project will be documented in this file.
 <!-- autoforge:changelog:start -->
 <!-- autoforge:changelog:end -->
 
-## [Unreleased]
+## [0.3.14] - 2026-12-22
+
+**Fix** — Saving project state on Windows.
 
 ### Fixed
 
 - On Windows, saving a change over existing project state failed, because the state backup was flushed through a read-only handle.
+
+### Upgrade
+
+- **Recommended:** On Windows, update to 0.3.14. A save that failed left the earlier state in place, so run that command again after updating.
 
 ## [0.3.13] - 2026-12-21
 

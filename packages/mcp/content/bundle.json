@@ -1,5 +1,5 @@
 {
-  "hash": "941c935574d65c6a9831e15e97b0795d6e797e9d47ff95065887165e55709003",
+  "hash": "145961324624ef3736522a3818e81bfbd130701a6b40a7d24e968489d385131d",
   "doctrines": [
     {
       "name": "router",
@@ -2083,6 +2083,16 @@
         {
           "level": "none",
           "text": "Existing project memory needs no migration."
+        }
+      ]
+    },
+    {
+      "version": "0.3.14",
+      "date": "2026-12-22",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "On Windows, update to 0.3.14. A save that failed left the earlier state in place, so run that command again after updating."
         }
       ]
     }
