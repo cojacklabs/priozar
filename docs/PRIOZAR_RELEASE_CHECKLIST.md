@@ -55,14 +55,13 @@ packages move together. Production (step 3) needs no change, and step 4 is done.
 
 ## App footer and changelog standard
 
-This applies to every CoJack Labs app, including Priozar's own website.
+For Priozar's website:
 
-1. Every app has a `/changelog` page that lists each version and what changed, newest first.
-2. The footer follows Subnetti's beta footer, for example `© 2026 Subnetti · tagline · v0.9.18 (1fb8de2)`. The app name is plain text. Only the version and short commit are a link, and it goes to `/changelog`.
-3. On a beta build, the footer shows the version and the short commit as that one link.
-4. In production, Subnetti and Priozar show the version only, with no commit. Every other app shows only a "Changelog" link.
+1. A `/changelog` page lists each version and what changed, newest first.
+2. The footer reads `© <year> <company> · <tagline> · v<version>`. The app name is plain text. Only the version, and on a beta build the short commit, form a link to `/changelog`.
+3. In production the footer shows the version only, with no commit.
 
-Priozar's website footer meets this standard, and `apps/website/test/` checks it: the name is plain text, only the version is a link, the beta label carries the commit, and production does not.
+`apps/website/test/` checks the footer.
 
 ## Upgrade block
 

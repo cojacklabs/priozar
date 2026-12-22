@@ -1,4 +1,4 @@
-description: Agent roles, permissions, and communication boundaries for the ROS AI autonomous workflow.
+description: Agent roles, permissions, and communication boundaries for an autonomous workflow.
 note: |
   All paths are relative to the repository root. When AutoForge is located inside
   another project (e.g., `custom-project/.autoforge`, legacy: `custom-project/autoforge`),

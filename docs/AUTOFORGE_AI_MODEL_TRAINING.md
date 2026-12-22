@@ -459,7 +459,7 @@ feedback_loop_system:
              1. Data models with types and validation rules
              2. All endpoints with request/response schemas
              3. Error responses: define error codes, messages, status codes for each endpoint
-             4. Example: endpoint GET /parcels returns 200 {parcel}, 400 (validation error), 404 (not found), 500 (server error)"
+             4. Example: endpoint GET /items returns 200 {item}, 400 (validation error), 404 (not found), 500 (server error)"
       - run_A_B_test: [new_prompt vs old_prompt on_next_5_projects]
       - measure: [gate_success_rate, retry_rate, human_override_rate]
       - if_winning: commit_new_prompt_as_default

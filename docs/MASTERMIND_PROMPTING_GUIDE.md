@@ -6,7 +6,7 @@ This guide standardises how agents exchange information through prompts and hand
 
 ```yaml
 agent_role: "Architect"
-objective: "Design database schema for underwriting module"
+objective: "Design database schema for the reporting module"
 inputs:
   - docs/blueprint/spec.md
   - api/openapi.yaml

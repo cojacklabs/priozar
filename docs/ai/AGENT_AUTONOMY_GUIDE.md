@@ -1,6 +1,6 @@
 # Agent Autonomy Guide
 
-This guide explains how the ROS AI agent network navigates and operates inside the repository.
+This guide explains how the agent network navigates and operates inside the repository.
 
 ## Two-World Model
 

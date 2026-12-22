@@ -278,7 +278,7 @@ Below are cross‑domain automation features that speed up SaaS development. Eac
 
 - Hooks: role: `data_analyst`, `docs/observability/**`, dashboards under app code targets
 - Actions:
-  - Autogenerate dashboards tied to KPIs with role‑based views (admin/analyst/partner).
+  - Autogenerate dashboards tied to KPIs with role‑based views (admin/member/guest).
   - Define data contracts and refresh cadences; surface a simple metrics glossary.
 
 8. Security & Compliance Automation

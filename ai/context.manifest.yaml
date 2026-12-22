@@ -1,4 +1,4 @@
-description: Canonical manifest for ROS AI autonomous agents. Declares the context roots, entrypoints, and quality gates required before any automated work begins.
+description: Canonical manifest for autonomous agents. Declares the context roots, entrypoints, and quality gates required before any automated work begins.
 
 version: 1.0.0
 

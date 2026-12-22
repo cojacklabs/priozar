@@ -1,5 +1,5 @@
 version: 1
-description: CI/CD and infrastructure baseline for ROS AI autonomous workflows.
+description: CI/CD and infrastructure baseline for autonomous workflows.
 
 environments:
   - name: dev

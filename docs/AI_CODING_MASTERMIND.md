@@ -1,6 +1,6 @@
 # AI Coding Mastermind Overview
 
-The Mastermind Coordinator governs the ROS AI agent network. This document captures operating principles.
+The Mastermind Coordinator governs the agent network. This document captures operating principles.
 
 ## Core Responsibilities
 

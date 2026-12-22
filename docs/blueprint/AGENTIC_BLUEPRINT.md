@@ -2,14 +2,11 @@
 
 ## Vision
 
-Describe the end-to-end experience the ROS AI platform will deliver. Clarify the primary personas (investor, analyst, partner, admin) and the business outcomes we target.
+Describe the end-to-end experience the product will deliver. Clarify the primary personas and the business outcomes it targets.
 
 ## Product Pillars
 
-1. **Discovery & Research** – Surface high-quality opportunities and contextual insights.
-2. **Due Diligence Automation** – Automate underwriting, document checks, and compliance workflows.
-3. **Execution Orchestration** – Coordinate stakeholders through the 14-stage assembly line.
-4. **Reporting & Analytics** – Provide live dashboards, alerts, and actionable intelligence.
+1. **Pillar** – What it delivers and for whom.
 
 ## Architecture Overview
 

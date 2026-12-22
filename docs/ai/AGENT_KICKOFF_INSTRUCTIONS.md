@@ -1,6 +1,6 @@
 # AI Agent Kickoff Instructions
 
-Use this playbook when onboarding a code assistant (Codex, Claude Code, Gemini Code, Cursor, VS Code Copilot, etc.) so it can recognise the ROS AI agent network and initiate an autonomous development cycle.
+Use this playbook when onboarding a code assistant (Codex, Claude Code, Gemini Code, Cursor, VS Code Copilot, etc.) so it can recognise the agent network and initiate an autonomous development cycle.
 
 ## Quick Start Message
 

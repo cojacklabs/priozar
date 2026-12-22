@@ -1,6 +1,6 @@
 # Product Vision
 
-Capture the north-star narrative for ROS AI. Summarise the target market, differentiated value, and guiding principles that inform roadmap decisions.
+Capture the north-star narrative for the product. Summarise the target market, differentiated value, and guiding principles that inform roadmap decisions.
 
 ## Problem Statement
 

@@ -1,7 +1,7 @@
 agent_role: "Data Analyst"
 objective: >
   Define KPIs and metrics, produce a metrics glossary, and generate starter dashboards
-  or views aligned to user roles (admin, analyst, partner) and critical journeys.
+  or views aligned to user roles (admin, member, guest) and critical journeys.
 controls:
   max_retries: 2
   approval_gates:

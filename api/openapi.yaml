@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: ROS AI API
+  title: Example API
   version: 0.1.0
   description: |
     Minimal contract placeholder. Agents will extend this specification as features evolve.

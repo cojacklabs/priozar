@@ -1,6 +1,6 @@
 # Agent Network
 
-This document summarizes the autonomous roles that collaborate on the ROS AI platform. Each role maps to a prompt in `ai/prompts/` and a permission set in `ai/agents.yaml`.
+This document summarizes the autonomous roles that collaborate on a project. Each role maps to a prompt in `ai/prompts/` and a permission set in `ai/agents.yaml`.
 
 | Order | Agent ID               | Primary Objective                                            | Handoff                |
 | ----- | ---------------------- | ------------------------------------------------------------ | ---------------------- |
