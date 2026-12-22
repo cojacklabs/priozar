@@ -23,7 +23,6 @@ priozar schemas list
 | Transfer work between agents                                 | [Cross-Agent Handoffs](CROSS_AGENT_HANDOFFS.md)                   |
 | Understand durable versus operational state                  | [Governance and Memory](GOVERNANCE_AND_MEMORY.md)                 |
 | Migrate an existing repository to Priozar                    | [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md) |
-| Release the rename (npm, GitHub, domain)                     | [Priozar Release Checklist](PRIOZAR_RELEASE_CHECKLIST.md)         |
 | Configure local model credentials                            | [Local Provider Credentials](LOCAL_PROVIDER_CREDENTIALS.md)       |
 | Apply durable code-commenting governance                     | [Code Commenting Standard](CODE_COMMENTING_STANDARD.md)           |
 
@@ -45,20 +44,10 @@ Do not use raw conversational transcripts as the source of truth. Persist the
 decisions, active work, changed files, validation, risks, open questions, and
 next action that another participant needs.
 
-## 0.1.0 Release
+## Releases
 
-- [Priozar Release Checklist](PRIOZAR_RELEASE_CHECKLIST.md)
 - [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md)
 - [Changelog](../CHANGELOG.md)
-
-## Specialist References
-
-- `docs/ai/` contains companion operating playbooks. Its README identifies
-  which guidance remains current.
-- `docs/prd/` contains product requirements.
-- `docs/blueprint/` contains product and technical blueprints.
-- `docs/uiux/` contains UI/UX references.
-- `docs/observability/` and `docs/perf/` contain operational guidance.
 
 ## Historical Material
 
@@ -67,7 +56,3 @@ a private repository, not here. Older documents that remain in this repository
 may mention commands or architecture that no longer exist. Treat them as
 historical evidence; never copy command syntax from them without confirming it
 through `priozar help` or the current CLI reference.
-
-The root-level `docs/AUTOFORGE_*.md`, `ORCHESTRATOR_CONTEXT.md` and
-`PROMPT_HANDBOOK.md` are v0.3-era design records written before the rename to
-Priozar. They keep their original names and wording as history.

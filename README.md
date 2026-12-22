@@ -306,7 +306,4 @@ pnpm exec turbo run build typecheck test format:check
 pnpm release:status
 ```
 
-The release process is documented in the
-[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md).
-
 Released under the [MIT License](LICENSE).
