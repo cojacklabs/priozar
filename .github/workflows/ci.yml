@@ -76,6 +76,9 @@ jobs:
       - name: Check public documentation
         run: pnpm workspace:planning:check
 
+      - name: Check public disclosure boundaries
+        run: pnpm disclosure:check
+
       - name: Check release metadata
         run: pnpm release:status
 
@@ -86,6 +89,9 @@ jobs:
           pnpm --filter @cojacklabs/priozar-sdk build
           pnpm --filter @cojacklabs/priozar-mcp build
           pnpm build
+
+      - name: Check packaged and built files for disclosure
+        run: pnpm disclosure:check --built
 
       - name: Verify anonymous MCP contracts and local project lifecycle
         run: |
