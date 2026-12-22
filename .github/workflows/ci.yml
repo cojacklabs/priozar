@@ -194,11 +194,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Probe whether Node can flush a read-only handle on Windows
-        shell: bash
-        run: |
-          node -e 'const fs=require("node:fs");fs.writeFileSync("probe","x");for(const mode of ["r","r+"]){const fd=fs.openSync("probe",mode);try{fs.fsyncSync(fd);console.log(mode,"flush ok")}catch(e){console.log(mode,"flush failed",e.code)}fs.closeSync(fd)}fs.rmSync("probe")'
-
       - name: Save project state twice on Windows
         run: |
           pnpm --filter @cojacklabs/priozar-protocol build
