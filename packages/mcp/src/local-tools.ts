@@ -72,7 +72,7 @@ function runCli(
         reject(
           new Error(
             error.code === "ENOENT"
-              ? "The priozar CLI was not found. Install it with: npm install -g @cojacklabs/priozar"
+              ? "The priozar CLI was not found. Install it with: npm install -g @cojacklabs/priozar, or put a standalone download on your PATH."
               : "The priozar command did not finish.",
           ),
         );

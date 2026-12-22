@@ -1,5 +1,5 @@
 {
-  "hash": "1a8c5869dbe2716ab0ea9b712725c7f22ff54405ee15878f1a6dc6b8f704e877",
+  "hash": "941c935574d65c6a9831e15e97b0795d6e797e9d47ff95065887165e55709003",
   "doctrines": [
     {
       "name": "router",
@@ -1867,7 +1867,7 @@
     {
       "id": "command-update",
       "title": "priozar update",
-      "text": "# priozar update\n\nCheck, preview, or apply a global Priozar update\n\nLooks up the latest Priozar version on npm and installs exactly that version. Check the result with priozar version and priozar doctor, then run priozar upgrade to see what the new release asks of your project.\n\n## Usage\n\n```text\npriozar update\n```\n\n## Examples\n\n```text\npriozar update\n```\n\n## What it does to the project\n\nRuns npm install for the latest @cojacklabs/priozar, with --global for a global install. It does not change any project.\n\n## Notes\n\n- It takes no arguments.\n- It needs npm and network access.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
+      "text": "# priozar update\n\nCheck, preview, or apply a global Priozar update\n\nFor an npm install, looks up the latest Priozar version on npm and installs exactly that version. A standalone executable is not changed: the command says where to download the latest release. Check the result with priozar version and priozar doctor, then run priozar upgrade to see what the new release asks of your project.\n\n## Usage\n\n```text\npriozar update\n```\n\n## Examples\n\n```text\npriozar update\n```\n\n## What it does to the project\n\nFor an npm install, runs npm install for the latest @cojacklabs/priozar, with --global for a global install. A standalone executable installs nothing. It does not change any project.\n\n## Notes\n\n- It takes no arguments.\n- An npm install needs npm and network access.\n- A standalone executable exits with an error after printing where to download.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
     },
     {
       "id": "command-upgrade",

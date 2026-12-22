@@ -1,10 +1,13 @@
 import { constants } from "node:fs";
 import { access, realpath, stat, readFile } from "node:fs/promises";
 import path from "node:path";
+import { isStandalone } from "../core/install.js";
 import type { LogWriter } from "../core/logger.js";
 
 // Never run a program found on PATH. Only claim versions for identifiable installations.
 async function versionFor(target: string) {
+  if (isStandalone() && target === (await realpath(process.execPath)))
+    return __PRIOZAR_VERSION__;
   const dir = path.dirname(target);
   for (const file of [
     path.resolve(dir, "../package.json"),
@@ -38,7 +41,11 @@ export async function listInstallations(
       ? ["priozar.exe", "priozar.cmd", "priozar.bat", "priozar.ps1", "priozar"]
       : ["priozar"];
   const seen = new Set<string>();
-  output.stdout("Current CLI module: " + JSON.stringify(import.meta.url));
+  output.stdout(
+    isStandalone()
+      ? "Current standalone executable: " + JSON.stringify(process.execPath)
+      : "Current CLI module: " + JSON.stringify(import.meta.url),
+  );
   for (const dir of search.split(path.delimiter)) {
     if (!dir) continue;
     for (const name of names) {
