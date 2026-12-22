@@ -23,7 +23,7 @@ const PATH_RULES = [
   ["key or database file", /\.(?:pem|p12|dump|sqlite3?|db)$/i],
 ];
 
-const MARKER = /never publish this (?:file|document)|priozar:confidential/i;
+const MARKER = /never publish this (?:file|document)|priozar[:]confidential/i;
 const REPOSITORY = /(?:github\.com[/:]|github:)cojacklabs\/([A-Za-z0-9_.-]+)/gi;
 const SOURCE = /\.[cm]?[jt]sx?$/;
 const IMPORT =
