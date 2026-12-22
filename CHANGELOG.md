@@ -10,6 +10,12 @@ All notable changes to this project will be documented in this file.
 <!-- autoforge:changelog:start -->
 <!-- autoforge:changelog:end -->
 
+## [Unreleased]
+
+### Added
+
+- Protocol rules for cloud memory: an approved version stays readable while one proposed change waits for review. No cloud service uses them yet and no memory is collected.
+
 ## [0.3.14] - 2026-12-22
 
 **Fix** — Saving project state on Windows.
