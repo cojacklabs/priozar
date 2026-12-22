@@ -18,7 +18,7 @@ on:
       - "test/context-packet.test.ts"
       - "test/knowledge-*.test.ts"
   push:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - ".github/workflows/agent-change-processor.yml"
       - "src/intent/**"
