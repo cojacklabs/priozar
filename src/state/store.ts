@@ -268,7 +268,8 @@ export class AtomicStateStore<Data> {
     const temporaryPath = this.getTemporaryPath(destinationPath);
     try {
       await copyFile(sourcePath, temporaryPath);
-      const temporaryHandle = await open(temporaryPath, "r");
+      // Windows refuses to flush a handle that was opened read-only.
+      const temporaryHandle = await open(temporaryPath, "r+");
       try {
         await temporaryHandle.sync();
       } finally {
