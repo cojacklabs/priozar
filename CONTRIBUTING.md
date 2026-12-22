@@ -30,7 +30,7 @@ Install the CLI globally to exercise it the way an end user would (`npm install 
 ## Working philosophy
 
 - Planning‑first: Quality gates accept canonical docs under `docs/`, `api/`, `diagrams/` or planning stubs under `.autoforge/ai/reports/**`.
-- Shared progress: Keep `ai/AGENTS.md` updated (Progress & Next Steps, Lessons Learned, Rules) so work transfers across IDEs/CLIs.
+- Shared conventions: Keep `ai/AGENTS.md` updated (Lessons Learned, Rules) so work transfers across IDEs/CLIs.
 - Documentation currency: every implementation change must update the relevant documentation before completion — see `docs/PRIOZAR_CLI_REFERENCE.md` for the canonical, currently-maintained command surface, and treat `priozar help`'s own output as the source of truth for what commands actually exist today.
 
 ## Local checks

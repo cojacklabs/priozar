@@ -11,7 +11,7 @@ Describe the change and its motivation. Link related issues.
 - [ ] Ran `npm run build`
 - [ ] Ran `npx priozar doctor` and `npx priozar gate check` when applicable
 - [ ] Updated docs/prompts where behavior changed
-- [ ] Added notes to `ai/AGENTS.md` (Progress & Next Steps / Lessons Learned) if relevant
+- [ ] Added notes to `ai/AGENTS.md` (Lessons Learned) if relevant
 
 ## Testing notes
 

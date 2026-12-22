@@ -45,6 +45,8 @@ REPO*.md
 .autoforge/quality/
 .claude/worktrees/
 # Priozar state directory (mirrors the .autoforge rules)
+# Project state for this repository is kept privately, never committed.
+.priozar/
 .priozar/context/
 .priozar/state/session.json
 .priozar/state/doctrine-session.json
