@@ -33,7 +33,7 @@ installed and the human does not want it installed, add the MCP server instead:
    priozar --project "$PWD" recap
    ```
 
-If neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach "$PWD"`. `attach` both
+If `.priozar/` does not exist, run `priozar attach "$PWD"`. `attach` both
 initializes the repository and registers it in the machine-wide workspace. Do
 not use `init` unless the human deliberately wants local-only state.
 
@@ -111,7 +111,7 @@ Raw transcripts and provider messages are not the handoff contract.
 
 Agents must not silently:
 
-- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;
+- replace or delete `.priozar/` project memory;
 - broaden active file scope;
 - edit generated context or orchestration lease state as source material;
 - store API keys in project files;

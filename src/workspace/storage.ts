@@ -5,7 +5,7 @@ import { resolveStateDirectoryPath } from "../core/state-directory.js";
 
 export interface ProjectStorageReport {
   projectPath: string;
-  autoforgePath: string;
+  statePath: string;
   exists: boolean;
   bytes: number;
   files: number;
@@ -14,11 +14,11 @@ export interface ProjectStorageReport {
 export async function inspectProjectStorage(
   projectRoot: string,
 ): Promise<ProjectStorageReport> {
-  const autoforgePath = resolveStateDirectoryPath(path.resolve(projectRoot));
-  const summary = await walk(autoforgePath);
+  const statePath = resolveStateDirectoryPath(path.resolve(projectRoot));
+  const summary = await walk(statePath);
   return {
     projectPath: path.resolve(projectRoot),
-    autoforgePath,
+    statePath,
     exists: summary.exists,
     bytes: summary.bytes,
     files: summary.files,

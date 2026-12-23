@@ -36,7 +36,7 @@ describe("cross-agent handoff continuity", () => {
 
   it("persists canonical handoffs atomically in tracked project state", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-handoff-"),
+      path.join(os.tmpdir(), "priozar-handoff-"),
     );
     temporaryDirectories.push(projectRoot);
     const repository = new FileAgentHandoffRepository(projectRoot);

@@ -25,7 +25,7 @@ async function createDirectory(prefix: string): Promise<string> {
 }
 
 async function createProject(): Promise<string> {
-  const projectRoot = await createDirectory("autoforge-spec-store-");
+  const projectRoot = await createDirectory("priozar-spec-store-");
   await mkdir(path.join(projectRoot, ".git"));
   await initializeProject({ projectRoot });
   return projectRoot;
@@ -124,15 +124,13 @@ describe("specification file store", () => {
   });
 
   it("requires initialization and rejects symlink escapes", async () => {
-    const uninitialized = await createDirectory(
-      "autoforge-spec-uninitialized-",
-    );
+    const uninitialized = await createDirectory("priozar-spec-uninitialized-");
     await expect(
       new SpecificationFileStore(uninitialized).list(),
     ).rejects.toMatchObject({ code: "INVALID_STATE" });
 
     const projectRoot = await createProject();
-    const externalRoot = await createDirectory("autoforge-spec-external-");
+    const externalRoot = await createDirectory("priozar-spec-external-");
     await symlink(
       externalRoot,
       path.join(projectRoot, ".priozar/specifications"),

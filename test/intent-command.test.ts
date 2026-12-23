@@ -12,7 +12,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-intent-command-"),
+    path.join(os.tmpdir(), "priozar-intent-command-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));

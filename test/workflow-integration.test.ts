@@ -21,7 +21,7 @@ afterEach(async () => {
 describe("workflow context integration", () => {
   it("carries an automatic handoff into a stage-aware packet", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-integration-"),
+      path.join(os.tmpdir(), "priozar-workflow-integration-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

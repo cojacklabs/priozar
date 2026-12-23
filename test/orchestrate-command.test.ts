@@ -23,7 +23,7 @@ afterEach(async () => {
 describe("orchestrate command", () => {
   it("plans, lists ready work, claims read-only work, and explains it", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-orchestrate-command-"),
+      path.join(os.tmpdir(), "priozar-orchestrate-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

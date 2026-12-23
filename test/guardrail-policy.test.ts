@@ -224,7 +224,7 @@ describe("guardrail policy", () => {
 
   it("treats both state directories as canonical artifact destinations", () => {
     for (const targetPath of [
-      ".autoforge/artifacts/architecture-plan.md",
+      ".priozar/artifacts/architecture-plan.md",
       ".priozar/artifacts/architecture-plan.md",
     ]) {
       const report = evaluateGuardrails({

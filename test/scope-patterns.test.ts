@@ -2,22 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { matchesRepositoryPattern } from "../src/core/patterns.js";
 
-describe("scope patterns across the state directory rename", () => {
-  it("matches a .priozar path against a pattern written for .autoforge", () => {
+describe("scope patterns", () => {
+  it("matches a path under the state directory", () => {
     expect(
-      matchesRepositoryPattern(
-        ".priozar/artifacts/registry.json",
-        ".autoforge/artifacts/**",
-      ),
-    ).toBe(true);
-  });
-
-  it("matches a .autoforge path against a pattern written for .priozar", () => {
-    expect(
-      matchesRepositoryPattern(
-        ".autoforge/state/work.json",
-        ".priozar/state/**",
-      ),
+      matchesRepositoryPattern(".priozar/state/work.json", ".priozar/state/**"),
     ).toBe(true);
   });
 
@@ -25,16 +13,16 @@ describe("scope patterns across the state directory rename", () => {
     expect(
       matchesRepositoryPattern(
         ".priozar/state/work.json",
-        ".autoforge/artifacts/**",
+        ".priozar/artifacts/**",
       ),
     ).toBe(false);
   });
 
-  it("does not alias look-alike or nested names", () => {
-    expect(
-      matchesRepositoryPattern(".priozar-notes/a.md", ".autoforge/**"),
-    ).toBe(false);
-    expect(matchesRepositoryPattern("src/.priozar/a.md", ".autoforge/**")).toBe(
+  it("does not match look-alike or nested names", () => {
+    expect(matchesRepositoryPattern(".priozar-notes/a.md", ".priozar/**")).toBe(
+      false,
+    );
+    expect(matchesRepositoryPattern("src/.priozar/a.md", ".priozar/**")).toBe(
       false,
     );
   });

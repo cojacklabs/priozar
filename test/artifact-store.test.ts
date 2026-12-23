@@ -21,7 +21,7 @@ const artifact = {
 
 describe("FileProjectArtifactRepository", () => {
   it("reads absent state and atomically writes valid state", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-artifacts-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-artifacts-"));
     const repository = new FileProjectArtifactRepository(root);
     await expect(repository.list()).resolves.toEqual([]);
     await repository.writeAll([artifact]);
@@ -37,7 +37,7 @@ describe("FileProjectArtifactRepository", () => {
   });
 
   it("rejects duplicate and unsafe persisted artifacts", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-artifacts-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-artifacts-"));
     const repository = new FileProjectArtifactRepository(root);
     await expect(repository.writeAll([artifact, artifact])).rejects.toThrow(
       "Duplicate artifact id",

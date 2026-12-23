@@ -125,7 +125,7 @@ export function createDoctrineSessionStore(
   projectRoot: string,
   options: DoctrineSessionStoreOptions = {},
 ): AtomicStateStore<DoctrineSessionState> {
-  const { stateDirectory = ".autoforge/state", ...storeOptions } = options;
+  const { stateDirectory = ".priozar/state", ...storeOptions } = options;
   return new AtomicStateStore({
     filePath: resolveProjectPath(
       projectRoot,

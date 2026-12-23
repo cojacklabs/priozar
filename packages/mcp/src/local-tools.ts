@@ -81,31 +81,31 @@ function runCli(
   });
 }
 
+const NO_CONTEXT =
+  "No context packet exists yet. Run `priozar context` in the project to generate one.";
+
 /**
  * Reads the context packet that `priozar context` last wrote. The command
  * itself is not run because it writes files, and these tools are read-only.
  */
 async function currentContext(projectDirectory: string): Promise<string> {
   const root = await realpath(projectDirectory);
-  for (const state of [".priozar", ".autoforge"]) {
-    const file = path.join(root, state, "context", "current.md");
-    let resolved: string;
-    try {
-      resolved = await realpath(file);
-    } catch {
-      continue;
-    }
-    // A repository must not be able to point this file outside itself.
-    const relative = path.relative(root, resolved);
-    if (relative.startsWith("..") || path.isAbsolute(relative)) {
-      throw new Error("The context file resolves outside the project.");
-    }
-    if ((await stat(resolved)).size > 4 * MAX_OUTPUT) {
-      throw new Error("The context file is too large to return.");
-    }
-    return truncate(await readFile(resolved, "utf8"));
+  const file = path.join(root, ".priozar", "context", "current.md");
+  let resolved: string;
+  try {
+    resolved = await realpath(file);
+  } catch {
+    return NO_CONTEXT;
   }
-  return "No context packet exists yet. Run `priozar context` in the project to generate one.";
+  // A repository must not be able to point this file outside itself.
+  const relative = path.relative(root, resolved);
+  if (relative.startsWith("..") || path.isAbsolute(relative)) {
+    throw new Error("The context file resolves outside the project.");
+  }
+  if ((await stat(resolved)).size > 4 * MAX_OUTPUT) {
+    throw new Error("The context file is too large to return.");
+  }
+  return truncate(await readFile(resolved, "utf8"));
 }
 
 function assertProjectPath(value: string): void {

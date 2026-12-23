@@ -16,7 +16,7 @@ afterEach(async () => {
 
 describe("digital twin projection store", () => {
   it("reads missing state and atomically persists projections", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-twin-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-twin-"));
     roots.push(root);
     const store = new TwinProjectionStore(root);
     expect(await store.read()).toBeNull();
@@ -36,7 +36,7 @@ describe("digital twin projection store", () => {
   });
 
   it("treats a cache using a no-longer-valid node type as absent instead of throwing", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-twin-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-twin-"));
     roots.push(root);
     const cacheDir = path.join(root, ".priozar/twin");
     await mkdir(cacheDir, { recursive: true });

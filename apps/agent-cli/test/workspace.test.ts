@@ -8,7 +8,7 @@ import { LocalAgentWorkspace } from "../src/workspace.js";
 
 describe("LocalAgentWorkspace", () => {
   it("writes inside the project and rejects traversal", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), "autoforge-agent-"));
+    const root = await mkdtemp(path.join(tmpdir(), "priozar-agent-"));
     const workspace = new LocalAgentWorkspace(root);
     await workspace.write("nested/file.txt", "safe\n");
     expect(await readFile(path.join(root, "nested/file.txt"), "utf8")).toBe(
@@ -20,7 +20,7 @@ describe("LocalAgentWorkspace", () => {
   });
 
   it("rejects a parent symlink that resolves outside the project", async () => {
-    const base = await mkdtemp(path.join(tmpdir(), "autoforge-agent-symlink-"));
+    const base = await mkdtemp(path.join(tmpdir(), "priozar-agent-symlink-"));
     const root = path.join(base, "project");
     const outside = path.join(base, "outside");
     await mkdir(root);

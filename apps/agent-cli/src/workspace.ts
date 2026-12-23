@@ -20,7 +20,7 @@ export class LocalAgentWorkspace implements AgentWorkspace {
 
   async write(relativePath: string, content: string): Promise<void> {
     const target = await this.resolveWritableTarget(relativePath);
-    const temporary = `${target}.${process.pid}.${randomUUID()}.autoforge-agent.tmp`;
+    const temporary = `${target}.${process.pid}.${randomUUID()}.priozar-agent.tmp`;
     try {
       await writeFile(temporary, content, { encoding: "utf8", flag: "wx" });
       await rename(temporary, target);

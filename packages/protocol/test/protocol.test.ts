@@ -94,7 +94,7 @@ describe("Priozar protocol v1", () => {
     const handoff = createAgentHandoff(
       {
         id: "handoff.claude-to-codex",
-        project: { id: "project.autoforge", name: "autoforge" },
+        project: { id: "project.priozar", name: "priozar" },
         session: {
           id: "session.claude",
           fromAgent: "claude",
@@ -195,15 +195,12 @@ describe("Priozar protocol v1", () => {
     ).toThrow();
   });
 
-  it("exports centralized framework identity and compatibility vocabulary", () => {
-    expect(FRAMEWORK_IDENTITY.current.product).toBe("AutoForge");
-    expect(FRAMEWORK_IDENTITY.successor.product).toBe("Priozar");
-    expect(FRAMEWORK_IDENTITY.successor.executable).toBe("priozar");
-    expect(FRAMEWORK_IDENTITY.successor.stateDirectory).toBe(".priozar");
+  it("exports centralized framework identity", () => {
+    expect(FRAMEWORK_IDENTITY.product).toBe("Priozar");
+    expect(FRAMEWORK_IDENTITY.executable).toBe("priozar");
+    expect(FRAMEWORK_IDENTITY.stateDirectory).toBe(".priozar");
     expect(frameworkExecutableSchema.parse("priozar")).toBe("priozar");
-    expect(frameworkExecutableSchema.parse("autoforge")).toBe("autoforge");
     expect(stateDirectorySchema.parse(".priozar")).toBe(".priozar");
-    expect(stateDirectorySchema.parse(".autoforge")).toBe(".autoforge");
     expect(() => frameworkExecutableSchema.parse("unknown")).toThrow();
     expect(() => stateDirectorySchema.parse(".unknown")).toThrow();
   });

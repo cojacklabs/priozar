@@ -12,7 +12,7 @@ const temporaryDirectories: string[] = [];
 
 async function createFixture() {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-learning-hypothesis-"),
+    path.join(os.tmpdir(), "priozar-learning-hypothesis-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));

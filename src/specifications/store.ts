@@ -13,7 +13,6 @@ import path from "node:path";
 
 import { PriozarError, EXIT_CODE } from "../core/errors.js";
 import { resolveContainedProjectPath } from "../core/paths.js";
-import { mapLegacyStatePath } from "../core/state-directory.js";
 import {
   parseSpecificationMarkdown,
   serializeSpecificationMarkdown,
@@ -25,7 +24,7 @@ import {
   type Specification,
 } from "./schemas.js";
 
-export const DEFAULT_SPECIFICATION_DIRECTORY = ".autoforge/specifications";
+export const DEFAULT_SPECIFICATION_DIRECTORY = ".priozar/specifications";
 
 export interface SpecificationFileStoreOptions {
   rootDirectory?: string;
@@ -283,10 +282,7 @@ export class SpecificationFileStore {
     const separator = id.indexOf(".");
     const type = id.slice(0, separator);
     const name = id.slice(separator + 1);
-    return mapLegacyStatePath(
-      path.resolve(this.projectRoot),
-      `${this.rootDirectory}/${type}/${name}.md`,
-    );
+    return `${this.rootDirectory}/${type}/${name}.md`;
   }
 
   private async resolve(projectRelativePath: string): Promise<string> {
@@ -296,12 +292,12 @@ export class SpecificationFileStore {
   }
 
   private async assertInitialized(): Promise<void> {
-    const configPath = await this.resolve(".autoforge/config.json");
+    const configPath = await this.resolve(".priozar/config.json");
     if (!(await pathExists(configPath))) {
       throw specificationError(
         "INVALID_STATE",
         "Specification storage requires an initialized Priozar project",
-        { path: ".autoforge/config.json" },
+        { path: ".priozar/config.json" },
       );
     }
   }

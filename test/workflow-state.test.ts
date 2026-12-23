@@ -20,7 +20,7 @@ afterEach(async () => {
 describe("workflow state", () => {
   it("persists and advances ordered workflow stages", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-state-"),
+      path.join(os.tmpdir(), "priozar-workflow-state-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -46,7 +46,7 @@ describe("workflow state", () => {
 
   it("skips optional stages when requested", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-skip-"),
+      path.join(os.tmpdir(), "priozar-workflow-skip-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -62,7 +62,7 @@ describe("workflow state", () => {
 
   it("marks the final stage complete and rejects further advancement", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-complete-"),
+      path.join(os.tmpdir(), "priozar-workflow-complete-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -78,7 +78,7 @@ describe("workflow state", () => {
 
   it("persists and reads stage handoffs", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-handoff-store-"),
+      path.join(os.tmpdir(), "priozar-workflow-handoff-store-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -103,7 +103,7 @@ describe("workflow state", () => {
 
   it("lists workflow runs deterministically", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-list-"),
+      path.join(os.tmpdir(), "priozar-workflow-list-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

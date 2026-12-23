@@ -18,7 +18,7 @@ const TIMESTAMP = "2026-08-19T23:30:00.000Z";
 const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "autoforge-kernel-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "priozar-kernel-"));
   temporaryDirectories.push(directory);
   return directory;
 }

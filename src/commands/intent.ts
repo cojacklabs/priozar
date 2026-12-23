@@ -120,7 +120,7 @@ export async function runIntentCommand(
                 ? "requirements"
                 : "plan",
         title: artifact.kind,
-        agentId: "autoforge",
+        agentId: "priozar",
         workId: activeWorkId,
         path: persisted[index]!,
         createdAt: artifact.generatedAt,

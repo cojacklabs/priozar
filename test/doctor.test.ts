@@ -17,7 +17,7 @@ const TIMESTAMP = "2026-08-19T23:30:00.000Z";
 const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "autoforge-doctor-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "priozar-doctor-"));
   temporaryDirectories.push(directory);
   await mkdir(path.join(directory, ".git"));
   return directory;
@@ -141,7 +141,7 @@ describe("foundation doctor", () => {
     const projectRoot = await createProject();
     await initializeFixture(projectRoot);
     const homeDirectory = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-doctor-home-"),
+      path.join(os.tmpdir(), "priozar-doctor-home-"),
     );
     temporaryDirectories.push(homeDirectory);
     await mkdir(path.join(homeDirectory, ".priozar"), { recursive: true });
@@ -170,11 +170,11 @@ describe("foundation doctor", () => {
     );
   });
 
-  it("reports a legacy installation without changing it", async () => {
+  it("reports an unrecognised state directory without changing it", async () => {
     const projectRoot = await createProject();
-    const legacyFile = path.join(projectRoot, ".priozar", "ai", "README.md");
-    await mkdir(path.dirname(legacyFile), { recursive: true });
-    await writeFile(legacyFile, "legacy\n");
+    const existingFile = path.join(projectRoot, ".priozar", "ai", "README.md");
+    await mkdir(path.dirname(existingFile), { recursive: true });
+    await writeFile(existingFile, "existing\n");
 
     const result = await runDoctor({ startDirectory: projectRoot });
 
@@ -183,7 +183,7 @@ describe("foundation doctor", () => {
       expect.objectContaining({
         id: "installation",
         status: "fail",
-        message: expect.stringContaining("legacy"),
+        message: expect.stringContaining("partial"),
       }),
     );
   });
@@ -281,7 +281,7 @@ describe("foundation doctor", () => {
 
   it("reports a missing project root instead of throwing", async () => {
     const directory = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-no-project-"),
+      path.join(os.tmpdir(), "priozar-no-project-"),
     );
     temporaryDirectories.push(directory);
 

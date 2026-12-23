@@ -1,4 +1,11 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
@@ -13,7 +20,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-gemini-agent-"),
+    path.join(os.tmpdir(), "priozar-gemini-agent-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -30,6 +37,26 @@ afterEach(async () => {
 });
 
 describe("Gemini and Antigravity agent adapter", () => {
+  it("moves an Antigravity rule written under an earlier file name", async () => {
+    const projectRoot = await createProject();
+    const adapter = new GeminiAgentAdapter({ temporaryId: () => "test" });
+    await adapter.setup({ projectRoot });
+    const current = path.join(projectRoot, ".agents/rules/priozar.md");
+    const earlier = path.join(projectRoot, ".agents/rules/earlier.md");
+    await rename(current, earlier);
+
+    await expect(adapter.setup({ projectRoot })).resolves.toMatchObject({
+      status: "configured",
+      changes: [".agents/rules/priozar.md"],
+    });
+    await expect(readFile(current, "utf8")).resolves.toContain(
+      "priozar:antigravity:start",
+    );
+    await expect(readFile(earlier, "utf8")).rejects.toMatchObject({
+      code: "ENOENT",
+    });
+  });
+
   it("preserves native instructions while installing idempotent shims", async () => {
     const projectRoot = await createProject();
     await writeFile(
@@ -38,14 +65,14 @@ describe("Gemini and Antigravity agent adapter", () => {
     );
     await mkdir(path.join(projectRoot, ".agents/rules"), { recursive: true });
     await writeFile(
-      path.join(projectRoot, ".agents/rules/autoforge.md"),
+      path.join(projectRoot, ".agents/rules/priozar.md"),
       "# Team Rule\n\nKeep this rule.\n",
     );
     const adapter = new GeminiAgentAdapter({ temporaryId: () => "test" });
 
     await expect(adapter.setup({ projectRoot })).resolves.toEqual({
       status: "configured",
-      changes: ["GEMINI.md", ".agents/rules/autoforge.md"],
+      changes: ["GEMINI.md", ".agents/rules/priozar.md"],
       instructions: null,
     });
     await expect(adapter.setup({ projectRoot })).resolves.toEqual({
@@ -58,7 +85,7 @@ describe("Gemini and Antigravity agent adapter", () => {
       "utf8",
     );
     const antigravityRules = await readFile(
-      path.join(projectRoot, ".agents/rules/autoforge.md"),
+      path.join(projectRoot, ".agents/rules/priozar.md"),
       "utf8",
     );
     expect(geminiInstructions).toContain("Keep this section.");
@@ -90,7 +117,7 @@ describe("Gemini and Antigravity agent adapter", () => {
       mode: "repository-instructions",
       artifacts: [
         "GEMINI.md",
-        ".agents/rules/autoforge.md",
+        ".agents/rules/priozar.md",
         ".priozar/context/current.md",
       ],
       message: null,
@@ -127,8 +154,8 @@ describe("Gemini and Antigravity agent adapter", () => {
     const adapter = new GeminiAgentAdapter();
     await mkdir(path.join(projectRoot, ".agents/rules"), { recursive: true });
     await writeFile(
-      path.join(projectRoot, ".agents/rules/autoforge.md"),
-      "<!-- autoforge:antigravity:start -->\n",
+      path.join(projectRoot, ".agents/rules/priozar.md"),
+      "<!-- priozar:antigravity:start -->\n",
     );
 
     await expect(adapter.setup({ projectRoot })).rejects.toMatchObject({

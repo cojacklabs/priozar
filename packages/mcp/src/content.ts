@@ -40,7 +40,7 @@ const bundleSchema = z.object({
   instructions: z.array(
     z.object({
       agent: z.string(),
-      stateDirectory: z.enum([".priozar", ".autoforge"]),
+      stateDirectory: z.literal(".priozar"),
       files: z.array(z.object({ path: z.string(), content: z.string() })),
     }),
   ),

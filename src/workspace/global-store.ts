@@ -31,7 +31,7 @@ export const projectMetadataSchema = z
     defaultBranch: z.string().min(1).optional(),
     packageManager: z.string().min(1).optional(),
     runtime: z.string().min(1).optional(),
-    autoforgeVersion: z.string().min(1).optional(),
+    priozarVersion: z.string().min(1).optional(),
     contractVersion: z.string().min(1).optional(),
     governanceProfile: z.string().min(1).optional(),
     schemaVersions: z.record(z.string(), z.string().min(1)).optional(),

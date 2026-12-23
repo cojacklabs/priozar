@@ -25,7 +25,7 @@ afterEach(async () => {
 describe("workflow command", () => {
   it("starts, shows, and advances a workflow", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-command-"),
+      path.join(os.tmpdir(), "priozar-workflow-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -70,7 +70,7 @@ describe("workflow command", () => {
 
   it("imports a handoff artifact", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-handoff-command-"),
+      path.join(os.tmpdir(), "priozar-workflow-handoff-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -113,7 +113,7 @@ describe("workflow command", () => {
 
   it("lists persisted workflow runs", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-list-command-"),
+      path.join(os.tmpdir(), "priozar-workflow-list-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -152,7 +152,7 @@ describe("workflow command", () => {
 
   it("rebuilds a missing contract when a workflow starts", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-contract-rebuilt-"),
+      path.join(os.tmpdir(), "priozar-workflow-contract-rebuilt-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -172,7 +172,7 @@ describe("workflow command", () => {
 
   it("keeps the contract an agent generated when a workflow starts", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-contract-kept-"),
+      path.join(os.tmpdir(), "priozar-workflow-contract-kept-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -198,7 +198,7 @@ describe("workflow command", () => {
 
   it("still rejects workflow starts with a malformed contract", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-contract-malformed-"),
+      path.join(os.tmpdir(), "priozar-workflow-contract-malformed-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -223,7 +223,7 @@ describe("workflow command", () => {
 
   it("normalizes intent work-kind aliases for workflow starts", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-alias-"),
+      path.join(os.tmpdir(), "priozar-workflow-alias-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -250,7 +250,7 @@ describe("workflow command", () => {
 
   it("reports valid workflow kinds for an invalid value", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-workflow-invalid-kind-"),
+      path.join(os.tmpdir(), "priozar-workflow-invalid-kind-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

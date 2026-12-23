@@ -26,7 +26,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject() {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-session-recovery-"),
+    path.join(os.tmpdir(), "priozar-session-recovery-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));

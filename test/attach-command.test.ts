@@ -31,11 +31,9 @@ afterEach(async () => {
 
 describe("attach command", () => {
   it("initializes and registers a project", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-attach-home-"));
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-project-"),
+      path.join(os.tmpdir(), "priozar-attach-project-"),
     );
     directories.push(home, project);
     const output = { stdout: vi.fn(), stderr: vi.fn() };
@@ -52,11 +50,9 @@ describe("attach command", () => {
   });
 
   it("resolves a nested path to its enclosing Git repository root", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-attach-home-"));
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-project-"),
+      path.join(os.tmpdir(), "priozar-attach-project-"),
     );
     const nested = path.join(project, "app-frontend", "src");
     directories.push(home, project);
@@ -77,11 +73,9 @@ describe("attach command", () => {
   });
 
   it("dry-runs without project or global writes", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-attach-home-"));
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-project-"),
+      path.join(os.tmpdir(), "priozar-attach-project-"),
     );
     const nested = path.join(project, "packages", "app");
     directories.push(home, project);
@@ -108,11 +102,9 @@ describe("attach command", () => {
   });
 
   it("uses the exact supplied directory outside Git", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-attach-home-"));
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-project-"),
+      path.join(os.tmpdir(), "priozar-attach-project-"),
     );
     directories.push(home, project);
 
@@ -124,14 +116,12 @@ describe("attach command", () => {
   });
 
   it("maps linked worktrees back to the owning project root", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-attach-home-"));
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-project-"),
+      path.join(os.tmpdir(), "priozar-attach-project-"),
     );
     const worktree = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-worktree-"),
+      path.join(os.tmpdir(), "priozar-attach-worktree-"),
     );
     directories.push(home, project, worktree);
     await execFileAsync("git", ["init", project]);
@@ -176,14 +166,12 @@ describe("attach command", () => {
   });
 
   it("treats Git submodules as independent repository roots", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-attach-home-"));
     const superproject = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-superproject-"),
+      path.join(os.tmpdir(), "priozar-attach-superproject-"),
     );
     const source = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-submodule-source-"),
+      path.join(os.tmpdir(), "priozar-attach-submodule-source-"),
     );
     directories.push(home, superproject, source);
     for (const repository of [superproject, source]) {
@@ -231,11 +219,9 @@ describe("attach command", () => {
   });
 
   it("reports nested Priozar state as a dry-run conflict", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-attach-home-"));
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-attach-project-"),
+      path.join(os.tmpdir(), "priozar-attach-project-"),
     );
     const nested = path.join(project, "app-frontend");
     directories.push(home, project);

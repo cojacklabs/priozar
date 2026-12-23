@@ -19,7 +19,7 @@ afterEach(async () => {
 describe("StrategyStore", () => {
   it("initializes an empty memory file on first ensure()", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-strategy-store-"),
+      path.join(os.tmpdir(), "priozar-strategy-store-"),
     );
     temporaryDirectories.push(projectRoot);
     const store = new StrategyStore(projectRoot);
@@ -32,7 +32,7 @@ describe("StrategyStore", () => {
 
   it("does not overwrite an existing file when ensure() is called again", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-strategy-store-"),
+      path.join(os.tmpdir(), "priozar-strategy-store-"),
     );
     temporaryDirectories.push(projectRoot);
     const store = new StrategyStore(projectRoot);

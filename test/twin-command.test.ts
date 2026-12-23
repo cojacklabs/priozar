@@ -19,9 +19,7 @@ afterEach(async () =>
 
 describe("twin command", () => {
   it("generates, shows, and queries a project projection", async () => {
-    const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-twin-command-"),
-    );
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-twin-command-"));
     roots.push(root);
     await mkdir(path.join(root, ".git"));
     await initializeProject({ projectRoot: root });
@@ -52,9 +50,7 @@ describe("twin command", () => {
   });
 
   it("includes hypothesis nodes in the generated projection", async () => {
-    const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-twin-command-"),
-    );
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-twin-command-"));
     roots.push(root);
     await mkdir(path.join(root, ".git"));
     await initializeProject({ projectRoot: root });
@@ -100,9 +96,7 @@ describe("twin command", () => {
   });
 
   it("includes governance, domain, strategy, and validation-evidence nodes in the generated projection", async () => {
-    const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-twin-command-"),
-    );
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-twin-command-"));
     roots.push(root);
     await mkdir(path.join(root, ".git"));
     await initializeProject({ projectRoot: root });

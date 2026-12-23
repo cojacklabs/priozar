@@ -18,7 +18,7 @@ const temporaryDirectories: string[] = [];
 
 async function createFixture(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-doctrine-command-"),
+    path.join(os.tmpdir(), "priozar-doctrine-command-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));

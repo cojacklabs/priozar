@@ -17,7 +17,7 @@ afterEach(async () =>
 describe("artifact compatibility bridge", () => {
   it("registers generated references idempotently with supplied provenance", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-artifact-bridge-"),
+      path.join(os.tmpdir(), "priozar-artifact-bridge-"),
     );
     directories.push(root);
     const input = {
@@ -26,7 +26,7 @@ describe("artifact compatibility bridge", () => {
       title: "Example handoff",
       agentId: "claude",
       workId: "issue.artifacts",
-      path: ".autoforge/handoffs/handoff.example.json",
+      path: ".priozar/handoffs/handoff.example.json",
       revision: { sha: "abc123", worktreeFingerprint: "a".repeat(64) },
     };
     await registerArtifactReference(root, input);

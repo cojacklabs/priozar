@@ -21,7 +21,7 @@ afterEach(async () => {
 describe("contract command", () => {
   it("generates, shows, and validates an agent contract", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-contract-command-"),
+      path.join(os.tmpdir(), "priozar-contract-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -53,7 +53,7 @@ describe("contract command", () => {
 
   it("derives validationCommands from configured quality gates instead of hardcoding npm", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-contract-gates-"),
+      path.join(os.tmpdir(), "priozar-contract-gates-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -96,7 +96,7 @@ describe("contract command", () => {
 
   it("falls back to npm test when no quality gates are configured", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-contract-no-gates-"),
+      path.join(os.tmpdir(), "priozar-contract-no-gates-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -121,7 +121,7 @@ describe("contract command", () => {
 
   it("rejects unsupported agent identities", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-contract-unsupported-"),
+      path.join(os.tmpdir(), "priozar-contract-unsupported-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -143,7 +143,7 @@ describe("contract command", () => {
     "generates aliases for %s",
     async (agentId) => {
       const projectRoot = await mkdtemp(
-        path.join(os.tmpdir(), "autoforge-contract-alias-"),
+        path.join(os.tmpdir(), "priozar-contract-alias-"),
       );
       directories.push(projectRoot);
       await mkdir(path.join(projectRoot, ".git"));

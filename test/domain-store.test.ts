@@ -7,7 +7,7 @@ import { DomainStore } from "../src/domain/store.js";
 describe("domain store", () => {
   it("round-trips validated domain artifacts", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-domain-"),
+      path.join(os.tmpdir(), "priozar-domain-"),
     );
     try {
       const store = new DomainStore(projectRoot);
@@ -38,7 +38,7 @@ describe("domain store", () => {
 
   it("returns null when no domain artifact has been initialized", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-domain-"),
+      path.join(os.tmpdir(), "priozar-domain-"),
     );
     try {
       const store = new DomainStore(projectRoot);

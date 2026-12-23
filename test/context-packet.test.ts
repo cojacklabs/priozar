@@ -153,7 +153,7 @@ function selection() {
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-context-packet-"),
+    path.join(os.tmpdir(), "priozar-context-packet-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -332,22 +332,6 @@ describe("context packet compiler", () => {
 });
 
 describe("context packet store", () => {
-  it("reports the legacy current-context path for an unmigrated project", async () => {
-    const projectRoot = await createProject();
-    await rename(
-      path.join(projectRoot, ".priozar"),
-      path.join(projectRoot, ".autoforge"),
-    );
-    const packet = new ContextPacketCompiler().compile(selection());
-    const store = new ContextPacketStore(projectRoot, {
-      temporaryId: () => "packet",
-    });
-    await expect(store.write(packet)).resolves.toEqual({
-      currentPath: ".autoforge/context/current.md",
-      packetPath: ".autoforge/context/packets/issue.packet-output.md",
-    });
-  });
-
   it("atomically writes reproducible history and canonical context", async () => {
     const projectRoot = await createProject();
     const packet = new ContextPacketCompiler().compile(selection());
@@ -380,7 +364,7 @@ describe("context packet store", () => {
   it("rejects a packet directory that resolves outside the project", async () => {
     const projectRoot = await createProject();
     const outside = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-context-packet-outside-"),
+      path.join(os.tmpdir(), "priozar-context-packet-outside-"),
     );
     temporaryDirectories.push(outside);
     await mkdir(path.join(projectRoot, ".priozar/context"), {

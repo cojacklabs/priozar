@@ -19,8 +19,8 @@ function projectRoot(directory: string): string | undefined {
   const home = path.resolve(homedir());
   let current = path.resolve(directory);
   for (;;) {
-    const attached = [".priozar", ".autoforge"].some((state) =>
-      existsSync(path.join(current, state, "state", "work.json")),
+    const attached = existsSync(
+      path.join(current, ".priozar", "state", "work.json"),
     );
     if (attached && current !== home) return current;
     const parent = path.dirname(current);

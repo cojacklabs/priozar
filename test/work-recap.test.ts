@@ -20,7 +20,7 @@ const temporaryDirectories: string[] = [];
 let projectRoot: string;
 
 beforeEach(async () => {
-  projectRoot = await mkdtemp(path.join(os.tmpdir(), "autoforge-recap-"));
+  projectRoot = await mkdtemp(path.join(os.tmpdir(), "priozar-recap-"));
   temporaryDirectories.push(projectRoot);
 });
 

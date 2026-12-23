@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { PRIOZAR_HELP as APP_AUTOFORGE_HELP } from "../apps/core-cli/src/help.js";
+import { PRIOZAR_HELP as APP_PRIOZAR_HELP } from "../apps/core-cli/src/help.js";
 import { runCli as runAppCli } from "../apps/core-cli/src/router.js";
 import { PRIOZAR_HELP, PRIOZAR_OVERVIEW } from "../src/cli/help.js";
 import { findPackageVersion, main } from "../src/cli/index.js";
@@ -30,7 +30,6 @@ function createDependencies() {
       projects: vi.fn(async () => EXIT_CODE.success),
       orchestrate: vi.fn(async () => EXIT_CODE.success),
       schemas: vi.fn(async () => EXIT_CODE.success),
-      migrate: vi.fn(async () => EXIT_CODE.success),
       recap: vi.fn(async () => EXIT_CODE.success),
       start: vi.fn(async () => EXIT_CODE.success),
       status: vi.fn(async () => EXIT_CODE.success),
@@ -67,7 +66,7 @@ describe("foundation CLI router", () => {
 
   it("keeps legacy CLI imports as aliases of the core application boundary", () => {
     expect(runCli).toBe(runAppCli);
-    expect(PRIOZAR_HELP).toBe(APP_AUTOFORGE_HELP);
+    expect(PRIOZAR_HELP).toBe(APP_PRIOZAR_HELP);
   });
 
   it("accepts a project selector before the command", async () => {
@@ -170,15 +169,6 @@ describe("foundation CLI router", () => {
       EXIT_CODE.success,
     );
     expect(dependencies.commands.doctor).toHaveBeenCalledWith([]);
-  });
-
-  it("routes migration arguments to its injected command", async () => {
-    const dependencies = createDependencies();
-
-    await expect(runCli(["migrate", "--dry-run"], dependencies)).resolves.toBe(
-      EXIT_CODE.success,
-    );
-    expect(dependencies.commands.migrate).toHaveBeenCalledWith(["--dry-run"]);
   });
 
   it("routes projects arguments to its injected command", async () => {

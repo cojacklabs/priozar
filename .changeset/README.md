@@ -3,12 +3,7 @@
 Changesets owns independent version planning and package changelog generation
 for Priozar's public workspace packages.
 
-The v0.25 release set is the imported baseline because its candidate versions
-were assigned before Changesets was introduced. Its package-level metadata is
-recorded in the root `CHANGELOG.md`; adding a pending changeset for that
-already-versioned work would incorrectly calculate another version bump.
-
-Every public-package change after this baseline must add a changeset:
+Every public-package change must add a changeset:
 
 ```bash
 pnpm changeset

@@ -92,7 +92,6 @@ A value that starts with `--` is read as a switch, so word values so they do not
 | [`projects`](projects.md)       | List and register globally known projects                              |
 | [`agents`](agents.md)           | List supported agent adapters and capabilities                         |
 | [`assets`](assets.md)           | List global templates and doctrines                                    |
-| [`migrate`](migrate.md)         | Back up and migrate a legacy Priozar installation                      |
 | [`update`](update.md)           | Check, preview, or apply a global Priozar update                       |
 | [`upgrade`](upgrade.md)         | List what an existing project does to take the installed release       |
 | [`changelog`](changelog.md)     | Compile documented bugfix and feature-note decisions into CHANGELOG.md |

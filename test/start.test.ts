@@ -17,7 +17,7 @@ import { WorkService } from "../src/work/service.js";
 const temporaryDirectories: string[] = [];
 
 async function createFixture() {
-  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "autoforge-start-"));
+  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "priozar-start-"));
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
   await initializeProject({ projectRoot });

@@ -14,7 +14,7 @@ describe("changelog page", () => {
     ).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it("stops at Priozar 0.1.0 and leaves the AutoForge history out", () => {
+  it("starts at Priozar 0.1.0", () => {
     const ids = page("/changelog")
       .querySelectorAll("main section")
       .map((section) => section.getAttribute("id"));

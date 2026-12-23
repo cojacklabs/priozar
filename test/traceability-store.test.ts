@@ -14,7 +14,7 @@ afterEach(async () =>
 
 describe("traceability store", () => {
   it("persists links deterministically", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-trace-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-trace-"));
     roots.push(root);
     await mkdir(path.join(root, ".git"));
     await initializeProject({ projectRoot: root });

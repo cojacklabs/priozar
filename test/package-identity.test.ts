@@ -26,15 +26,18 @@ afterEach(async () => {
   );
 });
 
-describe("package names match the successor identity", () => {
-  it("names the published packages after FRAMEWORK_IDENTITY.successor", () => {
-    const { successor } = FRAMEWORK_IDENTITY;
-    expect(readName("package.json")).toBe(successor.cliPackage);
-    expect(readName("packages/core/package.json")).toBe(successor.corePackage);
-    expect(readName("packages/protocol/package.json")).toBe(
-      successor.protocolPackage,
+describe("package names match the identity", () => {
+  it("names the published packages after FRAMEWORK_IDENTITY", () => {
+    expect(readName("package.json")).toBe(FRAMEWORK_IDENTITY.cliPackage);
+    expect(readName("packages/core/package.json")).toBe(
+      FRAMEWORK_IDENTITY.corePackage,
     );
-    expect(readName("packages/sdk/package.json")).toBe(successor.sdkPackage);
+    expect(readName("packages/protocol/package.json")).toBe(
+      FRAMEWORK_IDENTITY.protocolPackage,
+    );
+    expect(readName("packages/sdk/package.json")).toBe(
+      FRAMEWORK_IDENTITY.sdkPackage,
+    );
   });
 
   it("names the remaining workspace packages with the same scope and stem", () => {
@@ -63,11 +66,7 @@ describe("package metadata lookup", () => {
     );
   }
 
-  it("reads the version from the renamed package", async () => {
+  it("reads the version from the package", async () => {
     await expect(versionFor("@cojacklabs/priozar")).resolves.toBe("9.9.9");
-  });
-
-  it("still reads the version from a pre-rename install", async () => {
-    await expect(versionFor("@cojacklabs/autoforge")).resolves.toBe("9.9.9");
   });
 });

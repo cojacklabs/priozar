@@ -17,13 +17,6 @@ reasoning or autonomous agency. A separately named future CoJack Labs AI may
 consume Priozar, but general conversation, personal memory, model routing,
 and prompt-to-product experiences are outside this framework's scope.
 
-> Priozar is the new name of AutoForge. During the compatibility window,
-> `@cojacklabs/priozar` provides both the `priozar` and the deprecated
-> `autoforge` executables, and existing `.autoforge/` project state keeps
-> working. See the
-> [Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md) to
-> inspect or migrate existing projects.
->
 > Always begin with `priozar version` and use explicit Core subcommands in
 > automation.
 
@@ -84,9 +77,6 @@ npm install --save-dev @cojacklabs/priozar
 npx priozar init
 npx priozar doctor
 ```
-
-Upgrading from AutoForge? Read the
-[Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
 To block edits outside the active task in Claude Code, run this in your project.
 It then reports that no work is active yet, which is expected until you start a
@@ -316,7 +306,7 @@ See [Local Provider Credentials](docs/LOCAL_PROVIDER_CREDENTIALS.md).
 ## Documentation Map
 
 Start with [docs/README.md](docs/README.md). It identifies current operational
-guides, v0.25 and v0.26 release material, specialist references, and historical documents.
+guides, specialist references, and historical documents.
 The installed command remains the final authority for syntax:
 
 ```bash

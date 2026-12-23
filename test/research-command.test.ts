@@ -21,7 +21,7 @@ afterEach(async () => {
 describe("research command", () => {
   it("registers a research specification", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-research-command-"),
+      path.join(os.tmpdir(), "priozar-research-command-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

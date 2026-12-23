@@ -68,24 +68,9 @@ function stores(root: string) {
   ] as const;
 }
 
-describe("state stores follow the active state directory", () => {
-  it("resolves every store under .priozar once the project is migrated", async () => {
+describe("state stores use the state directory", () => {
+  it("resolves every store under .priozar", async () => {
     const root = await createProject(".priozar");
-    for (const [name, resolved, suffix] of stores(root)) {
-      expect(resolved, name).toBe(path.join(root, ".priozar", suffix));
-    }
-  });
-
-  it("keeps resolving under .autoforge for an unmigrated project", async () => {
-    const root = await createProject(".autoforge");
-    for (const [name, resolved, suffix] of stores(root)) {
-      expect(resolved, name).toBe(path.join(root, ".autoforge", suffix));
-    }
-  });
-
-  it("prefers .priozar when both directories exist", async () => {
-    const root = await createProject(".autoforge");
-    await mkdir(path.join(root, ".priozar"));
     for (const [name, resolved, suffix] of stores(root)) {
       expect(resolved, name).toBe(path.join(root, ".priozar", suffix));
     }

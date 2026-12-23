@@ -131,8 +131,6 @@ jobs:
           npx --no-install priozar version
           npx --no-install priozar mcp --verify
           npx --no-install priozar help >/dev/null
-          # The deprecated alias must keep working through the compatibility window.
-          npx --no-install autoforge version
 
   standalone:
     strategy:

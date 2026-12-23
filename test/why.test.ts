@@ -16,7 +16,7 @@ const TIMESTAMP = "2026-08-20T06:00:00.000Z";
 const temporaryDirectories: string[] = [];
 
 async function createFixture() {
-  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "autoforge-why-"));
+  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "priozar-why-"));
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
   await initializeProject({ projectRoot });

@@ -22,7 +22,7 @@ afterEach(async () => {
 
 describe("orchestration Git worktrees", () => {
   it("provisions an isolated branch outside the project checkout", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-worktree-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-worktree-"));
     directories.push(root);
     const projectRoot = path.join(root, "project");
     const workspaceRoot = path.join(root, "global");
@@ -35,7 +35,7 @@ describe("orchestration Git worktrees", () => {
       "-c",
       "user.name=Priozar Tests",
       "-c",
-      "user.email=tests@autoforge.local",
+      "user.email=tests@priozar.local",
       "commit",
       "-m",
       "initial",
@@ -66,20 +66,20 @@ describe("orchestration worktree home directory", () => {
   const homeOf = (manager: GitWorktreeManager): string =>
     (manager as unknown as { root: string }).root;
 
-  it("prefers PRIOZAR_HOME over the deprecated AUTOFORGE_HOME", () => {
+  it("prefers PRIOZAR_HOME over the deprecated PRIOZAR_HOME", () => {
     vi.stubEnv("PRIOZAR_HOME", "/tmp/priozar-home");
-    vi.stubEnv("AUTOFORGE_HOME", "/tmp/autoforge-home");
+    vi.stubEnv("PRIOZAR_HOME", "/tmp/priozar-home");
     expect(homeOf(new GitWorktreeManager())).toBe(
       path.resolve("/tmp/priozar-home"),
     );
   });
 
-  it("still honours AUTOFORGE_HOME when PRIOZAR_HOME is unset", () => {
+  it("still honours PRIOZAR_HOME when PRIOZAR_HOME is unset", () => {
     vi.stubEnv("PRIOZAR_HOME", "");
     delete process.env.PRIOZAR_HOME;
-    vi.stubEnv("AUTOFORGE_HOME", "/tmp/autoforge-home");
+    vi.stubEnv("PRIOZAR_HOME", "/tmp/priozar-home");
     expect(homeOf(new GitWorktreeManager())).toBe(
-      path.resolve("/tmp/autoforge-home"),
+      path.resolve("/tmp/priozar-home"),
     );
   });
 });

@@ -31,7 +31,7 @@ interface CliProcessResult {
 
 async function createProject(): Promise<string> {
   const directory = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-cli-integration-"),
+    path.join(os.tmpdir(), "priozar-cli-integration-"),
   );
   temporaryDirectories.push(directory);
   await mkdir(path.join(directory, ".git"));
@@ -99,7 +99,7 @@ describe("bundled foundation CLI", () => {
   it("runs through a symlinked package bin entrypoint", async () => {
     const projectRoot = await createProject();
     const version = await packageVersion();
-    const link = path.join(projectRoot, "autoforge-bin");
+    const link = path.join(projectRoot, "priozar-bin");
     await symlink(BUNDLED_CLI, link);
     await expect(
       new Promise<CliProcessResult>((resolve, reject) => {
@@ -129,7 +129,7 @@ describe("bundled foundation CLI", () => {
     const version = await packageVersion();
     const binDirectory = path.join(projectRoot, "node_modules", ".bin");
     await mkdir(binDirectory, { recursive: true });
-    const link = path.join(binDirectory, "autoforge");
+    const link = path.join(binDirectory, "priozar");
     await symlink(BUNDLED_CLI, link);
 
     await expect(
@@ -354,55 +354,6 @@ describe("bundled foundation CLI", () => {
       stderr: "",
       stdout: expect.stringContaining("Priozar TUI"),
     });
-  });
-
-  it("backs up and migrates a legacy installation", async () => {
-    const projectRoot = await createProject();
-    await mkdir(path.join(projectRoot, ".autoforge", "ai"), {
-      recursive: true,
-    });
-    await writeFile(
-      path.join(projectRoot, ".autoforge", "package.json"),
-      '{"name":"@cojacklabs/autoforge","version":"0.6.0"}\n',
-    );
-    await writeFile(
-      path.join(projectRoot, ".autoforge", "ai", "legacy.md"),
-      "legacy context\n",
-    );
-
-    await expect(
-      runBundledCli(projectRoot, ["migrate", "--dry-run"]),
-    ).resolves.toMatchObject({
-      exitCode: 0,
-      stderr: "",
-      stdout: expect.stringContaining("migration plan"),
-    });
-    await expect(
-      runBundledCli(projectRoot, ["migrate"]),
-    ).resolves.toMatchObject({
-      exitCode: 0,
-      stderr: "",
-      stdout: expect.stringContaining("Validation: current"),
-    });
-    const entries = await readdir(projectRoot);
-    const backup = entries.find((entry) =>
-      entry.startsWith(".autoforge.backup-"),
-    );
-    expect(backup).toBeDefined();
-    expect(
-      await readFile(
-        path.join(projectRoot, backup ?? "", "ai", "legacy.md"),
-        "utf8",
-      ),
-    ).toBe("legacy context\n");
-    expect(
-      JSON.parse(
-        await readFile(
-          path.join(projectRoot, ".autoforge", "config.json"),
-          "utf8",
-        ),
-      ),
-    ).toMatchObject({ schemaVersion: 1 });
   });
 
   it("runs the retained quality gate through the bundled CLI", async () => {
@@ -916,16 +867,16 @@ describe("bundled foundation CLI", () => {
     expect(doctor.stderr).toContain("[FAIL] Invalid JSON");
   });
 
-  it("preserves a legacy installation", async () => {
+  it("preserves an unrecognised state directory", async () => {
     const projectRoot = await createProject();
-    const legacyFile = path.join(projectRoot, ".autoforge", "ai", "README.md");
-    await mkdir(path.dirname(legacyFile), { recursive: true });
-    await writeFile(legacyFile, "legacy\n", "utf8");
+    const existingFile = path.join(projectRoot, ".priozar", "ai", "README.md");
+    await mkdir(path.dirname(existingFile), { recursive: true });
+    await writeFile(existingFile, "existing\n", "utf8");
 
     const initialization = await runBundledCli(projectRoot, ["init"]);
 
-    expect(initialization.exitCode).toBe(5);
-    expect(initialization.stderr).toContain("legacy Priozar installation");
-    expect(await readFile(legacyFile, "utf8")).toBe("legacy\n");
+    expect(initialization.exitCode).toBe(4);
+    expect(initialization.stderr).toContain("partial Priozar installation");
+    expect(await readFile(existingFile, "utf8")).toBe("existing\n");
   });
 });

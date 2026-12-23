@@ -106,13 +106,10 @@ export function createInputTools(bundle: ContentBundle): ToolDefinition[] {
         "Return the instruction files that Priozar setup writes for a coding agent. Nothing is written; save them yourself or run priozar check --install.",
       inputShape: {
         agent: z.enum(agents),
-        stateDirectory: z.enum([".priozar", ".autoforge"]).default(".priozar"),
       },
       run(args) {
         const match = bundle.instructions.find(
-          (item) =>
-            item.agent === args.agent &&
-            item.stateDirectory === args.stateDirectory,
+          (item) => item.agent === args.agent,
         );
         if (!match) throw new Error("Not found in the content bundle.");
         return JSON.stringify(

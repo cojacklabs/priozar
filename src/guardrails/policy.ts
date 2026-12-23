@@ -39,7 +39,6 @@ function artifactDestinationCheck(
   const exempt =
     targetPath === "README.md" ||
     targetPath.startsWith("docs/") ||
-    targetPath.startsWith(".autoforge/artifacts/") ||
     targetPath.startsWith(".priozar/artifacts/");
   const likelyPlanning =
     /\.(?:md|json)$/i.test(targetPath) && PLANNING_NAME.test(targetPath);
@@ -56,7 +55,7 @@ function artifactDestinationCheck(
   return {
     id: "artifact-destination",
     status: "warn",
-    message: `${targetPath} looks like an unregistered planning artifact. Store it under .autoforge/artifacts/ or run "priozar artifact import ${targetPath} --id <artifact-id> --kind <kind> --title <title> --agent <agent-id> --work <work-id>".`,
+    message: `${targetPath} looks like an unregistered planning artifact. Store it under .priozar/artifacts/ or run "priozar artifact import ${targetPath} --id <artifact-id> --kind <kind> --title <title> --agent <agent-id> --work <work-id>".`,
   };
 }
 
