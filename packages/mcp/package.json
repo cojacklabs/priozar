@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar-mcp",
-  "version": "0.3.14",
+  "version": "0.4.0",
   "description": "Priozar Model Context Protocol server: read-only tools over Priozar doctrines, schemas and guides, over stdio or stateless Streamable HTTP.",
   "keywords": [
     "priozar",
@@ -51,7 +51,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "ajv": "^8.17.1",
-    "zod": "^4.4.3"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "prettier": "^3.3.3",

@@ -2,7 +2,6 @@ import { z } from "zod";
 
 /**
  * Canonical framework identity constants for Priozar and compatibility aliases for AutoForge.
- * Replaces the superseded Forger proposal after the Forger identity gate failed.
  */
 
 export const FRAMEWORK_IDENTITY = {

@@ -353,12 +353,16 @@ export const INSTALLATION_COMMANDS: readonly HelpCommand[] = [
     summary: "Check, preview, or apply a global Priozar update",
     group: "Projects and installation",
     description:
-      "Looks up the latest Priozar version on npm and installs exactly that version. Check the result with priozar version and priozar doctor, then run priozar upgrade to see what the new release asks of your project.",
+      "For an npm install, looks up the latest Priozar version on npm and installs exactly that version. A standalone executable is not changed: the command says where to download the latest release. Check the result with priozar version and priozar doctor, then run priozar upgrade to see what the new release asks of your project.",
     usage: ["priozar update"],
     examples: ["priozar update"],
     effects:
-      "Runs npm install for the latest @cojacklabs/priozar, with --global for a global install. It does not change any project.",
-    notes: ["It takes no arguments.", "It needs npm and network access."],
+      "For an npm install, runs npm install for the latest @cojacklabs/priozar, with --global for a global install. A standalone executable installs nothing. It does not change any project.",
+    notes: [
+      "It takes no arguments.",
+      "An npm install needs npm and network access.",
+      "A standalone executable exits with an error after printing where to download.",
+    ],
   },
   {
     name: "upgrade",

@@ -1,7 +1,6 @@
 # priozar.sh website
 
-A static Astro site. The design is in
-`docs/planning/0.26/WEB_SITE_DESIGN.md`.
+A static Astro site.
 
 ## Where content comes from
 

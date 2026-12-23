@@ -68,6 +68,7 @@ interface PackageMetadata {
 }
 
 export function findPackageVersion(startUrl: string = import.meta.url): string {
+  if (typeof __PRIOZAR_VERSION__ === "string") return __PRIOZAR_VERSION__;
   let currentDirectory = path.dirname(fileURLToPath(startUrl));
 
   while (true) {
@@ -405,7 +406,9 @@ export async function main(
 }
 
 const entryPath = process.argv[1];
+// A compiled executable has no script file to compare; its launcher calls main.
 if (
+  typeof __PRIOZAR_VERSION__ === "undefined" &&
   entryPath &&
   import.meta.url === pathToFileURL(realpathSync(entryPath)).href
 ) {

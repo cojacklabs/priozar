@@ -10,6 +10,29 @@ All notable changes to this project will be documented in this file.
 <!-- autoforge:changelog:start -->
 <!-- autoforge:changelog:end -->
 
+## [Unreleased]
+
+## [0.4.0] - 2026-12-23
+
+**Standalone downloads** — Install Priozar without npm.
+
+### Added
+
+- A single executable for macOS, Linux and Windows on the GitHub Release, with install scripts that check SHA-256 sums. It needs Git, not Node.js. The executables are not code-signed yet.
+- Protocol types and rules for cloud memory: an approved version stays readable while one proposed change waits for review. Cloud memory is not usable yet: no service offers it and nothing is collected.
+
+### Changed
+
+- The minimum `zod` version is 4.6.6, which fixes a memory exhaustion flaw. It also requires seconds in timestamps: a hand-edited `2026-01-01T10:00Z` is now rejected, and `2026-01-01T10:00:00Z` is accepted.
+- `priozar update` and `priozar doctor` recognise a standalone install and do not tell it to use npm.
+- Upgraded flagged transitive packages and removed the unused `repomix` and `glob` development dependencies.
+- Removed internal development documents and unused starter files from the public repository. The published npm package contents are not affected.
+
+### Upgrade
+
+- **Required:** Only if you edited a file under `.priozar/` by hand: make sure every timestamp has seconds, such as `2026-01-01T10:00:00Z`. Priozar writes them this way itself.
+- **None:** Otherwise, existing project memory needs no migration.
+
 ## [0.3.14] - 2026-12-22
 
 **Fix** — Saving project state on Windows.

@@ -9,7 +9,8 @@ import { inspectInstallation } from "./init.js";
 import { parseReleases } from "../changelog/releases.js";
 import { collectUpgrade, compareVersions } from "../changelog/upgrade.js";
 import { readUpgradeRecord } from "../changelog/upgrade-record.js";
-import { priozarChangelogPath } from "./changelog.js";
+import { priozarChangelog } from "./changelog.js";
+import { isStandalone } from "../core/install.js";
 import { loadMemoryItems } from "../memory/store.js";
 import { AgentContractStore } from "../contract/generator.js";
 import { ensureAgentContract } from "./contract.js";
@@ -74,10 +75,8 @@ async function upgradeCheck(
   const record = await readUpgradeRecord(projectRoot);
   if (!record || compareVersions(record.reviewedVersion, installedVersion) >= 0)
     return undefined;
-  const changelogPath = priozarChangelogPath();
-  const releases = changelogPath
-    ? parseReleases(await readFile(changelogPath, "utf8"))
-    : [];
+  const notes = await priozarChangelog();
+  const releases = notes ? parseReleases(notes) : [];
   const steps = collectUpgrade(
     releases,
     installedVersion,
@@ -101,7 +100,13 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
   const version = options.nodeVersion ?? process.versions.node;
   const major = nodeMajor(version);
 
-  if (major !== undefined && major >= MINIMUM_NODE_MAJOR) {
+  if (isStandalone()) {
+    checks.push({
+      id: "node-version",
+      status: "pass",
+      message: "Standalone executable; Node.js is not needed.",
+    });
+  } else if (major !== undefined && major >= MINIMUM_NODE_MAJOR) {
     checks.push({
       id: "node-version",
       status: "pass",

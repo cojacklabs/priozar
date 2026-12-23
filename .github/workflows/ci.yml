@@ -1,10 +1,11 @@
 name: CI
 
 on:
+  # Runs only for pull requests into main, to save Actions minutes. Run the
+  # checks locally before merging into dev, or start this workflow by hand.
   pull_request:
-  push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   affected-packages:
@@ -72,8 +73,11 @@ jobs:
       - name: Check Core formatting
         run: pnpm workspace:format:check
 
-      - name: Check planning synchronization
+      - name: Check public documentation
         run: pnpm workspace:planning:check
+
+      - name: Check public disclosure boundaries
+        run: pnpm disclosure:check
 
       - name: Check release metadata
         run: pnpm release:status
@@ -85,6 +89,9 @@ jobs:
           pnpm --filter @cojacklabs/priozar-sdk build
           pnpm --filter @cojacklabs/priozar-mcp build
           pnpm build
+
+      - name: Check packaged and built files for disclosure
+        run: pnpm disclosure:check --built
 
       - name: Verify anonymous MCP contracts and local project lifecycle
         run: |
@@ -126,6 +133,48 @@ jobs:
           npx --no-install priozar help >/dev/null
           # The deprecated alias must keep working through the compatibility window.
           npx --no-install autoforge version
+
+  standalone:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+          run_install: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the packages the CLI bundles
+        run: |
+          pnpm --filter @cojacklabs/priozar-protocol build
+          pnpm --filter @cojacklabs/priozar-core build
+          pnpm --filter @cojacklabs/priozar-sdk build
+          pnpm --filter @cojacklabs/priozar-mcp build
+          pnpm build
+
+      - name: Compile and verify the standalone executable
+        # bash stops at the first failure; PowerShell reports only the last.
+        shell: bash
+        run: |
+          npm install --global bun@1.5.0
+          bun scripts/build_standalone.mjs
+          node scripts/verify_standalone.mjs dist-standalone/priozar${{ runner.os == 'Windows' && '.exe' || '' }}
+          node scripts/verify_install.mjs dist-standalone/priozar${{ runner.os == 'Windows' && '.exe' || '' }}
 
   windows-agent-launcher:
     runs-on: windows-latest

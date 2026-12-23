@@ -7,8 +7,7 @@ anonymous service at `mcp.priozar.sh`.
 
 Status: the server, content and input tools, the `priozar-mcp` stdio command
 and the stateless Streamable HTTP handler exist. The hosted service that mounts
-the handler is the next phase. The design is in
-`docs/planning/0.26/MCP_SERVER_DESIGN.md`.
+the handler is the next phase.
 
 ## Host it
 
@@ -20,8 +19,8 @@ or log: the service that mounts it must.
 
 ## Use it locally
 
-To run a project from an MCP client, use `priozar mcp` from the main package
-(see `docs/planning/0.26/LOCAL_MCP_DESIGN.md`). It bundles this library and adds
+To run a project from an MCP client, use `priozar mcp` from the main package.
+It bundles this library and adds
 tools that change files. The command below is the read-only server alone.
 
 `priozar-mcp` runs the server over stdio and adds four read-only tools about one

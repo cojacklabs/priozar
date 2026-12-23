@@ -25,7 +25,7 @@ export const PACKAGES = [
 ];
 
 export function versionFromTag(tag) {
-  const match = /^v(\d+\.\d+\.\d+)$/.exec(tag);
+  const match = /^v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/.exec(tag);
   if (!match) throw new Error(`"${tag}" is not a release tag like v0.2.1`);
   return match[1];
 }

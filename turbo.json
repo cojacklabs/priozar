@@ -37,10 +37,6 @@
       "dependsOn": ["build", "^build"],
       "outputs": []
     },
-    "test:legacy": {
-      "dependsOn": ["build", "^build"],
-      "outputs": []
-    },
     "format:check": {
       "outputs": []
     },
@@ -63,10 +59,6 @@
       "outputs": []
     },
     "//#core:test:foundation": {
-      "dependsOn": ["//#core:build"],
-      "outputs": []
-    },
-    "//#core:test:legacy": {
       "dependsOn": ["//#core:build"],
       "outputs": []
     },

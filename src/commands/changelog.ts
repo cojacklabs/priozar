@@ -55,6 +55,12 @@ export function priozarChangelogPath(): string | undefined {
   return undefined;
 }
 
+export async function priozarChangelog(): Promise<string | undefined> {
+  if (typeof __PRIOZAR_CHANGELOG__ === "string") return __PRIOZAR_CHANGELOG__;
+  const file = priozarChangelogPath();
+  return file ? readFile(file, "utf8") : undefined;
+}
+
 async function runReleaseNotes(
   options: ChangelogCommandOptions,
 ): Promise<ExitCode> {
@@ -71,10 +77,8 @@ async function runReleaseNotes(
   )
     return usage(options.output);
 
-  const changelogPath = priozarChangelogPath();
-  const releases = changelogPath
-    ? parseReleases(await readFile(changelogPath, "utf8"))
-    : [];
+  const notes = await priozarChangelog();
+  const releases = notes ? parseReleases(notes) : [];
   if (releases.length === 0) {
     options.output.stderr("The Priozar release notes were not found.");
     return EXIT_CODE.notFound;

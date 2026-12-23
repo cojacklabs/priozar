@@ -86,9 +86,7 @@ npx priozar doctor
 ```
 
 Upgrading from AutoForge? Read the
-[Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md). Coming
-from v0.24? The [v0.25 migration guide](docs/planning/0.25/MIGRATION_GUIDE.md)
-still applies first.
+[Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
 To block edits outside the active task in Claude Code, run this in your project.
 It then reports that no work is active yet, which is expected until you start a
@@ -103,6 +101,35 @@ place of `claude`. They get written instructions, without blocking.
 
 The CLI includes the MCP server, so you can also give your agent the tools:
 `claude mcp add priozar -- priozar mcp`.
+
+## Install Without npm
+
+From version 0.4.0, each [release](https://github.com/cojacklabs/priozar/releases)
+also has a single executable for macOS, Linux and Windows. It needs Git, but
+not Node.js.
+
+```bash
+# macOS or Linux
+curl -fsSL https://github.com/cojacklabs/priozar/releases/latest/download/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell
+irm https://github.com/cojacklabs/priozar/releases/latest/download/install.ps1 | iex
+```
+
+The scripts check the download against the release's `SHA256SUMS`. That catches
+a damaged or incomplete file. It does not prove who built it, because the
+executables are not code-signed yet:
+
+- **Windows:** SmartScreen or antivirus software may warn about or block the file.
+- **macOS:** a file downloaded in a browser is blocked by Gatekeeper until you
+  allow it in **System Settings**, then **Privacy & Security**. The install
+  script's download is not marked this way.
+- **Linux:** musl systems such as Alpine are not supported. Use npm there.
+
+To update, run the same command again. `priozar update` cannot update this kind
+of install.
 
 ## No Install: Add the MCP Server
 
@@ -290,8 +317,6 @@ See [Local Provider Credentials](docs/LOCAL_PROVIDER_CREDENTIALS.md).
 
 Start with [docs/README.md](docs/README.md). It identifies current operational
 guides, v0.25 and v0.26 release material, specialist references, and historical documents.
-The authoritative product boundary is the
-[Priozar Framework North-Star](docs/planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md).
 The installed command remains the final authority for syntax:
 
 ```bash
@@ -309,10 +334,5 @@ pnpm workspace:check
 pnpm exec turbo run build typecheck test format:check
 pnpm release:status
 ```
-
-The completed release sequence, validation evidence, known exclusions, and
-follow-up work are documented in
-[v0.25 Release Readiness](docs/planning/0.25/RELEASE_READINESS.md) and the
-[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for 0.1.0 and 0.2.0.
 
 Released under the [MIT License](LICENSE).

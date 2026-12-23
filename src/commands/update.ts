@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { EXIT_CODE, type ExitCode } from "../core/errors.js";
+import { isStandalone, RELEASES_URL } from "../core/install.js";
 import type { LogWriter } from "../core/logger.js";
 
 const execFileAsync = promisify(execFile);
@@ -28,6 +29,12 @@ export async function runUpdateCommand(
   options: UpdateCommandOptions,
 ): Promise<ExitCode> {
   if (options.args.length > 0) return usage(options.output);
+  if (isStandalone()) {
+    options.output.stderr(
+      `This is a standalone install, which npm cannot update. Download the latest release from ${RELEASES_URL} and replace ${process.execPath}`,
+    );
+    return EXIT_CODE.invalidState;
+  }
   let version: string;
   try {
     version = await latestVersion();

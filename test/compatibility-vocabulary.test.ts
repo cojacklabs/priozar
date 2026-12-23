@@ -31,10 +31,10 @@ describe("framework compatibility vocabulary", () => {
   it("validates supported executables and state directories", () => {
     expect(frameworkExecutableSchema.parse("autoforge")).toBe("autoforge");
     expect(frameworkExecutableSchema.parse("priozar")).toBe("priozar");
-    expect(() => frameworkExecutableSchema.parse("forger")).toThrow();
+    expect(() => frameworkExecutableSchema.parse("unknown")).toThrow();
 
     expect(stateDirectorySchema.parse(".autoforge")).toBe(".autoforge");
     expect(stateDirectorySchema.parse(".priozar")).toBe(".priozar");
-    expect(() => stateDirectorySchema.parse(".forger")).toThrow();
+    expect(() => stateDirectorySchema.parse(".unknown")).toThrow();
   });
 });
