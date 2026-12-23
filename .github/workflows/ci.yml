@@ -1,11 +1,11 @@
 name: CI
 
 on:
+  # Runs only for pull requests into main, to save Actions minutes. Run the
+  # checks locally before merging into dev, or start this workflow by hand.
   pull_request:
-  push:
-    branches:
-      - main
-      - dev
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   affected-packages:
