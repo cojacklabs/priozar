@@ -160,6 +160,16 @@ describe("release workflow", () => {
     );
   });
 
+  it("attaches downloads only after the approved publication, to an existing release", () => {
+    const downloads = workflow.slice(workflow.indexOf("\n  downloads:"));
+    expect(downloads).toContain("needs: [standalone, publish]");
+    expect(downloads).toContain("startsWith(github.ref, 'refs/tags/v')");
+    expect(downloads).toContain("gh release upload");
+    expect(workflow).not.toContain("gh release create");
+    expect(workflow.match(/contents: write/g)).toHaveLength(1);
+    expect(downloads).toContain("contents: write");
+  });
+
   it("gives write access to the identity token only in the publish job", () => {
     const before = workflow.slice(0, workflow.indexOf("\n  publish:"));
     expect(before).not.toContain("id-token");

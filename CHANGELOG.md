@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Standalone executables for macOS, Linux and Windows on each GitHub Release, with install scripts that check SHA-256 sums. No Node.js or npm needed. They are not code-signed yet.
 - Protocol rules for cloud memory: an approved version stays readable while one proposed change waits for review. No cloud service uses them yet and no memory is collected.
 
 ### Changed
