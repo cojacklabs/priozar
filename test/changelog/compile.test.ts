@@ -130,8 +130,8 @@ describe("upsertChangelogSection", () => {
     "",
     "All notable changes to this project will be documented in this file.",
     "",
-    "<!-- autoforge:changelog:start -->",
-    "<!-- autoforge:changelog:end -->",
+    "<!-- priozar:changelog:start -->",
+    "<!-- priozar:changelog:end -->",
     "",
     "## [0.6.0] - 2026-08-16",
     "",
@@ -146,12 +146,28 @@ describe("upsertChangelogSection", () => {
       existing,
       "### Fixed\n\n- New fix.\n",
     );
-    expect(result).toContain("<!-- autoforge:changelog:start -->");
+    expect(result).toContain("<!-- priozar:changelog:start -->");
     expect(result).toContain("### Fixed");
     expect(result).toContain("- New fix.");
-    expect(result).toContain("<!-- autoforge:changelog:end -->");
+    expect(result).toContain("<!-- priozar:changelog:end -->");
     expect(result).toContain("## [0.6.0] - 2026-08-16");
     expect(result).toContain("- Old entry that must be preserved.");
+  });
+
+  it("keeps markers that carry another tool prefix", () => {
+    const other = existing.replaceAll("priozar:changelog", "acme:changelog");
+    const result = upsertChangelogSection(other, "### Fixed\n\n- New fix.\n");
+    expect(result).toContain("<!-- acme:changelog:start -->\n\n### Fixed");
+    expect(result).toContain("<!-- acme:changelog:end -->");
+    expect(result).not.toContain("priozar:changelog");
+  });
+
+  it("refuses markers whose prefixes do not match", () => {
+    const mixed = existing.replace(
+      "priozar:changelog:end",
+      "acme:changelog:end",
+    );
+    expect(() => upsertChangelogSection(mixed, "x")).toThrow(/markers/);
   });
 
   it("is idempotent when re-run with the same section content", () => {
@@ -202,7 +218,7 @@ describe("upsertChangelogSection", () => {
         "",
         "All notable changes to this project will be documented in this file.",
         "",
-        "<!-- autoforge:changelog:start -->",
+        "<!-- priozar:changelog:start -->",
         "",
         "### Added",
         "",
@@ -212,7 +228,7 @@ describe("upsertChangelogSection", () => {
         "",
         "- Stores now resolve null instead of throwing ENOENT. (decision.fix-enoent)",
         "",
-        "<!-- autoforge:changelog:end -->",
+        "<!-- priozar:changelog:end -->",
         "",
         "## [0.6.0] - 2026-08-16",
         "",

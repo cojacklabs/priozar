@@ -1,10 +1,9 @@
 {
   "name": "@cojacklabs/priozar",
   "version": "0.4.0",
-  "description": "Priozar: persistent project intelligence, governance and orchestration for AI-assisted software development (formerly AutoForge).",
+  "description": "Priozar: persistent project intelligence, governance and orchestration for AI-assisted software development.",
   "keywords": [
     "priozar",
-    "autoforge",
     "ai-agents",
     "project-memory",
     "governance",
@@ -56,8 +55,7 @@
     "prepack": "npm run build"
   },
   "bin": {
-    "priozar": "bin/priozar.js",
-    "autoforge": "bin/autoforge.js"
+    "priozar": "bin/priozar.js"
   },
   "files": [
     "dist",

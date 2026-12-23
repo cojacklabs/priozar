@@ -23,7 +23,7 @@ afterEach(async () =>
 );
 
 async function createGitProject(): Promise<string> {
-  const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-scope-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "priozar-scope-"));
   roots.push(root);
   await execFileAsync("git", ["-C", root, "init", "-q"]);
   await execFileAsync("git", [
@@ -71,9 +71,7 @@ describe("computeCurrentRevision", () => {
   });
 
   it("returns undefined when the directory is not a git repository", async () => {
-    const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-scope-nogit-"),
-    );
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-scope-nogit-"));
     roots.push(root);
     const result = await computeCurrentRevision(root);
     expect(result).toBeUndefined();

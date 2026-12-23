@@ -7,9 +7,8 @@ import {
 } from "@cojacklabs/priozar-protocol";
 import type { AgentHandoffRepository } from "@cojacklabs/priozar-core";
 import { registerArtifactReference } from "../artifacts/bridge.js";
-import { mapLegacyStatePath } from "../core/state-directory.js";
 
-export const DEFAULT_AGENT_HANDOFF_DIRECTORY = ".autoforge/handoffs";
+export const DEFAULT_AGENT_HANDOFF_DIRECTORY = ".priozar/handoffs";
 
 export class FileAgentHandoffRepository implements AgentHandoffRepository {
   private readonly directory: string;
@@ -20,10 +19,7 @@ export class FileAgentHandoffRepository implements AgentHandoffRepository {
     relativeDirectory = DEFAULT_AGENT_HANDOFF_DIRECTORY,
   ) {
     this.projectRoot = path.resolve(projectRoot);
-    this.directory = path.resolve(
-      projectRoot,
-      mapLegacyStatePath(path.resolve(projectRoot), relativeDirectory),
-    );
+    this.directory = path.resolve(projectRoot, relativeDirectory);
   }
 
   async write(handoff: AgentHandoff): Promise<string> {

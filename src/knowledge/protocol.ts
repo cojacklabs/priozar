@@ -9,7 +9,7 @@ const contextRequestSchema = z.object({
 });
 
 export const contextPacketSchema = z.object({
-  protocol: z.literal("autoforge.context.v1"),
+  protocol: z.literal("priozar.context.v1"),
   request: contextRequestSchema,
   artifacts: z.array(knowledgeArtifactSchema),
   relationships: z.array(
@@ -30,7 +30,7 @@ export function createContextPacket(input: {
   relationships: KnowledgeEdge[];
 }): ContextPacket {
   return contextPacketSchema.parse({
-    protocol: "autoforge.context.v1",
+    protocol: "priozar.context.v1",
     request: { seedIds: input.seedIds, maxDepth: input.maxDepth },
     artifacts: input.artifacts,
     relationships: input.relationships,

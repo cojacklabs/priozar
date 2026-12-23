@@ -17,7 +17,7 @@ describe("digital twin schemas", () => {
           id: "feature.search",
           type: "feature",
           title: "Search",
-          source: ".autoforge/state/work.json",
+          source: ".priozar/state/work.json",
           updatedAt: "2026-08-22T12:00:00.000Z",
         },
       ],

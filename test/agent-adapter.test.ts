@@ -30,7 +30,7 @@ const fakeAdapter: AgentAdapter = {
     return {
       status: "delivered",
       mode: "file",
-      artifacts: [".autoforge/context.md"],
+      artifacts: [".priozar/context.md"],
       message: null,
     };
   },

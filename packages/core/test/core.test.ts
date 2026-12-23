@@ -103,7 +103,7 @@ describe("model-independent Priozar Core", () => {
     const repository: AgentHandoffRepository = {
       write: async (handoff) => {
         handoffs.set(handoff.id, handoff);
-        return `.autoforge/handoffs/${handoff.id}.json`;
+        return `.priozar/handoffs/${handoff.id}.json`;
       },
       read: async (id) => handoffs.get(id) ?? null,
       list: async () => [...handoffs.values()],
@@ -113,7 +113,7 @@ describe("model-independent Priozar Core", () => {
     });
     const result = await service.create({
       id: "handoff.claude-to-codex",
-      project: { id: "project.autoforge", name: "autoforge" },
+      project: { id: "project.priozar", name: "priozar" },
       session: { id: "session.claude", fromAgent: "claude", toAgent: "codex" },
       activeWork: {
         kind: "task",
@@ -132,7 +132,7 @@ describe("model-independent Priozar Core", () => {
       contextFingerprint: "a".repeat(64),
     });
     expect(result.location).toBe(
-      ".autoforge/handoffs/handoff.claude-to-codex.json",
+      ".priozar/handoffs/handoff.claude-to-codex.json",
     );
     await expect(service.read(result.handoff.id)).resolves.toEqual(
       result.handoff,
@@ -148,7 +148,7 @@ describe("project artifact lifecycle", () => {
       list: async () => artifacts,
       writeAll: async (next) => {
         artifacts = next;
-        return ".autoforge/artifacts/registry.json";
+        return ".priozar/artifacts/registry.json";
       },
     };
     const service = new ProjectArtifactService(repository, {

@@ -135,8 +135,7 @@ installation that should not appear in `priozar projects list`.
 
 Bare `priozar` delegates to the separately installed `priozar-agent` only
 in an eligible interactive terminal. CI, pipes, redirected output, recursive
-launches, an explicit `PRIOZAR_NO_AGENT=1` (the deprecated `AUTOFORGE_NO_AGENT=1`
-is still honoured), and missing or incompatible Agent
+launches, an explicit `PRIOZAR_NO_AGENT=1`, and missing or incompatible Agent
 installations retain the concise deterministic status fallback. `priozar
 status`, `status --json`, and every explicit Core subcommand remain
 deterministic. Status views are fixed, bounded projections; `--json` returns the
@@ -548,16 +547,13 @@ state, while a malformed contract produces regeneration guidance without
 rolling back the successful registry relocation. `move` is an alias for
 `relocate`.
 
-## Bootstrap, Migration, and Updates
+## Bootstrap and Updates
 
 ```bash
 priozar bootstrap inspect
 priozar bootstrap status
 priozar bootstrap scaffold
 priozar bootstrap approve <artifact-id> [--evidence <path|workflow-id>]
-priozar migrate --dry-run
-priozar migrate brand --dry-run
-priozar migrate brand
 priozar update
 priozar trace add <source> <relationship> <target>
 priozar trace list
@@ -570,14 +566,6 @@ priozar twin show [--json]
 priozar twin query [--type <type>] [--relationship <name>] [--depth <n>] [--limit <n>] [--json]
 priozar version
 ```
-
-`priozar migrate` moves a repository that still uses the AutoForge layout onto
-the current state model. It finds the install in `.autoforge/` (AutoForge 0.2 and
-later) or in the visible `autoforge/` folder that AutoForge 0.1 created, but a
-folder named `autoforge/` without the AutoForge package file is left alone. It
-keeps a full backup in `.autoforge.backup-<id>/` and leaves the state in
-`.autoforge/`. Run `priozar migrate brand` next to move it to `.priozar/`. Run
-`priozar migrate --dry-run` first to see the plan.
 
 `evidence list` preserves every recorded gate result as audit history.
 `evidence summary` reports both historical counts and the authoritative

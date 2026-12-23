@@ -26,7 +26,7 @@ afterEach(async () => {
 
 async function createFixture() {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-changelog-"),
+    path.join(os.tmpdir(), "priozar-changelog-"),
   );
   temporaryDirectories.push(projectRoot);
   await execFileAsync("git", ["init", "-q"], { cwd: projectRoot });
@@ -42,8 +42,8 @@ async function createFixture() {
     [
       "# Changelog",
       "",
-      "<!-- autoforge:changelog:start -->",
-      "<!-- autoforge:changelog:end -->",
+      "<!-- priozar:changelog:start -->",
+      "<!-- priozar:changelog:end -->",
       "",
     ].join("\n"),
   );

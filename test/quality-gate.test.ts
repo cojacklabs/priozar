@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { initializeProject } from "../src/commands/init.js";
-import { AutoForgeError } from "../src/core/errors.js";
+import { PriozarError } from "../src/core/errors.js";
 import { runQualityCommand, runQualityGate } from "../src/quality/service.js";
 import { qualityGateReportSchema } from "../src/quality/schemas.js";
 
@@ -14,9 +14,7 @@ const TIMESTAMP = "2026-08-20T12:00:00.000Z";
 const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
-  const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-quality-"),
-  );
+  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "priozar-quality-"));
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
   await initializeProject({
@@ -156,7 +154,7 @@ describe("quality gate service", () => {
 
     await expect(
       runQualityGate({ projectRoot, files: ["../outside.json"] }),
-    ).rejects.toBeInstanceOf(AutoForgeError);
+    ).rejects.toBeInstanceOf(PriozarError);
   });
 
   it("executes configured commands sequentially without hiding failures", async () => {
@@ -229,7 +227,7 @@ describe("quality gate service", () => {
 
   it("fails closed and skips project commands for a non-current installation", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-quality-absent-"),
+      path.join(os.tmpdir(), "priozar-quality-absent-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

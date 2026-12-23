@@ -7,7 +7,7 @@ import { runConstitutionCommand } from "../src/commands/constitution.js";
 describe("constitution command", () => {
   it("initializes, lists, shows, and checks a constitution", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-constitution-"),
+      path.join(os.tmpdir(), "priozar-constitution-"),
     );
     try {
       await mkdir(path.join(project, ".git"));
@@ -50,7 +50,7 @@ describe("constitution command", () => {
 
   it("reports a friendly not-initialized message instead of throwing", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-constitution-"),
+      path.join(os.tmpdir(), "priozar-constitution-"),
     );
     try {
       await mkdir(path.join(project, ".git"));

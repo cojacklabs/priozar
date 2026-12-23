@@ -22,7 +22,7 @@ let projectRoot: string;
 
 beforeEach(async () => {
   projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-evidence-service-"),
+    path.join(os.tmpdir(), "priozar-evidence-service-"),
   );
   temporaryDirectories.push(projectRoot);
 });

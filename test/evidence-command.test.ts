@@ -52,7 +52,7 @@ afterEach(async () =>
 describe("evidence command", () => {
   it("summarizes required failures", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-evidence-command-"),
+      path.join(os.tmpdir(), "priozar-evidence-command-"),
     );
     roots.push(root);
     await mkdir(path.join(root, ".git"));
@@ -73,7 +73,7 @@ describe("evidence command", () => {
 
   it("reports a later passing rerun as authoritative without deleting failure history", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-evidence-command-"),
+      path.join(os.tmpdir(), "priozar-evidence-command-"),
     );
     roots.push(root);
     await mkdir(path.join(root, ".git"));
@@ -151,7 +151,7 @@ describe("evidence command", () => {
 
   it("excludes out-of-scope evidence from the summary and reports the count", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-evidence-command-scope-"),
+      path.join(os.tmpdir(), "priozar-evidence-command-scope-"),
     );
     roots.push(root);
     await execFileAsync("git", ["-C", root, "init", "-q"]);
@@ -205,7 +205,7 @@ describe("evidence command", () => {
 
   it("requires fresh evidence when a gate definition changes", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-evidence-command-definition-"),
+      path.join(os.tmpdir(), "priozar-evidence-command-definition-"),
     );
     roots.push(root);
     await mkdir(path.join(root, ".git"));

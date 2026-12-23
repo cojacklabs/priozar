@@ -19,7 +19,7 @@ afterEach(async () => {
 describe("global workspace store", () => {
   it("registers projects in a user-scoped config", async () => {
     const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-global-workspace-"),
+      path.join(os.tmpdir(), "priozar-global-workspace-"),
     );
     directories.push(home);
     const store = new GlobalWorkspaceStore(home);
@@ -48,7 +48,7 @@ describe("global workspace store", () => {
 
   it("registers a new project with an explicit active lifecycle", async () => {
     const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-global-workspace-"),
+      path.join(os.tmpdir(), "priozar-global-workspace-"),
     );
     directories.push(home);
     const store = new GlobalWorkspaceStore(home);
@@ -62,7 +62,7 @@ describe("global workspace store", () => {
 
   it("resolves stable global asset directories", async () => {
     const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-global-workspace-"),
+      path.join(os.tmpdir(), "priozar-global-workspace-"),
     );
     directories.push(home);
     const store = new GlobalWorkspaceStore(home);

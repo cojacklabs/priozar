@@ -21,16 +21,14 @@ afterEach(async () => {
 
 describe("bootstrap inspection", () => {
   it("reports project markers and installation state", async () => {
-    const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-"),
-    );
+    const project = await mkdtemp(path.join(os.tmpdir(), "priozar-bootstrap-"));
     directories.push(project);
     await mkdir(path.join(project, ".git"));
     await initializeProject({ projectRoot: project });
 
     await expect(inspectBootstrap(project)).resolves.toMatchObject({
       projectRoot: project,
-      marker: "autoforge",
+      marker: "priozar",
       installation: "current",
       nextAction: "ready",
       projectTypes: [],
@@ -38,9 +36,7 @@ describe("bootstrap inspection", () => {
   });
 
   it("detects non-Node solution manifests", async () => {
-    const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-"),
-    );
+    const project = await mkdtemp(path.join(os.tmpdir(), "priozar-bootstrap-"));
     directories.push(project);
     await mkdir(path.join(project, ".git"));
     await writeFile(path.join(project, "Example.sln"), "");
@@ -52,9 +48,7 @@ describe("bootstrap inspection", () => {
   });
 
   it("supports an empty directory for new-project bootstrapping", async () => {
-    const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-"),
-    );
+    const project = await mkdtemp(path.join(os.tmpdir(), "priozar-bootstrap-"));
     directories.push(project);
 
     await expect(inspectBootstrap(project)).resolves.toMatchObject({
@@ -66,46 +60,20 @@ describe("bootstrap inspection", () => {
     });
   });
 
-  it("identifies a legacy Priozar installation", async () => {
-    const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-"),
-    );
+  it("reports a state directory without state as needing repair", async () => {
+    const project = await mkdtemp(path.join(os.tmpdir(), "priozar-bootstrap-"));
     directories.push(project);
     await mkdir(path.join(project, ".priozar"));
 
     await expect(inspectBootstrap(project)).resolves.toMatchObject({
-      marker: "autoforge",
-      installation: "legacy",
-      nextAction: "migrate",
-    });
-  });
-
-  it("reports legacy inventory and migration readiness", async () => {
-    const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-"),
-    );
-    directories.push(project);
-    await mkdir(path.join(project, ".priozar", "ai"), { recursive: true });
-    await writeFile(
-      path.join(project, ".priozar", "package.json"),
-      JSON.stringify({ name: "@cojacklabs/autoforge", version: "0.6.2" }),
-    );
-    await writeFile(
-      path.join(project, ".priozar", "ai", "README.md"),
-      "legacy",
-    );
-
-    await expect(inspectBootstrap(project)).resolves.toMatchObject({
-      installation: "legacy",
-      legacyInventory: ["ai/README.md", "package.json"],
-      migrationPlan: { status: "available" },
+      marker: "priozar",
+      installation: "partial",
+      nextAction: "repair",
     });
   });
 
   it("scaffolds a non-destructive bootstrap manifest", async () => {
-    const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-"),
-    );
+    const project = await mkdtemp(path.join(os.tmpdir(), "priozar-bootstrap-"));
     directories.push(project);
     await mkdir(path.join(project, ".git"));
     const manifestPath = await scaffoldBootstrapManifest(project);
@@ -123,7 +91,7 @@ describe("bootstrap inspection", () => {
 
   it("returns null when the optional bootstrap manifest is absent", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-absent-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-absent-"),
     );
     directories.push(project);
 

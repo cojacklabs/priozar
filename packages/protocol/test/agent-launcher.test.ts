@@ -24,14 +24,4 @@ describe("Agent launcher protocol", () => {
         .success,
     ).toBe(false);
   });
-
-  it("still accepts an agent that reports its pre-rename package name", () => {
-    expect(
-      agentLauncherInfoSchema.safeParse({
-        name: "@cojacklabs/autoforge-agent",
-        version: "0.1.0",
-        launchProtocolVersion: PRIOZAR_AGENT_LAUNCH_PROTOCOL_VERSION,
-      }).success,
-    ).toBe(true);
-  });
 });

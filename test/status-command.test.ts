@@ -20,7 +20,7 @@ import { WorkService } from "../src/work/service.js";
 const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "autoforge-status-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "priozar-status-"));
   temporaryDirectories.push(directory);
   await mkdir(path.join(directory, ".git"));
   await initializeProject({ projectRoot: directory });

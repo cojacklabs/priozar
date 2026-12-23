@@ -70,7 +70,7 @@ describe("lexical containment", () => {
 
 describe("canonical project containment", () => {
   it("accepts an absolute path inside the project", async () => {
-    const projectRoot = await createTemporaryDirectory("autoforge-paths-");
+    const projectRoot = await createTemporaryDirectory("priozar-paths-");
     const sourceDirectory = path.join(projectRoot, "src");
     await mkdir(sourceDirectory);
     const canonicalSourceDirectory = await realpath(sourceDirectory);
@@ -88,8 +88,8 @@ describe("canonical project containment", () => {
   });
 
   it("rejects an absolute path outside the project", async () => {
-    const projectRoot = await createTemporaryDirectory("autoforge-paths-");
-    const outsideRoot = await createTemporaryDirectory("autoforge-outside-");
+    const projectRoot = await createTemporaryDirectory("priozar-paths-");
+    const outsideRoot = await createTemporaryDirectory("priozar-outside-");
 
     await expect(
       resolveContainedProjectPath(
@@ -100,8 +100,8 @@ describe("canonical project containment", () => {
   });
 
   it("rejects a symlink that escapes the project", async () => {
-    const projectRoot = await createTemporaryDirectory("autoforge-paths-");
-    const outsideRoot = await createTemporaryDirectory("autoforge-outside-");
+    const projectRoot = await createTemporaryDirectory("priozar-paths-");
+    const outsideRoot = await createTemporaryDirectory("priozar-outside-");
     const linkedDirectory = path.join(projectRoot, "linked");
     await symlink(outsideRoot, linkedDirectory, "dir");
     const canonicalOutsideRoot = await realpath(outsideRoot);
@@ -119,7 +119,7 @@ describe("canonical project containment", () => {
   });
 
   it("accepts a symlink whose target remains inside the project", async () => {
-    const projectRoot = await createTemporaryDirectory("autoforge-paths-");
+    const projectRoot = await createTemporaryDirectory("priozar-paths-");
     const targetDirectory = path.join(projectRoot, "packages", "shared");
     const linkedDirectory = path.join(projectRoot, "shared");
     await mkdir(targetDirectory, { recursive: true });

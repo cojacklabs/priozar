@@ -14,7 +14,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-claude-agent-"),
+    path.join(os.tmpdir(), "priozar-claude-agent-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -181,7 +181,7 @@ describe("Claude agent adapter", () => {
     const adapter = new ClaudeAgentAdapter();
     await writeFile(
       path.join(projectRoot, "CLAUDE.md"),
-      "<!-- autoforge:claude:start -->\n",
+      "<!-- priozar:claude:start -->\n",
     );
 
     await expect(adapter.setup({ projectRoot })).rejects.toMatchObject({

@@ -14,7 +14,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-grok-agent-"),
+    path.join(os.tmpdir(), "priozar-grok-agent-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -118,7 +118,7 @@ describe("Grok Build agent adapter", () => {
     const adapter = new GrokAgentAdapter();
     await writeFile(
       path.join(projectRoot, "AGENTS.md"),
-      "<!-- autoforge:grok:start -->\n",
+      "<!-- priozar:grok:start -->\n",
     );
 
     await expect(adapter.setup({ projectRoot })).rejects.toMatchObject({

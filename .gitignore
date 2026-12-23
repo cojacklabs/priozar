@@ -1,17 +1,3 @@
-.autoforge.backup-*/
-.autoforge/context/
-.autoforge/state/session.json
-.autoforge/state/doctrine-session.json
-.autoforge/state/work.json
-.autoforge/state/decisions.json
-.autoforge/agent-contract.json
-.autoforge/state/*.json.bak
-.autoforge/orchestration/
-# Sensitive or reproducible Agent runtime state; canonical handoffs remain tracked.
-.autoforge/transcripts/
-.autoforge/provider-cache/
-.autoforge/provider-logs/
-.autoforge/credentials/
 **/logs/deployments/*
 **/logs/mastermind/*
 **/logs/security/*
@@ -39,10 +25,9 @@ build/
 *.old
 REPO*.md
 .superpowers/
-.autoforge/twin/
-.autoforge/quality/
 .claude/worktrees/
-# Priozar state directory (mirrors the .autoforge rules)
+# Priozar state directory
+.*.backup-*/
 # Project state for this repository is kept privately, never committed.
 .priozar/
 .priozar/context/

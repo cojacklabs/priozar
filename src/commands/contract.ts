@@ -2,7 +2,6 @@ import { inspectInstallation } from "./init.js";
 import { EXIT_CODE, type ExitCode } from "../core/errors.js";
 import type { LogWriter } from "../core/logger.js";
 import { discoverProjectRoot } from "../core/project.js";
-import { resolveStateDirectoryName } from "../core/state-directory.js";
 import {
   AgentContractStore,
   generateAgentContract,
@@ -94,9 +93,7 @@ export async function runContractCommand(
         validationCommands: await resolveValidationCommands(project.path),
       });
       await store.write(contract);
-      options.output.stdout(
-        `Generated ${resolveStateDirectoryName(project.path)}/agent-contract.json`,
-      );
+      options.output.stdout(`Generated .priozar/agent-contract.json`);
       return EXIT_CODE.success;
     }
     const contract = await store.read();

@@ -13,7 +13,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-cursor-agent-"),
+    path.join(os.tmpdir(), "priozar-cursor-agent-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -30,11 +30,42 @@ afterEach(async () => {
 });
 
 describe("Cursor agent adapter", () => {
+  it("moves a rule written under an earlier file name and keeps its text", async () => {
+    const projectRoot = await createProject();
+    const adapter = new CursorAgentAdapter({ temporaryId: () => "test" });
+    await adapter.setup({ projectRoot });
+    const rules = path.join(projectRoot, ".cursor/rules");
+    const current = path.join(rules, "priozar-context.mdc");
+    const earlier = path.join(rules, "earlier-context.mdc");
+    const unrelated = path.join(rules, "team.mdc");
+    await writeFile(
+      earlier,
+      `${await readFile(current, "utf8")}\nKeep this section.\n`,
+    );
+    await rm(current);
+    await writeFile(unrelated, "---\nalwaysApply: true\n---\nTeam rule.\n");
+
+    await expect(adapter.setup({ projectRoot })).resolves.toMatchObject({
+      status: "configured",
+      changes: [".cursor/rules/priozar-context.mdc"],
+    });
+    await expect(readFile(current, "utf8")).resolves.toContain(
+      "Keep this section.",
+    );
+    await expect(readFile(earlier, "utf8")).rejects.toMatchObject({
+      code: "ENOENT",
+    });
+    await expect(readFile(unrelated, "utf8")).resolves.toContain("Team rule.");
+    await expect(adapter.setup({ projectRoot })).resolves.toMatchObject({
+      status: "already-configured",
+    });
+  });
+
   it("preserves valid project rule content with idempotent setup", async () => {
     const projectRoot = await createProject();
     const rulePath = path.join(
       projectRoot,
-      ".cursor/rules/autoforge-context.mdc",
+      ".cursor/rules/priozar-context.mdc",
     );
     await mkdir(path.dirname(rulePath), { recursive: true });
     await writeFile(
@@ -45,7 +76,7 @@ describe("Cursor agent adapter", () => {
 
     await expect(adapter.setup({ projectRoot })).resolves.toEqual({
       status: "configured",
-      changes: [".cursor/rules/autoforge-context.mdc"],
+      changes: [".cursor/rules/priozar-context.mdc"],
       instructions: null,
     });
     await expect(adapter.setup({ projectRoot })).resolves.toEqual({
@@ -81,7 +112,7 @@ describe("Cursor agent adapter", () => {
       status: "delivered",
       mode: "repository-instructions",
       artifacts: [
-        ".cursor/rules/autoforge-context.mdc",
+        ".cursor/rules/priozar-context.mdc",
         ".priozar/context/current.md",
       ],
       message: null,
@@ -118,7 +149,7 @@ describe("Cursor agent adapter", () => {
     const adapter = new CursorAgentAdapter();
     const rulePath = path.join(
       projectRoot,
-      ".cursor/rules/autoforge-context.mdc",
+      ".cursor/rules/priozar-context.mdc",
     );
     await mkdir(path.dirname(rulePath), { recursive: true });
     await writeFile(rulePath, "# Existing file without frontmatter\n");

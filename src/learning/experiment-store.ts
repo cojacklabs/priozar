@@ -30,7 +30,7 @@ export class ExperimentStore {
     this.state = new AtomicStateStore({
       filePath: resolveProjectPath(
         projectRoot,
-        path.join(".autoforge", "learning", "experiments.json"),
+        path.join(".priozar", "learning", "experiments.json"),
       ),
       schema: experimentMemoryEnvelopeSchema,
       schemaVersion: STATE_SCHEMA_VERSION,

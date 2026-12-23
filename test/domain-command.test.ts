@@ -20,7 +20,7 @@ describe("domain command", () => {
   });
 
   it("reports a friendly not-initialized message instead of throwing", async () => {
-    const project = await mkdtemp(path.join(os.tmpdir(), "autoforge-domain-"));
+    const project = await mkdtemp(path.join(os.tmpdir(), "priozar-domain-"));
     try {
       await mkdir(path.join(project, ".git"));
       const errors: string[] = [];

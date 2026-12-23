@@ -22,7 +22,7 @@ afterEach(async () => {
 describe("orchestration assignment context", () => {
   it("keeps canonical context identical across agents while applying governance and gates", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-orchestration-context-"),
+      path.join(os.tmpdir(), "priozar-orchestration-context-"),
     );
     roots.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

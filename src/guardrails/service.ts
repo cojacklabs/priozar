@@ -72,7 +72,7 @@ export class GuardrailService {
       ),
       resolveContainedProjectPath(
         this.projectRoot,
-        `.autoforge/context/packets/${expectedPacket.workId}.md`,
+        `.priozar/context/packets/${expectedPacket.workId}.md`,
       ),
     ]);
     const [currentContent, historyContent] = await Promise.all([

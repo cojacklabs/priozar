@@ -30,7 +30,7 @@ afterEach(async () =>
 
 describe("projects command", () => {
   it("shows registered project metadata as JSON", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "project");
     await new GlobalWorkspaceStore(home).registerProject(project);
@@ -48,7 +48,7 @@ describe("projects command", () => {
   });
 
   it("lists projects as JSON", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "project");
     await new GlobalWorkspaceStore(home).registerProject(project);
@@ -66,7 +66,7 @@ describe("projects command", () => {
   });
 
   it("lists projects as text when no action is given", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "project");
     await new GlobalWorkspaceStore(home).registerProject(project);
@@ -84,7 +84,7 @@ describe("projects command", () => {
   });
 
   it("rejects a trailing flag on list that is not --json", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const output = { stdout: vi.fn(), stderr: vi.fn() };
     await expect(
@@ -100,7 +100,7 @@ describe("projects command", () => {
   });
 
   it("reports project storage as JSON", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "project");
     await new GlobalWorkspaceStore(home).registerProject(project);
@@ -121,7 +121,7 @@ describe("projects command", () => {
   });
 
   it("previews inaccessible projects without removing them", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "missing");
     await new GlobalWorkspaceStore(home).registerProject(project);
@@ -139,7 +139,7 @@ describe("projects command", () => {
   });
 
   it("archives and restores a registered project", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "project");
     const store = new GlobalWorkspaceStore(home);
@@ -165,7 +165,7 @@ describe("projects command", () => {
   });
 
   it("stores a bounded retention policy", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "project");
     const store = new GlobalWorkspaceStore(home);
@@ -184,7 +184,7 @@ describe("projects command", () => {
   });
 
   it("records a planned relocation without changing the active path", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "current-project");
     const destination = path.join(home, "future-project");
@@ -215,14 +215,14 @@ describe("projects command", () => {
   });
 
   it("relocates registry metadata and path-derived global storage", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-projects-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-projects-"));
     roots.push(home);
     const project = path.join(home, "current-project");
     const destination = path.join(home, "moved-project");
     const projectId = "123e4567-e89b-42d3-a456-426614174000";
-    await mkdir(path.join(project, ".autoforge"), { recursive: true });
+    await mkdir(path.join(project, ".priozar"), { recursive: true });
     await writeFile(
-      path.join(project, ".autoforge", "config.json"),
+      path.join(project, ".priozar", "config.json"),
       JSON.stringify({ projectId }),
     );
     const store = new GlobalWorkspaceStore(home);

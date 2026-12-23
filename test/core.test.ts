@@ -16,7 +16,7 @@ import { discoverProjectRoot } from "../src/core/project.js";
 const temporaryDirectories: string[] = [];
 
 async function createTemporaryDirectory(): Promise<string> {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "autoforge-core-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "priozar-core-"));
   temporaryDirectories.push(directory);
   return directory;
 }
@@ -74,13 +74,13 @@ describe("project discovery", () => {
   it("prefers an initialized Priozar project", async () => {
     const root = await createTemporaryDirectory();
     const nested = path.join(root, "packages", "app", "src");
-    await mkdir(path.join(root, ".autoforge"));
+    await mkdir(path.join(root, ".priozar"));
     await mkdir(path.join(root, ".git"));
     await mkdir(nested, { recursive: true });
 
     await expect(
       discoverProjectRoot({ startDirectory: nested }),
-    ).resolves.toEqual({ path: root, marker: "autoforge" });
+    ).resolves.toEqual({ path: root, marker: "priozar" });
   });
 
   it("prefers a Git root over a nested package fallback", async () => {

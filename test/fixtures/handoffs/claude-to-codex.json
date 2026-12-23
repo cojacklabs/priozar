@@ -2,8 +2,8 @@
   "protocolVersion": "1",
   "id": "handoff.claude-to-codex-v0-25",
   "project": {
-    "id": "project.autoforge",
-    "name": "autoforge"
+    "id": "project.priozar",
+    "name": "priozar"
   },
   "session": {
     "id": "session.claude-planning",
@@ -38,7 +38,7 @@
   ],
   "decisions": [
     {
-      "id": "decision.autoforge-v0-25-will-establish-separate-core-agent-web-and-hosted-service-bounda",
+      "id": "decision.priozar-v0-25-will-establish-separate-core-agent-web-and-hosted-service-bounda",
       "statement": "Keep Core model-independent and share project truth through supported interfaces."
     }
   ],

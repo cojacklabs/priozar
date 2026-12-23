@@ -13,7 +13,7 @@ project truth.
 | Linux    | Secret Service-compatible desktop keyring |
 
 The native keyring entry uses service
-`com.cojacklabs.autoforge-agent` and account `provider.openai.api-key`.
+`com.cojacklabs.priozar-agent` and account `provider.openai.api-key`.
 No secret, encrypted secret blob, credential-store path, or raw provider
 conversation is written under the project, `.priozar/`, logs, fixtures, or
 handoffs.

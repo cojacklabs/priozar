@@ -18,7 +18,7 @@ afterEach(async () =>
 describe("artifact command", () => {
   it("imports an existing document by reference without moving it", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-artifact-import-"),
+      path.join(os.tmpdir(), "priozar-artifact-import-"),
     );
     directories.push(root);
     await mkdir(path.join(root, ".git"));
@@ -69,7 +69,7 @@ describe("artifact command", () => {
 
   it("registers, lists, shows, approves, and supersedes artifacts", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-artifact-command-"),
+      path.join(os.tmpdir(), "priozar-artifact-command-"),
     );
     directories.push(root);
     await mkdir(path.join(root, ".git"));

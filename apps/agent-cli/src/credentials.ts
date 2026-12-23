@@ -1,4 +1,4 @@
-export const PRIOZAR_CREDENTIAL_SERVICE = "com.cojacklabs.autoforge-agent";
+export const PRIOZAR_CREDENTIAL_SERVICE = "com.cojacklabs.priozar-agent";
 
 export type ProviderCredentialId = "openai";
 

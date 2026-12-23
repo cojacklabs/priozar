@@ -19,7 +19,7 @@ const temporaryDirectories: string[] = [];
 
 async function createFixture() {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-doctrine-session-"),
+    path.join(os.tmpdir(), "priozar-doctrine-session-"),
   );
   temporaryDirectories.push(projectRoot);
   const store = createDoctrineSessionStore(projectRoot, {

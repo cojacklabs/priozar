@@ -1,6 +1,6 @@
 # Contributing to @cojacklabs/priozar
 
-Thanks for your interest in contributing! Priozar (formerly AutoForge) is an engineering control plane for AI-assisted software work. This guide helps you get set up, make changes confidently, and submit high‑quality pull requests.
+Thanks for your interest in contributing! Priozar is an engineering control plane for AI-assisted software work. This guide helps you get set up, make changes confidently, and submit high‑quality pull requests.
 
 ## Quick start
 

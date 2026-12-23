@@ -22,7 +22,7 @@ afterEach(async () => {
 describe("agent contract generator", () => {
   it("generates and persists a project contract", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-contract-"),
+      path.join(os.tmpdir(), "priozar-contract-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -68,7 +68,7 @@ describe("agent contract generator", () => {
   });
 
   it("repairs a stale project root after the project directory moves", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-contract-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-contract-"));
     directories.push(root);
     const previousRoot = path.join(root, "before");
     const currentRoot = path.join(root, "after");
@@ -89,7 +89,7 @@ describe("agent contract generator", () => {
   });
 
   it("rebinds a contract copied from another machine when it is read", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-contract-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-contract-"));
     directories.push(root);
     const currentRoot = path.join(root, "after");
     await mkdir(path.join(currentRoot, ".priozar"), { recursive: true });
@@ -110,7 +110,7 @@ describe("agent contract generator", () => {
 
   it("treats an absent optional contract as missing during repair", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-contract-"),
+      path.join(os.tmpdir(), "priozar-contract-"),
     );
     directories.push(projectRoot);
     await expect(

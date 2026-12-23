@@ -3,14 +3,14 @@ import { mkdir, open, rename, rm } from "node:fs/promises";
 import path from "node:path";
 
 import {
-  canonicalAgentContextPath,
+  CANONICAL_AGENT_CONTEXT_PATH,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "../agents/context.js";
 import { resolveContainedProjectPath } from "../core/paths.js";
 import { contextPacketSchema, type ContextPacket } from "./packet.js";
 
-export const DEFAULT_CONTEXT_PACKET_DIRECTORY = ".autoforge/context/packets";
+export const DEFAULT_CONTEXT_PACKET_DIRECTORY = ".priozar/context/packets";
 
 export interface ContextPacketStoreOptions {
   packetDirectory?: string;
@@ -72,7 +72,7 @@ export class ContextPacketStore {
       { temporaryId: this.temporaryId },
     );
     return {
-      currentPath: canonicalAgentContextPath(this.projectRoot),
+      currentPath: CANONICAL_AGENT_CONTEXT_PATH,
       packetPath: destination.relativePath,
     };
   }

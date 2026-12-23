@@ -89,18 +89,3 @@ export function toPriozarError(error: unknown): PriozarError {
     details: { value: error },
   });
 }
-
-// Deprecated AutoForge names, kept through the Priozar compatibility window.
-
-/** @deprecated Use PriozarError. */
-export const AutoForgeError = PriozarError;
-/** @deprecated Use PriozarError. */
-export type AutoForgeError = PriozarError;
-/** @deprecated Use PriozarErrorCode. */
-export type AutoForgeErrorCode = PriozarErrorCode;
-/** @deprecated Use PriozarErrorOptions. */
-export type AutoForgeErrorOptions = PriozarErrorOptions;
-/** @deprecated Use toPriozarError. */
-export const toAutoForgeError = toPriozarError;
-/** @deprecated Use priozarErrorCodeSchema. */
-export const autoForgeErrorCodeSchema = priozarErrorCodeSchema;

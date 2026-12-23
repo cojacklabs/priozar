@@ -33,7 +33,7 @@ const TIMESTAMP = "2026-08-19T23:00:00.000Z";
 const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "autoforge-init-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "priozar-init-"));
   temporaryDirectories.push(directory);
   await mkdir(path.join(directory, ".git"));
   return directory;
@@ -182,34 +182,34 @@ describe("project initialization", () => {
     expect(await readFile(configPath, "utf8")).toBe(originalConfig);
   });
 
-  it("detects and preserves a legacy installation", async () => {
+  it("detects and preserves an unrecognised state directory", async () => {
     const projectRoot = await createProject();
-    const legacyFile = path.join(projectRoot, ".priozar", "ai", "README.md");
-    await mkdir(path.dirname(legacyFile), { recursive: true });
-    await writeFile(legacyFile, "legacy\n");
+    const existingFile = path.join(projectRoot, ".priozar", "ai", "README.md");
+    await mkdir(path.dirname(existingFile), { recursive: true });
+    await writeFile(existingFile, "existing\n");
 
     await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
-      status: "legacy",
+      status: "partial",
     });
     await expect(initializeFixture(projectRoot)).rejects.toMatchObject({
-      code: "STATE_CONFLICT",
-      details: { status: "legacy" },
+      code: "INVALID_STATE",
+      details: { status: "partial" },
     });
-    expect(await readFile(legacyFile, "utf8")).toBe("legacy\n");
+    expect(await readFile(existingFile, "utf8")).toBe("existing\n");
     expect(await readdir(path.join(projectRoot, ".priozar"))).toEqual(["ai"]);
   });
 
   it("refuses a partial installation", async () => {
     const projectRoot = await createProject();
-    const autoforgeDirectory = path.join(projectRoot, ".priozar");
-    await mkdir(autoforgeDirectory);
-    await writeFile(path.join(autoforgeDirectory, "config.json"), "{}\n");
+    const priozarDirectory = path.join(projectRoot, ".priozar");
+    await mkdir(priozarDirectory);
+    await writeFile(path.join(priozarDirectory, "config.json"), "{}\n");
 
     await expect(initializeFixture(projectRoot)).rejects.toMatchObject({
       code: "INVALID_STATE",
       details: { status: "partial" },
     });
-    expect(await readdir(autoforgeDirectory)).toEqual(["config.json"]);
+    expect(await readdir(priozarDirectory)).toEqual(["config.json"]);
   });
 });
 

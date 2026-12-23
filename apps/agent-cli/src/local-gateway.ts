@@ -1,6 +1,5 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -12,12 +11,8 @@ import { createPriozarSdk } from "@cojacklabs/priozar-sdk";
 
 import type { AgentProjectGateway, AgentStatus } from "./session.js";
 
-/** Prefers the canonical .priozar state directory, else the legacy name. */
 function stateDirectoryFor(projectRoot: string): string {
-  const canonical = path.join(projectRoot, ".priozar");
-  return existsSync(canonical)
-    ? canonical
-    : path.join(projectRoot, ".autoforge");
+  return path.join(projectRoot, ".priozar");
 }
 
 interface CommandResult {
@@ -69,7 +64,7 @@ export class LocalSdkGateway implements AgentProjectGateway {
     options: { command?: string; runner?: CommandRunner } = {},
   ) {
     this.projectRoot = path.resolve(projectRoot);
-    const command = options.command ?? "autoforge";
+    const command = options.command ?? "priozar";
     this.run =
       options.runner ?? ((arguments_) => runCommand(command, arguments_));
     const core = (arguments_: string[]) =>
@@ -150,11 +145,7 @@ export class LocalSdkGateway implements AgentProjectGateway {
             ...(input.path ? ["--path", input.path] : []),
           ]);
           return {
-            // Accept the pre-rename prefix so a newer agent still works against an
-            // older installed CLI during the compatibility window.
-            allowed:
-              result.stdout.includes("Priozar guardrail: PASS") ||
-              result.stdout.includes("AutoForge guardrail: PASS"),
+            allowed: result.stdout.includes("Priozar guardrail: PASS"),
             summary: (result.stdout || result.stderr).trim(),
           };
         },

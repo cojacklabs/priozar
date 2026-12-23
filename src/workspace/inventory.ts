@@ -1,6 +1,5 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-import { mapLegacyStatePath } from "../core/state-directory.js";
 
 export interface ProjectInventory {
   root: string;
@@ -22,18 +21,13 @@ export async function inspectProjectSummary(
   projectRoot: string,
 ): Promise<ProjectSummary> {
   const root = path.resolve(projectRoot);
-  const work = await readJson(
-    path.join(root, mapLegacyStatePath(root, ".autoforge/state/work.json")),
-  );
+  const work = await readJson(path.join(root, ".priozar/state/work.json"));
   const decisions = await readJson(
-    path.join(
-      root,
-      mapLegacyStatePath(root, ".autoforge/state/decisions.json"),
-    ),
+    path.join(root, ".priozar/state/decisions.json"),
   );
   const inventory = await inspectProjectInventory(root);
   const designInventory = await countFiles(
-    path.join(root, mapLegacyStatePath(root, ".autoforge/specifications")),
+    path.join(root, ".priozar/specifications"),
   );
   return {
     activeWork:
@@ -84,7 +78,7 @@ async function countFiles(directory: string): Promise<number> {
 }
 
 const categoryRoots: Record<string, string[]> = {
-  autoforge: [".autoforge", ".priozar"],
+  priozar: [".priozar"],
   documentation: ["README.md", "docs"],
   planning: ["dev"],
   source: ["src", "lib", "app"],

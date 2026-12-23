@@ -1,7 +1,7 @@
 # Priozar Core CLI
 
 `apps/core-cli` owns deterministic command routing and human-oriented terminal
-formatting for the existing `@cojacklabs/priozar` package and `autoforge`
+formatting for the existing `@cojacklabs/priozar` package and `priozar`
 executable.
 
 For the compatibility releases, the repository-root manifest and bundle
@@ -15,6 +15,6 @@ and local adapters.
 
 Bare interactive invocation and the allowlisted `credentials` namespace cross
 the application boundary through version-negotiated process delegation to the
-separately installed `autoforge-agent`. Core retains no Agent, provider, or
+separately installed `priozar-agent`. Core retains no Agent, provider, or
 credential dependency. Noninteractive and unavailable-Agent bare invocation
 falls back to deterministic status.

@@ -12,11 +12,11 @@ import {
 } from "./adapter.js";
 import {
   CANONICAL_AGENT_CONTEXT_PATH,
-  canonicalAgentContextPath,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "./context.js";
 import {
+  adoptRenamedRule,
   atomicWriteText,
   inspectManagedInstructionBlock,
   mergeManagedInstructionBlock,
@@ -28,41 +28,29 @@ import {
 } from "./instructions.js";
 
 const GEMINI_INSTRUCTIONS_PATH = "GEMINI.md";
-const ANTIGRAVITY_RULE_PATH = ".agents/rules/autoforge.md";
-const geminiBlock = (projectRoot: string): ManagedInstructionBlock => ({
+const ANTIGRAVITY_RULE_PATH = ".agents/rules/priozar.md";
+const GEMINI_BLOCK: ManagedInstructionBlock = {
   fileName: GEMINI_INSTRUCTIONS_PATH,
   startMarker: "<!-- priozar:gemini:start -->",
   endMarker: "<!-- priozar:gemini:end -->",
-  legacyMarkers: [
-    {
-      startMarker: "<!-- autoforge:gemini:start -->",
-      endMarker: "<!-- autoforge:gemini:end -->",
-    },
-  ],
   content: `<!-- priozar:gemini:start -->
 ## Priozar Context
 
-@./${canonicalAgentContextPath(projectRoot)}
+@./${CANONICAL_AGENT_CONTEXT_PATH}
 
 Before edits, run \`priozar check --path <file> --agent gemini\` and follow advisory diagnostics.
 <!-- priozar:gemini:end -->`,
-});
-const antigravityBlock = (projectRoot: string): ManagedInstructionBlock => ({
+};
+const ANTIGRAVITY_BLOCK: ManagedInstructionBlock = {
   fileName: ANTIGRAVITY_RULE_PATH,
   startMarker: "<!-- priozar:antigravity:start -->",
   endMarker: "<!-- priozar:antigravity:end -->",
-  legacyMarkers: [
-    {
-      startMarker: "<!-- autoforge:antigravity:start -->",
-      endMarker: "<!-- autoforge:antigravity:end -->",
-    },
-  ],
   content: `<!-- priozar:antigravity:start -->
 ## Priozar Context
 
-Before starting implementation, read \`${canonicalAgentContextPath(projectRoot)}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run \`priozar check --agent gemini\` before implementation and \`priozar check --path <file> --agent gemini\` before edits.
+Before starting implementation, read \`${CANONICAL_AGENT_CONTEXT_PATH}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run \`priozar check --agent gemini\` before implementation and \`priozar check --path <file> --agent gemini\` before edits.
 <!-- priozar:antigravity:end -->`,
-});
+};
 
 interface InstructionState {
   path: string;
@@ -94,10 +82,7 @@ export class GeminiAgentAdapter implements AgentAdapter {
     context: AgentAdapterContext,
   ): Promise<InstructionState[]> {
     return Promise.all(
-      [
-        geminiBlock(context.projectRoot),
-        antigravityBlock(context.projectRoot),
-      ].map(async (block) => {
+      [GEMINI_BLOCK, ANTIGRAVITY_BLOCK].map(async (block) => {
         const destinationPath = await resolveAgentPath(context, block.fileName);
         const existing = await readOptionalText(destinationPath);
         return {
@@ -151,13 +136,18 @@ export class GeminiAgentAdapter implements AgentAdapter {
 
   async setup(context: AgentAdapterContext) {
     await assertInitializedAgentProject(context);
+    const adopted = await adoptRenamedRule(context, ANTIGRAVITY_BLOCK);
     const states = await this.instructionStates(context);
     const changes = states
       .map((state) => ({
         ...state,
         merged: mergeManagedInstructionBlock(state.existing, state.block),
       }))
-      .filter((state) => state.existing !== state.merged);
+      .filter(
+        (state) =>
+          state.existing !== state.merged ||
+          (adopted && state.block === ANTIGRAVITY_BLOCK),
+      );
     if (changes.length === 0) {
       return agentSetupResultSchema.parse({
         status: "already-configured",

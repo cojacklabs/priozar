@@ -4,7 +4,7 @@ import path from "node:path";
 import { isManifestName } from "./known-manifests.js";
 import { PriozarError, EXIT_CODE, ProjectNotFoundError } from "./errors.js";
 
-export type ProjectMarker = "autoforge" | "git" | "package";
+export type ProjectMarker = "priozar" | "git" | "package";
 
 export interface ProjectRoot {
   path: string;
@@ -76,13 +76,8 @@ export async function discoverProjectRoot(
   let packageFallback: ProjectRoot | undefined;
 
   while (true) {
-    // Either state directory marks a framework project; the marker name stays
-    // "autoforge" so existing consumers of ProjectMarker keep working.
-    if (
-      (await pathExists(path.join(currentDirectory, ".priozar"))) ||
-      (await pathExists(path.join(currentDirectory, ".autoforge")))
-    ) {
-      return { path: currentDirectory, marker: "autoforge" };
+    if (await pathExists(path.join(currentDirectory, ".priozar"))) {
+      return { path: currentDirectory, marker: "priozar" };
     }
 
     if (await pathExists(path.join(currentDirectory, ".git"))) {

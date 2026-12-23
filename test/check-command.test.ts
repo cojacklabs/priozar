@@ -19,7 +19,7 @@ function output() {
 
 async function createActiveProject() {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-check-command-"),
+    path.join(os.tmpdir(), "priozar-check-command-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));

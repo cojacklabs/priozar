@@ -1,8 +1,5 @@
 PRIOZAR.md
-bin/autoforge.js
 pnpm-lock.yaml
-.autoforge/
-.autoforge.backup-*/
 .claude/settings.local.json
 .priozar/
 .priozar.backup-*/

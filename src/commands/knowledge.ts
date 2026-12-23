@@ -48,7 +48,7 @@ export async function registerKnowledgeSpecification(
       id: `artifact.${parsed.id}`,
       kind: expectedType === "research" ? "research" : "requirements",
       title: parsed.name,
-      agentId: "autoforge",
+      agentId: "priozar",
       workId,
       path: result.path,
       createdAt: parsed.updatedAt,

@@ -2,7 +2,6 @@ import { lstat, realpath } from "node:fs/promises";
 import path from "node:path";
 
 import { PriozarError, EXIT_CODE } from "./errors.js";
-import { mapLegacyStatePath } from "./state-directory.js";
 
 export interface ResolvedProjectPath {
   absolutePath: string;
@@ -81,10 +80,7 @@ export function resolveProjectPath(
   projectRelativePath: string,
 ): string {
   const absoluteRoot = path.resolve(projectRoot);
-  const normalizedPath = mapLegacyStatePath(
-    absoluteRoot,
-    normalizeProjectRelativePath(projectRelativePath),
-  );
+  const normalizedPath = normalizeProjectRelativePath(projectRelativePath);
   const absolutePath = path.resolve(absoluteRoot, normalizedPath);
 
   if (!isPathContained(absoluteRoot, absolutePath)) {

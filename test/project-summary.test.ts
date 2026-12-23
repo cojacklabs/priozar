@@ -6,14 +6,14 @@ import { inspectProjectSummary } from "../src/workspace/inventory.js";
 
 describe("project summary", () => {
   it("summarizes work, decisions, designs, and active context", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-summary-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-summary-"));
     try {
-      await mkdir(path.join(root, ".autoforge/state"), { recursive: true });
-      await mkdir(path.join(root, ".autoforge/specifications"), {
+      await mkdir(path.join(root, ".priozar/state"), { recursive: true });
+      await mkdir(path.join(root, ".priozar/specifications"), {
         recursive: true,
       });
       await writeFile(
-        path.join(root, ".autoforge/state/work.json"),
+        path.join(root, ".priozar/state/work.json"),
         JSON.stringify({
           data: {
             features: [{}],
@@ -25,11 +25,11 @@ describe("project summary", () => {
         }),
       );
       await writeFile(
-        path.join(root, ".autoforge/state/decisions.json"),
+        path.join(root, ".priozar/state/decisions.json"),
         JSON.stringify({ data: { decisions: [{}] } }),
       );
       await writeFile(
-        path.join(root, ".autoforge/specifications/design.md"),
+        path.join(root, ".priozar/specifications/design.md"),
         "# Design",
       );
       const summary = await inspectProjectSummary(root);

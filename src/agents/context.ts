@@ -4,26 +4,13 @@ import path from "node:path";
 
 import { PriozarError, EXIT_CODE } from "../core/errors.js";
 import { resolveContainedProjectPath } from "../core/paths.js";
-import { mapLegacyStatePath } from "../core/state-directory.js";
 import {
   agentContextPayloadSchema,
   type AgentAdapterContext,
   type AgentContextPayload,
 } from "./adapter.js";
 
-export const CANONICAL_AGENT_CONTEXT_PATH = ".autoforge/context/current.md";
-
-/**
- * The canonical context path for a specific project: `.priozar/...` for new and
- * migrated projects, `.autoforge/...` for one that has not migrated yet. Text
- * shown to agents and returned to callers must use this, not the constant.
- */
-export function canonicalAgentContextPath(projectRoot: string): string {
-  return mapLegacyStatePath(
-    path.resolve(projectRoot),
-    CANONICAL_AGENT_CONTEXT_PATH,
-  );
-}
+export const CANONICAL_AGENT_CONTEXT_PATH = ".priozar/context/current.md";
 
 export interface CanonicalContextWriterOptions {
   temporaryId?: () => string;
@@ -35,7 +22,7 @@ export async function assertInitializedAgentProject(
   try {
     const configPath = await resolveContainedProjectPath(
       context.projectRoot,
-      ".autoforge/config.json",
+      ".priozar/config.json",
     );
     await lstat(configPath.absolutePath);
   } catch (error) {
@@ -77,5 +64,5 @@ export async function writeCanonicalAgentContext(
   } finally {
     await rm(temporaryPath, { force: true });
   }
-  return canonicalAgentContextPath(context.projectRoot);
+  return CANONICAL_AGENT_CONTEXT_PATH;
 }

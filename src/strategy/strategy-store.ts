@@ -30,7 +30,7 @@ export class StrategyStore {
     this.state = new AtomicStateStore({
       filePath: resolveProjectPath(
         projectRoot,
-        path.join(".autoforge", "learning", "strategy.json"),
+        path.join(".priozar", "learning", "strategy.json"),
       ),
       schema: strategyMemoryEnvelopeSchema,
       schemaVersion: STATE_SCHEMA_VERSION,

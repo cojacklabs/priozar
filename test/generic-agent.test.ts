@@ -12,7 +12,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject(initialized = true): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-generic-agent-"),
+    path.join(os.tmpdir(), "priozar-generic-agent-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -58,7 +58,7 @@ describe("generic agent adapter", () => {
     await expect(adapter.healthCheck({ projectRoot })).resolves.toMatchObject({
       status: "unavailable",
       checks: expect.arrayContaining([
-        expect.objectContaining({ id: "autoforge-config", status: "fail" }),
+        expect.objectContaining({ id: "priozar-config", status: "fail" }),
       ]),
     });
     await expect(
