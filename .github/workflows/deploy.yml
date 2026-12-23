@@ -158,6 +158,73 @@ jobs:
             echo "On a release tag, the publish job now waits for the owner's approval in the npm-release environment."
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # One executable per system, each built and run on that system. A manual run
+  # builds them too, as a rehearsal that publishes nothing.
+  standalone:
+    needs: verify-release
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: priozar-linux-x64
+            target: bun-linux-x64-baseline
+          - os: ubuntu-24.04-arm
+            name: priozar-linux-arm64
+            target: bun-linux-arm64
+          - os: macos-15-intel
+            name: priozar-darwin-x64
+            target: bun-darwin-x64
+          - os: macos-latest
+            name: priozar-darwin-arm64
+            target: bun-darwin-arm64
+          - os: windows-latest
+            name: priozar-windows-x64.exe
+            target: bun-windows-x64-baseline
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+          run_install: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the packages the CLI bundles
+        run: |
+          pnpm --filter @cojacklabs/priozar-protocol build
+          pnpm --filter @cojacklabs/priozar-core build
+          pnpm --filter @cojacklabs/priozar-sdk build
+          pnpm --filter @cojacklabs/priozar-mcp build
+          pnpm build
+
+      - name: Compile and verify the executable and its install script
+        shell: bash
+        run: |
+          npm install --global bun@1.5.0
+          bun scripts/build_standalone.mjs ${{ matrix.target }} "dist-standalone/${{ matrix.name }}"
+          node scripts/verify_standalone.mjs "dist-standalone/${{ matrix.name }}"
+          node scripts/verify_install.mjs "dist-standalone/${{ matrix.name }}"
+
+      - name: Keep the executable
+        uses: actions/upload-artifact@v5
+        with:
+          name: standalone-${{ matrix.name }}
+          path: dist-standalone/${{ matrix.name }}
+          if-no-files-found: error
+          retention-days: 14
+
   # Waits for the owner to approve in the protected npm-release environment.
   # Signs in to npm with this workflow's own identity (npm trusted publishing),
   # so no npm token is stored anywhere.
@@ -219,3 +286,35 @@ jobs:
           test "$(npx --no-install priozar version)" = "Priozar $VERSION"
           npx --no-install priozar mcp --verify
           echo "### Published $VERSION to npm" >> "$GITHUB_STEP_SUMMARY"
+
+  # Attaches the downloads to the release the owner created, only after the npm
+  # publication they approved. It never creates a release.
+  downloads:
+    needs: [standalone, publish]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Download the executables
+        uses: actions/download-artifact@v5
+        with:
+          pattern: standalone-*
+          path: ${{ runner.temp }}/downloads
+          merge-multiple: true
+
+      - name: Write checksums and attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp scripts/install.sh scripts/install.ps1 "$RUNNER_TEMP/downloads/"
+          cd "$RUNNER_TEMP/downloads"
+          sha256sum priozar-* > SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" = 5
+          gh release upload "$GITHUB_REF_NAME" priozar-* SHA256SUMS install.sh install.ps1 \
+            --repo "$GITHUB_REPOSITORY" --clobber

@@ -102,6 +102,35 @@ place of `claude`. They get written instructions, without blocking.
 The CLI includes the MCP server, so you can also give your agent the tools:
 `claude mcp add priozar -- priozar mcp`.
 
+## Install Without npm
+
+From version 0.4.0, each [release](https://github.com/cojacklabs/priozar/releases)
+also has a single executable for macOS, Linux and Windows. It needs Git, but
+not Node.js.
+
+```bash
+# macOS or Linux
+curl -fsSL https://github.com/cojacklabs/priozar/releases/latest/download/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell
+irm https://github.com/cojacklabs/priozar/releases/latest/download/install.ps1 | iex
+```
+
+The scripts check the download against the release's `SHA256SUMS`. That catches
+a damaged or incomplete file. It does not prove who built it, because the
+executables are not code-signed yet:
+
+- **Windows:** SmartScreen or antivirus software may warn about or block the file.
+- **macOS:** a file downloaded in a browser is blocked by Gatekeeper until you
+  allow it in **System Settings**, then **Privacy & Security**. The install
+  script's download is not marked this way.
+- **Linux:** musl systems such as Alpine are not supported. Use npm there.
+
+To update, run the same command again. `priozar update` cannot update this kind
+of install.
+
 ## No Install: Add the MCP Server
 
 From your project folder:

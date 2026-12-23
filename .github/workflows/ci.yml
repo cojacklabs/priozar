@@ -168,10 +168,13 @@ jobs:
           pnpm build
 
       - name: Compile and verify the standalone executable
+        # bash stops at the first failure; PowerShell reports only the last.
+        shell: bash
         run: |
           npm install --global bun@1.5.0
           bun scripts/build_standalone.mjs
           node scripts/verify_standalone.mjs dist-standalone/priozar${{ runner.os == 'Windows' && '.exe' || '' }}
+          node scripts/verify_install.mjs dist-standalone/priozar${{ runner.os == 'Windows' && '.exe' || '' }}
 
   windows-agent-launcher:
     runs-on: windows-latest
