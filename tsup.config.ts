@@ -23,7 +23,7 @@ export default defineConfig({
   platform: "node",
   target: "node20",
   bundle: true,
-  external: ["yaml"],
+  external: ["yaml", "@napi-rs/keyring"],
   clean: true,
   dts: false,
   // One file: the entry module checks whether it was run directly.

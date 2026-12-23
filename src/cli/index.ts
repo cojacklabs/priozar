@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { PriozarError, EXIT_CODE, toPriozarError } from "../core/errors.js";
 import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
+import { runAccountCommand } from "../commands/account.js";
 import { runAddCommand } from "../commands/add.js";
 import { runArtifactCommand } from "../commands/artifact.js";
 import { runCheckCommand } from "../commands/check.js";
@@ -181,6 +182,12 @@ export async function main(
       launchAgent: (agentArgs) =>
         launchPriozarAgent(agentArgs, { output, cwd: startDirectory }),
       commands: {
+        login: (commandArgs) =>
+          runAccountCommand({ command: "login", args: commandArgs, output }),
+        logout: (commandArgs) =>
+          runAccountCommand({ command: "logout", args: commandArgs, output }),
+        whoami: (commandArgs) =>
+          runAccountCommand({ command: "whoami", args: commandArgs, output }),
         artifact: (commandArgs) =>
           runArtifactCommand({ args: commandArgs, output, startDirectory }),
         add: (commandArgs) =>
