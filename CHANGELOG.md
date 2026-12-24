@@ -7,6 +7,30 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-24
+
+**Hosted project memory** — Propose from the terminal, approve in the browser
+(preview).
+
+### Added
+
+- `priozar cloud link`, `list`, `show`, `propose` and `review` use project
+  memory on the hosted service. It is separate from `priozar memory`, which
+  stays in the project.
+- A proposed change is not used until you approve it. `priozar cloud review`
+  prints a page where you sign in again and approve or reject. No command
+  approves anything.
+- An invited person who belongs to no organization gets a personal workspace at
+  first sign-in.
+
+### Upgrade
+
+- **Recommended:** No project changes are needed. To try hosted memory, run
+  `priozar login`, then `priozar cloud link` in your project.
+
+Priozar still works without an account. The hosted service is a preview: do not
+store sensitive or irreplaceable information in it.
+
 ## [0.4.1] - 2026-12-24
 
 **Breaking** — One set of names, no migration commands, and optional sign-in.

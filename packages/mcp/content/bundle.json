@@ -1,5 +1,5 @@
 {
-  "hash": "08a76726e5a2b04e56f32429dd91fb5f988b0f3734b3119d65e5ebbd6aa3db03",
+  "hash": "ffffe57871e9f791f4ecd6be376d599230fa0e369978ca4377d8c783dd3e29a7",
   "doctrines": [
     {
       "name": "router",
@@ -2152,6 +2152,16 @@
         {
           "level": "recommended",
           "text": "If you use Priozar Agent, enter the provider credential again with `priozar-agent credentials set openai`."
+        }
+      ]
+    },
+    {
+      "version": "0.4.2",
+      "date": "2026-12-24",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "No project changes are needed. To try hosted memory, run `priozar login`, then `priozar cloud link` in your project."
         }
       ]
     }
