@@ -20,6 +20,9 @@ All notable changes to this project will be documented in this file.
 - A proposed change is not used until you approve it. `priozar cloud review`
   prints a page where you sign in again and approve or reject. No command
   approves anything.
+- `priozar login` needs no options. It signs in to the hosted service, and
+  `--server` names another one. The `--client-id` option and
+  `PRIOZAR_CLOUD_CLIENT_ID` are gone: the service supplies its own.
 - `priozar login` opens its page when you press Enter, and `login` and
   `whoami` name the service and workspace instead of internal IDs.
   `priozar whoami --json` still gives the IDs.

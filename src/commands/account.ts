@@ -8,6 +8,7 @@ import {
   discover,
   refresh,
   requestAccount,
+  requestClientId,
   revoke,
   type AccountNetwork,
 } from "../account/oauth.js";
@@ -25,8 +26,11 @@ export interface AccountCommandOptions {
   offerBrowser?: (url: string) => (() => void) | null;
 }
 
+/** The hosted service, unless --server or PRIOZAR_CLOUD_URL names another. */
+export const DEFAULT_SERVER = "https://mcp.priozar.sh";
+
 const FLAGS = {
-  login: ["--server", "--client-id"],
+  login: ["--server"],
   logout: [],
   whoami: ["--json"],
 } as const;
@@ -75,19 +79,15 @@ export async function runAccountCommand({
   }
 
   if (command === "login") {
-    const server = flags.get("--server") ?? readFrameworkEnv("CLOUD_URL", env);
-    const clientId =
-      flags.get("--client-id") ?? readFrameworkEnv("CLOUD_CLIENT_ID", env);
-    if (!server || !clientId) {
-      output.stderr(
-        "The hosted service is in preview. Give --server and --client-id, or set PRIOZAR_CLOUD_URL and PRIOZAR_CLOUD_CLIENT_ID.",
-      );
-      return EXIT_CODE.usage;
-    }
+    const server =
+      flags.get("--server") ??
+      readFrameworkEnv("CLOUD_URL", env) ??
+      DEFAULT_SERVER;
     // Opened first, so nobody approves a sign-in that cannot be kept.
     const vault = await openVault();
     vault.probe();
     const service = await discover(network, server);
+    const clientId = await requestClientId(network, service);
     let stopWaiting: (() => void) | null = null;
     let tokens;
     try {
