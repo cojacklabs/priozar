@@ -2,7 +2,7 @@
 
 Sign in to the hosted service (preview)
 
-Signs this computer in to a hosted Priozar service by confirming a code in your browser. Priozar works without an account: only run this if you were given a server and a client ID.
+Signs this computer in to a hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account: only run this if you were given a server and a client ID.
 
 ## Usage
 

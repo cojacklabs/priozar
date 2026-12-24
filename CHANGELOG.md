@@ -20,6 +20,9 @@ All notable changes to this project will be documented in this file.
 - A proposed change is not used until you approve it. `priozar cloud review`
   prints a page where you sign in again and approve or reject. No command
   approves anything.
+- `priozar login` opens its page when you press Enter, and `login` and
+  `whoami` name the service and workspace instead of internal IDs.
+  `priozar whoami --json` still gives the IDs.
 - An invited person who belongs to no organization gets a personal workspace at
   first sign-in.
 
