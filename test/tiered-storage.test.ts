@@ -12,7 +12,7 @@ import {
 
 describe("tiered global storage", () => {
   it("derives stable project tiers and persists a manifest", async () => {
-    const home = await mkdtemp(path.join(os.tmpdir(), "autoforge-storage-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-storage-"));
     try {
       const project = "/tmp/example-project";
       expect(projectStorageId(project)).toMatch(/^project\.[a-f0-9]{16}$/);

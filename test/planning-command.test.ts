@@ -52,7 +52,7 @@ describe("planning command", () => {
 
   it("lists artifacts and reports freshness", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-command-"),
+      path.join(os.tmpdir(), "priozar-planning-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -85,7 +85,7 @@ describe("planning command", () => {
 
   it("lists every stored version per kind, not just the latest", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-versions-"),
+      path.join(os.tmpdir(), "priozar-planning-versions-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -130,7 +130,7 @@ describe("planning command", () => {
 
   it("reports a fresh artifact against its source intent", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-freshness-"),
+      path.join(os.tmpdir(), "priozar-planning-freshness-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -158,7 +158,7 @@ describe("planning command", () => {
 
   it("hands a planning artifact off to a scoped task", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-handoff-"),
+      path.join(os.tmpdir(), "priozar-planning-handoff-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -199,7 +199,7 @@ describe("planning command", () => {
 
   it("reports a missing handoff artifact with a not-initialized message", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-handoff-errors-"),
+      path.join(os.tmpdir(), "priozar-planning-handoff-errors-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -228,7 +228,7 @@ describe("planning command", () => {
 
   it("reports a missing show artifact with a not-initialized message", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-show-errors-"),
+      path.join(os.tmpdir(), "priozar-planning-show-errors-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

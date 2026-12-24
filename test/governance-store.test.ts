@@ -7,7 +7,7 @@ import { ConstitutionStore } from "../src/governance/store.js";
 describe("constitution store", () => {
   it("persists and reloads a validated constitution", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-governance-"),
+      path.join(os.tmpdir(), "priozar-governance-"),
     );
     try {
       await mkdir(path.join(project, ".git"));
@@ -45,7 +45,7 @@ describe("constitution store", () => {
 
   it("returns null when no constitution has been initialized", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-governance-"),
+      path.join(os.tmpdir(), "priozar-governance-"),
     );
     try {
       const store = new ConstitutionStore(project);

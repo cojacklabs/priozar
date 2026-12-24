@@ -28,7 +28,7 @@ The first release.
 
 ## [0.25.3] - 2026-08-30
 
-AutoForge history, which is not Priozar.
+An older series with higher numbers.
 
 ### Fixed
 
@@ -47,7 +47,7 @@ describe("parseReleases", () => {
     ]);
   });
 
-  it("stops at the AutoForge history, whose numbers start higher again", () => {
+  it("stops where the version numbers start higher again", () => {
     expect(
       parseReleases(SAMPLE).some((release) => release.version === "0.25.3"),
     ).toBe(false);

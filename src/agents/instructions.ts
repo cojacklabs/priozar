@@ -1,5 +1,13 @@
 import { randomUUID } from "node:crypto";
-import { lstat, mkdir, open, readFile, rename, rm } from "node:fs/promises";
+import {
+  lstat,
+  mkdir,
+  open,
+  readdir,
+  readFile,
+  rename,
+  rm,
+} from "node:fs/promises";
 import path from "node:path";
 
 import { PriozarError, EXIT_CODE } from "../core/errors.js";
@@ -11,50 +19,24 @@ export interface ManagedInstructionBlock {
   startMarker: string;
   endMarker: string;
   content: string;
-  /**
-   * Marker pairs written by earlier AutoForge releases. A block found under one
-   * of these is reported as outdated and rewritten under the current markers,
-   * so existing installations migrate on their next setup.
-   */
-  legacyMarkers?: ReadonlyArray<{ startMarker: string; endMarker: string }>;
 }
 
 interface LocatedBlock {
   start: number;
   end: number;
-  endMarker: string;
-  legacy: boolean;
 }
 
-/** Finds the managed block under the current markers, else a legacy pair. */
+/** Finds the managed block between its markers. */
 function locateBlock(
   content: string,
   block: ManagedInstructionBlock,
 ): LocatedBlock | "malformed" | undefined {
-  const candidates = [
-    {
-      startMarker: block.startMarker,
-      endMarker: block.endMarker,
-      legacy: false,
-    },
-    ...(block.legacyMarkers ?? []).map((pair) => ({ ...pair, legacy: true })),
-  ];
-  for (const candidate of candidates) {
-    const start = content.indexOf(candidate.startMarker);
-    const end = content.indexOf(candidate.endMarker);
-    if (start >= 0 !== end >= 0 || (start >= 0 && end < start)) {
-      return "malformed";
-    }
-    if (start >= 0) {
-      return {
-        start,
-        end,
-        endMarker: candidate.endMarker,
-        legacy: candidate.legacy,
-      };
-    }
+  const start = content.indexOf(block.startMarker);
+  const end = content.indexOf(block.endMarker);
+  if (start >= 0 !== end >= 0 || (start >= 0 && end < start)) {
+    return "malformed";
   }
-  return undefined;
+  return start >= 0 ? { start, end } : undefined;
 }
 
 export type ManagedInstructionStatus =
@@ -96,6 +78,38 @@ export async function readOptionalText(
   }
 }
 
+/**
+ * Moves a rule file that an earlier release wrote under another name to the
+ * current name, so the agent does not load the same rule twice. The file is
+ * recognised by its managed markers, and any text around them is kept.
+ */
+export async function adoptRenamedRule(
+  context: AgentAdapterContext,
+  block: ManagedInstructionBlock,
+): Promise<boolean> {
+  const target = await resolveAgentPath(context, block.fileName);
+  if (await pathExists(target)) return false;
+  const directory = path.posix.dirname(block.fileName);
+  const absoluteDirectory = await resolveAgentPath(context, directory);
+  if (!(await pathExists(absoluteDirectory))) return false;
+  const entries = await readdir(absoluteDirectory, { withFileTypes: true });
+  for (const entry of entries) {
+    if (
+      !entry.isFile() ||
+      path.extname(entry.name) !== path.extname(block.fileName)
+    ) {
+      continue;
+    }
+    const candidate = path.join(absoluteDirectory, entry.name);
+    const located = locateBlock(await readFile(candidate, "utf8"), block);
+    if (located && located !== "malformed") {
+      await rename(candidate, target);
+      return true;
+    }
+  }
+  return false;
+}
+
 export function inspectManagedInstructionBlock(
   existing: string | undefined,
   block: ManagedInstructionBlock,
@@ -109,9 +123,6 @@ export function inspectManagedInstructionBlock(
   }
   if (!located) {
     return "absent";
-  }
-  if (located.legacy) {
-    return "outdated";
   }
   return existing.includes(block.content) ? "configured" : "outdated";
 }
@@ -131,7 +142,7 @@ export function mergeManagedInstructionBlock(
   const content = existing?.replace(/\s+$/, "") ?? "";
   const located = locateBlock(content, block);
   if (located && located !== "malformed") {
-    const after = located.end + located.endMarker.length;
+    const after = located.end + block.endMarker.length;
     return `${content.slice(0, located.start)}${block.content}${content.slice(after)}\n`;
   }
   return `${content ? `${content}\n\n` : ""}${block.content}\n`;

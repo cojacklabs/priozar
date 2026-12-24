@@ -25,8 +25,7 @@ function compareVersions(left: string, right: string): number {
 
 /**
  * Reads the Priozar releases from a Keep a Changelog file, newest first.
- * The file keeps the AutoForge history below 0.1.0, and that numbering starts
- * again higher, so reading stops at the first version that does not go down.
+ * Versions must go down, so reading stops at the first one that does not.
  * "Unreleased" is not a release and is left out.
  */
 export function parseReleases(markdown: string): Release[] {

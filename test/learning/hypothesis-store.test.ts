@@ -19,7 +19,7 @@ afterEach(async () => {
 describe("hypothesis store", () => {
   it("lazily initializes on first ensure()", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-hypothesis-store-"),
+      path.join(os.tmpdir(), "priozar-hypothesis-store-"),
     );
     temporaryDirectories.push(projectRoot);
     const store = new HypothesisStore(projectRoot);
@@ -31,7 +31,7 @@ describe("hypothesis store", () => {
 
   it("ensure() is idempotent", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-hypothesis-store-"),
+      path.join(os.tmpdir(), "priozar-hypothesis-store-"),
     );
     temporaryDirectories.push(projectRoot);
     const store = new HypothesisStore(projectRoot);

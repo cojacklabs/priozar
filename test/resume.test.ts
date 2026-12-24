@@ -23,9 +23,7 @@ import { WorkService } from "../src/work/service.js";
 const temporaryDirectories: string[] = [];
 
 async function createPausedFixture() {
-  const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-resume-"),
-  );
+  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "priozar-resume-"));
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
   await initializeProject({ projectRoot });
@@ -133,7 +131,7 @@ describe("resume command", () => {
 
   it("rejects resuming an issue that is not paused", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-resume-not-paused-"),
+      path.join(os.tmpdir(), "priozar-resume-not-paused-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

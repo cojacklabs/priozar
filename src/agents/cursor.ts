@@ -13,11 +13,11 @@ import {
 } from "./adapter.js";
 import {
   CANONICAL_AGENT_CONTEXT_PATH,
-  canonicalAgentContextPath,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "./context.js";
 import {
+  adoptRenamedRule,
   atomicWriteText,
   inspectManagedInstructionBlock,
   mergeManagedInstructionBlock,
@@ -27,31 +27,26 @@ import {
   type ManagedInstructionBlock,
 } from "./instructions.js";
 
-const RULE_PATH = ".cursor/rules/autoforge-context.mdc";
+const RULE_PATH = ".cursor/rules/priozar-context.mdc";
 const RULE_FRONTMATTER = `---
 description: "Loads the current Priozar orchestration context."
 alwaysApply: true
 ---`;
 const START_MARKER = "<!-- priozar:cursor:start -->";
-const LEGACY_START_MARKER = "<!-- autoforge:cursor:start -->";
 const END_MARKER = "<!-- priozar:cursor:end -->";
-const LEGACY_END_MARKER = "<!-- autoforge:cursor:end -->";
-const managedBlock = (projectRoot: string): string => `${START_MARKER}
+const MANAGED_BLOCK = `${START_MARKER}
 # Priozar Context
 
-@${canonicalAgentContextPath(projectRoot)}
+@${CANONICAL_AGENT_CONTEXT_PATH}
 
 Follow the active work, doctrine, decision, scope, and validation guidance in the referenced context. Run \`priozar check --agent cursor\` before implementation and \`priozar check --path <file> --agent cursor\` before edits.
 ${END_MARKER}`;
-const instructionBlock = (projectRoot: string): ManagedInstructionBlock => ({
+const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
   fileName: RULE_PATH,
   startMarker: START_MARKER,
   endMarker: END_MARKER,
-  legacyMarkers: [
-    { startMarker: LEGACY_START_MARKER, endMarker: LEGACY_END_MARKER },
-  ],
-  content: managedBlock(projectRoot),
-});
+  content: MANAGED_BLOCK,
+};
 
 function hasAlwaysApplyFrontmatter(content: string | undefined): boolean {
   if (content === undefined) {
@@ -89,7 +84,7 @@ export class CursorAgentAdapter implements AgentAdapter {
     );
     const instructionStatus = inspectManagedInstructionBlock(
       rule,
-      instructionBlock(context.projectRoot),
+      INSTRUCTION_BLOCK,
     );
     const configured =
       instructionStatus === "configured" && hasAlwaysApplyFrontmatter(rule);
@@ -118,6 +113,7 @@ export class CursorAgentAdapter implements AgentAdapter {
 
   async setup(context: AgentAdapterContext) {
     await assertInitializedAgentProject(context);
+    const adopted = await adoptRenamedRule(context, INSTRUCTION_BLOCK);
     const rulePath = await resolveAgentPath(context, RULE_PATH);
     const existing = await readOptionalText(rulePath);
     if (existing !== undefined && !hasAlwaysApplyFrontmatter(existing)) {
@@ -129,12 +125,9 @@ export class CursorAgentAdapter implements AgentAdapter {
     }
     const merged =
       existing === undefined
-        ? `${RULE_FRONTMATTER}\n${managedBlock(context.projectRoot)}\n`
-        : mergeManagedInstructionBlock(
-            existing,
-            instructionBlock(context.projectRoot),
-          );
-    if (existing === merged) {
+        ? `${RULE_FRONTMATTER}\n${MANAGED_BLOCK}\n`
+        : mergeManagedInstructionBlock(existing, INSTRUCTION_BLOCK);
+    if (existing === merged && !adopted) {
       return agentSetupResultSchema.parse({
         status: "already-configured",
         changes: [],
@@ -171,7 +164,7 @@ export class CursorAgentAdapter implements AgentAdapter {
     );
     const instructionStatus = inspectManagedInstructionBlock(
       rule,
-      instructionBlock(context.projectRoot),
+      INSTRUCTION_BLOCK,
     );
     const validFrontmatter = hasAlwaysApplyFrontmatter(rule);
     const contextAvailable = await pathExists(

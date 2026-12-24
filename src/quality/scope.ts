@@ -27,7 +27,6 @@ export async function computeCurrentRevision(
             "HEAD",
             "--",
             ".",
-            ":(exclude).autoforge/quality/evidence.json",
             ":(exclude).priozar/quality/evidence.json",
           ],
           { maxBuffer: 64 * 1024 * 1024 },
@@ -41,7 +40,6 @@ export async function computeCurrentRevision(
           "-z",
           "--",
           ".",
-          ":(exclude).autoforge/quality/evidence.json",
           ":(exclude).priozar/quality/evidence.json",
         ]),
       ]);

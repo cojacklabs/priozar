@@ -39,21 +39,24 @@ export function compileChangelogSection(input: CompileChangelogInput): string {
   return sections.join("\n");
 }
 
-const START_MARKER = "<!-- autoforge:changelog:start -->";
-const END_MARKER = "<!-- autoforge:changelog:end -->";
+// Any tool prefix is accepted, so a file that already has markers keeps them.
+const START_MARKER = /<!-- ([a-z]+):changelog:start -->/;
 
 export function upsertChangelogSection(
   existingChangelog: string,
   compiledSection: string,
 ): string {
-  const startIndex = existingChangelog.indexOf(START_MARKER);
-  const endIndex = existingChangelog.indexOf(END_MARKER);
-  if (startIndex === -1 || endIndex === -1 || endIndex < startIndex) {
+  const start = START_MARKER.exec(existingChangelog);
+  const bodyStart = start ? start.index + start[0].length : -1;
+  const endIndex = start
+    ? existingChangelog.indexOf(`<!-- ${start[1]}:changelog:end -->`, bodyStart)
+    : -1;
+  if (endIndex === -1) {
     throw new Error(
-      "CHANGELOG.md is missing the autoforge:changelog start/end markers required for compilation.",
+      "CHANGELOG.md is missing the priozar:changelog start/end markers required for compilation.",
     );
   }
-  const before = existingChangelog.slice(0, startIndex + START_MARKER.length);
+  const before = existingChangelog.slice(0, bodyStart);
   const after = existingChangelog.slice(endIndex);
   const body =
     compiledSection.trim().length > 0

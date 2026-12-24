@@ -142,11 +142,11 @@ export async function runAgentSession(
   }
 
   const handoff = await options.gateway.handoff({
-    id: `handoff.autoforge-agent-${Date.now()}`,
+    id: `handoff.priozar-agent-${Date.now()}`,
     project: status.project,
     session: {
       id: status.session.id,
-      fromAgent: "autoforge-agent",
+      fromAgent: "priozar-agent",
       toAgent: "generic",
     },
     activeWork: status.activeWork,

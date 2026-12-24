@@ -206,14 +206,6 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
           message: 'Priozar is not initialized. Run "priozar init".',
         });
         break;
-      case "legacy":
-        checks.push({
-          id: "installation",
-          status: "fail",
-          message:
-            'A legacy Priozar installation was detected. Run "priozar migrate --dry-run" to inspect migration.',
-        });
-        break;
       case "partial":
         checks.push({
           id: "installation",
@@ -231,10 +223,7 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
         checks.push({
           id: "state-directory",
           status: "pass",
-          message:
-            path.basename(installation.directory) === ".priozar"
-              ? "State directory is .priozar."
-              : "State directory is .autoforge (legacy name, supported during the Priozar compatibility window).",
+          message: "State directory is .priozar.",
         });
         checks.push({
           id: "config-schema",

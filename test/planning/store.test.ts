@@ -30,7 +30,7 @@ const baseIntent = {
 describe("planning artifact store", () => {
   it("persists to a fingerprint-namespaced path, reads, and checks freshness", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-store-"),
+      path.join(os.tmpdir(), "priozar-planning-store-"),
     );
     directories.push(projectRoot);
     const artifact = generatePlanningArtifact(baseIntent, "feature-brief");
@@ -53,7 +53,7 @@ describe("planning artifact store", () => {
 
   it("returns null when an artifact kind has not been generated", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-store-"),
+      path.join(os.tmpdir(), "priozar-planning-store-"),
     );
     directories.push(projectRoot);
     const store = new PlanningArtifactStore(projectRoot);
@@ -68,7 +68,7 @@ describe("planning artifact store", () => {
 
   it("does not overwrite a prior artifact of the same kind with a different source", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-store-"),
+      path.join(os.tmpdir(), "priozar-planning-store-"),
     );
     directories.push(projectRoot);
     const store = new PlanningArtifactStore(projectRoot);
@@ -94,7 +94,7 @@ describe("planning artifact store", () => {
 
   it("read without a fingerprint returns the most recently generated version", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-store-"),
+      path.join(os.tmpdir(), "priozar-planning-store-"),
     );
     directories.push(projectRoot);
     const store = new PlanningArtifactStore(projectRoot);
@@ -115,7 +115,7 @@ describe("planning artifact store", () => {
 
   it("listVersions returns every stored version of a kind, newest first", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-store-"),
+      path.join(os.tmpdir(), "priozar-planning-store-"),
     );
     directories.push(projectRoot);
     const store = new PlanningArtifactStore(projectRoot);
@@ -139,7 +139,7 @@ describe("planning artifact store", () => {
 
   it("listVersions returns an empty array for an ungenerated kind", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-planning-store-"),
+      path.join(os.tmpdir(), "priozar-planning-store-"),
     );
     directories.push(projectRoot);
     const store = new PlanningArtifactStore(projectRoot);

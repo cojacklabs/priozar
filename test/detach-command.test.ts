@@ -19,11 +19,9 @@ afterEach(async () => {
 
 describe("detach command", () => {
   it("removes only the global registration", async () => {
-    const home = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-detach-home-"),
-    );
+    const home = await mkdtemp(path.join(os.tmpdir(), "priozar-detach-home-"));
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-detach-project-"),
+      path.join(os.tmpdir(), "priozar-detach-project-"),
     );
     directories.push(home, project);
     const output = { stdout: vi.fn(), stderr: vi.fn() };

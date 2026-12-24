@@ -30,7 +30,7 @@ function ids(): () => string {
 const fakeWorktrees: WorktreeManager = {
   async provision(_projectRoot, workId, assignmentId) {
     return {
-      branch: `autoforge/${workId}/${assignmentId}`,
+      branch: `priozar/${workId}/${assignmentId}`,
       path: `/tmp/${assignmentId}`,
     };
   },
@@ -84,7 +84,7 @@ function node(
 
 async function project(): Promise<string> {
   const directory = await import("node:fs/promises").then(({ mkdtemp }) =>
-    mkdtemp(path.join(os.tmpdir(), "autoforge-orchestration-")),
+    mkdtemp(path.join(os.tmpdir(), "priozar-orchestration-")),
   );
   directories.push(directory);
   return directory;

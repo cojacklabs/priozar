@@ -1,3 +1,4 @@
+import { ACCOUNT_COMMANDS } from "./account.js";
 import { PLANNING_COMMANDS } from "./planning.js";
 import { INSTALLATION_COMMANDS } from "./installation.js";
 import { GUARDRAIL_COMMANDS } from "./guardrails.js";
@@ -71,6 +72,7 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
   ...LIFECYCLE_COMMANDS,
   ...GUARDRAIL_COMMANDS,
   ...INSTALLATION_COMMANDS,
+  ...ACCOUNT_COMMANDS,
   ...PLANNING_COMMANDS,
   {
     name: "status",

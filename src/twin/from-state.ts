@@ -47,7 +47,7 @@ export function projectStateToTwin(input: TwinStateInput): TwinProjection {
     id: rule.id,
     type: "constitution" as const,
     title: rule.title,
-    source: ".autoforge/governance/constitution.json",
+    source: ".priozar/governance/constitution.json",
     updatedAt: input.constitution!.updatedAt,
   }));
   const constitutionEdges = (input.constitution?.rules ?? []).flatMap((rule) =>
@@ -69,7 +69,7 @@ export function projectStateToTwin(input: TwinStateInput): TwinProjection {
     id: concept.id,
     type: "domain" as const,
     title: concept.name,
-    source: ".autoforge/domain/artifact.json",
+    source: ".priozar/domain/artifact.json",
     updatedAt: input.domain!.updatedAt,
   }));
   const domainRelationshipEdges = (input.domain?.relationships ?? []).map(
@@ -118,7 +118,7 @@ export function projectStateToTwin(input: TwinStateInput): TwinProjection {
     id: assessment.id,
     type: "strategy" as const,
     title: `${assessment.decision}: ${assessment.workId}`,
-    source: ".autoforge/learning/strategy.json",
+    source: ".priozar/learning/strategy.json",
     updatedAt: assessment.updatedAt,
   }));
   const strategyEdges = activeStrategyAssessments.flatMap((assessment) => [
@@ -150,7 +150,7 @@ export function projectStateToTwin(input: TwinStateInput): TwinProjection {
     id: record.id,
     type: "validation-evidence" as const,
     title: `${record.gateId} (${record.status})`,
-    source: ".autoforge/quality/evidence.json",
+    source: ".priozar/quality/evidence.json",
     updatedAt: record.capturedAt,
   }));
   const validationEvidenceEdges = (
@@ -186,28 +186,28 @@ export function projectStateToTwin(input: TwinStateInput): TwinProjection {
       id: decision.id,
       type: "decision" as const,
       title: decision.statement,
-      source: ".autoforge/state/decisions.json",
+      source: ".priozar/state/decisions.json",
       updatedAt: decision.updatedAt,
     })),
     ...input.hypotheses.hypotheses.map((hypothesis) => ({
       id: hypothesis.id,
       type: "hypothesis" as const,
       title: hypothesis.statement,
-      source: ".autoforge/learning/hypotheses.json",
+      source: ".priozar/learning/hypotheses.json",
       updatedAt: hypothesis.updatedAt,
     })),
     ...input.experiments.experiments.map((experiment) => ({
       id: experiment.id,
       type: "experiment" as const,
       title: `${experiment.method} (${experiment.status})`,
-      source: ".autoforge/learning/experiments.json",
+      source: ".priozar/learning/experiments.json",
       updatedAt: experiment.updatedAt,
     })),
     ...input.evidence.evidence.map((record) => ({
       id: record.id,
       type: "evidence" as const,
       title: record.summary,
-      source: ".autoforge/learning/evidence.json",
+      source: ".priozar/learning/evidence.json",
       updatedAt: record.capturedAt,
     })),
   ];
@@ -334,7 +334,7 @@ function workNode(
     id: item.id,
     type,
     title: `${item.name} (${item.status})`,
-    source: ".autoforge/state/work.json",
+    source: ".priozar/state/work.json",
     updatedAt: item.updatedAt,
   };
 }

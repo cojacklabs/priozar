@@ -14,7 +14,7 @@ afterEach(async () =>
 
 describe("validation evidence", () => {
   it("persists deterministic gate evidence", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-evidence-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-evidence-"));
     roots.push(root);
     await mkdir(path.join(root, ".git"));
     await initializeProject({ projectRoot: root });
@@ -36,7 +36,7 @@ describe("validation evidence", () => {
 
   it("parses legacy evidence records missing the new scope fields", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-evidence-legacy-"),
+      path.join(os.tmpdir(), "priozar-evidence-legacy-"),
     );
     roots.push(root);
     await mkdir(path.join(root, ".git"));
@@ -64,7 +64,7 @@ describe("validation evidence", () => {
 
   it("persists evidence with revision, environment, and gate-definition scope", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-evidence-scoped-"),
+      path.join(os.tmpdir(), "priozar-evidence-scoped-"),
     );
     roots.push(root);
     await mkdir(path.join(root, ".git"));
@@ -95,7 +95,7 @@ describe("validation evidence", () => {
 
   it("rejects a dirty flag that is not a boolean", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-evidence-invalid-"),
+      path.join(os.tmpdir(), "priozar-evidence-invalid-"),
     );
     roots.push(root);
     await mkdir(path.join(root, ".git"));

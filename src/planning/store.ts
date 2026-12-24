@@ -2,9 +2,8 @@ import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { planningArtifactSchema, type PlanningArtifact } from "./artifacts.js";
-import { mapLegacyStatePath } from "../core/state-directory.js";
 
-export const DEFAULT_PLANNING_DIRECTORY = ".autoforge/planning";
+export const DEFAULT_PLANNING_DIRECTORY = ".priozar/planning";
 
 export class PlanningArtifactStore {
   private readonly projectRoot: string;
@@ -12,10 +11,7 @@ export class PlanningArtifactStore {
 
   constructor(projectRoot: string, directory = DEFAULT_PLANNING_DIRECTORY) {
     this.projectRoot = projectRoot;
-    this.directory = path.join(
-      projectRoot,
-      mapLegacyStatePath(path.resolve(projectRoot), directory),
-    );
+    this.directory = path.join(projectRoot, directory);
   }
 
   private kindDirectory(kind: PlanningArtifact["kind"]): string {

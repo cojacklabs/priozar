@@ -168,6 +168,3 @@ export const SDK_OPERATION_CAPABILITIES = [
 
 export type SdkOperationCapability =
   (typeof SDK_OPERATION_CAPABILITIES)[number];
-
-/** @deprecated Use SupportedPriozarOperations. */
-export type { SupportedPriozarOperations as SupportedAutoForgeOperations };

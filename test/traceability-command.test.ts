@@ -15,7 +15,7 @@ afterEach(async () =>
 describe("trace command", () => {
   it("adds, lists, and traverses links", async () => {
     const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-trace-command-"),
+      path.join(os.tmpdir(), "priozar-trace-command-"),
     );
     roots.push(root);
     await mkdir(path.join(root, ".git"));
@@ -39,9 +39,7 @@ describe("trace command", () => {
   });
 
   it("reports unresolved specification targets", async () => {
-    const root = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-trace-check-"),
-    );
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-trace-check-"));
     roots.push(root);
     await mkdir(path.join(root, ".git"));
     await initializeProject({ projectRoot: root });

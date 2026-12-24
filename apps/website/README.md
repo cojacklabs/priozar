@@ -48,8 +48,17 @@ the website service. Leave both unset in production.
 
 ## Logo
 
-`brand/logo-source.png` is the supplied artwork. `brand/render-icons.mjs`
-writes the icons in `public/` from it.
+`brand/logo-source.png` is the supplied artwork, cut to the tile with a
+transparent surround. Every icon keeps those corners clear, including the touch
+icon, which some browsers show in their tabs. `brand/render-icons.mjs` writes the icons in `public/`
+from it. Set `CHROME` if Chrome is not in the macOS Applications folder.
+
+## Theme
+
+The colours are variables at the top of `src/styles/theme.css`. Electric cyan is
+for actions and links, neon pink for small marks, and ultraviolet for borders
+and dividers only, because it is too faint for text. `test/layout.test.ts`
+checks the text contrast.
 
 ## Before deploying
 

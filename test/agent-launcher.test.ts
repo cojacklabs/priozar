@@ -8,10 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   agentExecutableForPlatform,
   agentChildEnvironment,
-  AGENT_EXECUTABLES,
   agentProcessInvocationForPlatform,
-  inspectAgentExecutables,
-  windowsAgentShimName,
   currentAgentLaunchEnvironment,
   forwardAgentSignals,
   launchPriozarAgent,
@@ -128,11 +125,11 @@ describe("Priozar Agent launcher", () => {
     "executes an npm-style Windows command shim through the native host",
     async () => {
       const directory = await mkdtemp(
-        path.join(tmpdir(), "autoforge-agent-launcher-"),
+        path.join(tmpdir(), "priozar-agent-launcher-"),
       );
       try {
         await writeFile(
-          path.join(directory, "autoforge-agent.cmd"),
+          path.join(directory, "priozar-agent.cmd"),
           [
             "@echo off",
             'if "%1"=="version" (',
@@ -169,12 +166,11 @@ describe("Priozar Agent launcher", () => {
         { Path: "C:\\npm;D:\\bin" },
         (candidate) => {
           inspected.push(candidate);
-          return candidate.endsWith("autoforge-agent.cmd");
+          return candidate.includes("D:\\bin");
         },
       ),
     ).toBe(true);
-    // The preferred name is searched everywhere before the fallback is tried.
-    expect(inspected.at(-1)).toMatch(/autoforge-agent\.cmd$/);
+    expect(inspected.at(-1)).toMatch(/priozar-agent\.cmd$/);
     expect(inspected.some((candidate) => candidate.includes("D:\\bin"))).toBe(
       true,
     );
@@ -211,97 +207,20 @@ describe("Priozar Agent launcher environment variables", () => {
   const read = (env: Record<string, string | undefined>) =>
     currentAgentLaunchEnvironment(env, quiet);
 
-  it("disables delegation from PRIOZAR_NO_AGENT or the deprecated name", () => {
+  it("disables delegation from PRIOZAR_NO_AGENT", () => {
     expect(read({ PRIOZAR_NO_AGENT: "1" }).disabled).toBe(true);
-    expect(read({ AUTOFORGE_NO_AGENT: "1" }).disabled).toBe(true);
     expect(read({}).disabled).toBe(false);
   });
 
-  it("lets PRIOZAR_NO_AGENT override the deprecated variable", () => {
-    expect(
-      read({ PRIOZAR_NO_AGENT: "0", AUTOFORGE_NO_AGENT: "1" }).disabled,
-    ).toBe(false);
-  });
-
-  it("treats either recursion marker as recursion", () => {
+  it("treats the recursion marker as recursion", () => {
     expect(read({ PRIOZAR_AGENT_LAUNCHED: "1" }).recursion).toBe(true);
-    expect(read({ AUTOFORGE_AGENT_LAUNCHED: "1" }).recursion).toBe(true);
     expect(read({}).recursion).toBe(false);
   });
 
-  it("marks launched children under both names so older agents see it", () => {
+  it("marks launched children", () => {
     expect(agentChildEnvironment({ KEEP: "me" })).toEqual({
       KEEP: "me",
       PRIOZAR_AGENT_LAUNCHED: "1",
-      AUTOFORGE_AGENT_LAUNCHED: "1",
     });
-  });
-});
-
-describe("AutoForge Agent executable fallback", () => {
-  it("prefers priozar-agent and keeps autoforge-agent as the fallback", () => {
-    expect(AGENT_EXECUTABLES).toEqual(["priozar-agent", "autoforge-agent"]);
-    expect(agentExecutableForPlatform("linux", "autoforge-agent")).toBe(
-      "autoforge-agent",
-    );
-    expect(
-      agentProcessInvocationForPlatform(
-        "linux",
-        ["version"],
-        undefined,
-        "autoforge-agent",
-      ),
-    ).toEqual({ command: "autoforge-agent", args: ["version"] });
-  });
-
-  it("uses the preferred executable when it is installed", async () => {
-    const probe = vi.fn(async () => "compatible" as const);
-    await expect(
-      inspectAgentExecutables(AGENT_EXECUTABLES, probe),
-    ).resolves.toEqual({ status: "compatible", executable: "priozar-agent" });
-    expect(probe).toHaveBeenCalledTimes(1);
-  });
-
-  it("falls back to autoforge-agent only when the preferred one is missing", async () => {
-    const probe = vi.fn(async (executable: string) =>
-      executable === "priozar-agent"
-        ? ("missing" as const)
-        : ("compatible" as const),
-    );
-    await expect(
-      inspectAgentExecutables(AGENT_EXECUTABLES, probe),
-    ).resolves.toEqual({ status: "compatible", executable: "autoforge-agent" });
-  });
-
-  it("does not mask an incompatible preferred agent with an older install", async () => {
-    const probe = vi.fn(async () => "incompatible" as const);
-    await expect(
-      inspectAgentExecutables(AGENT_EXECUTABLES, probe),
-    ).resolves.toEqual({ status: "incompatible", executable: "priozar-agent" });
-    expect(probe).toHaveBeenCalledTimes(1);
-  });
-
-  it("reports missing when no executable is installed", async () => {
-    await expect(
-      inspectAgentExecutables(AGENT_EXECUTABLES, async () => "missing"),
-    ).resolves.toEqual({ status: "missing", executable: undefined });
-  });
-
-  it("finds whichever Windows shim is installed, preferring the new name", () => {
-    const only = (name: string) => (candidate: string) =>
-      candidate.endsWith(name);
-    expect(
-      windowsAgentShimName(
-        "C:\\p",
-        { Path: "C:\\bin" },
-        only("autoforge-agent.cmd"),
-      ),
-    ).toBe("autoforge-agent");
-    expect(windowsAgentShimName("C:\\p", { Path: "C:\\bin" }, () => true)).toBe(
-      "priozar-agent",
-    );
-    expect(
-      windowsAgentShimName("C:\\p", { Path: "C:\\bin" }, () => false),
-    ).toBeUndefined();
   });
 });

@@ -34,7 +34,7 @@ describe("knowledge command", () => {
 
   it("lists and shows registered knowledge specifications", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-knowledge-command-"),
+      path.join(os.tmpdir(), "priozar-knowledge-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -88,7 +88,7 @@ describe("knowledge command", () => {
 
   it("extracts and persists atomic knowledge through the CLI", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-knowledge-extract-command-"),
+      path.join(os.tmpdir(), "priozar-knowledge-extract-command-"),
     );
     directories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -111,15 +111,15 @@ describe("knowledge command", () => {
 
   it("extracts knowledge without rewriting a legacy installation", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-knowledge-legacy-command-"),
+      path.join(os.tmpdir(), "priozar-knowledge-legacy-command-"),
     );
     directories.push(projectRoot);
-    await mkdir(path.join(projectRoot, ".autoforge", "ai"), {
+    await mkdir(path.join(projectRoot, ".priozar", "ai"), {
       recursive: true,
     });
     await writeFile(
-      path.join(projectRoot, ".autoforge", "package.json"),
-      JSON.stringify({ name: "@cojacklabs/autoforge", version: "0.6.2" }),
+      path.join(projectRoot, ".priozar", "package.json"),
+      JSON.stringify({ name: "@cojacklabs/priozar", version: "0.6.2" }),
     );
     await writeFile(
       path.join(projectRoot, "legacy-notes.txt"),

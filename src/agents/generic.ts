@@ -47,10 +47,7 @@ export class GenericAgentAdapter implements AgentAdapter {
   }
 
   async detect(context: AgentAdapterContext) {
-    const configPath = await resolveAgentPath(
-      context,
-      ".autoforge/config.json",
-    );
+    const configPath = await resolveAgentPath(context, ".priozar/config.json");
     const detected = await pathExists(configPath);
     return agentDetectionSchema.parse({
       detected,
@@ -86,7 +83,7 @@ export class GenericAgentAdapter implements AgentAdapter {
     const projectExists = await pathExists(path.resolve(context.projectRoot));
     const configExists = projectExists
       ? await pathExists(
-          await resolveAgentPath(context, ".autoforge/config.json"),
+          await resolveAgentPath(context, ".priozar/config.json"),
         )
       : false;
     const checks = [
@@ -98,7 +95,7 @@ export class GenericAgentAdapter implements AgentAdapter {
           : "Project root is unavailable.",
       },
       {
-        id: "autoforge-config",
+        id: "priozar-config",
         status: configExists ? "pass" : "fail",
         message: configExists
           ? "Priozar project configuration is available."

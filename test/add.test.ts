@@ -12,7 +12,7 @@ import { createWorkStateStore } from "../src/state/kernel.js";
 const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
-  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "autoforge-add-"));
+  const projectRoot = await mkdtemp(path.join(os.tmpdir(), "priozar-add-"));
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
   await initializeProject({ projectRoot });

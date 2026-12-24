@@ -17,22 +17,22 @@ afterEach(async () => {
 
 describe("workspace assets", () => {
   it("prefers project assets over global defaults", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-assets-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-assets-"));
     directories.push(root);
     const project = path.join(root, "project");
     const home = path.join(root, "home");
-    await mkdir(path.join(project, ".autoforge", "templates"), {
+    await mkdir(path.join(project, ".priozar", "templates"), {
       recursive: true,
     });
-    await mkdir(path.join(home, ".autoforge", "templates"), {
+    await mkdir(path.join(home, ".priozar", "templates"), {
       recursive: true,
     });
     await writeFile(
-      path.join(project, ".autoforge", "templates", "default.md"),
+      path.join(project, ".priozar", "templates", "default.md"),
       "project",
     );
     await writeFile(
-      path.join(home, ".autoforge", "templates", "default.md"),
+      path.join(home, ".priozar", "templates", "default.md"),
       "global",
     );
     const resolved = await resolveWorkspaceAsset(
@@ -42,7 +42,7 @@ describe("workspace assets", () => {
       new GlobalWorkspaceStore(home),
     );
     expect(resolved).toBe(
-      path.join(project, ".autoforge", "templates", "default.md"),
+      path.join(project, ".priozar", "templates", "default.md"),
     );
   });
 

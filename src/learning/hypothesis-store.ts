@@ -30,7 +30,7 @@ export class HypothesisStore {
     this.state = new AtomicStateStore({
       filePath: resolveProjectPath(
         projectRoot,
-        path.join(".autoforge", "learning", "hypotheses.json"),
+        path.join(".priozar", "learning", "hypotheses.json"),
       ),
       schema: hypothesisMemoryEnvelopeSchema,
       schemaVersion: STATE_SCHEMA_VERSION,

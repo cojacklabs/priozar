@@ -20,7 +20,7 @@ const execFileAsync = promisify(execFile);
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-gate-command-"),
+    path.join(os.tmpdir(), "priozar-gate-command-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -201,7 +201,7 @@ describe("gate command", () => {
 
 describe("gate check evidence scope", () => {
   it("records revision, environment, and gate-definition scope on captured evidence", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-gate-scope-"));
+    const root = await mkdtemp(path.join(os.tmpdir(), "priozar-gate-scope-"));
     temporaryDirectories.push(root);
     await execFileAsync("git", ["-C", root, "init", "-q"]);
     await execFileAsync("git", [

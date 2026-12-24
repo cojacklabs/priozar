@@ -249,7 +249,7 @@ describe("project state digital twin adapter", () => {
             nonGoals: [],
           },
         ],
-        source: ".autoforge/governance/constitution.json",
+        source: ".priozar/governance/constitution.json",
         updatedAt: "2026-08-22T12:00:00.000Z",
       },
     });

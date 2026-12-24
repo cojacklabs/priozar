@@ -13,7 +13,7 @@ const temporaryDirectories: string[] = [];
 
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-codex-agent-"),
+    path.join(os.tmpdir(), "priozar-codex-agent-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -112,7 +112,7 @@ describe("Codex agent adapter", () => {
     });
     await writeFile(
       path.join(projectRoot, "AGENTS.md"),
-      "<!-- autoforge:codex:start -->\n",
+      "<!-- priozar:codex:start -->\n",
     );
     await expect(adapter.setup({ projectRoot })).rejects.toMatchObject({
       code: "INVALID_STATE",

@@ -7,9 +7,7 @@ import { KnowledgeRegistry } from "../src/knowledge/registry.js";
 
 describe("knowledge store", () => {
   it("persists and reloads a registry", async () => {
-    const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-knowledge-"),
-    );
+    const project = await mkdtemp(path.join(os.tmpdir(), "priozar-knowledge-"));
     try {
       await mkdir(path.join(project, ".git"));
       const registry = new KnowledgeRegistry();

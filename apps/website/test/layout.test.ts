@@ -45,13 +45,16 @@ describe("layout", () => {
 
   it("keeps text at 4.5:1 on both surfaces, using the approved colours", () => {
     const css = read("src/styles/theme.css").toUpperCase();
-    const text = ["#E6EDE9", "#A9BAB2", "#5EE6A8"];
-    const surfaces = ["#0B0F0E", "#101715"];
-    for (const colour of [...text, ...surfaces, "#24332D"])
+    const text = ["#FAF9FF", "#C9C4EA", "#00F5FF"];
+    const surfaces = ["#0B0326", "#150837"];
+    const accents = ["#FF008C", "#8B00FF", "#008CFF"];
+    for (const colour of [...text, ...surfaces, ...accents])
       expect(css).toContain(colour);
     for (const fg of text)
       for (const bg of surfaces)
         expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
+    // Text on the cyan buttons and tabs.
+    expect(contrast("#0B0326", "#00F5FF")).toBeGreaterThanOrEqual(4.5);
   });
 
   it("rebuilds when the docs or the root version change", () => {

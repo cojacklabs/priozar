@@ -18,7 +18,7 @@ afterEach(async () => {
 describe("bootstrap command", () => {
   it("prints a readiness report", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-command-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-command-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -38,7 +38,7 @@ describe("bootstrap command", () => {
 
   it("prints the scaffolded bootstrap manifest status", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-status-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-status-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -59,7 +59,7 @@ describe("bootstrap command", () => {
 
   it("reports an actionable status when the bootstrap manifest is absent", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-status-absent-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-status-absent-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -83,7 +83,7 @@ describe("bootstrap command", () => {
 
   it("explains how to initialize the manifest before approval", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-approve-absent-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-approve-absent-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -103,7 +103,7 @@ describe("bootstrap command", () => {
 
   it("reports bootstrap gates as pending when the manifest is absent", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-gates-absent-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-gates-absent-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -127,7 +127,7 @@ describe("bootstrap command", () => {
 
   it("records approved discovery input without overwriting it", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-discovery-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-discovery-"),
     );
     directories.push(project);
     const source = path.join(project, "discovery.json");
@@ -160,7 +160,7 @@ describe("bootstrap command", () => {
 
   it("reports pending acceptance gates", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-gates-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-gates-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -177,7 +177,7 @@ describe("bootstrap command", () => {
 
   it("approves a bootstrap artifact and updates gate readiness", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-approve-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-approve-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -209,7 +209,7 @@ describe("bootstrap command", () => {
 
   it("rejects incomplete workflow evidence for bootstrap approval", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-evidence-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-evidence-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -244,7 +244,7 @@ describe("bootstrap command", () => {
 
   it("validates the complete bootstrap workflow", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-e2e-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-e2e-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".git"));
@@ -299,7 +299,7 @@ describe("bootstrap command", () => {
 
   it("generates a canonical vision document from discovery", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-vision-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-vision-"),
     );
     directories.push(project);
     const source = path.join(project, "discovery.json");
@@ -388,7 +388,7 @@ describe("bootstrap command", () => {
 
   it("returns targeted questions for incomplete discovery", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-questions-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-questions-"),
     );
     directories.push(project);
     const source = path.join(project, "partial.json");
@@ -412,16 +412,12 @@ describe("bootstrap command", () => {
     );
   });
 
-  it("preserves legacy mode while exposing unscaffolded bootstrap status", async () => {
+  it("reports a partial install while exposing unscaffolded bootstrap status", async () => {
     const project = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-bootstrap-legacy-e2e-"),
+      path.join(os.tmpdir(), "priozar-bootstrap-partial-e2e-"),
     );
     directories.push(project);
     await mkdir(path.join(project, ".priozar", "ai"), { recursive: true });
-    await writeFile(
-      path.join(project, ".priozar", "package.json"),
-      JSON.stringify({ name: "@cojacklabs/autoforge", version: "0.6.2" }),
-    );
     const output = { stdout: vi.fn(), stderr: vi.fn() };
 
     await expect(
@@ -432,7 +428,7 @@ describe("bootstrap command", () => {
       }),
     ).resolves.toBe(0);
     expect(output.stdout).toHaveBeenCalledWith(
-      expect.stringContaining('"nextAction": "migrate"'),
+      expect.stringContaining('"nextAction": "repair"'),
     );
     await expect(
       runBootstrapCommand({

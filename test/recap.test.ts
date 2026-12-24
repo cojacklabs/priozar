@@ -20,7 +20,7 @@ const temporaryDirectories: string[] = [];
 
 async function createFixture() {
   const projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-recap-command-"),
+    path.join(os.tmpdir(), "priozar-recap-command-"),
   );
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
@@ -115,7 +115,7 @@ Active: none`);
 
   it("rebuilds the session files of a fresh clone before reading", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-recap-clone-"),
+      path.join(os.tmpdir(), "priozar-recap-clone-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

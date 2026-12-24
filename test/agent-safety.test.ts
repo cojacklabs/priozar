@@ -22,7 +22,7 @@ async function createDirectory(prefix: string): Promise<string> {
 }
 
 async function createProject(initialized: boolean): Promise<string> {
-  const projectRoot = await createDirectory("autoforge-agent-safety-");
+  const projectRoot = await createDirectory("priozar-agent-safety-");
   await mkdir(path.join(projectRoot, ".git"));
   if (initialized) {
     await initializeProject({ projectRoot });
@@ -66,7 +66,7 @@ describe("agent adapter filesystem safety", () => {
     {
       name: "Gemini",
       create: () => new GeminiAgentAdapter(),
-      artifacts: ["GEMINI.md", ".agents/rules/autoforge.md"],
+      artifacts: ["GEMINI.md", ".agents/rules/priozar.md"],
     },
     {
       name: "Grok",
@@ -76,7 +76,7 @@ describe("agent adapter filesystem safety", () => {
     {
       name: "Cursor",
       create: () => new CursorAgentAdapter(),
-      artifacts: [".cursor/rules/autoforge-context.mdc"],
+      artifacts: [".cursor/rules/priozar-context.mdc"],
     },
   ];
 
@@ -104,20 +104,20 @@ describe("agent adapter filesystem safety", () => {
 
   it("rejects instruction paths that traverse a symlinked parent", async () => {
     const projectRoot = await createProject(true);
-    const externalRoot = await createDirectory("autoforge-agent-external-");
+    const externalRoot = await createDirectory("priozar-agent-external-");
     await symlink(externalRoot, path.join(projectRoot, ".cursor"), "dir");
 
     await expect(
       new CursorAgentAdapter().setup({ projectRoot }),
     ).rejects.toMatchObject({ code: "INVALID_ARGUMENT" });
     await expect(
-      exists(path.join(externalRoot, "rules/autoforge-context.mdc")),
+      exists(path.join(externalRoot, "rules/priozar-context.mdc")),
     ).resolves.toBe(false);
   });
 
   it("rejects canonical context paths outside the project", async () => {
     const projectRoot = await createProject(true);
-    const externalRoot = await createDirectory("autoforge-context-external-");
+    const externalRoot = await createDirectory("priozar-context-external-");
     await symlink(
       externalRoot,
       path.join(projectRoot, ".priozar/context"),

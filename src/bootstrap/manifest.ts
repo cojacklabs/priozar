@@ -116,10 +116,7 @@ async function validateEvidence(
 
   const resolved = await resolveContainedProjectPath(projectRoot, evidence);
   await access(resolved.absolutePath);
-  if (
-    resolved.relativePath.startsWith(".autoforge/workflows/") ||
-    resolved.relativePath.startsWith(".priozar/workflows/")
-  ) {
+  if (resolved.relativePath.startsWith(".priozar/workflows/")) {
     const run = workflowRunSchema.parse(
       JSON.parse(await readFile(resolved.absolutePath, "utf8")) as unknown,
     );

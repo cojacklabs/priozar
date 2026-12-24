@@ -8,10 +8,9 @@ import {
   type ProjectArtifact,
 } from "@cojacklabs/priozar-protocol";
 import { z } from "zod";
-import { mapLegacyStatePath } from "../core/state-directory.js";
 
 export const DEFAULT_PROJECT_ARTIFACT_REGISTRY =
-  ".autoforge/artifacts/registry.json";
+  ".priozar/artifacts/registry.json";
 
 const registrySchema = z
   .object({
@@ -46,10 +45,7 @@ export class FileProjectArtifactRepository implements ProjectArtifactRepository 
     projectRoot: string,
     relativePath = DEFAULT_PROJECT_ARTIFACT_REGISTRY,
   ) {
-    this.filePath = path.resolve(
-      projectRoot,
-      mapLegacyStatePath(path.resolve(projectRoot), relativePath),
-    );
+    this.filePath = path.resolve(projectRoot, relativePath);
   }
   async read(id: string): Promise<ProjectArtifact | null> {
     const safeId = projectArtifactIdSchema.parse(id);

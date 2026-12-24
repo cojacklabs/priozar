@@ -43,7 +43,7 @@ function createHarness(
     status: vi.fn(
       async () =>
         ({
-          project: { id: "project.autoforge", name: "autoforge" },
+          project: { id: "project.priozar", name: "priozar" },
           session: { id: "session.test" },
           activeWork: {
             kind: "task",
@@ -62,7 +62,7 @@ function createHarness(
       summary: options.allowed === false ? "outside scope" : "allowed",
     })),
     validate: vi.fn(async () => ({ passed: true, summary: "tests passed" })),
-    handoff: vi.fn(async () => ({ location: ".autoforge/handoffs/test.json" })),
+    handoff: vi.fn(async () => ({ location: ".priozar/handoffs/test.json" })),
   };
   const workspace: AgentWorkspace = { write: vi.fn(async () => undefined) };
   const output: string[] = [];
@@ -85,7 +85,7 @@ describe("runAgentSession", () => {
     expect(result).toMatchObject({
       status: "completed",
       changedFiles: ["apps/agent-cli/example.txt"],
-      handoffLocation: ".autoforge/handoffs/test.json",
+      handoffLocation: ".priozar/handoffs/test.json",
     });
     expect(harness.runtime.plan).toHaveBeenCalledTimes(2);
     expect(harness.workspace.write).toHaveBeenCalledWith(

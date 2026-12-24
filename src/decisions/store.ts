@@ -42,7 +42,7 @@ export function createDecisionStore(
   projectRoot: string,
   options: DecisionStoreOptions = {},
 ): AtomicStateStore<DecisionMemory> {
-  const { stateDirectory = ".autoforge/state", ...storeOptions } = options;
+  const { stateDirectory = ".priozar/state", ...storeOptions } = options;
   return new AtomicStateStore({
     filePath: resolveProjectPath(
       projectRoot,

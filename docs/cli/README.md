@@ -92,7 +92,6 @@ A value that starts with `--` is read as a switch, so word values so they do not
 | [`projects`](projects.md)       | List and register globally known projects                              |
 | [`agents`](agents.md)           | List supported agent adapters and capabilities                         |
 | [`assets`](assets.md)           | List global templates and doctrines                                    |
-| [`migrate`](migrate.md)         | Back up and migrate a legacy Priozar installation                      |
 | [`update`](update.md)           | Check, preview, or apply a global Priozar update                       |
 | [`upgrade`](upgrade.md)         | List what an existing project does to take the installed release       |
 | [`changelog`](changelog.md)     | Compile documented bugfix and feature-note decisions into CHANGELOG.md |
@@ -100,6 +99,9 @@ A value that starts with `--` is read as a switch, so word values so they do not
 | [`credentials`](credentials.md) | Manage local Agent provider credentials                                |
 | [`version`](version.md)         | Show the installed Priozar version                                     |
 | [`help`](help.md)               | Show this command reference                                            |
+| [`login`](login.md)             | Sign in to the hosted service (preview)                                |
+| [`logout`](logout.md)           | Sign out of the hosted service                                         |
+| [`whoami`](whoami.md)           | Show the signed-in account                                             |
 
 For the walkthroughs and the reasoning behind the commands, see the [CLI reference](../PRIOZAR_CLI_REFERENCE.md).
 

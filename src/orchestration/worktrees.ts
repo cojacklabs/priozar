@@ -51,7 +51,7 @@ export class GitWorktreeManager implements WorktreeManager {
       .digest("hex")
       .slice(0, 16);
     const suffix = assignmentId.slice("assignment.".length, 20);
-    const branch = `autoforge/${slug(workId)}/${slug(suffix)}`;
+    const branch = `priozar/${slug(workId)}/${slug(suffix)}`;
     const worktreePath = path.join(
       this.root,
       "worktrees",

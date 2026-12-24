@@ -128,7 +128,7 @@ afterEach(async () => {
 describe("compileProjectContext strategy wiring", () => {
   it("includes the active work item's active strategy assessment", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-strategy-context-"),
+      path.join(os.tmpdir(), "priozar-strategy-context-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

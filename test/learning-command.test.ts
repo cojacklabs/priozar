@@ -21,7 +21,7 @@ afterEach(async () => {
 describe("learning dispatcher", () => {
   it("routes to the hypothesis sub-command", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-learning-dispatch-"),
+      path.join(os.tmpdir(), "priozar-learning-dispatch-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -38,7 +38,7 @@ describe("learning dispatcher", () => {
 
   it("routes to the experiment sub-command", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-learning-dispatch-"),
+      path.join(os.tmpdir(), "priozar-learning-dispatch-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));
@@ -55,7 +55,7 @@ describe("learning dispatcher", () => {
 
   it("routes to the evidence sub-command", async () => {
     const projectRoot = await mkdtemp(
-      path.join(os.tmpdir(), "autoforge-learning-dispatch-"),
+      path.join(os.tmpdir(), "priozar-learning-dispatch-"),
     );
     temporaryDirectories.push(projectRoot);
     await mkdir(path.join(projectRoot, ".git"));

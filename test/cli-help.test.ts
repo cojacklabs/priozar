@@ -158,7 +158,6 @@ describe("command help registry", () => {
       evidence: ["src/commands/evidence.ts"],
       attach: ["src/commands/attach.ts"],
       projects: ["src/commands/projects.ts"],
-      migrate: ["src/commands/migrate.ts"],
       changelog: ["src/commands/changelog.ts"],
       upgrade: ["src/commands/changelog.ts"],
       tui: ["src/commands/tui.ts"],

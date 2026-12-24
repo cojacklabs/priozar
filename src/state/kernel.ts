@@ -1,5 +1,4 @@
 import { resolveProjectPath } from "../core/paths.js";
-import { resolveStateDirectoryName } from "../core/state-directory.js";
 import { PriozarError, EXIT_CODE } from "../core/errors.js";
 import {
   sessionStateSchema,
@@ -64,7 +63,7 @@ export interface KernelStoreOptions {
 function kernelStatePath(
   projectRoot: string,
   fileName: string,
-  stateDirectory = `${resolveStateDirectoryName(projectRoot)}/state`,
+  stateDirectory = ".priozar/state",
 ): string {
   return resolveProjectPath(projectRoot, `${stateDirectory}/${fileName}`);
 }

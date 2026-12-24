@@ -22,7 +22,7 @@ const dataSchema = z.object({ value: z.string() }).strict();
 const envelopeSchema = createStateEnvelopeSchema(dataSchema);
 
 async function createStore() {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "autoforge-store-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "priozar-store-"));
   temporaryDirectories.push(directory);
   const timestamps = [...TIMESTAMPS];
   const store = new AtomicStateStore({

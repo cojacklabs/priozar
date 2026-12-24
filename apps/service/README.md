@@ -1,6 +1,7 @@
 # Priozar hosted MCP service
 
-The anonymous service for `mcp.priozar.sh`. It mounts the stateless handler from
+The anonymous MCP service. The hosted address `mcp.priozar.sh` also offers an
+optional sign-in (preview), which a separate service provides. This one mounts the stateless handler from
 `@cojacklabs/priozar-mcp` at `POST /mcp` and serves `GET /healthz` with the
 version and content bundle hash. It stores nothing, reads no project, calls no
 model and opens no outbound connection.

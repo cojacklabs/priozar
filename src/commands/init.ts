@@ -60,7 +60,7 @@ import { SessionRecoveryService } from "../guardrails/recovery.js";
 import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
 import { writeUpgradeRecord } from "../changelog/upgrade-record.js";
 
-export type InstallationStatus = "absent" | "current" | "legacy" | "partial";
+export type InstallationStatus = "absent" | "current" | "partial";
 
 export interface InstallationClassification extends Omit<
   InstallationInspection,
@@ -155,18 +155,6 @@ export async function classifyInstallation(
   const hasDecisions = await pathExists(decisionsPath);
   const hasDoctrines = await pathExists(doctrinesPath);
   const hasDoctrineSession = await pathExists(doctrineSessionPath);
-
-  if (
-    !hasConfig &&
-    !hasMetadata &&
-    !hasWork &&
-    !hasSession &&
-    !hasDecisions &&
-    !hasDoctrines &&
-    !hasDoctrineSession
-  ) {
-    return { status: "legacy", directory };
-  }
 
   const hasTrackedState =
     hasConfig && hasMetadata && hasWork && hasDecisions && hasDoctrines;
@@ -311,21 +299,10 @@ export async function recoverInstallation(
 function installationConflict(
   inspection: InstallationInspection,
 ): PriozarError {
-  if (inspection.status === "legacy") {
-    return new PriozarError(
-      "STATE_CONFLICT",
-      'A legacy Priozar installation was detected. Run "priozar migrate --dry-run" to inspect the migration; no files were changed.',
-      {
-        details: { path: inspection.directory, status: inspection.status },
-        exitCode: EXIT_CODE.conflict,
-      },
-    );
-  }
-
   if (inspection.status === "partial") {
     return new PriozarError(
       "INVALID_STATE",
-      "A partial Priozar installation was detected. Repair or migrate it before initialization; no files were changed.",
+      "A partial Priozar installation was detected. Repair it before initialization; no files were changed.",
       {
         details: { path: inspection.directory, status: inspection.status },
         exitCode: EXIT_CODE.invalidState,
@@ -347,7 +324,7 @@ export async function initializeProject(
   options: InitializeProjectOptions,
 ): Promise<InstallationInspection> {
   const projectRoot = path.resolve(options.projectRoot);
-  const stateDirectory = FRAMEWORK_IDENTITY.successor.stateDirectory;
+  const stateDirectory = FRAMEWORK_IDENTITY.stateDirectory;
   const targetDirectory = path.join(projectRoot, stateDirectory);
   const lockPath = path.join(projectRoot, `${stateDirectory}.init.lock`);
   const temporaryId = options.temporaryId ?? randomUUID;

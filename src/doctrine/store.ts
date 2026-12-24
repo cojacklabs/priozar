@@ -38,7 +38,7 @@ export function createDoctrineStore(
   projectRoot: string,
   options: DoctrineStoreOptions = {},
 ): AtomicStateStore<DoctrineRegistry> {
-  const { stateDirectory = ".autoforge/state", ...storeOptions } = options;
+  const { stateDirectory = ".priozar/state", ...storeOptions } = options;
   return new AtomicStateStore({
     filePath: resolveProjectPath(
       projectRoot,

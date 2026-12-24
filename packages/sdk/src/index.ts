@@ -80,7 +80,7 @@ export interface AttachmentInspection {
   requestedPath: string;
   resolvedRoot: string;
   repositoryKind: "git" | "worktree" | "submodule" | "non-git";
-  installationStatus: "absent" | "current" | "legacy" | "partial";
+  installationStatus: "absent" | "current" | "partial";
   registrationStatus: "registered" | "unregistered";
   actions: Array<"initialize" | "register">;
   conflicts: string[];
@@ -297,8 +297,3 @@ function response<T>(data: T): SdkResponse<T> {
 }
 
 export type { IntentAssessment, IntentAssessmentInput };
-
-// Deprecated AutoForge names, kept through the Priozar compatibility window.
-// Use PriozarSdk, PriozarSdkOptions and createPriozarSdk.
-export type { PriozarSdkOptions as AutoForgeSdkOptions };
-export { PriozarSdk as AutoForgeSdk, createPriozarSdk as createAutoForgeSdk };

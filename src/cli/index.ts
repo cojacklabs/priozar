@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { PriozarError, EXIT_CODE, toPriozarError } from "../core/errors.js";
 import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
+import { runAccountCommand } from "../commands/account.js";
 import { runAddCommand } from "../commands/add.js";
 import { runArtifactCommand } from "../commands/artifact.js";
 import { runCheckCommand } from "../commands/check.js";
@@ -48,7 +49,6 @@ import { runUpdateCommand } from "../commands/update.js";
 import { runTraceabilityCommand } from "../commands/traceability.js";
 import { runEvidenceCommand } from "../commands/evidence.js";
 import { runTwinCommand } from "../commands/twin.js";
-import { runMigrateCommand } from "../commands/migrate.js";
 import { runRecapCommand } from "../commands/recap.js";
 import { runStartCommand } from "../commands/start.js";
 import { runResumeCommand } from "../commands/resume.js";
@@ -78,8 +78,7 @@ export function findPackageVersion(startUrl: string = import.meta.url): string {
         readFileSync(packagePath, "utf8"),
       ) as PackageMetadata;
       if (
-        (metadata.name === FRAMEWORK_IDENTITY.successor.cliPackage ||
-          metadata.name === FRAMEWORK_IDENTITY.current.cliPackage) &&
+        metadata.name === FRAMEWORK_IDENTITY.cliPackage &&
         typeof metadata.version === "string"
       ) {
         return metadata.version;
@@ -183,6 +182,12 @@ export async function main(
       launchAgent: (agentArgs) =>
         launchPriozarAgent(agentArgs, { output, cwd: startDirectory }),
       commands: {
+        login: (commandArgs) =>
+          runAccountCommand({ command: "login", args: commandArgs, output }),
+        logout: (commandArgs) =>
+          runAccountCommand({ command: "logout", args: commandArgs, output }),
+        whoami: (commandArgs) =>
+          runAccountCommand({ command: "whoami", args: commandArgs, output }),
         artifact: (commandArgs) =>
           runArtifactCommand({ args: commandArgs, output, startDirectory }),
         add: (commandArgs) =>
@@ -354,12 +359,6 @@ export async function main(
           runEvidenceCommand({ args: commandArgs, output, startDirectory }),
         twin: (commandArgs) =>
           runTwinCommand({ args: commandArgs, output, startDirectory }),
-        migrate: (commandArgs) =>
-          runMigrateCommand({
-            args: commandArgs,
-            output,
-            startDirectory,
-          }),
         recap: (commandArgs) =>
           runRecapCommand({
             args: commandArgs,
@@ -399,9 +398,9 @@ export async function main(
       },
     });
   } catch (error) {
-    const autoforgeError = toPriozarError(error);
-    output.stderr(`Error: ${autoforgeError.message}`);
-    return autoforgeError.exitCode;
+    const priozarError = toPriozarError(error);
+    output.stderr(`Error: ${priozarError.message}`);
+    return priozarError.exitCode;
   }
 }
 

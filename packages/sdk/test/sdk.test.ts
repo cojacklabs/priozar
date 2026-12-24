@@ -28,7 +28,7 @@ function supportedOperations() {
 function handoffInput() {
   return {
     id: "handoff.claude-to-codex",
-    project: { id: "project.autoforge", name: "autoforge" },
+    project: { id: "project.priozar", name: "priozar" },
     session: {
       id: "session.claude",
       fromAgent: "claude",

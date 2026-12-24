@@ -1,5 +1,11 @@
 # @cojacklabs/priozar-sdk
 
+## 0.4.1
+
+### Patch Changes
+
+- Released with Priozar 0.4.1. See the root `CHANGELOG.md`.
+
 ## 0.4.0
 
 Version aligned with Priozar 0.4.0. See the root `CHANGELOG.md`.
@@ -74,4 +80,4 @@ Version aligned with Priozar 0.2.0. See the root `CHANGELOG.md`.
 
 ## 0.1.0
 
-First release of Priozar, the successor to AutoForge. See the root `CHANGELOG.md`.
+First release of Priozar. See the root `CHANGELOG.md`.

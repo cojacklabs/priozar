@@ -19,7 +19,7 @@ let projectRoot: string;
 
 beforeEach(async () => {
   projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-work-lifecycle-"),
+    path.join(os.tmpdir(), "priozar-work-lifecycle-"),
   );
   temporaryDirectories.push(projectRoot);
 });

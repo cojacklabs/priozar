@@ -103,35 +103,22 @@ describe("generate_agent_instructions", () => {
     expect(result.files[0]?.content).toContain(".priozar/context/current.md");
   });
 
-  it("names the legacy directory for unmigrated projects", async () => {
+  it("returns every file an agent needs", async () => {
     const result = JSON.parse(
-      (
-        await call("generate_agent_instructions", {
-          agent: "gemini",
-          stateDirectory: ".autoforge",
-        })
-      ).text,
+      (await call("generate_agent_instructions", { agent: "gemini" })).text,
     ) as { files: { path: string; content: string }[] };
     expect(result.files.map((file) => file.path)).toEqual([
       "GEMINI.md",
-      ".agents/rules/autoforge.md",
+      ".agents/rules/priozar.md",
     ]);
     for (const file of result.files) {
-      expect(file.content).toContain(".autoforge/context/current.md");
+      expect(file.content).toContain(".priozar/context/current.md");
     }
   });
 
-  it("refuses unknown agents and directories", async () => {
+  it("refuses unknown agents", async () => {
     expect(
       (await call("generate_agent_instructions", { agent: "generic" })).isError,
-    ).toBe(true);
-    expect(
-      (
-        await call("generate_agent_instructions", {
-          agent: "claude",
-          stateDirectory: "/etc",
-        })
-      ).isError,
     ).toBe(true);
   });
 });

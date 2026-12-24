@@ -304,51 +304,6 @@ export const INSTALLATION_COMMANDS: readonly HelpCommand[] = [
     effects: "Reads only.",
   },
   {
-    name: "migrate",
-    summary: "Back up and migrate a legacy Priozar installation",
-    group: "Projects and installation",
-    description:
-      "Moves a project that still uses the older AutoForge layout onto the current state model, with a full backup first. Run migrate, then migrate brand, which moves the state folder to .priozar/. Always preview with --dry-run.",
-    usage: [
-      "priozar migrate [--dry-run] [--json]",
-      "priozar migrate brand [--dry-run] [--json]",
-    ],
-    subcommands: [
-      {
-        name: "brand",
-        summary: "Move .autoforge/ to .priozar/",
-        usage: "priozar migrate brand [--dry-run] [--json]",
-        options: [
-          {
-            flag: "--dry-run",
-            description: "Show the plan without changing anything.",
-          },
-          JSON_OPTION,
-        ],
-        effects:
-          "Keeps a backup in .autoforge.backup-<id>/ and moves the state to .priozar/.",
-      },
-    ],
-    options: [
-      {
-        flag: "--dry-run",
-        description: "Show the plan without changing anything.",
-      },
-      JSON_OPTION,
-    ],
-    examples: [
-      "priozar migrate --dry-run",
-      "priozar migrate",
-      "priozar migrate brand --dry-run",
-      "priozar migrate brand",
-    ],
-    effects:
-      "Rewrites the project's state folder, after saving a full backup beside it. With --dry-run it changes nothing.",
-    notes: [
-      "A folder named autoforge/ without the AutoForge package file is left alone.",
-    ],
-  },
-  {
     name: "update",
     summary: "Check, preview, or apply a global Priozar update",
     group: "Projects and installation",

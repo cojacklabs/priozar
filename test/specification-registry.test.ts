@@ -13,9 +13,7 @@ const temporaryDirectories: string[] = [];
 let projectRoot: string;
 
 beforeEach(async () => {
-  projectRoot = await mkdtemp(
-    path.join(os.tmpdir(), "autoforge-spec-registry-"),
-  );
+  projectRoot = await mkdtemp(path.join(os.tmpdir(), "priozar-spec-registry-"));
   temporaryDirectories.push(projectRoot);
   await mkdir(path.join(projectRoot, ".git"));
   await initializeProject({ projectRoot });
