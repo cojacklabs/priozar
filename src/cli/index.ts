@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { PriozarError, EXIT_CODE, toPriozarError } from "../core/errors.js";
 import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
+import { runCloudCommand } from "../commands/cloud.js";
 import { runAccountCommand } from "../commands/account.js";
 import { runAddCommand } from "../commands/add.js";
 import { runArtifactCommand } from "../commands/artifact.js";
@@ -188,6 +189,8 @@ export async function main(
           runAccountCommand({ command: "logout", args: commandArgs, output }),
         whoami: (commandArgs) =>
           runAccountCommand({ command: "whoami", args: commandArgs, output }),
+        cloud: (commandArgs) =>
+          runCloudCommand({ args: commandArgs, output, startDirectory }),
         artifact: (commandArgs) =>
           runArtifactCommand({ args: commandArgs, output, startDirectory }),
         add: (commandArgs) =>

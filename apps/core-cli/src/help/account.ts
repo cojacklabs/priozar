@@ -50,4 +50,92 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
       "Renews the stored sign-in and contacts the service. Changes no project files.",
     notes: ["Exit status is not zero when you are not signed in."],
   },
+  {
+    name: "cloud",
+    summary: "Use hosted project memory (preview)",
+    group: "Decisions and memory",
+    description:
+      "Links this project to the signed-in account, then lists, reads and proposes hosted memory. A proposal is never used until a person approves it in a browser. This is separate from priozar memory, which stays in the project.",
+    usage: ["priozar cloud <link|list|show|propose|review>"],
+    subcommands: [
+      {
+        name: "link",
+        summary: "Link this folder to a hosted project",
+        usage: "priozar cloud link [<name>]",
+        arguments: [
+          {
+            name: "<name>",
+            description: "The hosted project. Defaults to the folder name.",
+            optional: true,
+          },
+        ],
+        effects:
+          "Creates the hosted project if needed and writes .priozar/cloud.json, which holds the name only.",
+      },
+      {
+        name: "list",
+        summary: "List hosted memory",
+        usage: "priozar cloud list [--json]",
+        options: [{ flag: "--json", description: "Print the result as JSON." }],
+        effects: "Reads only.",
+      },
+      {
+        name: "show",
+        summary: "Print the approved version of one memory",
+        usage: "priozar cloud show <memory-id> [--json]",
+        arguments: [
+          { name: "<memory-id>", description: "For example memory.rules." },
+        ],
+        options: [{ flag: "--json", description: "Print the result as JSON." }],
+        effects: "Reads only. The service records that it was read.",
+      },
+      {
+        name: "propose",
+        summary: "Propose new content for one memory",
+        usage:
+          "priozar cloud propose <memory-id> (--content <text> | --file <path>) [--replace-pending]",
+        arguments: [
+          { name: "<memory-id>", description: "For example memory.rules." },
+        ],
+        options: [
+          { flag: "--content", value: "<text>", description: "The content." },
+          {
+            flag: "--file",
+            value: "<path>",
+            description: "Read the content from a file.",
+          },
+          {
+            flag: "--replace-pending",
+            description: "Replace a change that is still waiting for review.",
+          },
+          {
+            flag: "--agent",
+            value: "<id>",
+            description: "Name the proposing agent. Needs --session.",
+          },
+          {
+            flag: "--session",
+            value: "<id>",
+            description: "The agent's session. Needs --agent.",
+          },
+        ],
+        examples: ["priozar cloud propose memory.rules --file rules.md"],
+        effects:
+          "Sends the content to the service, which stores it encrypted as waiting for review.",
+      },
+      {
+        name: "review",
+        summary: "Get the page where a person approves or rejects",
+        usage: "priozar cloud review <memory-id>",
+        arguments: [
+          { name: "<memory-id>", description: "For example memory.rules." },
+        ],
+        effects:
+          "Prints a link. This command approves nothing: you sign in again in the browser and decide there.",
+      },
+    ],
+    effects:
+      "Contacts the hosted service and renews the stored sign-in. Only link writes a project file.",
+    notes: ["Sign in first with priozar login.", STORE],
+  },
 ];

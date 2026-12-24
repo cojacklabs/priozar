@@ -14,6 +14,7 @@ export interface CliDependencies {
     login?(args: readonly string[]): Promise<ExitCode>;
     logout?(args: readonly string[]): Promise<ExitCode>;
     whoami?(args: readonly string[]): Promise<ExitCode>;
+    cloud?(args: readonly string[]): Promise<ExitCode>;
     artifact?(args: readonly string[]): Promise<ExitCode>;
     check(args: readonly string[]): Promise<ExitCode>;
     context(args: readonly string[]): Promise<ExitCode>;
@@ -310,6 +311,7 @@ export async function runCli(
     case "login":
     case "logout":
     case "whoami":
+    case "cloud":
       return dependencies.commands[command]
         ? dependencies.commands[command](commandArgs)
         : EXIT_CODE.usage;
