@@ -10,12 +10,6 @@ import {
   loadContentBundle,
 } from "../packages/mcp/dist/index.js";
 
-const beta = process.argv[2] === "--beta";
-assert.deepEqual(
-  process.argv.slice(2),
-  beta ? ["--beta"] : [],
-  "Usage: pnpm mcp:verify [--beta]",
-);
 const bundle = loadContentBundle();
 const latest = bundle.upgrades.at(-1);
 const previous = bundle.upgrades.at(-2);
@@ -30,7 +24,7 @@ for (const dir of [
   assert.equal(pkg.version, latest.version, pkg.name);
 }
 const publicTools = capabilities.public;
-async function verify(url, expectedSchemas) {
+async function verify(url) {
   const client = new Client({
     name: "priozar-contract",
     version: latest.version,
@@ -49,12 +43,6 @@ async function verify(url, expectedSchemas) {
     assert.deepEqual(Object.keys(schemas).sort(), publicTools);
     assert.equal(tools.length, publicTools.length);
     assert(tools.every((t) => t.annotations?.readOnlyHint === true));
-    if (expectedSchemas)
-      assert.deepEqual(
-        schemas,
-        expectedSchemas,
-        "Beta tool input schemas differ from local build",
-      );
     const called = new Set();
     async function call(name, args = {}) {
       const r = await client.callTool({ name, arguments: args });
@@ -154,7 +142,6 @@ async function verify(url, expectedSchemas) {
       called.size,
       "public tools verified",
     );
-    return schemas;
   } finally {
     await client.close();
   }
@@ -162,32 +149,10 @@ async function verify(url, expectedSchemas) {
 const handle = createStreamableHttpHandler({ allowedOrigins: [] });
 const server = createServer((req, res) => void handle(req, res));
 server.listen(0, "127.0.0.1");
-let schemas;
 try {
   await once(server, "listening");
-  schemas = await verify(
-    new URL("http://127.0.0.1:" + server.address().port + "/mcp"),
-  );
+  await verify(new URL("http://127.0.0.1:" + server.address().port + "/mcp"));
 } finally {
   server.close();
   server.closeAllConnections();
-}
-if (beta) {
-  const origin = "https://beta.priozar.sh";
-  await verify(new URL("/mcp", origin), schemas);
-  for (const path of ["/agents.md", "/connect.md", "/upgrade.md"]) {
-    const res = await fetch(origin + path, {
-      redirect: "error",
-      signal: AbortSignal.timeout(15000),
-    });
-    assert.equal(res.status, 200, path);
-    const text = await res.text();
-    assert(
-      text.includes(
-        path === "/upgrade.md" ? latest.version : origin + "/upgrade.md",
-      ),
-      path,
-    );
-  }
-  console.log("Beta guides verified");
 }

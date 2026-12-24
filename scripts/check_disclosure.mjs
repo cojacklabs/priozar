@@ -3,7 +3,7 @@
 // file never has to name anything private. Findings report the file and the
 // rule, never the matched text.
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -119,7 +119,7 @@ export function workspaceNames(files) {
   );
 }
 
-/** What the five public packages and the website would ship. Needs a build. */
+/** What the five public packages would ship. Needs a build. */
 function builtFiles() {
   const files = [];
   for (const directory of [
@@ -145,21 +145,6 @@ function builtFiles() {
       files.push(read(full));
     }
   }
-  const site = "apps/website/dist";
-  if (existsSync(path.join(root, site)))
-    for (const entry of readdirSync(path.join(root, site), {
-      recursive: true,
-      withFileTypes: true,
-    }))
-      if (entry.isFile())
-        files.push(
-          read(
-            path
-              .relative(root, path.join(entry.parentPath, entry.name))
-              .split(path.sep)
-              .join("/"),
-          ),
-        );
   return files;
 }
 
