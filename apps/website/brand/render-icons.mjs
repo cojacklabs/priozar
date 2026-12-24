@@ -1,6 +1,5 @@
-// Cuts the large tile out of the supplied artwork and writes the site icons.
-// The rounded mask sits just inside the outline, which removes the green
-// fringe around it. Run with: node apps/website/brand/render-icons.mjs
+// Scales the supplied artwork into the site icons. It is already cut to the tile
+// with a transparent surround. Run with: node apps/website/brand/render-icons.mjs
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -27,8 +26,6 @@ const socket = new WebSocket(
 await new Promise((resolve) => (socket.onopen = resolve));
 const source = readFileSync(path.join(here, "logo-source.png"));
 
-// Tile bounds in the source, and the corner radius of its outline.
-const tile = { x: 187, y: 144, width: 697, height: 709, radius: 158 };
 const draw = `async (size, background) => {
   const image = new Image();
   image.src = "data:image/png;base64,${source.toString("base64")}";
@@ -37,14 +34,9 @@ const draw = `async (size, background) => {
   const context = canvas.getContext("2d");
   context.imageSmoothingQuality = "high";
   if (background) { context.fillStyle = background; context.fillRect(0, 0, size, size); }
-  const t = ${JSON.stringify(tile)};
-  const scale = size / Math.max(t.width, t.height);
-  const width = t.width * scale, height = t.height * scale;
-  const x = (size - width) / 2, y = (size - height) / 2;
-  context.beginPath();
-  context.roundRect(x, y, width, height, t.radius * scale);
-  context.clip();
-  context.drawImage(image, t.x, t.y, t.width, t.height, x, y, width, height);
+  const scale = size / Math.max(image.width, image.height);
+  const width = image.width * scale, height = image.height * scale;
+  context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
   const bytes = new Uint8Array(await (await canvas.convertToBlob()).arrayBuffer());
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
@@ -75,7 +67,7 @@ writeFileSync(path.join(out, "logo.png"), await render(512));
 writeFileSync(path.join(out, "favicon.png"), await render(48));
 writeFileSync(
   path.join(out, "apple-touch-icon.png"),
-  await render(180, "#0b0f0e"),
+  await render(180, "#0b0326"),
 );
 // An .ico file may simply wrap a PNG.
 const png = await render(32);

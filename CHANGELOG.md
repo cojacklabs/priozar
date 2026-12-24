@@ -19,6 +19,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- The website has a new dark theme and logo, and uses IBM Plex Sans for body text.
 - The Cursor and Antigravity rule files are now `.cursor/rules/priozar-context.mdc` and `.agents/rules/priozar.md`. The next agent setup renames the earlier files and keeps any text you added.
 - Context packets carry the protocol name `priozar.context.v1`.
 - Priozar Agent stores provider credentials in the system keyring under `com.cojacklabs.priozar-agent`.
