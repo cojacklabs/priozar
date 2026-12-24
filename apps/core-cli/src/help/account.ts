@@ -9,19 +9,14 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
     summary: "Sign in to the hosted service (preview)",
     group: "Projects and installation",
     description:
-      "Signs this computer in to a hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account: only run this if you were given a server and a client ID.",
-    usage: ["priozar login [--server <url>] [--client-id <id>]"],
+      "Signs this computer in to the hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account, and the hosted service is a preview for invited people.",
+    usage: ["priozar login [--server <url>]"],
     options: [
       {
         flag: "--server",
         value: "<url>",
-        description: "The service origin. Defaults to PRIOZAR_CLOUD_URL.",
-      },
-      {
-        flag: "--client-id",
-        value: "<id>",
         description:
-          "The public sign-in client ID. Defaults to PRIOZAR_CLOUD_CLIENT_ID.",
+          "Another service's origin. Defaults to PRIOZAR_CLOUD_URL, then https://mcp.priozar.sh.",
       },
     ],
     effects:
