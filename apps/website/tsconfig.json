@@ -1,9 +1,0 @@
-{
-  "extends": "astro/tsconfigs/strict",
-  "compilerOptions": {
-    "noEmit": true,
-    "resolveJsonModule": true,
-    "types": ["node"]
-  },
-  "include": [".astro/types.d.ts", "src/**/*.ts", "test/**/*.ts"]
-}
