@@ -88,10 +88,12 @@ describe("built site", () => {
       const html = page(route);
       const href = (rel: string) =>
         html.querySelector(`link[rel="${rel}"]`)?.getAttribute("href");
-      expect(href("icon")).toBe("/favicon.png");
-      expect(href("apple-touch-icon")).toBe("/apple-touch-icon.png");
-      expect(html.querySelector("header img")?.getAttribute("src")).toBe(
-        "/logo.png",
+      expect(href("icon")).toMatch(/^\/favicon\.png\?v=[0-9a-f]{8}$/);
+      expect(href("apple-touch-icon")).toMatch(
+        /^\/apple-touch-icon\.png\?v=[0-9a-f]{8}$/,
+      );
+      expect(html.querySelector("header img")?.getAttribute("src")).toMatch(
+        /^\/logo\.png\?v=[0-9a-f]{8}$/,
       );
     }
     for (const name of [

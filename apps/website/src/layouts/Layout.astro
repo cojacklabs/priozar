@@ -13,6 +13,7 @@ import {
   VERSION_LABEL,
   versionAnchor,
 } from "../data/site.ts";
+import { versioned } from "../lib/assets.ts";
 import { canonicalUrl } from "../lib/seo.ts";
 
 interface Props {
@@ -55,14 +56,14 @@ const current = (href: string) => {
       )
     }
     <slot name="head" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={versioned("favicon.png")} type="image/png" />
+    <link rel="apple-touch-icon" href={versioned("apple-touch-icon.png")} />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-bar">
         <a class="wordmark" href="/">
-          <img src="/logo.png" alt="" width="32" height="32" />priozar<span>_</span>
+          <img src={versioned("logo.png")} alt="" width="32" height="32" />priozar<span>_</span>
         </a>
         <nav aria-label="Main">
           <a href="/connect" aria-current={current("/connect")}>connect</a>
