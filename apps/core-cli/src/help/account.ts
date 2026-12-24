@@ -9,7 +9,7 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
     summary: "Sign in to the hosted service (preview)",
     group: "Projects and installation",
     description:
-      "Signs this computer in to a hosted Priozar service by confirming a code in your browser. Priozar works without an account: only run this if you were given a server and a client ID.",
+      "Signs this computer in to a hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account: only run this if you were given a server and a client ID.",
     usage: ["priozar login [--server <url>] [--client-id <id>]"],
     options: [
       {

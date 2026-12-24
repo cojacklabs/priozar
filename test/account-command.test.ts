@@ -97,6 +97,8 @@ function setup() {
     setPassword: (value) => void (stored = value),
     deletePassword: () => ((stored = null), true),
   });
+  const offered: string[] = [];
+  let stopped = 0;
   const run = (
     command: "login" | "logout" | "whoami",
     args: string[] = [],
@@ -119,12 +121,18 @@ function setup() {
         },
       },
       openVault: async () => vault,
+      offerBrowser: (url) => {
+        offered.push(url);
+        return () => void stopped++;
+      },
     });
   return {
     run,
     out,
     err,
     waits,
+    offered,
+    stopped: () => stopped,
     text: () => [...out, ...err].join("\n"),
     session: (): Session | null => vault.get(),
     seed: (session: Session) => vault.set(session),
@@ -161,6 +169,11 @@ describe("account commands", () => {
     });
     expect(cli.waits).toEqual([1000, 1000, 6000]);
     expect(cli.text()).toContain("ABCD-EFGH");
+    expect(cli.offered).toEqual([`${service.url}/activate`]);
+    expect(cli.stopped()).toBe(1);
+    expect(cli.text()).toContain("Press Enter");
+    expect(cli.out.at(-1)).toContain("Organization: org-a");
+    expect(cli.out.at(-1)).not.toContain("user_a");
     expect(cli.text()).not.toMatch(/secret/);
     const device = service.requests.find((entry) => entry.path === "/device");
     expect(device?.form).toEqual({
@@ -228,6 +241,8 @@ describe("account commands", () => {
     const cli = setup();
     service.tokenAnswers.push([400, { error: "access_denied" }]);
     await expect(cli.run("login", login(service))).rejects.toThrow(/declined/);
+    // A refused sign-in stops waiting for Enter, so the command can exit.
+    expect(cli.stopped()).toBe(1);
     service.tokenAnswers.push([400, { error: "expired_token" }]);
     await expect(cli.run("login", login(service))).rejects.toThrow(/expired/);
     cli.seed({ server: service.url, clientId: "c", refreshToken: "old" });

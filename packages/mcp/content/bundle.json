@@ -1,5 +1,5 @@
 {
-  "hash": "ffffe57871e9f791f4ecd6be376d599230fa0e369978ca4377d8c783dd3e29a7",
+  "hash": "1eac29c40010acb3425e90690cad60904a9916861de7529aca56df7d8ac6050f",
   "doctrines": [
     {
       "name": "router",
@@ -1777,7 +1777,7 @@
     {
       "id": "command-login",
       "title": "priozar login",
-      "text": "# priozar login\n\nSign in to the hosted service (preview)\n\nSigns this computer in to a hosted Priozar service by confirming a code in your browser. Priozar works without an account: only run this if you were given a server and a client ID.\n\n## Usage\n\n```text\npriozar login [--server <url>] [--client-id <id>]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--server` | `<url>` | no | The service origin. Defaults to PRIOZAR_CLOUD_URL. |\n| `--client-id` | `<id>` | no | The public sign-in client ID. Defaults to PRIOZAR_CLOUD_CLIENT_ID. |\n\n## What it does to the project\n\nContacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.\n\n## Notes\n\n- The sign-in is kept in the operating-system credential store. Priozar never writes tokens to a file.\n- A sign-in proves who you are. It approves nothing.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
+      "text": "# priozar login\n\nSign in to the hosted service (preview)\n\nSigns this computer in to a hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account: only run this if you were given a server and a client ID.\n\n## Usage\n\n```text\npriozar login [--server <url>] [--client-id <id>]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--server` | `<url>` | no | The service origin. Defaults to PRIOZAR_CLOUD_URL. |\n| `--client-id` | `<id>` | no | The public sign-in client ID. Defaults to PRIOZAR_CLOUD_CLIENT_ID. |\n\n## What it does to the project\n\nContacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.\n\n## Notes\n\n- The sign-in is kept in the operating-system credential store. Priozar never writes tokens to a file.\n- A sign-in proves who you are. It approves nothing.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
     },
     {
       "id": "command-logout",
