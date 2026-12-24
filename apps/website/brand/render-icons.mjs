@@ -26,14 +26,13 @@ const socket = new WebSocket(
 await new Promise((resolve) => (socket.onopen = resolve));
 const source = readFileSync(path.join(here, "logo-source.png"));
 
-const draw = `async (size, background) => {
+const draw = `async (size) => {
   const image = new Image();
   image.src = "data:image/png;base64,${source.toString("base64")}";
   await image.decode();
   const canvas = new OffscreenCanvas(size, size);
   const context = canvas.getContext("2d");
   context.imageSmoothingQuality = "high";
-  if (background) { context.fillStyle = background; context.fillRect(0, 0, size, size); }
   const scale = size / Math.max(image.width, image.height);
   const width = image.width * scale, height = image.height * scale;
   context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
@@ -44,7 +43,7 @@ const draw = `async (size, background) => {
 }`;
 
 let id = 0;
-const render = (size, background = null) =>
+const render = (size) =>
   new Promise((resolve) => {
     socket.onmessage = (event) =>
       resolve(
@@ -55,7 +54,7 @@ const render = (size, background = null) =>
         id: ++id,
         method: "Runtime.evaluate",
         params: {
-          expression: `(${draw})(${size}, ${JSON.stringify(background)})`,
+          expression: `(${draw})(${size})`,
           awaitPromise: true,
           returnByValue: true,
         },
@@ -65,10 +64,7 @@ const render = (size, background = null) =>
 
 writeFileSync(path.join(out, "logo.png"), await render(512));
 writeFileSync(path.join(out, "favicon.png"), await render(48));
-writeFileSync(
-  path.join(out, "apple-touch-icon.png"),
-  await render(180, "#0b0326"),
-);
+writeFileSync(path.join(out, "apple-touch-icon.png"), await render(180));
 // An .ico file may simply wrap a PNG.
 const png = await render(32);
 const header = Buffer.alloc(22);

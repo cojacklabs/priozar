@@ -49,7 +49,8 @@ the website service. Leave both unset in production.
 ## Logo
 
 `brand/logo-source.png` is the supplied artwork, cut to the tile with a
-transparent surround. `brand/render-icons.mjs` writes the icons in `public/`
+transparent surround. Every icon keeps those corners clear, including the touch
+icon, which some browsers show in their tabs. `brand/render-icons.mjs` writes the icons in `public/`
 from it. Set `CHROME` if Chrome is not in the macOS Applications folder.
 
 ## Theme

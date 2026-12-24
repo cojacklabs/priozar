@@ -226,8 +226,23 @@ main {
   text-decoration: none;
 }
 
-.wordmark span {
-  color: var(--pink);
+/* The wordmark takes its colours and slanted cursor from the logo. */
+.wordmark .name {
+  background: linear-gradient(var(--accent) 45%, var(--blue) 85%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Drawn as a bar so its end can slant; the underscore stays in the text. */
+.wordmark .cursor {
+  display: inline-block;
+  overflow: hidden;
+  width: 0.75em;
+  height: 0.2em;
+  margin-left: 0.08em;
+  background: var(--pink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.14em) 100%, 0 100%);
+  color: transparent;
 }
 
 .site-footer {
