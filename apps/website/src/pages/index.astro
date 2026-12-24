@@ -15,12 +15,15 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
   <script slot="head" type="application/ld+json" set:html={structuredData} />
   <div class="home">
     <section class="hero" aria-labelledby="intro">
-      <h1 id="intro">Start a project or pick up where you left off.</h1>
+      <h1 id="intro">
+        Start a <span class="highlight">project</span> or pick up where you left
+        off<span class="stop">.</span>
+      </h1>
       <p class="intro">{description}</p>
     </section>
     <section id="setup" aria-labelledby="action">
       <p class="lede" id="action">Paste this into AI to get started.</p>
-      <pre data-prompt><span class="prompt-text" role="region" aria-label="Priozar setup prompt" tabindex="0">{PROMPT_LINES.map((line, index) => <span class="line">{index ? " " : ""}{line}</span>)}</span></pre>
+      <pre data-prompt><span class="prompt-text" role="region" aria-label="Priozar setup prompt" tabindex="0">{PROMPT_LINES.map((line, index) => <span class={line.startsWith("http") ? "line url" : "line"}>{index ? " " : ""}{line}</span>)}</span></pre>
       <p class="muted">If your AI can’t open links, share the <a href="/agents">agent guide</a> and <a href="/connect.md">connection settings</a>.</p>
     </section>
   </div>
@@ -29,18 +32,25 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
 <style>
   .home {
     max-width: 46rem;
-    margin: clamp(1rem, 10vw - 2rem, 7rem) auto;
+    margin: clamp(1rem, 10vw - 2rem, 5rem) auto;
   }
   h1 {
-    font-size: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
+    font-size: clamp(1.625rem, 5vw, 3rem);
     text-wrap: balance;
     margin: 0 0 1rem;
   }
+  .highlight {
+    color: var(--accent);
+  }
+  .stop {
+    color: var(--pink);
+  }
   .intro {
+    max-width: 40rem;
     color: var(--muted);
     font-size: clamp(1rem, 0.9rem + 0.45vw, 1.2rem);
     text-wrap: pretty;
-    margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+    margin: 0 0 2rem;
   }
   .lede {
     color: var(--text);
@@ -49,88 +59,86 @@ const structuredData = JSON.stringify(homeStructuredData(description)).replace(
     font-size: 1rem;
     margin: 0 0 1rem;
   }
+  /* A gradient border with a cut corner: the block paints the rim and the
+     span inside paints the panel, each clipped to match. */
   #setup pre {
-    background: var(--panel);
-    padding: clamp(12px, 3vw, 24px);
+    margin: 0;
+    padding: 1px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--rim);
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      0 100%
+    );
     font: 400 0.875rem/1.6 var(--mono);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    white-space: normal;
     user-select: all;
   }
   .prompt-text {
     display: block;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border-radius: 7px;
+    background: var(--panel);
+    clip-path: polygon(
+      0 0,
+      calc(100% - 11.6px) 0,
+      100% 11.6px,
+      100% 100%,
+      0 100%
+    );
+  }
+  /* Drawn inside, where the clipped corner cannot cut it off. */
+  .prompt-text:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -6px;
   }
   .line {
+    display: block;
     font: inherit;
+    overflow-wrap: anywhere;
   }
-  @media (min-width: 600px) {
-    .home {
-      max-width: 56rem;
-    }
-    .hero {
-      max-width: 46rem;
-    }
-    #setup pre {
-      display: grid;
-      align-items: center;
-      min-height: 56px;
-      padding: 8px 56px 8px 12px;
-      font-size: clamp(0.75rem, 1.4vw, 0.875rem);
-      white-space: normal;
-      text-rendering: geometricPrecision;
-    }
-    #setup :global(.copyable button) {
-      top: 50%;
-      right: 8px;
-      transform: translateY(-50%);
-    }
-    #setup :global(.copyable button .label) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
+  .url {
+    color: var(--accent);
   }
-  /* Proportional type fits the full prompt on narrow tablets without scrolling. */
-  @media (min-width: 600px) and (max-width: 879px) {
-    #setup pre {
-      font-family: var(--sans);
-      font-size: clamp(0.6875rem, 1.8vw, 0.875rem);
-      letter-spacing: -0.025em;
-    }
+  #setup :global(.copyable button) {
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    height: auto;
+    min-height: 48px;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+    font: 600 1rem var(--mono);
+    color: var(--background);
+    background: var(--accent);
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      8px 100%,
+      0 calc(100% - 8px)
+    );
   }
-  @media (max-width: 599px) {
-    #setup :global(.copyable button) {
-      position: static;
-      display: flex;
-      justify-content: center;
-      gap: 0.6rem;
-      width: 100%;
-      height: auto;
-      min-height: 48px;
-      padding: 0.5rem;
-      overflow-wrap: anywhere;
-      font: 600 1rem var(--mono);
-      color: var(--background);
-      background: var(--accent);
-      border: 0;
-    }
-    #setup :global(.copyable button:hover) {
-      background: var(--text);
-    }
-    .prompt-text {
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent) var(--panel);
-    }
-    .line {
-      display: block;
-      white-space: nowrap;
-      width: max-content;
-    }
+  #setup :global(.copyable button:hover) {
+    background: var(--text);
+  }
+  /* Unclipped while focused, so the outline around the button shows. */
+  #setup :global(.copyable button:focus-visible) {
+    clip-path: none;
+    box-shadow: inset 0 0 0 3px var(--background);
   }
   .muted a {
     display: inline-block;
