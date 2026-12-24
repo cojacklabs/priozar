@@ -48,7 +48,7 @@ export function secureUrl(value: string, what: string): URL {
   return url;
 }
 
-async function call(
+export async function call(
   network: AccountNetwork,
   url: URL,
   init: RequestInit = {},
