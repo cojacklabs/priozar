@@ -126,7 +126,7 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
           { name: "<memory-id>", description: "For example memory.rules." },
         ],
         effects:
-          "Prints a link. This command approves nothing: you sign in again in the browser and decide there.",
+          "Prints a link. At a terminal, press Enter to open it. This command approves nothing: you sign in again in the browser and decide there.",
       },
     ],
     effects:
