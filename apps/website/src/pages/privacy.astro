@@ -18,6 +18,26 @@ import Layout from "../layouts/Layout.astro";
       It briefly keeps the caller's address in memory to limit request rates. It
       is never written to disk by the service.
     </p>
+    <h2>Signing in (preview)</h2>
+    <p>
+      Signing in is optional, and the public tools work without it. Only invited
+      organizations can use account tools.
+    </p>
+    <p>
+      WorkOS, our sign-in provider, handles sign-in and keeps the account details
+      you give it, such as your email address. When you use an account tool, the
+      service checks your user and organization with WorkOS. It stores which
+      WorkOS organization belongs to which Priozar organization. It collects no
+      project files or memory.
+    </p>
+    <p>
+      The signed-in service logs the route, status and duration of each request.
+      It logs no request bodies, headers, addresses or identities.
+    </p>
+    <p>
+      The command line keeps your sign-in in the operating system's credential
+      store. <code>priozar logout</code> removes it.
+    </p>
     <h2>This website</h2>
     <p>
       The site sets no cookies and has no analytics. Its pages load nothing from

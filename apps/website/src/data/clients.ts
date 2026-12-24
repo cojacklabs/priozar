@@ -40,7 +40,7 @@ export const CLIENTS: readonly Client[] = [
       },
     ],
     steps: [
-      "For Claude chat, open Connectors → Add → Custom → Web and paste the address. No sign-in is needed.",
+      "For Claude chat, open Connectors → Add → Custom → Web and paste the address. The public tools need no sign-in.",
       "In Claude Code, run the local command in your project folder, then check the connection with /mcp.",
       "Use the hosted address where nothing can run on your machine. It only answers questions and checks files you give it.",
     ],

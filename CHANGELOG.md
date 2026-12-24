@@ -7,7 +7,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-**Breaking** — One set of names, and no migration commands.
+## [0.4.1] - 2026-12-24
+
+**Breaking** — One set of names, no migration commands, and optional sign-in.
 
 ### Removed
 
@@ -37,6 +39,8 @@ All notable changes to this project will be documented in this file.
 
 - `priozar login`, `logout` and `whoami` sign in to a hosted Priozar service
   (preview). Priozar still works without an account.
+- `https://mcp.priozar.sh/mcp` accepts an optional sign-in (preview). The public
+  tools work without it. Only invited organizations can use the account tools.
 
 ## [0.4.0] - 2026-12-23
 
