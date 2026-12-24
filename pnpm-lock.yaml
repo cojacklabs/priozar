@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@cojacklabs/priozar-core':
-        specifier: ^0.4.0
+        specifier: ^0.4.1
         version: link:packages/core
       '@cojacklabs/priozar-protocol':
-        specifier: ^0.4.0
+        specifier: ^0.4.1
         version: link:packages/protocol
       '@cojacklabs/priozar-sdk':
-        specifier: ^0.4.0
+        specifier: ^0.4.1
         version: link:packages/sdk
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
@@ -152,7 +152,7 @@ importers:
   packages/core:
     dependencies:
       '@cojacklabs/priozar-protocol':
-        specifier: ^0.4.0
+        specifier: ^0.4.1
         version: link:../protocol
       zod:
         specifier: ^4.6.6
@@ -240,10 +240,10 @@ importers:
   packages/sdk:
     dependencies:
       '@cojacklabs/priozar-core':
-        specifier: ^0.4.0
+        specifier: ^0.4.1
         version: link:../core
       '@cojacklabs/priozar-protocol':
-        specifier: ^0.4.0
+        specifier: ^0.4.1
         version: link:../protocol
     devDependencies:
       prettier:

@@ -1,5 +1,5 @@
 {
-  "hash": "612b045b615b84ff2dbffeffe09d1c7a5d874bb2dbd0dcdb4a449a997965c80b",
+  "hash": "e8ecabf77fe76db6aafc710d955569e0c793000534c258fd4bcb48bccf95560f",
   "doctrines": [
     {
       "name": "router",
@@ -2117,6 +2117,36 @@
         {
           "level": "none",
           "text": "Otherwise, existing project memory needs no migration."
+        }
+      ]
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-24",
+      "actions": [
+        {
+          "level": "required",
+          "text": "If a project's state is in a folder other than `.priozar/`, run `priozar migrate` and then `priozar migrate brand` with Priozar 0.4.0 before you upgrade, then `priozar check --install --agent <agent>` for each agent you use. Back up the repository first."
+        },
+        {
+          "level": "required",
+          "text": "If your home folder has no `.priozar/` folder but has the one Priozar used before 0.1.0, rename it to `.priozar/`. It holds your list of projects and your personal profile."
+        },
+        {
+          "level": "required",
+          "text": "Replace the deprecated command name, environment variables, configuration file name and SDK or protocol aliases in your own scripts and MCP client settings."
+        },
+        {
+          "level": "required",
+          "text": "If a work item's `--include` patterns name the state folder a project had before it moved to `.priozar/`, create the work again with `.priozar/` patterns. The two names are no longer treated as one folder, and paths already recorded in project memory keep the old name."
+        },
+        {
+          "level": "recommended",
+          "text": "Run `priozar check --install --agent <agent>` for each agent you use, to rename its rule file."
+        },
+        {
+          "level": "recommended",
+          "text": "If you use Priozar Agent, enter the provider credential again with `priozar-agent credentials set openai`."
         }
       ]
     }

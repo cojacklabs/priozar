@@ -3,7 +3,7 @@
 `@cojacklabs/priozar-mcp` is the Priozar Model Context Protocol server library.
 It builds a transport-neutral MCP server whose tools are all read-only, so the
 same code can run on a developer's machine over stdio and as the hosted,
-anonymous service at `mcp.priozar.sh`.
+anonymous service. The hosted address is `mcp.priozar.sh`.
 
 Status: the server, content and input tools, the `priozar-mcp` stdio command
 and the stateless Streamable HTTP handler exist. The hosted service that mounts
