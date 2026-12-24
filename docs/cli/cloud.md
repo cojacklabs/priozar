@@ -113,7 +113,7 @@ priozar cloud review <memory-id>
 | ------------- | ------------------------- |
 | `<memory-id>` | For example memory.rules. |
 
-**What it does:** Prints a link. This command approves nothing: you sign in again in the browser and decide there.
+**What it does:** Prints a link. At a terminal, press Enter to open it. This command approves nothing: you sign in again in the browser and decide there.
 
 ---
 

@@ -118,11 +118,16 @@ async function setup(overrides: Record<string, [number, unknown]> = {}) {
   };
   const stdout: string[] = [];
   const stderr: string[] = [];
+  const offered: string[] = [];
   const run = async (...args: string[]) =>
     runCloudCommand({
       args,
       startDirectory: root,
       network: defaultNetwork,
+      offerBrowser: (page) => {
+        offered.push(page);
+        return Promise.resolve();
+      },
       openVault: async () => ({
         probe() {},
         get: () => session,
@@ -136,6 +141,7 @@ async function setup(overrides: Record<string, [number, unknown]> = {}) {
     });
   const link = path.join(root, ".priozar", "cloud.json");
   return {
+    offered,
     run,
     root,
     link,
@@ -232,7 +238,9 @@ describe("priozar cloud", () => {
     const t = await setup();
     await t.run("link", "demo");
     expect(await t.run("review", "memory.rules")).toBe(0);
-    expect(t.stdout.at(-1)).toContain(`${t.url}/review/`);
+    expect(t.stdout.at(-2)).toContain(`${t.url}/review/`);
+    expect(t.stdout.at(-1)).toContain("Press Enter");
+    expect(t.offered).toEqual([`${t.url}/review/${"a".repeat(43)}`]);
     expect(t.requests.at(-1)!.body).toBe("");
   });
 

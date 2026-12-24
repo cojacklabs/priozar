@@ -3,6 +3,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import type { CliOutput } from "../../apps/core-cli/src/router.js";
+import { openAfterEnter } from "../account/browser.js";
 import {
   projectFolder,
   readLink,
@@ -35,6 +36,7 @@ export interface CloudCommandOptions {
   startDirectory: string;
   network?: AccountNetwork;
   openVault?: () => Promise<SessionVault>;
+  offerBrowser?: (url: string) => Promise<void> | null;
 }
 
 // What each subcommand takes: positional arguments, then switches.
@@ -116,6 +118,7 @@ export async function runCloudCommand({
   startDirectory,
   network = defaultNetwork,
   openVault = openSessionVault,
+  offerBrowser = openAfterEnter,
 }: CloudCommandOptions): Promise<ExitCode> {
   const usage = (message = 'Run "priozar help cloud" for usage.') => {
     output.stderr(message);
@@ -226,5 +229,10 @@ export async function runCloudCommand({
   output.stdout(
     `Open ${review.url}\nand sign in again to approve or reject. The link works until ${new Date(review.expiresAt).toLocaleTimeString()}.\nThis command approves nothing.`,
   );
+  const opened = offerBrowser(review.url);
+  if (opened) {
+    output.stdout("Press Enter to open it in your browser, or Ctrl+C to skip.");
+    await opened;
+  }
   return EXIT_CODE.success;
 }

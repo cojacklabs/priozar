@@ -33,3 +33,25 @@ export function openOnEnter(url: string): (() => void) | null {
     process.stdin.pause();
   };
 }
+
+/**
+ * For a command with nothing else to wait for: opens the page once Enter is
+ * pressed, then lets the command end. Null when there is no terminal.
+ */
+export function openAfterEnter(url: string): Promise<void> | null {
+  if (!process.stdin.isTTY || !process.stdout.isTTY) return null;
+  return new Promise((resolve) => {
+    const finish = (pressed: boolean) => {
+      process.stdin.off("data", onData);
+      process.stdin.off("end", onEnd);
+      process.stdin.pause();
+      if (pressed) openInBrowser(url);
+      resolve();
+    };
+    const onData = () => finish(true);
+    const onEnd = () => finish(false);
+    process.stdin.on("data", onData);
+    process.stdin.on("end", onEnd);
+    process.stdin.resume();
+  });
+}
