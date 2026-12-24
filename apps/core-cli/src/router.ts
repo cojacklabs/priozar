@@ -11,6 +11,9 @@ export interface CliDependencies {
   launchAgent?(args: readonly string[]): Promise<ExitCode | undefined>;
   commands: {
     add(args: readonly string[]): Promise<ExitCode>;
+    login?(args: readonly string[]): Promise<ExitCode>;
+    logout?(args: readonly string[]): Promise<ExitCode>;
+    whoami?(args: readonly string[]): Promise<ExitCode>;
     artifact?(args: readonly string[]): Promise<ExitCode>;
     check(args: readonly string[]): Promise<ExitCode>;
     context(args: readonly string[]): Promise<ExitCode>;
@@ -302,6 +305,13 @@ export async function runCli(
     case "planning":
       return dependencies.commands.planning
         ? dependencies.commands.planning(commandArgs)
+        : EXIT_CODE.usage;
+
+    case "login":
+    case "logout":
+    case "whoami":
+      return dependencies.commands[command]
+        ? dependencies.commands[command](commandArgs)
         : EXIT_CODE.usage;
 
     case "add":

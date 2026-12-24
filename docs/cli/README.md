@@ -99,6 +99,9 @@ A value that starts with `--` is read as a switch, so word values so they do not
 | [`credentials`](credentials.md) | Manage local Agent provider credentials                                |
 | [`version`](version.md)         | Show the installed Priozar version                                     |
 | [`help`](help.md)               | Show this command reference                                            |
+| [`login`](login.md)             | Sign in to the hosted service (preview)                                |
+| [`logout`](logout.md)           | Sign out of the hosted service                                         |
+| [`whoami`](whoami.md)           | Show the signed-in account                                             |
 
 For the walkthroughs and the reasoning behind the commands, see the [CLI reference](../PRIOZAR_CLI_REFERENCE.md).
 

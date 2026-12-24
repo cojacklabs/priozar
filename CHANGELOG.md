@@ -32,6 +32,11 @@ All notable changes to this project will be documented in this file.
 - **Recommended:** Run `priozar check --install --agent <agent>` for each agent you use, to rename its rule file.
 - **Recommended:** If you use Priozar Agent, enter the provider credential again with `priozar-agent credentials set openai`.
 
+### Added
+
+- `priozar login`, `logout` and `whoami` sign in to a hosted Priozar service
+  (preview). Priozar still works without an account.
+
 ## [0.4.0] - 2026-12-23
 
 **Standalone downloads** — Install Priozar without npm.
