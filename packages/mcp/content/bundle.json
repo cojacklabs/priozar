@@ -1,5 +1,5 @@
 {
-  "hash": "d76674f708e57c734855e13c1918e1a053966726343ca27e7893c2c58baa94a1",
+  "hash": "4158851269008fa4f1fb8a73fb56e45782e248e29183f1e627053162bc662507",
   "doctrines": [
     {
       "name": "router",
@@ -2164,6 +2164,11 @@
           "text": "No project changes are needed. To try hosted memory, run `priozar login`, then `priozar cloud link` in your project."
         }
       ]
+    },
+    {
+      "version": "0.4.3-beta.1",
+      "date": "2026-12-25",
+      "actions": [{ "level": "none", "text": "No project changes are needed." }]
     }
   ],
   "instructions": [

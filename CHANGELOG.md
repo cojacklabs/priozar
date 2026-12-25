@@ -7,6 +7,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.3-beta.1] - 2026-12-25
+
+**Clearer sign-in** — See which account you are using, and sign in through a
+shaky connection.
+
 ### Changed
 
 - `priozar login` and `priozar whoami` show your email address and account
@@ -18,6 +23,12 @@ All notable changes to this project will be documented in this file.
 
 - `priozar login` no longer gives up on one dropped connection. It tries again,
   and if it still cannot connect it says what went wrong.
+
+### Upgrade
+
+- **None:** No project changes are needed.
+
+This is a beta. Install it with `npm install --global @cojacklabs/priozar@beta`.
 
 ## [0.4.2] - 2026-12-24
 
