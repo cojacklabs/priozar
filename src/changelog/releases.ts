@@ -11,16 +11,30 @@ export interface Release {
   sections: ReleaseSection[];
 }
 
-const HEADING = /^## \[(\d+\.\d+\.\d+)\](?: - (\d{4}-\d{2}-\d{2}))?\s*$/;
+/** `X.Y.Z`, or a pre-release such as `X.Y.Z-beta.1`. */
+export const VERSION_PATTERN = String.raw`\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?`;
 
-function compareVersions(left: string, right: string): number {
-  const a = left.split(".").map(Number);
-  const b = right.split(".").map(Number);
+const HEADING = new RegExp(
+  String.raw`^## \[(${VERSION_PATTERN})\](?: - (\d{4}-\d{2}-\d{2}))?\s*$`,
+);
+
+/** Semantic Versioning order: alpha, beta and rc come before the release. */
+export function compareVersions(left: string, right: string): number {
+  const [leftCore = "", leftPre] = left.split("-");
+  const [rightCore = "", rightPre] = right.split("-");
+  const a = leftCore.split(".").map(Number);
+  const b = rightCore.split(".").map(Number);
   for (let index = 0; index < 3; index += 1) {
     const difference = (a[index] ?? 0) - (b[index] ?? 0);
     if (difference !== 0) return difference;
   }
-  return 0;
+  if (leftPre === rightPre) return 0;
+  if (leftPre === undefined) return 1;
+  if (rightPre === undefined) return -1;
+  const [leftStage = "", leftNumber] = leftPre.split(".");
+  const [rightStage = "", rightNumber] = rightPre.split(".");
+  if (leftStage !== rightStage) return leftStage < rightStage ? -1 : 1;
+  return Number(leftNumber) - Number(rightNumber);
 }
 
 /**

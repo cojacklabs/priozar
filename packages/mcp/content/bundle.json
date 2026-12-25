@@ -1,5 +1,5 @@
 {
-  "hash": "fd60bfb384c744d53ce4251d34d4b85570aa5a36ce3fd79795c0a1cd952dc741",
+  "hash": "ab01e4df7e5a21a4c987ea762aabd4b7e31fead520dd2b1a1662c0d3ed20a84b",
   "doctrines": [
     {
       "name": "router",
@@ -1777,7 +1777,7 @@
     {
       "id": "command-login",
       "title": "priozar login",
-      "text": "# priozar login\n\nSign in to the hosted service (preview)\n\nSigns this computer in to the hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account, and the hosted service is a preview for invited people.\n\n## Usage\n\n```text\npriozar login [--server <url>]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--server` | `<url>` | no | Another service's origin. Defaults to PRIOZAR_CLOUD_URL, then https://mcp.priozar.sh. |\n\n## What it does to the project\n\nContacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.\n\n## Notes\n\n- The sign-in is kept in the operating-system credential store. Priozar never writes tokens to a file.\n- A sign-in proves who you are. It approves nothing.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
+      "text": "# priozar login\n\nSign in to the hosted service (preview)\n\nSigns this computer in to the hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account, and the hosted service is a preview for invited people.\n\n## Usage\n\n```text\npriozar login [--server <url>]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--server` | `<url>` | no | Another service's origin. Defaults to PRIOZAR_CLOUD_URL, then https://mcp.priozar.sh. |\n\n## What it does to the project\n\nContacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.\n\n## Notes\n\n- The sign-in is kept in the operating-system credential store. Priozar never writes tokens to a file.\n- A sign-in proves who you are. It approves nothing.\n- Shows your email address and account status, as the service reports them. The address is not stored.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
     },
     {
       "id": "command-logout",
@@ -1897,7 +1897,7 @@
     {
       "id": "command-whoami",
       "title": "priozar whoami",
-      "text": "# priozar whoami\n\nShow the signed-in account\n\nAsks the hosted service who this computer is signed in as, and in which organization.\n\n## Usage\n\n```text\npriozar whoami [--json]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--json` | none | no | Print the result as JSON. |\n\n## What it does to the project\n\nRenews the stored sign-in and contacts the service. Changes no project files.\n\n## Notes\n\n- Exit status is not zero when you are not signed in.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
+      "text": "# priozar whoami\n\nShow the signed-in account\n\nAsks the hosted service who this computer is signed in as: email address, account status and organization.\n\n## Usage\n\n```text\npriozar whoami [--json]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--json` | none | no | Print the result as JSON. |\n\n## What it does to the project\n\nRenews the stored sign-in and contacts the service. Changes no project files.\n\n## Notes\n\n- Exit status is not zero when you are not signed in.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
     },
     {
       "id": "command-why",
@@ -2164,6 +2164,11 @@
           "text": "No project changes are needed. To try hosted memory, run `priozar login`, then `priozar cloud link` in your project."
         }
       ]
+    },
+    {
+      "version": "0.4.3",
+      "date": "2026-12-25",
+      "actions": [{ "level": "none", "text": "No project changes are needed." }]
     }
   ],
   "instructions": [

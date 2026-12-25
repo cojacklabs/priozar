@@ -25,10 +25,18 @@ export const PACKAGES = [
 ];
 
 export function versionFromTag(tag) {
-  const match = /^v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/.exec(tag);
-  if (!match) throw new Error(`"${tag}" is not a release tag like v0.2.1`);
+  const match =
+    /^v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:alpha|beta|rc)\.[1-9]\d*)?)$/.exec(
+      tag,
+    );
+  if (!match)
+    throw new Error(`"${tag}" is not a release tag like v0.2.1 or v0.3.0-beta.1`);
   return match[1];
 }
+
+// A pre-release goes under its own npm tag, so `npm install` keeps giving the
+// stable release.
+const distTag = (version) => version.split("-")[1]?.split(".")[0];
 
 function manifestInside(tarball) {
   const text = execFileSync("tar", ["-xzOf", tarball, "package/package.json"], {
@@ -72,6 +80,8 @@ function main(argv) {
   const steps = plan(dir, tag);
   for (const step of steps) {
     const args = ["publish", step.tarball, "--access", "public"];
+    const channel = distTag(step.version);
+    if (channel) args.push("--tag", channel);
     if (mode === "--print") {
       console.log(`npm ${args.join(" ")}   # ${step.name}@${step.version}`);
     } else if (mode === "--dry-run") {

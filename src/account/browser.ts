@@ -1,6 +1,18 @@
 import { spawn } from "node:child_process";
 
 /**
+ * An address a terminal can open on Cmd+click or Ctrl+click (the OSC 8
+ * hyperlink). Terminals without it show the address alone. Only pass a checked
+ * address with no control characters.
+ */
+export function link(
+  url: string,
+  terminal = Boolean(process.stdout.isTTY),
+): string {
+  return terminal ? `\x1b]8;;${url}\x1b\\${url}\x1b]8;;\x1b\\` : url;
+}
+
+/**
  * Opens a page in the default browser. The address is one argument to a fixed
  * program, never part of a shell command.
  */

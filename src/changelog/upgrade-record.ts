@@ -4,6 +4,7 @@ import path from "node:path";
 import { z } from "zod";
 
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
+import { VERSION_PATTERN } from "./releases.js";
 
 /**
  * The Priozar version a project last reviewed its upgrade actions at. It is a
@@ -12,7 +13,7 @@ import { resolveStateDirectoryPath } from "../core/state-directory.js";
  */
 const recordSchema = z.object({
   schemaVersion: z.literal(1),
-  reviewedVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
+  reviewedVersion: z.string().regex(new RegExp(`^${VERSION_PATTERN}$`)),
   reviewedAt: z.string(),
 });
 

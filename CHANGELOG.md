@@ -7,6 +7,31 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-25
+
+**Clearer sign-in** — See which account you are using, and sign in through a
+shaky connection.
+
+### Changed
+
+- `priozar login` and `priozar whoami` show your email address and account
+  status, as the service reports them. The address is not stored.
+- `priozar login` names the account the service refused, and says how to sign in
+  with another one.
+- The sign-in and review links can be opened with Cmd+click or Ctrl+click in
+  terminals that support hyperlinks.
+
+### Fixed
+
+- `priozar cloud propose --replace-pending` no longer fails when nothing is
+  waiting to be replaced.
+- `priozar login` no longer gives up on one dropped connection. It tries again,
+  and if it still cannot connect it says what went wrong.
+
+### Upgrade
+
+- **None:** No project changes are needed.
+
 ## [0.4.2] - 2026-12-24
 
 **Hosted project memory** — Propose from the terminal, approve in the browser

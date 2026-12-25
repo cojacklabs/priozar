@@ -48,24 +48,47 @@ export function secureUrl(value: string, what: string): URL {
   return url;
 }
 
+/** A short reason such as ETIMEDOUT, never text a server wrote. */
+function reason(error: unknown): string {
+  const code = (error as { cause?: { code?: unknown } } | null)?.cause?.code;
+  if (typeof code === "string" && /^[A-Z0-9_]{1,64}$/.test(code))
+    return ` (${code})`;
+  return (error as Error | null)?.name === "TimeoutError" ? " (timed out)" : "";
+}
+
+/**
+ * One request. Pass more than one attempt only when sending it twice is safe:
+ * never for a refresh token or a change to hosted data.
+ */
 export async function call(
   network: AccountNetwork,
   url: URL,
   init: RequestInit = {},
+  attempts = 1,
 ): Promise<{ status: number; body: unknown }> {
   let response: Response;
-  try {
-    response = await network.fetch(url, {
-      ...init,
-      redirect: "error",
-      signal: AbortSignal.timeout(10_000),
-    });
-  } catch {
-    throw accountError(`Could not reach ${url.host}.`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      response = await network.fetch(url, {
+        ...init,
+        redirect: "error",
+        signal: AbortSignal.timeout(10_000),
+      });
+      break;
+    } catch (error) {
+      if (attempt >= attempts)
+        throw accountError(`Could not reach ${url.host}${reason(error)}.`);
+      await network.sleep(attempt * 1000);
+    }
   }
   const body: unknown = await response.json().catch(() => null);
   return { status: response.status, body };
 }
+
+/** For requests that are safe to send again. */
+const ATTEMPTS = 3;
+/** Failed checks in a row before waiting for approval is given up. */
+const POLL_FAILURES = 6;
 
 const form = (fields: Record<string, string>): RequestInit => ({
   method: "POST",
@@ -101,6 +124,7 @@ const deviceSchema = z.object({
 const tokenSchema = z.object({
   access_token: z.string().min(1),
   refresh_token: z.string().min(1).max(2048).optional(),
+  id_token: z.string().max(16_384).optional(),
 });
 export type Tokens = z.infer<typeof tokenSchema>;
 
@@ -124,6 +148,8 @@ export async function discover(
   const about = await call(
     network,
     new URL("/.well-known/oauth-protected-resource/mcp", server),
+    {},
+    ATTEMPTS,
   );
   const found = read(resourceSchema, about.body, server.host);
   if (found.resource !== resource)
@@ -138,6 +164,8 @@ export async function discover(
   const answer = await call(
     network,
     new URL(`/.well-known/oauth-authorization-server${path}`, issuer),
+    {},
+    ATTEMPTS,
   );
   const metadata = read(serverSchema, answer.body, issuer.host);
   if (metadata.issuer !== found.authorization_servers[0])
@@ -179,7 +207,12 @@ export async function requestClientId(
   network: AccountNetwork,
   service: SignInService,
 ): Promise<string> {
-  const answer = await call(network, new URL("/cli", service.server));
+  const answer = await call(
+    network,
+    new URL("/cli", service.server),
+    {},
+    ATTEMPTS,
+  );
   if (answer.status !== 200)
     throw accountError(
       `${service.server.host} does not offer command-line sign-in.`,
@@ -200,9 +233,11 @@ export async function deviceSignIn(
     service.deviceEndpoint,
     form({
       client_id: clientId,
-      scope: "openid offline_access",
+      // email names the account in use or refused. It is not stored.
+      scope: "openid email offline_access",
       resource: service.resource,
     }),
+    ATTEMPTS,
   );
   if (started.status !== 200)
     throw accountError(`Sign-in was refused: ${errorCode(started.body)}.`);
@@ -210,22 +245,38 @@ export async function deviceSignIn(
   secureUrl(device.verification_uri, "The verification page");
   const complete = device.verification_uri_complete;
   if (complete) secureUrl(complete, "The verification page");
+  if (complete) secureUrl(complete, "The verification page");
   show(complete ?? device.verification_uri, device.user_code);
 
   const deadline = network.now() + device.expires_in * 1000;
   let interval = device.interval ?? 5;
+  let failures = 0;
   while (network.now() < deadline) {
     await network.sleep(interval * 1000);
-    const answer = await call(
-      network,
-      service.tokenEndpoint,
-      form({
-        grant_type: "urn:ietf:params:oauth:grant-type:device_code",
-        device_code: device.device_code,
-        client_id: clientId,
-        resource: service.resource,
-      }),
-    );
+    // A dropped connection must not throw away a code already approved.
+    let answer;
+    try {
+      answer = await call(
+        network,
+        service.tokenEndpoint,
+        form({
+          grant_type: "urn:ietf:params:oauth:grant-type:device_code",
+          device_code: device.device_code,
+          client_id: clientId,
+          resource: service.resource,
+        }),
+      );
+      if (answer.status >= 500)
+        throw accountError(
+          `${service.tokenEndpoint.host} answered ${answer.status}.`,
+        );
+    } catch (error) {
+      if (++failures < POLL_FAILURES) continue;
+      throw accountError(
+        `${(error as Error).message} Check your network, then run priozar login again.`,
+      );
+    }
+    failures = 0;
     if (answer.status === 200)
       return read(tokenSchema, answer.body, service.tokenEndpoint.host);
     const code = errorCode(answer.body);
@@ -279,18 +330,41 @@ export async function revoke(
   return answer.status === 200;
 }
 
+/**
+ * The address the person signed in with, to name a refused account. It comes
+ * straight from the sign-in server and is only ever shown, never trusted.
+ */
+export function signedInAs(tokens: Tokens): string | undefined {
+  try {
+    const claims = JSON.parse(
+      Buffer.from(tokens.id_token!.split(".")[1]!, "base64url").toString(),
+    ) as { email?: unknown };
+    return typeof claims.email === "string" &&
+      /^[\x21-\x7e]{1,254}$/.test(claims.email)
+      ? claims.email
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function requestAccount(
   network: AccountNetwork,
   service: SignInService,
-  accessToken: string,
+  tokens: Tokens,
 ): Promise<CloudAccount> {
-  const answer = await call(network, new URL("/whoami", service.server), {
-    headers: { authorization: `Bearer ${accessToken}` },
-  });
-  if (answer.status === 403)
+  const answer = await call(
+    network,
+    new URL("/whoami?include=account", service.server),
+    { headers: { authorization: `Bearer ${tokens.access_token}` } },
+    ATTEMPTS,
+  );
+  if (answer.status === 403) {
+    const who = signedInAs(tokens);
     throw accountError(
-      "Signed in, but this account is not an active member of an organization.",
+      `${who ? `Signed in as ${who}, but that` : "Signed in, but this"} account is not an active member of an organization.\nTo use another account, run priozar login and open the link in a private window.`,
     );
+  }
   if (answer.status === 401)
     throw accountError("The service did not accept this sign-in.");
   if (answer.status !== 200)

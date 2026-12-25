@@ -21,7 +21,11 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
     ],
     effects:
       "Contacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.",
-    notes: [STORE, "A sign-in proves who you are. It approves nothing."],
+    notes: [
+      STORE,
+      "A sign-in proves who you are. It approves nothing.",
+      "Shows your email address and account status, as the service reports them. The address is not stored.",
+    ],
   },
   {
     name: "logout",
@@ -38,7 +42,7 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
     summary: "Show the signed-in account",
     group: "Projects and installation",
     description:
-      "Asks the hosted service who this computer is signed in as, and in which organization.",
+      "Asks the hosted service who this computer is signed in as: email address, account status and organization.",
     usage: ["priozar whoami [--json]"],
     options: [{ flag: "--json", description: "Print the result as JSON." }],
     effects:

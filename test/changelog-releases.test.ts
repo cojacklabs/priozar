@@ -2,7 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 
 import { runChangelogCommand } from "../src/commands/changelog.js";
 import { EXIT_CODE } from "../src/core/errors.js";
-import { formatRelease, parseReleases } from "../src/changelog/releases.js";
+import {
+  compareVersions,
+  formatRelease,
+  parseReleases,
+} from "../src/changelog/releases.js";
 
 const SAMPLE = `# Changelog
 
@@ -143,5 +147,31 @@ describe("changelog command", () => {
     await expect(
       runChangelogCommand({ args: ["--nope"], output, startDirectory }),
     ).resolves.toBe(EXIT_CODE.usage);
+  });
+});
+
+describe("pre-releases", () => {
+  it("orders alpha, beta and rc before the release, by number", () => {
+    const ordered = [
+      "0.4.2",
+      "0.4.3-alpha.1",
+      "0.4.3-beta.2",
+      "0.4.3-beta.10",
+      "0.4.3-rc.1",
+      "0.4.3",
+      "0.4.4-beta.1",
+    ];
+    expect([...ordered].reverse().sort(compareVersions)).toEqual(ordered);
+  });
+
+  it("reads pre-release headings and keeps the releases below them", () => {
+    const releases = parseReleases(
+      "## [0.4.3] - 2027-01-03\n\n## [0.4.3-beta.1] - 2027-01-01\n\n## [0.4.2] - 2026-12-24\n",
+    );
+    expect(releases.map((release) => release.version)).toEqual([
+      "0.4.3",
+      "0.4.3-beta.1",
+      "0.4.2",
+    ]);
   });
 });
