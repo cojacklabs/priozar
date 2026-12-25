@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { PRIOZAR_HELP as APP_PRIOZAR_HELP } from "../apps/core-cli/src/help.js";
 import { runCli as runAppCli } from "../apps/core-cli/src/router.js";
+import { VERSION_PATTERN } from "../src/changelog/releases.js";
 import { PRIOZAR_HELP, PRIOZAR_OVERVIEW } from "../src/cli/help.js";
 import { findPackageVersion, main } from "../src/cli/index.js";
 import { runCli } from "../src/cli/router.js";
@@ -76,7 +77,7 @@ describe("foundation CLI router", () => {
       main(["--project", "/tmp/example", "version"], output),
     ).resolves.toBe(EXIT_CODE.success);
     expect(output.stdout).toHaveBeenCalledWith(
-      expect.stringMatching(/^Priozar \d+\.\d+\.\d+$/),
+      expect.stringMatching(new RegExp(`^Priozar ${VERSION_PATTERN}$`)),
     );
     expect(output.stderr).not.toHaveBeenCalled();
   });
