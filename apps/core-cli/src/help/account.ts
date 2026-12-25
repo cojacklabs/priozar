@@ -21,7 +21,11 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
     ],
     effects:
       "Contacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.",
-    notes: [STORE, "A sign-in proves who you are. It approves nothing."],
+    notes: [
+      STORE,
+      "A sign-in proves who you are. It approves nothing.",
+      "Sign-in asks for your email address only to name an account the service refuses. It is not stored.",
+    ],
   },
   {
     name: "logout",

@@ -174,7 +174,7 @@ describe("account commands", () => {
     const device = service.requests.find((entry) => entry.path === "/device");
     expect(device?.form).toEqual({
       client_id: "client-a",
-      scope: "openid offline_access",
+      scope: "openid email offline_access",
       resource: `${service.url}/mcp`,
     });
   });
@@ -197,6 +197,7 @@ describe("account commands", () => {
       output: { stdout: () => {}, stderr: () => {} },
       network: {
         ...defaultNetwork,
+        sleep: async () => {},
         fetch: async (input) => {
           asked.push(String(input));
           throw new Error("offline");
@@ -210,9 +211,12 @@ describe("account commands", () => {
       }),
     });
     await expect(run).rejects.toThrow(/Could not reach mcp.priozar.sh/);
-    expect(asked).toEqual([
-      "https://mcp.priozar.sh/.well-known/oauth-protected-resource/mcp",
-    ]);
+    // Tried three times, and only ever at the hosted service.
+    expect(asked).toEqual(
+      Array(3).fill(
+        "https://mcp.priozar.sh/.well-known/oauth-protected-resource/mcp",
+      ),
+    );
   });
 
   it("says when a service has no command-line sign-in", async () => {
@@ -261,6 +265,49 @@ describe("account commands", () => {
     const cli = setup();
     await expect(cli.run("login", login(service))).rejects.toThrow(
       /not an active member/,
+    );
+    expect(cli.session()).toBeNull();
+  });
+
+  it("names the refused account when the sign-in server says who", async () => {
+    const service = await fake();
+    const claims = Buffer.from(
+      JSON.stringify({ email: "person@example.com" }),
+    ).toString("base64url");
+    service.tokenAnswers.push([
+      200,
+      {
+        access_token: "access",
+        refresh_token: "refresh",
+        id_token: `header.${claims}.signature`,
+      },
+    ]);
+    service.overrides["/whoami"] = [403, { error: "forbidden" }];
+    const cli = setup();
+    await expect(cli.run("login", login(service))).rejects.toThrow(
+      /Signed in as person@example\.com.*not an active member[^]*private window/,
+    );
+    expect(cli.session()).toBeNull();
+  });
+
+  it("keeps waiting through a short network or server failure", async () => {
+    const service = await fake();
+    service.tokenAnswers.push(
+      [503, {}],
+      [502, {}],
+      granted("access", "refresh"),
+    );
+    const cli = setup();
+    expect(await cli.run("login", login(service))).toBe(0);
+    expect(cli.session()?.refreshToken).toBe("refresh");
+  });
+
+  it("gives up after repeated failures and says why", async () => {
+    const service = await fake();
+    for (let i = 0; i < 6; i++) service.tokenAnswers.push([503, {}]);
+    const cli = setup();
+    await expect(cli.run("login", login(service))).rejects.toThrow(
+      /answered 503\. Check your network/,
     );
     expect(cli.session()).toBeNull();
   });

@@ -112,7 +112,7 @@ export async function runAccountCommand({
       clientId,
       refreshToken: tokens.refresh_token,
     };
-    const account = await requestAccount(network, service, tokens.access_token);
+    const account = await requestAccount(network, service, tokens);
     vault.set(session);
     output.stdout(
       `${describeAccount(service.server.host, account.organizationId)}\nNext: run priozar cloud link in your project folder.`,
@@ -160,7 +160,7 @@ export async function runAccountCommand({
   // Saved before anything else can fail: the old token may no longer work.
   if (tokens.refresh_token)
     vault.set({ ...session, refreshToken: tokens.refresh_token });
-  const account = await requestAccount(network, service, tokens.access_token);
+  const account = await requestAccount(network, service, tokens);
   output.stdout(
     flags.has("--json")
       ? JSON.stringify({ server: session.server, ...account }, null, 2)

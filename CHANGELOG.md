@@ -7,6 +7,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- `priozar login` now names the account the service refused, and says how to
+  sign in with another one. To do that, it asks the sign-in server for your
+  email address. The address is shown only in that message and is not stored.
+
+### Fixed
+
+- `priozar login` no longer gives up on one dropped connection. It tries again,
+  and if it still cannot connect it says what went wrong.
+
 ## [0.4.2] - 2026-12-24
 
 **Hosted project memory** — Propose from the terminal, approve in the browser
