@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar",
-  "version": "0.4.3",
+  "version": "0.4.4-beta.1",
   "description": "Priozar: persistent project intelligence, governance and orchestration for AI-assisted software development.",
   "keywords": [
     "priozar",
@@ -64,9 +64,9 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@cojacklabs/priozar-core": "^0.4.3",
-    "@cojacklabs/priozar-protocol": "^0.4.3",
-    "@cojacklabs/priozar-sdk": "^0.4.3",
+    "@cojacklabs/priozar-core": "^0.4.4-beta.1",
+    "@cojacklabs/priozar-protocol": "^0.4.4-beta.1",
+    "@cojacklabs/priozar-sdk": "^0.4.4-beta.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "ajv": "^8.17.1",
     "yaml": "^2.9.0",
