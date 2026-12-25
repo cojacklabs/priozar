@@ -16,7 +16,7 @@ import {
   signedInAs,
   type AccountNetwork,
 } from "../account/oauth.js";
-import { openOnEnter } from "../account/browser.js";
+import { link, openOnEnter } from "../account/browser.js";
 import { openSessionVault, type SessionVault } from "../account/vault.js";
 import { EXIT_CODE, type ExitCode } from "../core/errors.js";
 
@@ -103,7 +103,7 @@ export async function runAccountCommand({
     try {
       tokens = await deviceSignIn(network, service, clientId, (url, code) => {
         output.stdout(
-          `Open ${url}\nand confirm the code ${code}\nApprove only if you started this sign-in.`,
+          `Open ${link(url)}\nand confirm the code ${code}\nApprove only if you started this sign-in.`,
         );
         stopWaiting = offerBrowser(url);
         output.stdout(
