@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [0.4.3-beta.1] - 2026-12-25
+## [0.4.3] - 2026-12-25
 
 **Clearer sign-in** — See which account you are using, and sign in through a
 shaky connection.
@@ -31,8 +31,6 @@ shaky connection.
 ### Upgrade
 
 - **None:** No project changes are needed.
-
-This is a beta. Install it with `npm install --global @cojacklabs/priozar@beta`.
 
 ## [0.4.2] - 2026-12-24
 
