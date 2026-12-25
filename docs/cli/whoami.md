@@ -2,7 +2,7 @@
 
 Show the signed-in account
 
-Asks the hosted service who this computer is signed in as, and in which organization.
+Asks the hosted service who this computer is signed in as: email address, account status and organization.
 
 ## Usage
 

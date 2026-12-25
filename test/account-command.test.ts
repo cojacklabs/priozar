@@ -70,7 +70,7 @@ async function fake(): Promise<Fake> {
         "/token": () =>
           state.tokenAnswers.shift() ?? [400, { error: "invalid_grant" }],
         "/revoke": () => [200, {}],
-        "/whoami": () => [
+        "/whoami?include=account": () => [
           200,
           { subjectId: "user_a", organizationId: "org-a" },
         ],
@@ -237,6 +237,28 @@ describe("account commands", () => {
     expect(await cli.run("login", ["--client-id", "c"])).toBe(2);
   });
 
+  it("shows the email and status the service reports", async () => {
+    const service = await fake();
+    service.tokenAnswers.push(granted("access-2", "refresh-2"));
+    service.overrides["/whoami?include=account"] = [
+      200,
+      {
+        subjectId: "user_a",
+        organizationId: "org-a",
+        status: "active",
+        email: "person@example.com",
+      },
+    ];
+    const cli = setup();
+    cli.seed({ server: service.url, clientId: "c", refreshToken: "refresh-1" });
+
+    expect(await cli.run("whoami")).toBe(0);
+
+    expect(cli.out.at(-1)).toContain(
+      "Email: person@example.com\nStatus: active\nOrganization: org-a",
+    );
+  });
+
   it("keeps the newest refresh token after whoami", async () => {
     const service = await fake();
     service.tokenAnswers.push(granted("access-2", "refresh-2"));
@@ -261,7 +283,10 @@ describe("account commands", () => {
   it("stores nothing when the account is refused", async () => {
     const service = await fake();
     service.tokenAnswers.push(granted("access", "refresh"));
-    service.overrides["/whoami"] = [403, { error: "forbidden" }];
+    service.overrides["/whoami?include=account"] = [
+      403,
+      { error: "forbidden" },
+    ];
     const cli = setup();
     await expect(cli.run("login", login(service))).rejects.toThrow(
       /not an active member/,
@@ -282,7 +307,10 @@ describe("account commands", () => {
         id_token: `header.${claims}.signature`,
       },
     ]);
-    service.overrides["/whoami"] = [403, { error: "forbidden" }];
+    service.overrides["/whoami?include=account"] = [
+      403,
+      { error: "forbidden" },
+    ];
     const cli = setup();
     await expect(cli.run("login", login(service))).rejects.toThrow(
       /Signed in as person@example\.com.*not an active member[^]*private window/,
