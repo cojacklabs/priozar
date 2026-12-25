@@ -60,14 +60,23 @@ export function loadContentBundle(): ContentBundle {
   return bundleSchema.parse(JSON.parse(readFileSync(location, "utf8")));
 }
 
-function compareVersions(left: string, right: string): number {
-  const a = left.split(".").map(Number);
-  const b = right.split(".").map(Number);
+// The same order as src/changelog/releases.ts, which this package cannot import.
+export function compareVersions(left: string, right: string): number {
+  const [leftCore = "", leftPre] = left.split("-");
+  const [rightCore = "", rightPre] = right.split("-");
+  const a = leftCore.split(".").map(Number);
+  const b = rightCore.split(".").map(Number);
   for (let index = 0; index < 3; index += 1) {
     const difference = (a[index] ?? 0) - (b[index] ?? 0);
     if (difference !== 0) return difference;
   }
-  return 0;
+  if (leftPre === rightPre) return 0;
+  if (leftPre === undefined) return 1;
+  if (rightPre === undefined) return -1;
+  const [leftStage = "", leftNumber] = leftPre.split(".");
+  const [rightStage = "", rightNumber] = rightPre.split(".");
+  if (leftStage !== rightStage) return leftStage < rightStage ? -1 : 1;
+  return Number(leftNumber) - Number(rightNumber);
 }
 
 export function names(values: string[]): [string, ...string[]] {
@@ -222,7 +231,7 @@ export function createContentTools(bundle: ContentBundle): ToolDefinition[] {
       inputShape: {
         from: z
           .string()
-          .regex(/^v?\d+\.\d+\.\d+$/)
+          .regex(/^v?\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/)
           .optional(),
       },
       run(input) {

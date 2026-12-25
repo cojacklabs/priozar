@@ -76,12 +76,30 @@ describe("release publish script", () => {
     expect(result.out).toContain("--access public");
   });
 
+  it("publishes a pre-release under its own npm tag, and a release under none", async () => {
+    const beta = await attempt(
+      await packed("0.3.0-beta.1"),
+      "v0.3.0-beta.1",
+      "--print",
+    );
+    expect(beta.ok, beta.err).toBe(true);
+    const lines = beta.out.split("\n").filter(Boolean);
+    expect(lines).toHaveLength(5);
+    for (const line of lines) expect(line).toContain("--tag beta");
+
+    const stable = await attempt(await packed("0.2.1"), "v0.2.1", "--print");
+    expect(stable.out).not.toContain("--tag");
+  });
+
   it("refuses a tag that is not a release tag", async () => {
     const dir = await packed("0.2.1");
     for (const tag of [
       "priozar-v0.2.1",
       "v0.2",
       "v0.2.1-rc1",
+      "v0.2.1-b1",
+      "v0.2.1-beta",
+      "v0.2.1-beta.01",
       "0.2.1",
       "v00.3.13",
       "v0.03.13",
@@ -114,9 +132,11 @@ describe("release publish script", () => {
 describe("release workflow", () => {
   const publishJob = workflow.slice(workflow.indexOf("\n  publish:"));
 
-  it("requires main ancestry before installing dependencies for a tag", () => {
+  it("requires main or beta ancestry before installing dependencies for a tag", () => {
+    expect(workflow).toContain("*-*) branch=beta ;;");
+    expect(workflow).toContain("*) branch=main ;;");
     const check = workflow.indexOf(
-      "git merge-base --is-ancestor HEAD refs/remotes/origin/main",
+      'git merge-base --is-ancestor HEAD "refs/remotes/origin/$branch"',
     );
     expect(check).toBeGreaterThan(workflow.indexOf("fetch-depth: 0"));
     expect(check).toBeLessThan(workflow.indexOf("pnpm install"));

@@ -19,9 +19,15 @@ jobs:
           fetch-depth: 0
 
       # A tag with a matching package version can still point to unreleased code.
-      - name: Require a release commit reachable from main
+      # A pre-release such as v0.3.0-beta.1 is tagged on beta.
+      - name: Require a release commit reachable from main, or beta for a pre-release
         if: startsWith(github.ref, 'refs/tags/')
-        run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-*) branch=beta ;;
+            *) branch=main ;;
+          esac
+          git merge-base --is-ancestor HEAD "refs/remotes/origin/$branch"
 
       # `changeset status` compares with a local main, which a tag lacks.
       - name: Make main available
@@ -310,6 +316,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # An unmarked pre-release would become the download everyone gets.
+          case "$GITHUB_REF_NAME" in
+            *-*)
+              test "$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+                --json isPrerelease --jq .isPrerelease)" = true ||
+                { echo "Mark the $GITHUB_REF_NAME release as a pre-release"; exit 1; }
+              ;;
+          esac
           cp scripts/install.sh scripts/install.ps1 "$RUNNER_TEMP/downloads/"
           cd "$RUNNER_TEMP/downloads"
           sha256sum priozar-* > SHA256SUMS

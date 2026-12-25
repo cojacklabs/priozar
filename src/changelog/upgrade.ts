@@ -1,4 +1,6 @@
-import type { Release } from "./releases.js";
+import { compareVersions, type Release } from "./releases.js";
+
+export { compareVersions };
 
 export type UpgradeLevel = "required" | "recommended" | "none";
 
@@ -20,16 +22,6 @@ const ORDER: Record<UpgradeLevel, number> = {
   recommended: 1,
   none: 2,
 };
-
-export function compareVersions(left: string, right: string): number {
-  const a = left.split(".").map(Number);
-  const b = right.split(".").map(Number);
-  for (let index = 0; index < 3; index += 1) {
-    const difference = (a[index] ?? 0) - (b[index] ?? 0);
-    if (difference !== 0) return difference;
-  }
-  return 0;
-}
 
 /** Reads the `Upgrade` section of one release. Items without a level are recommended. */
 export function upgradeActions(release: Release): UpgradeAction[] {

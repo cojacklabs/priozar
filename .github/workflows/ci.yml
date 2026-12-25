@@ -1,10 +1,10 @@
 name: CI
 
 on:
-  # Runs only for pull requests into main, to save Actions minutes. Run the
-  # checks locally before merging into dev, or start this workflow by hand.
+  # Runs only for pull requests into beta and main, to save Actions minutes. Run
+  # the checks locally before merging into dev, or start this workflow by hand.
   pull_request:
-    branches: [main]
+    branches: [beta, main]
   workflow_dispatch:
 
 jobs:
