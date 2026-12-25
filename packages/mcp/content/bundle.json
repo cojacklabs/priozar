@@ -1,5 +1,5 @@
 {
-  "hash": "fd60bfb384c744d53ce4251d34d4b85570aa5a36ce3fd79795c0a1cd952dc741",
+  "hash": "d43b21419a1f82f16cc4a5f2fc17c67451df82c5bef1b5716163197566fbb5ff",
   "doctrines": [
     {
       "name": "router",
@@ -1777,7 +1777,7 @@
     {
       "id": "command-login",
       "title": "priozar login",
-      "text": "# priozar login\n\nSign in to the hosted service (preview)\n\nSigns this computer in to the hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account, and the hosted service is a preview for invited people.\n\n## Usage\n\n```text\npriozar login [--server <url>]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--server` | `<url>` | no | Another service's origin. Defaults to PRIOZAR_CLOUD_URL, then https://mcp.priozar.sh. |\n\n## What it does to the project\n\nContacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.\n\n## Notes\n\n- The sign-in is kept in the operating-system credential store. Priozar never writes tokens to a file.\n- A sign-in proves who you are. It approves nothing.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
+      "text": "# priozar login\n\nSign in to the hosted service (preview)\n\nSigns this computer in to the hosted Priozar service by confirming a code in your browser. At a terminal, press Enter to open the page. Priozar works without an account, and the hosted service is a preview for invited people.\n\n## Usage\n\n```text\npriozar login [--server <url>]\n```\n\n## Switches\n\n| Switch | Value | Required | Description |\n| --- | --- | --- | --- |\n| `--server` | `<url>` | no | Another service's origin. Defaults to PRIOZAR_CLOUD_URL, then https://mcp.priozar.sh. |\n\n## What it does to the project\n\nContacts the service and its sign-in server, and stores one sign-in for this computer's user. Changes no project files.\n\n## Notes\n\n- The sign-in is kept in the operating-system credential store. Priozar never writes tokens to a file.\n- A sign-in proves who you are. It approves nothing.\n- Sign-in asks for your email address only to name an account the service refuses. It is not stored.\n\n---\n\n[All commands](README.md)\n\n_This page is generated from the CLI help registry. `priozar <command> --help` prints the same facts._"
     },
     {
       "id": "command-logout",
