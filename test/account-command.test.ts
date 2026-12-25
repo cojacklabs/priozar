@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 
 import { afterEach, describe, expect, it } from "vitest";
 
+import { link } from "../src/account/browser.js";
 import { defaultNetwork } from "../src/account/oauth.js";
 import { sessionVault, type Session } from "../src/account/vault.js";
 import { runAccountCommand } from "../src/commands/account.js";
@@ -145,6 +146,14 @@ const granted = (access: string, refreshToken: string): [number, object] => [
   { access_token: access, refresh_token: refreshToken },
 ];
 const login = (service: Fake) => ["--server", service.url];
+
+describe("links", () => {
+  it("are clickable only at a terminal", () => {
+    const url = "https://example.com/activate";
+    expect(link(url, false)).toBe(url);
+    expect(link(url, true)).toBe(`\x1b]8;;${url}\x1b\\${url}\x1b]8;;\x1b\\`);
+  });
+});
 
 describe("account commands", () => {
   it("signs in with a device code and stores only the refresh token", async () => {

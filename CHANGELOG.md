@@ -18,9 +18,13 @@ shaky connection.
   status, as the service reports them. The address is not stored.
 - `priozar login` names the account the service refused, and says how to sign in
   with another one.
+- The sign-in and review links can be opened with Cmd+click or Ctrl+click in
+  terminals that support hyperlinks.
 
 ### Fixed
 
+- `priozar cloud propose --replace-pending` no longer fails when nothing is
+  waiting to be replaced.
 - `priozar login` no longer gives up on one dropped connection. It tries again,
   and if it still cannot connect it says what went wrong.
 

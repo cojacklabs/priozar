@@ -245,6 +245,7 @@ export async function deviceSignIn(
   secureUrl(device.verification_uri, "The verification page");
   const complete = device.verification_uri_complete;
   if (complete) secureUrl(complete, "The verification page");
+  if (complete) secureUrl(complete, "The verification page");
   show(complete ?? device.verification_uri, device.user_code);
 
   const deadline = network.now() + device.expires_in * 1000;

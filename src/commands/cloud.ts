@@ -3,7 +3,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import type { CliOutput } from "../../apps/core-cli/src/router.js";
-import { openAfterEnter } from "../account/browser.js";
+import { link, openAfterEnter } from "../account/browser.js";
 import {
   projectFolder,
   readLink,
@@ -227,7 +227,7 @@ export async function runCloudCommand({
 
   const review = await requestReview(to, project, id);
   output.stdout(
-    `Open ${review.url}\nand sign in again to approve or reject. The link works until ${new Date(review.expiresAt).toLocaleTimeString()}.\nThis command approves nothing.`,
+    `Open ${link(review.url)}\nand sign in again to approve or reject. The link works until ${new Date(review.expiresAt).toLocaleTimeString()}.\nThis command approves nothing.`,
   );
   const opened = offerBrowser(review.url);
   if (opened) {
