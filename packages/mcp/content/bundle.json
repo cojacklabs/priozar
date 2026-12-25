@@ -1,5 +1,5 @@
 {
-  "hash": "ab01e4df7e5a21a4c987ea762aabd4b7e31fead520dd2b1a1662c0d3ed20a84b",
+  "hash": "027b57f90de97b4179d4495ce56b7bfc167ac4e9ca24aa75fd5c95b791185553",
   "doctrines": [
     {
       "name": "router",
@@ -2167,6 +2167,11 @@
     },
     {
       "version": "0.4.3",
+      "date": "2026-12-25",
+      "actions": [{ "level": "none", "text": "No project changes are needed." }]
+    },
+    {
+      "version": "0.4.4-beta.1",
       "date": "2026-12-25",
       "actions": [{ "level": "none", "text": "No project changes are needed." }]
     }
