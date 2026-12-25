@@ -233,7 +233,7 @@ export async function deviceSignIn(
     service.deviceEndpoint,
     form({
       client_id: clientId,
-      // email only names the account when it is refused. It is not stored.
+      // email names the account in use or refused. It is not stored.
       scope: "openid email offline_access",
       resource: service.resource,
     }),
@@ -354,7 +354,7 @@ export async function requestAccount(
 ): Promise<CloudAccount> {
   const answer = await call(
     network,
-    new URL("/whoami", service.server),
+    new URL("/whoami?include=account", service.server),
     { headers: { authorization: `Bearer ${tokens.access_token}` } },
     ATTEMPTS,
   );

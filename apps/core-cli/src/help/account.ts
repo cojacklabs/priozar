@@ -24,7 +24,7 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
     notes: [
       STORE,
       "A sign-in proves who you are. It approves nothing.",
-      "Sign-in asks for your email address only to name an account the service refuses. It is not stored.",
+      "Shows your email address and account status, as the service reports them. The address is not stored.",
     ],
   },
   {
@@ -42,7 +42,7 @@ export const ACCOUNT_COMMANDS: readonly HelpCommand[] = [
     summary: "Show the signed-in account",
     group: "Projects and installation",
     description:
-      "Asks the hosted service who this computer is signed in as, and in which organization.",
+      "Asks the hosted service who this computer is signed in as: email address, account status and organization.",
     usage: ["priozar whoami [--json]"],
     options: [{ flag: "--json", description: "Print the result as JSON." }],
     effects:

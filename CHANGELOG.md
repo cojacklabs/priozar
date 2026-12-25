@@ -9,9 +9,10 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- `priozar login` now names the account the service refused, and says how to
-  sign in with another one. To do that, it asks the sign-in server for your
-  email address. The address is shown only in that message and is not stored.
+- `priozar login` and `priozar whoami` show your email address and account
+  status, as the service reports them. The address is not stored.
+- `priozar login` names the account the service refused, and says how to sign in
+  with another one.
 
 ### Fixed
 

@@ -24,7 +24,7 @@ Contacts the service and its sign-in server, and stores one sign-in for this com
 
 - The sign-in is kept in the operating-system credential store. Priozar never writes tokens to a file.
 - A sign-in proves who you are. It approves nothing.
-- Sign-in asks for your email address only to name an account the service refuses. It is not stored.
+- Shows your email address and account status, as the service reports them. The address is not stored.
 
 ---
 

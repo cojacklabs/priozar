@@ -1,4 +1,7 @@
-import { readFrameworkEnv } from "@cojacklabs/priozar-protocol";
+import {
+  readFrameworkEnv,
+  type CloudAccount,
+} from "@cojacklabs/priozar-protocol";
 
 import type { CliOutput } from "../../apps/core-cli/src/router.js";
 import {
@@ -10,6 +13,7 @@ import {
   requestAccount,
   requestClientId,
   revoke,
+  signedInAs,
   type AccountNetwork,
 } from "../account/oauth.js";
 import { openOnEnter } from "../account/browser.js";
@@ -55,12 +59,18 @@ function parse(
 }
 
 /** Account IDs are left to --json: they tell a person nothing. */
-function describeAccount(host: string, organizationId: string): string {
-  return `Signed in to ${host}\n${
+function describeAccount(
+  host: string,
+  { organizationId, status, email }: CloudAccount,
+): string {
+  return [
+    `Signed in to ${host}`,
+    ...(email ? [`Email: ${email}`] : []),
+    ...(status ? [`Status: ${status}`] : []),
     organizationId.startsWith("ws-")
       ? "Workspace: your personal workspace"
-      : `Organization: ${organizationId}`
-  }`;
+      : `Organization: ${organizationId}`,
+  ].join("\n");
 }
 
 export async function runAccountCommand({
@@ -115,7 +125,7 @@ export async function runAccountCommand({
     const account = await requestAccount(network, service, tokens);
     vault.set(session);
     output.stdout(
-      `${describeAccount(service.server.host, account.organizationId)}\nNext: run priozar cloud link in your project folder.`,
+      `${describeAccount(service.server.host, { email: signedInAs(tokens), ...account })}\nNext: run priozar cloud link in your project folder.`,
     );
     return EXIT_CODE.success;
   }
@@ -164,7 +174,10 @@ export async function runAccountCommand({
   output.stdout(
     flags.has("--json")
       ? JSON.stringify({ server: session.server, ...account }, null, 2)
-      : describeAccount(service.server.host, account.organizationId),
+      : describeAccount(service.server.host, {
+          email: signedInAs(tokens),
+          ...account,
+        }),
   );
   return EXIT_CODE.success;
 }
