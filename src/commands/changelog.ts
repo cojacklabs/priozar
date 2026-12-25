@@ -16,6 +16,7 @@ import { createDecisionStore } from "../decisions/store.js";
 import {
   formatRelease,
   parseReleases,
+  VERSION_PATTERN,
   type Release,
 } from "../changelog/releases.js";
 import { collectUpgrade, formatUpgrade } from "../changelog/upgrade.js";
@@ -24,6 +25,8 @@ import {
   writeUpgradeRecord,
 } from "../changelog/upgrade-record.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
+
+const VERSION_ARGUMENT = new RegExp(`^v?${VERSION_PATTERN}$`);
 
 const execFileAsync = promisify(execFile);
 
@@ -72,7 +75,7 @@ async function runReleaseNotes(
   if (
     flags.some((flag) => !known.has(flag)) ||
     versions.length > 1 ||
-    versions.some((version) => !/^v?\d+\.\d+\.\d+$/.test(version)) ||
+    versions.some((version) => !VERSION_ARGUMENT.test(version)) ||
     (versions.length === 1 && flags.includes("--all"))
   )
     return usage(options.output);
@@ -238,7 +241,7 @@ export async function runUpgradeCommand(
     else if (argument === "--acknowledge") acknowledge = true;
     else if (argument === "--from") {
       const value = options.args[(index += 1)]?.replace(/^v/, "");
-      if (!value || !/^\d+\.\d+\.\d+$/.test(value) || from !== undefined)
+      if (!value || !VERSION_ARGUMENT.test(value) || from !== undefined)
         return usage();
       from = value;
     } else return usage();

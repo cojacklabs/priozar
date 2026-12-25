@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 
 import { afterEach, describe, expect, it } from "vitest";
 
+import { link } from "../src/account/browser.js";
 import { defaultNetwork } from "../src/account/oauth.js";
 import { sessionVault, type Session } from "../src/account/vault.js";
 import { runAccountCommand } from "../src/commands/account.js";
@@ -70,7 +71,7 @@ async function fake(): Promise<Fake> {
         "/token": () =>
           state.tokenAnswers.shift() ?? [400, { error: "invalid_grant" }],
         "/revoke": () => [200, {}],
-        "/whoami": () => [
+        "/whoami?include=account": () => [
           200,
           { subjectId: "user_a", organizationId: "org-a" },
         ],
@@ -146,6 +147,14 @@ const granted = (access: string, refreshToken: string): [number, object] => [
 ];
 const login = (service: Fake) => ["--server", service.url];
 
+describe("links", () => {
+  it("are clickable only at a terminal", () => {
+    const url = "https://example.com/activate";
+    expect(link(url, false)).toBe(url);
+    expect(link(url, true)).toBe(`\x1b]8;;${url}\x1b\\${url}\x1b]8;;\x1b\\`);
+  });
+});
+
 describe("account commands", () => {
   it("signs in with a device code and stores only the refresh token", async () => {
     const service = await fake();
@@ -174,7 +183,7 @@ describe("account commands", () => {
     const device = service.requests.find((entry) => entry.path === "/device");
     expect(device?.form).toEqual({
       client_id: "client-a",
-      scope: "openid offline_access",
+      scope: "openid email offline_access",
       resource: `${service.url}/mcp`,
     });
   });
@@ -197,6 +206,7 @@ describe("account commands", () => {
       output: { stdout: () => {}, stderr: () => {} },
       network: {
         ...defaultNetwork,
+        sleep: async () => {},
         fetch: async (input) => {
           asked.push(String(input));
           throw new Error("offline");
@@ -210,9 +220,12 @@ describe("account commands", () => {
       }),
     });
     await expect(run).rejects.toThrow(/Could not reach mcp.priozar.sh/);
-    expect(asked).toEqual([
-      "https://mcp.priozar.sh/.well-known/oauth-protected-resource/mcp",
-    ]);
+    // Tried three times, and only ever at the hosted service.
+    expect(asked).toEqual(
+      Array(3).fill(
+        "https://mcp.priozar.sh/.well-known/oauth-protected-resource/mcp",
+      ),
+    );
   });
 
   it("says when a service has no command-line sign-in", async () => {
@@ -231,6 +244,28 @@ describe("account commands", () => {
     expect(await cli.run("logout")).toBe(0);
     expect(await cli.run("whoami", ["--server", "x"])).toBe(2);
     expect(await cli.run("login", ["--client-id", "c"])).toBe(2);
+  });
+
+  it("shows the email and status the service reports", async () => {
+    const service = await fake();
+    service.tokenAnswers.push(granted("access-2", "refresh-2"));
+    service.overrides["/whoami?include=account"] = [
+      200,
+      {
+        subjectId: "user_a",
+        organizationId: "org-a",
+        status: "active",
+        email: "person@example.com",
+      },
+    ];
+    const cli = setup();
+    cli.seed({ server: service.url, clientId: "c", refreshToken: "refresh-1" });
+
+    expect(await cli.run("whoami")).toBe(0);
+
+    expect(cli.out.at(-1)).toContain(
+      "Email: person@example.com\nStatus: active\nOrganization: org-a",
+    );
   });
 
   it("keeps the newest refresh token after whoami", async () => {
@@ -257,10 +292,59 @@ describe("account commands", () => {
   it("stores nothing when the account is refused", async () => {
     const service = await fake();
     service.tokenAnswers.push(granted("access", "refresh"));
-    service.overrides["/whoami"] = [403, { error: "forbidden" }];
+    service.overrides["/whoami?include=account"] = [
+      403,
+      { error: "forbidden" },
+    ];
     const cli = setup();
     await expect(cli.run("login", login(service))).rejects.toThrow(
       /not an active member/,
+    );
+    expect(cli.session()).toBeNull();
+  });
+
+  it("names the refused account when the sign-in server says who", async () => {
+    const service = await fake();
+    const claims = Buffer.from(
+      JSON.stringify({ email: "person@example.com" }),
+    ).toString("base64url");
+    service.tokenAnswers.push([
+      200,
+      {
+        access_token: "access",
+        refresh_token: "refresh",
+        id_token: `header.${claims}.signature`,
+      },
+    ]);
+    service.overrides["/whoami?include=account"] = [
+      403,
+      { error: "forbidden" },
+    ];
+    const cli = setup();
+    await expect(cli.run("login", login(service))).rejects.toThrow(
+      /Signed in as person@example\.com.*not an active member[^]*private window/,
+    );
+    expect(cli.session()).toBeNull();
+  });
+
+  it("keeps waiting through a short network or server failure", async () => {
+    const service = await fake();
+    service.tokenAnswers.push(
+      [503, {}],
+      [502, {}],
+      granted("access", "refresh"),
+    );
+    const cli = setup();
+    expect(await cli.run("login", login(service))).toBe(0);
+    expect(cli.session()?.refreshToken).toBe("refresh");
+  });
+
+  it("gives up after repeated failures and says why", async () => {
+    const service = await fake();
+    for (let i = 0; i < 6; i++) service.tokenAnswers.push([503, {}]);
+    const cli = setup();
+    await expect(cli.run("login", login(service))).rejects.toThrow(
+      /answered 503\. Check your network/,
     );
     expect(cli.session()).toBeNull();
   });

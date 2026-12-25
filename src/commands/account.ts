@@ -1,4 +1,7 @@
-import { readFrameworkEnv } from "@cojacklabs/priozar-protocol";
+import {
+  readFrameworkEnv,
+  type CloudAccount,
+} from "@cojacklabs/priozar-protocol";
 
 import type { CliOutput } from "../../apps/core-cli/src/router.js";
 import {
@@ -10,9 +13,10 @@ import {
   requestAccount,
   requestClientId,
   revoke,
+  signedInAs,
   type AccountNetwork,
 } from "../account/oauth.js";
-import { openOnEnter } from "../account/browser.js";
+import { link, openOnEnter } from "../account/browser.js";
 import { openSessionVault, type SessionVault } from "../account/vault.js";
 import { EXIT_CODE, type ExitCode } from "../core/errors.js";
 
@@ -55,12 +59,18 @@ function parse(
 }
 
 /** Account IDs are left to --json: they tell a person nothing. */
-function describeAccount(host: string, organizationId: string): string {
-  return `Signed in to ${host}\n${
+function describeAccount(
+  host: string,
+  { organizationId, status, email }: CloudAccount,
+): string {
+  return [
+    `Signed in to ${host}`,
+    ...(email ? [`Email: ${email}`] : []),
+    ...(status ? [`Status: ${status}`] : []),
     organizationId.startsWith("ws-")
       ? "Workspace: your personal workspace"
-      : `Organization: ${organizationId}`
-  }`;
+      : `Organization: ${organizationId}`,
+  ].join("\n");
 }
 
 export async function runAccountCommand({
@@ -93,7 +103,7 @@ export async function runAccountCommand({
     try {
       tokens = await deviceSignIn(network, service, clientId, (url, code) => {
         output.stdout(
-          `Open ${url}\nand confirm the code ${code}\nApprove only if you started this sign-in.`,
+          `Open ${link(url)}\nand confirm the code ${code}\nApprove only if you started this sign-in.`,
         );
         stopWaiting = offerBrowser(url);
         output.stdout(
@@ -112,10 +122,10 @@ export async function runAccountCommand({
       clientId,
       refreshToken: tokens.refresh_token,
     };
-    const account = await requestAccount(network, service, tokens.access_token);
+    const account = await requestAccount(network, service, tokens);
     vault.set(session);
     output.stdout(
-      `${describeAccount(service.server.host, account.organizationId)}\nNext: run priozar cloud link in your project folder.`,
+      `${describeAccount(service.server.host, { email: signedInAs(tokens), ...account })}\nNext: run priozar cloud link in your project folder.`,
     );
     return EXIT_CODE.success;
   }
@@ -160,11 +170,14 @@ export async function runAccountCommand({
   // Saved before anything else can fail: the old token may no longer work.
   if (tokens.refresh_token)
     vault.set({ ...session, refreshToken: tokens.refresh_token });
-  const account = await requestAccount(network, service, tokens.access_token);
+  const account = await requestAccount(network, service, tokens);
   output.stdout(
     flags.has("--json")
       ? JSON.stringify({ server: session.server, ...account }, null, 2)
-      : describeAccount(service.server.host, account.organizationId),
+      : describeAccount(service.server.host, {
+          email: signedInAs(tokens),
+          ...account,
+        }),
   );
   return EXIT_CODE.success;
 }
