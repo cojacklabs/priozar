@@ -48,7 +48,7 @@ export function secureUrl(value: string, what: string): URL {
   return url;
 }
 
-async function call(
+export async function call(
   network: AccountNetwork,
   url: URL,
   init: RequestInit = {},
@@ -168,6 +168,23 @@ function errorCode(body: unknown): string {
   return typeof code === "string" && /^[a-z_]{1,64}$/.test(code)
     ? code
     : "unknown_error";
+}
+
+const clientSchema = z.object({
+  clientId: z.string().regex(/^[A-Za-z0-9_-]{1,128}$/),
+});
+
+/** The service names its own public client, so nobody has to type one. */
+export async function requestClientId(
+  network: AccountNetwork,
+  service: SignInService,
+): Promise<string> {
+  const answer = await call(network, new URL("/cli", service.server));
+  if (answer.status !== 200)
+    throw accountError(
+      `${service.server.host} does not offer command-line sign-in.`,
+    );
+  return read(clientSchema, answer.body, service.server.host).clientId;
 }
 
 /** Shows a code, then waits until the person approves it in a browser. */

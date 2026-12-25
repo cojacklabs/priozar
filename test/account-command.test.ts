@@ -56,6 +56,7 @@ async function fake(): Promise<Fake> {
             revocation_endpoint: `${state.url}/revoke`,
           },
         ],
+        "/cli": () => [200, { clientId: "client-a" }],
         "/device": () => [
           200,
           {
@@ -97,6 +98,8 @@ function setup() {
     setPassword: (value) => void (stored = value),
     deletePassword: () => ((stored = null), true),
   });
+  const offered: string[] = [];
+  let stopped = 0;
   const run = (
     command: "login" | "logout" | "whoami",
     args: string[] = [],
@@ -119,12 +122,18 @@ function setup() {
         },
       },
       openVault: async () => vault,
+      offerBrowser: (url) => {
+        offered.push(url);
+        return () => void stopped++;
+      },
     });
   return {
     run,
     out,
     err,
     waits,
+    offered,
+    stopped: () => stopped,
     text: () => [...out, ...err].join("\n"),
     session: (): Session | null => vault.get(),
     seed: (session: Session) => vault.set(session),
@@ -135,12 +144,7 @@ const granted = (access: string, refreshToken: string): [number, object] => [
   200,
   { access_token: access, refresh_token: refreshToken },
 ];
-const login = (service: Fake) => [
-  "--server",
-  service.url,
-  "--client-id",
-  "client-a",
-];
+const login = (service: Fake) => ["--server", service.url];
 
 describe("account commands", () => {
   it("signs in with a device code and stores only the refresh token", async () => {
@@ -161,6 +165,11 @@ describe("account commands", () => {
     });
     expect(cli.waits).toEqual([1000, 1000, 6000]);
     expect(cli.text()).toContain("ABCD-EFGH");
+    expect(cli.offered).toEqual([`${service.url}/activate`]);
+    expect(cli.stopped()).toBe(1);
+    expect(cli.text()).toContain("Press Enter");
+    expect(cli.out.at(-1)).toContain("Organization: org-a");
+    expect(cli.out.at(-1)).not.toContain("user_a");
     expect(cli.text()).not.toMatch(/secret/);
     const device = service.requests.find((entry) => entry.path === "/device");
     expect(device?.form).toEqual({
@@ -170,25 +179,58 @@ describe("account commands", () => {
     });
   });
 
-  it("takes the server and client from the environment", async () => {
+  it("takes the server from the environment", async () => {
     const service = await fake();
     service.tokenAnswers.push(granted("access", "refresh"));
     const cli = setup();
-    expect(
-      await cli.run("login", [], {
-        PRIOZAR_CLOUD_URL: service.url,
-        PRIOZAR_CLOUD_CLIENT_ID: "client-a",
-      }),
-    ).toBe(0);
+    expect(await cli.run("login", [], { PRIOZAR_CLOUD_URL: service.url })).toBe(
+      0,
+    );
   });
 
-  it("says how to start when nothing names a service", async () => {
+  it("signs in to the hosted service when nothing names another", async () => {
+    const asked: string[] = [];
+    const run = runAccountCommand({
+      command: "login",
+      args: [],
+      env: {},
+      output: { stdout: () => {}, stderr: () => {} },
+      network: {
+        ...defaultNetwork,
+        fetch: async (input) => {
+          asked.push(String(input));
+          throw new Error("offline");
+        },
+      },
+      openVault: async () => ({
+        probe() {},
+        get: () => null,
+        set() {},
+        delete() {},
+      }),
+    });
+    await expect(run).rejects.toThrow(/Could not reach mcp.priozar.sh/);
+    expect(asked).toEqual([
+      "https://mcp.priozar.sh/.well-known/oauth-protected-resource/mcp",
+    ]);
+  });
+
+  it("says when a service has no command-line sign-in", async () => {
+    const service = await fake();
+    service.overrides["/cli"] = [404, {}];
     const cli = setup();
-    expect(await cli.run("login")).toBe(2);
-    expect(cli.text()).toContain("PRIOZAR_CLOUD_URL");
+    await expect(cli.run("login", login(service))).rejects.toThrow(
+      /does not offer command-line sign-in/,
+    );
+    expect(cli.session()).toBeNull();
+  });
+
+  it("needs a sign-in before whoami, and takes no unknown option", async () => {
+    const cli = setup();
     expect(await cli.run("whoami")).not.toBe(0);
     expect(await cli.run("logout")).toBe(0);
     expect(await cli.run("whoami", ["--server", "x"])).toBe(2);
+    expect(await cli.run("login", ["--client-id", "c"])).toBe(2);
   });
 
   it("keeps the newest refresh token after whoami", async () => {
@@ -228,6 +270,8 @@ describe("account commands", () => {
     const cli = setup();
     service.tokenAnswers.push([400, { error: "access_denied" }]);
     await expect(cli.run("login", login(service))).rejects.toThrow(/declined/);
+    // A refused sign-in stops waiting for Enter, so the command can exit.
+    expect(cli.stopped()).toBe(1);
     service.tokenAnswers.push([400, { error: "expired_token" }]);
     await expect(cli.run("login", login(service))).rejects.toThrow(/expired/);
     cli.seed({ server: service.url, clientId: "c", refreshToken: "old" });
@@ -265,9 +309,9 @@ describe("account commands", () => {
       "ftp://127.0.0.1",
       `${service.url}/path`,
     ])
-      await expect(
-        cli.run("login", ["--server", server, "--client-id", "c"]),
-      ).rejects.toThrow(/https|origin/);
+      await expect(cli.run("login", ["--server", server])).rejects.toThrow(
+        /https|origin/,
+      );
 
     const metadata = "/.well-known/oauth-protected-resource/mcp";
     service.overrides[metadata] = [
@@ -304,7 +348,7 @@ describe("account commands", () => {
     await expect(
       runAccountCommand({
         command: "login",
-        args: ["--server", "http://127.0.0.1:1", "--client-id", "c"],
+        args: ["--server", "http://127.0.0.1:1"],
         output: { stdout: () => {}, stderr: () => {} },
         openVault: async () => vault,
       }),

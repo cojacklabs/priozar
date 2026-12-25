@@ -8,9 +8,11 @@ import {
   discover,
   refresh,
   requestAccount,
+  requestClientId,
   revoke,
   type AccountNetwork,
 } from "../account/oauth.js";
+import { openOnEnter } from "../account/browser.js";
 import { openSessionVault, type SessionVault } from "../account/vault.js";
 import { EXIT_CODE, type ExitCode } from "../core/errors.js";
 
@@ -21,10 +23,14 @@ export interface AccountCommandOptions {
   env?: Readonly<Record<string, string | undefined>>;
   network?: AccountNetwork;
   openVault?: () => Promise<SessionVault>;
+  offerBrowser?: (url: string) => (() => void) | null;
 }
 
+/** The hosted service, unless --server or PRIOZAR_CLOUD_URL names another. */
+export const DEFAULT_SERVER = "https://mcp.priozar.sh";
+
 const FLAGS = {
-  login: ["--server", "--client-id"],
+  login: ["--server"],
   logout: [],
   whoami: ["--json"],
 } as const;
@@ -48,6 +54,15 @@ function parse(
   return values;
 }
 
+/** Account IDs are left to --json: they tell a person nothing. */
+function describeAccount(host: string, organizationId: string): string {
+  return `Signed in to ${host}\n${
+    organizationId.startsWith("ws-")
+      ? "Workspace: your personal workspace"
+      : `Organization: ${organizationId}`
+  }`;
+}
+
 export async function runAccountCommand({
   command,
   args,
@@ -55,6 +70,7 @@ export async function runAccountCommand({
   env = process.env,
   network = defaultNetwork,
   openVault = openSessionVault,
+  offerBrowser = openOnEnter,
 }: AccountCommandOptions): Promise<ExitCode> {
   const flags = parse(command, args);
   if (!flags) {
@@ -63,24 +79,32 @@ export async function runAccountCommand({
   }
 
   if (command === "login") {
-    const server = flags.get("--server") ?? readFrameworkEnv("CLOUD_URL", env);
-    const clientId =
-      flags.get("--client-id") ?? readFrameworkEnv("CLOUD_CLIENT_ID", env);
-    if (!server || !clientId) {
-      output.stderr(
-        "The hosted service is in preview. Give --server and --client-id, or set PRIOZAR_CLOUD_URL and PRIOZAR_CLOUD_CLIENT_ID.",
-      );
-      return EXIT_CODE.usage;
-    }
+    const server =
+      flags.get("--server") ??
+      readFrameworkEnv("CLOUD_URL", env) ??
+      DEFAULT_SERVER;
     // Opened first, so nobody approves a sign-in that cannot be kept.
     const vault = await openVault();
     vault.probe();
     const service = await discover(network, server);
-    const tokens = await deviceSignIn(network, service, clientId, (url, code) =>
-      output.stdout(
-        `Open ${url}\nand confirm the code ${code}\nApprove only if you started this sign-in.\nWaiting...`,
-      ),
-    );
+    const clientId = await requestClientId(network, service);
+    let stopWaiting: (() => void) | null = null;
+    let tokens;
+    try {
+      tokens = await deviceSignIn(network, service, clientId, (url, code) => {
+        output.stdout(
+          `Open ${url}\nand confirm the code ${code}\nApprove only if you started this sign-in.`,
+        );
+        stopWaiting = offerBrowser(url);
+        output.stdout(
+          stopWaiting
+            ? "Press Enter to open it in your browser. Waiting..."
+            : "Waiting...",
+        );
+      });
+    } finally {
+      (stopWaiting as (() => void) | null)?.();
+    }
     if (!tokens.refresh_token)
       throw accountError("The sign-in server gave no refresh token.");
     const session = {
@@ -91,7 +115,7 @@ export async function runAccountCommand({
     const account = await requestAccount(network, service, tokens.access_token);
     vault.set(session);
     output.stdout(
-      `Signed in as ${account.subjectId} in organization ${account.organizationId}.`,
+      `${describeAccount(service.server.host, account.organizationId)}\nNext: run priozar cloud link in your project folder.`,
     );
     return EXIT_CODE.success;
   }
@@ -140,7 +164,7 @@ export async function runAccountCommand({
   output.stdout(
     flags.has("--json")
       ? JSON.stringify({ server: session.server, ...account }, null, 2)
-      : `${account.subjectId} in organization ${account.organizationId} on ${session.server}`,
+      : describeAccount(service.server.host, account.organizationId),
   );
   return EXIT_CODE.success;
 }

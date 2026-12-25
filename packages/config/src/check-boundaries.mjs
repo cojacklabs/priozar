@@ -78,25 +78,6 @@ const packagePolicy = new Map([
       private: true,
     },
   ],
-  [
-    "apps/website",
-    { name: `${INTERNAL_PREFIX}-website`, allow: [], private: true },
-  ],
-  [
-    "apps/service",
-    {
-      name: `${INTERNAL_PREFIX}-service`,
-      allow: [
-        `${INTERNAL_PREFIX}-protocol`,
-        `${INTERNAL_PREFIX}-core`,
-        `${INTERNAL_PREFIX}-sdk`,
-        `${INTERNAL_PREFIX}-mcp`,
-        `${INTERNAL_PREFIX}-providers`,
-        `${INTERNAL_PREFIX}-config`,
-      ],
-      private: true,
-    },
-  ],
 ]);
 
 async function workspaceManifests() {
