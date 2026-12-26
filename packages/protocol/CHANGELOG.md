@@ -1,5 +1,17 @@
 # @cojacklabs/priozar-protocol
 
+## 0.4.4
+
+### Patch Changes
+
+- Released with Priozar 0.4.4. See the root `CHANGELOG.md`.
+
+## 0.4.4-beta.1
+
+### Patch Changes
+
+- Released with Priozar 0.4.4-beta.1. See the root `CHANGELOG.md`.
+
 ## 0.4.3
 
 ### Patch Changes

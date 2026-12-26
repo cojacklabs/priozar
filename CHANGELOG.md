@@ -7,6 +7,22 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-25
+
+**Memory in your AI app** — Read and propose project memory from a connected
+chat or coding app.
+
+### Added
+
+- Invited users who sign in to `https://mcp.priozar.sh/mcp` can create and
+  list projects, read approved memory and propose changes from an AI app. A proposal
+  waits until you approve it in your browser; the app cannot approve it. The
+  public tools still need no account.
+
+### Upgrade
+
+- **None:** No project changes are needed.
+
 ## [0.4.3] - 2026-12-25
 
 **Clearer sign-in** — See which account you are using, and sign in through a

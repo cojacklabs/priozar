@@ -23,8 +23,8 @@ export interface PriozarMcpServerOptions {
 
 /**
  * Builds a transport-neutral MCP server. The caller connects a transport
- * (stdio, or a stateless Streamable HTTP request handler). The hosted service
- * must offer only read-only tools and enforce request limits.
+ * (stdio, or a stateless Streamable HTTP request handler). Anyone who is not
+ * signed in must be offered only read-only tools, and requests must be limited.
  */
 export function createPriozarMcpServer(
   options: PriozarMcpServerOptions,
