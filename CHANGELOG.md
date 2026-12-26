@@ -7,23 +7,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [0.4.4-beta.1] - 2026-12-25
+## [0.4.4] - 2026-12-25
 
 **Memory in your AI app** — Read and propose project memory from a connected
 chat or coding app.
 
 ### Added
 
-- Invited users who sign in to `https://mcp.priozar.sh/mcp` can list their
-  projects, read approved memory and propose changes from an AI app. A proposal
+- Invited users who sign in to `https://mcp.priozar.sh/mcp` can create and
+  list projects, read approved memory and propose changes from an AI app. A proposal
   waits until you approve it in your browser; the app cannot approve it. The
   public tools still need no account.
 
 ### Upgrade
 
 - **None:** No project changes are needed.
-
-This is a beta. Install it with `npm install --global @cojacklabs/priozar@beta`.
 
 ## [0.4.3] - 2026-12-25
 
