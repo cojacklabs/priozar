@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar-mcp",
-  "version": "0.4.4-beta.1",
+  "version": "0.4.4",
   "description": "Priozar Model Context Protocol server: read-only tools over Priozar doctrines, schemas and guides, over stdio or stateless Streamable HTTP.",
   "keywords": [
     "priozar",
