@@ -11,7 +11,10 @@ All notable changes to this project will be documented in this file.
 
 - The protocol package has a session record format that one AI session leaves
   for the next. It reads older handoffs, refuses text that looks like a secret
-  and does not let a session confirm its own work. No command saves records yet.
+  and does not let a session confirm its own work.
+- `priozar handoff save`, `list`, `show` and `pickup` keep one record per session
+  in the project, without an account. `pickup` compares the record with your copy
+  of the code and says to stop and ask when they do not match.
 
 ## [0.4.4] - 2026-12-25
 
