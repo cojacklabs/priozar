@@ -7,6 +7,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- The protocol package has a session record format that one AI session leaves
+  for the next. It reads older handoffs, refuses text that looks like a secret
+  and does not let a session confirm its own work. No command saves records yet.
+
 ## [0.4.4] - 2026-12-25
 
 **Memory in your AI app** — Read and propose project memory from a connected
