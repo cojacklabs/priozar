@@ -7,6 +7,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.5-beta.1] - 2026-12-28
+
+**Session handoffs** — Leave a record at the end of an AI session, and have the
+next one check the code before it continues.
+
 ### Added
 
 - The protocol package has a session record format that one AI session leaves
@@ -18,6 +23,14 @@ All notable changes to this project will be documented in this file.
   records on fetched remote branches, so a copy that is behind still finds them.
 - After a pickup says stop, the Claude Code edit hook blocks edits until the copy
   matches the record or `pickup --proceed` records that the person said to go on.
+
+### Upgrade
+
+- **Recommended:** To use the edit block in Claude Code, run
+  `priozar check --install --agent claude` again. It adds the instruction to pick up at the
+  start of a session.
+
+This is a beta. Install it with `npm install --global @cojacklabs/priozar@beta`.
 
 ## [0.4.4] - 2026-12-25
 

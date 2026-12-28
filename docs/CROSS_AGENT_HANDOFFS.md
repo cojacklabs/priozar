@@ -60,7 +60,7 @@ when the copy is behind, on another branch, has uncommitted changes, or lacks a
 commit that was never pushed. It reads the records in your copy and on fetched
 remote branches, so run `git fetch` first. Older handoffs are read too.
 
-When pickup says stop, the Claude Code edit hook (`priozar agents setup claude`)
+When pickup says stop, the Claude Code edit hook (`priozar check --install --agent claude`)
 blocks edits in that copy. Each edit compares the code again, so updating the
 copy releases the block. If the person says to continue anyway, run
 `priozar handoff pickup <record> --proceed`. The hook covers Claude Code's edit
