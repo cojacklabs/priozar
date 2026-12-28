@@ -9,6 +9,7 @@ import { discoverProjectRoot } from "../core/project.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
 import { buildHandoff, handoffRoles, roleName } from "../memory/handoff.js";
 import { loadMemoryItems } from "../memory/store.js";
+import { runRecordCommand } from "./handoff-records.js";
 
 async function readSettings(root: string, name: string): Promise<unknown> {
   const file = path.join(resolveStateDirectoryPath(root), name);
@@ -26,6 +27,8 @@ export async function runHandoffCommand({
   output: LogWriter;
   startDirectory: string;
 }): Promise<ExitCode> {
+  if (["save", "list", "show", "pickup"].includes(args[0] ?? ""))
+    return runRecordCommand({ args, output, startDirectory });
   let role: string;
   let limit: number | undefined;
   try {

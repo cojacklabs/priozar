@@ -10,3 +10,5 @@ export * from "./version.js";
 export * from "./workflow.js";
 export * from "./cloud-memory.js";
 export * from "./account.js";
+export * from "./secrets.js";
+export * from "./session-record.js";

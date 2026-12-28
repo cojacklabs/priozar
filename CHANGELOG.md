@@ -7,6 +7,37 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.5-beta.1] - 2026-12-28
+
+**Session handoffs** — Leave a record at the end of an AI session, and have the
+next one check the code before it continues.
+
+### Added
+
+- The protocol package has a session record format that one AI session leaves
+  for the next. It reads older handoffs, refuses text that looks like a secret
+  and does not let a session confirm its own work.
+- `priozar handoff save`, `list`, `show` and `pickup` keep one record per session
+  in the project, without an account. `pickup` compares the record with your copy
+  of the code and says to stop and ask when they do not match. It also reads
+  records on fetched remote branches, so a copy that is behind still finds them.
+- After a pickup says stop, the Claude Code edit hook blocks edits until the copy
+  matches the record or `pickup --proceed` records that the person said to go on.
+
+### Fixed
+
+- Running a command from your home folder, or from a folder that is not in a
+  project, no longer mistakes `~/.priozar`, the list of your projects, for a
+  broken project.
+
+### Upgrade
+
+- **Recommended:** To use the edit block in Claude Code, run
+  `priozar check --install --agent claude` again. It adds the instruction to pick up at the
+  start of a session.
+
+This is a beta. Install it with `npm install --global @cojacklabs/priozar@beta`.
+
 ## [0.4.4] - 2026-12-25
 
 **Memory in your AI app** — Read and propose project memory from a connected

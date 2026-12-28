@@ -37,6 +37,8 @@ const MANAGED_BLOCK = `${START_MARKER}
 ## Priozar Context
 
 Before starting implementation, read \`${CANONICAL_AGENT_CONTEXT_PATH}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Priozar's managed Claude hook blocks native file edits without active, in-scope, current context.
+
+At the start of a session, run \`git fetch\` and then \`priozar handoff pickup\` to read what the last session left. If it says to stop, ask the person before you change anything. The hook blocks native file edits until this copy matches the record or the person says to continue.
 ${END_MARKER}`;
 const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
   fileName: INSTRUCTIONS_PATH,
