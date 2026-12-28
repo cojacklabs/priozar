@@ -1,5 +1,5 @@
 {
-  "hash": "f1f161bb91ec06d7b7dc256f87250d6a8c50304f0c0d52405734df4954ac90d0",
+  "hash": "4d658dd81965dc83b41386bd7030eb095dba6f210c70de417075bfa855688583",
   "doctrines": [
     {
       "name": "router",
@@ -2174,6 +2174,16 @@
       "version": "0.4.4",
       "date": "2026-12-25",
       "actions": [{ "level": "none", "text": "No project changes are needed." }]
+    },
+    {
+      "version": "0.4.5-beta.1",
+      "date": "2026-12-28",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "To use the edit block in Claude Code, run `priozar check --install --agent claude` again. It adds the instruction to pick up at the start of a session."
+        }
+      ]
     }
   ],
   "instructions": [
