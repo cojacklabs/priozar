@@ -108,6 +108,25 @@ describe("project discovery", () => {
     ).resolves.toEqual({ path: root, marker: "package" });
   });
 
+  it("does not take the registry in the home folder for a project", async () => {
+    const home = await createTemporaryDirectory();
+    vi.stubEnv("HOME", home);
+    vi.stubEnv("USERPROFILE", home);
+    const plain = path.join(home, "plain");
+    await mkdir(path.join(home, ".priozar"));
+    await mkdir(plain);
+    await expect(
+      discoverProjectRoot({ startDirectory: plain }),
+    ).rejects.toThrow(ProjectNotFoundError);
+
+    await mkdir(path.join(home, ".priozar", "state"));
+    await writeFile(path.join(home, ".priozar", "state", "work.json"), "{}");
+    await expect(
+      discoverProjectRoot({ startDirectory: plain }),
+    ).resolves.toEqual({ path: home, marker: "priozar" });
+    vi.unstubAllEnvs();
+  });
+
   it("reports a typed error when no project marker exists", async () => {
     const root = await createTemporaryDirectory();
 

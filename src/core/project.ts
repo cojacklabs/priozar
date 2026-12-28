@@ -1,4 +1,5 @@
 import { readdir, stat } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 import { isManifestName } from "./known-manifests.js";
@@ -68,6 +69,17 @@ async function resolveStartDirectory(startPath: string): Promise<string> {
   }
 }
 
+// The home directory's .priozar is the registry of projects. It is a project
+// only when someone has set one up there.
+async function hasProjectState(directory: string): Promise<boolean> {
+  const state = path.join(directory, ".priozar");
+  return pathExists(
+    directory === path.resolve(os.homedir())
+      ? path.join(state, "state", "work.json")
+      : state,
+  );
+}
+
 export async function discoverProjectRoot(
   options: DiscoverProjectOptions,
 ): Promise<ProjectRoot> {
@@ -76,7 +88,7 @@ export async function discoverProjectRoot(
   let packageFallback: ProjectRoot | undefined;
 
   while (true) {
-    if (await pathExists(path.join(currentDirectory, ".priozar"))) {
+    if (await hasProjectState(currentDirectory)) {
       return { path: currentDirectory, marker: "priozar" };
     }
 

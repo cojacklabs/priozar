@@ -24,6 +24,12 @@ next one check the code before it continues.
 - After a pickup says stop, the Claude Code edit hook blocks edits until the copy
   matches the record or `pickup --proceed` records that the person said to go on.
 
+### Fixed
+
+- Running a command from your home folder, or from a folder that is not in a
+  project, no longer mistakes `~/.priozar`, the list of your projects, for a
+  broken project.
+
 ### Upgrade
 
 - **Recommended:** To use the edit block in Claude Code, run
