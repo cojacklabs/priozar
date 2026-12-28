@@ -9,6 +9,7 @@ import {
 import { resolveContainedProjectPath } from "../core/paths.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
 import { DEFAULT_AGENT_HANDOFF_DIRECTORY } from "../workflows/agent-handoff-store.js";
+import { fetchedFiles } from "./git.js";
 
 const directory = (root: string) =>
   path.join(resolveStateDirectoryPath(root), "records");
@@ -45,17 +46,46 @@ async function readFrom(root: string, folder: string) {
   return { records, unreadable };
 }
 
-/** Records and older handoffs of a project, newest first. */
+async function readFetched(root: string, folder: string) {
+  const relative = path.relative(root, folder).split(path.sep).join("/");
+  const records: SessionRecord[] = [];
+  for (const file of await fetchedFiles(root, relative)) {
+    try {
+      records.push(parseSessionRecord(JSON.parse(file)));
+    } catch {
+      // Someone else's branch: nothing here to repair.
+    }
+  }
+  return records;
+}
+
+/**
+ * Records and older handoffs of a project, newest first: the ones in this copy
+ * and the ones on fetched remote branches.
+ */
 export async function loadRecords(root: string) {
-  const found = await Promise.all([
-    readFrom(root, directory(root)),
-    readFrom(root, path.join(root, DEFAULT_AGENT_HANDOFF_DIRECTORY)),
+  const folders = [
+    directory(root),
+    path.join(root, DEFAULT_AGENT_HANDOFF_DIRECTORY),
+  ];
+  const [here, fetched] = await Promise.all([
+    Promise.all(folders.map((folder) => readFrom(root, folder))),
+    Promise.all(folders.map((folder) => readFetched(root, folder))),
   ]);
+  const newest = new Map<string, SessionRecord>();
+  for (const record of [
+    ...here.flatMap((part) => part.records),
+    ...fetched.flat(),
+  ]) {
+    const kept = newest.get(record.id);
+    if (!kept || record.updatedAt > kept.updatedAt)
+      newest.set(record.id, record);
+  }
   return {
-    records: found
-      .flatMap((part) => part.records)
-      .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt)),
-    unreadable: found.flatMap((part) => part.unreadable),
+    records: [...newest.values()].sort((left, right) =>
+      right.updatedAt.localeCompare(left.updatedAt),
+    ),
+    unreadable: here.flatMap((part) => part.unreadable),
   };
 }
 

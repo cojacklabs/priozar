@@ -325,11 +325,11 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
       "priozar handoff save --agent <name> --session <id> --file <path> [--continues <record>]",
       "priozar handoff list [--json]",
       "priozar handoff show <record> [--json]",
-      "priozar handoff pickup [<record>] [--json]",
+      "priozar handoff pickup [<record>] [--json] [--proceed]",
       "priozar handoff pack --role <role> [--max-tokens <count>]",
     ],
     effects:
-      "save writes one record per session under .priozar/records. The other actions only read. Nothing is sent anywhere.",
+      "save writes one record per session under .priozar/records. pickup notes inside the Git folder when edits must stop. The other actions only read. Nothing is sent anywhere.",
     subcommands: [
       {
         name: "save",
@@ -393,7 +393,7 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
       {
         name: "pickup",
         summary: "Read a record and compare it with this copy of the code",
-        usage: "priozar handoff pickup [<record>] [--json]",
+        usage: "priozar handoff pickup [<record>] [--json] [--proceed]",
         arguments: [
           {
             name: "<record>",
@@ -405,9 +405,14 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
             flag: "--json",
             description: "Print the record and check as JSON.",
           },
+          {
+            flag: "--proceed",
+            description:
+              "Continue although the code does not match. Only after the person says so.",
+          },
         ],
         effects:
-          "Reads only. Exits with an error and says to stop and ask when this copy is behind, on another branch, has uncommitted changes, or lacks a commit that was never pushed.",
+          "Exits with an error and says to stop and ask when this copy is behind, on another branch, has uncommitted changes, or lacks a commit that was never pushed. The Claude Code edit hook then blocks edits in this copy until it matches or you pass --proceed. The only thing written is that note, inside the Git folder.",
         examples: ["priozar handoff pickup"],
       },
       {

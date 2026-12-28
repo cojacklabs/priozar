@@ -9,6 +9,7 @@ import { PriozarError, EXIT_CODE, type ExitCode } from "../core/errors.js";
 import type { LogWriter } from "../core/logger.js";
 import { discoverProjectRoot } from "../core/project.js";
 import { SessionRecoveryService } from "../guardrails/recovery.js";
+import { heldBecause } from "../records/stop.js";
 import { GuardrailService } from "../guardrails/service.js";
 import type {
   GuardrailEnforcement,
@@ -211,6 +212,13 @@ export async function runCheckCommand(
 
   try {
     const project = await discoverProjectRoot({ startDirectory });
+    if (parsed.hook === "claude") {
+      const held = await heldBecause(project.path);
+      if (held) {
+        options.output.stderr(`Priozar guardrail denied edit: ${held}`);
+        return EXIT_CODE.usage;
+      }
+    }
     const events: string[] = [];
     if (parsed.repair) {
       const recovery = await new SessionRecoveryService(project.path, {

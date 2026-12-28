@@ -14,7 +14,10 @@ All notable changes to this project will be documented in this file.
   and does not let a session confirm its own work.
 - `priozar handoff save`, `list`, `show` and `pickup` keep one record per session
   in the project, without an account. `pickup` compares the record with your copy
-  of the code and says to stop and ask when they do not match.
+  of the code and says to stop and ask when they do not match. It also reads
+  records on fetched remote branches, so a copy that is behind still finds them.
+- After a pickup says stop, the Claude Code edit hook blocks edits until the copy
+  matches the record or `pickup --proceed` records that the person said to go on.
 
 ## [0.4.4] - 2026-12-25
 

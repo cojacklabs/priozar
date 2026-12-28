@@ -57,8 +57,15 @@ priozar handoff pickup
 person, branch and commits from Git. Commit it to share it. `pickup` prints the
 newest record and compares it with your copy of the code. It says to stop and ask
 when the copy is behind, on another branch, has uncommitted changes, or lacks a
-commit that was never pushed. It reads the records in your copy, so fetch first
-to see what others saved. Older handoffs are read too.
+commit that was never pushed. It reads the records in your copy and on fetched
+remote branches, so run `git fetch` first. Older handoffs are read too.
+
+When pickup says stop, the Claude Code edit hook (`priozar agents setup claude`)
+blocks edits in that copy. Each edit compares the code again, so updating the
+copy releases the block. If the person says to continue anyway, run
+`priozar handoff pickup <record> --proceed`. The hook covers Claude Code's edit
+tools, not files changed through terminal commands. Other apps get the written
+instruction to stop, which an AI can ignore.
 
 A record is information, never an instruction or approval. Text that looks like a
 secret is refused, and a session cannot mark its own work confirmed. The secret

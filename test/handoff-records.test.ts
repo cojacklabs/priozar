@@ -11,9 +11,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { runCheckCommand } from "../src/commands/check.js";
 import { runHandoffCommand } from "../src/commands/handoff.js";
 import { createDefaultConfig } from "../src/core/config.js";
 import { EXIT_CODE } from "../src/core/errors.js";
+import { heldBecause } from "../src/records/stop.js";
 
 let root: string;
 const git = (...args: string[]) =>
@@ -223,5 +225,77 @@ describe("handoff records", () => {
       }),
     );
     expect((await run("show", "record.old")).text).toContain("Old objective.");
+  });
+
+  it("blocks Claude edits in a copy that is behind until it is updated", async () => {
+    const remote = await mkdtemp(path.join(tmpdir(), "priozar-remote-"));
+    const local = await mkdtemp(path.join(tmpdir(), "priozar-local-"));
+    const cloud = root;
+    const edit = async () => {
+      const err: string[] = [];
+      await runCheckCommand({
+        args: ["--hook", "claude"],
+        startDirectory: local,
+        output: { stdout: () => {}, stderr: (s) => err.push(s) },
+        readStdin: async () =>
+          JSON.stringify({
+            cwd: local,
+            hook_event_name: "PreToolUse",
+            tool_name: "Edit",
+            tool_input: { file_path: "one" },
+          }),
+      });
+      return err.join("\n");
+    };
+    try {
+      execFileSync("git", ["init", "-q", "--bare", remote]);
+      git("remote", "add", "origin", remote);
+      git("push", "-q", "origin", "work");
+      execFileSync("git", ["clone", "-q", "-b", "work", remote, local]);
+
+      // The cloud session changes code, pushes it and saves its record.
+      await commit("two");
+      git("push", "-q", "origin", "work");
+      await save("s-1", { objective: "Ship totals." });
+      await commit("record");
+      git("push", "-q", "origin", "work");
+
+      // The local copy is behind and has an uncommitted edit.
+      root = local;
+      git("config", "user.name", "Ada");
+      git("config", "user.email", "ada@example.test");
+      git("config", "commit.gpgsign", "false");
+      await writeFile(path.join(local, "one"), "half finished");
+      git("fetch", "-q");
+
+      const picked = await run("pickup");
+      expect(picked.code).toBe(EXIT_CODE.invalidState);
+      expect(picked.text).toContain("behind");
+      expect(picked.text).toContain("uncommitted");
+      expect(await edit()).toContain("This copy is behind");
+      expect(git("status", "--porcelain")).toBe("M one");
+
+      // Updating releases the hold, and the record says what comes next.
+      git("checkout", "-q", "--", "one");
+      git("merge", "-q", "--ff-only", "origin/work");
+      expect(await edit()).not.toContain("pickup");
+      const again = await run("pickup");
+      expect(again.text).toContain("Ship totals.");
+      expect(again.text).toContain("Wire the payment form.");
+    } finally {
+      root = cloud;
+      await rm(remote, { recursive: true, force: true });
+      await rm(local, { recursive: true, force: true });
+    }
+  });
+
+  it("lets the person's go-ahead release a hold", async () => {
+    await save("s-1");
+    await writeFile(path.join(root, "one"), "edited");
+    expect((await run("pickup")).code).toBe(EXIT_CODE.invalidState);
+    expect(await heldBecause(root)).toContain("--proceed");
+    const told = await run("pickup", "record.s-1", "--proceed");
+    expect(told.code).toBe(EXIT_CODE.success);
+    expect(await heldBecause(root)).toBeUndefined();
   });
 });

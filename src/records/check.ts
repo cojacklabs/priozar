@@ -33,22 +33,20 @@ export async function checkCode(
           `Commit ${commit} was never pushed. Session ${record.session.id} (${record.session.agent}) holds it.`,
         );
   }
+  const same = state.head === commit || state.head.startsWith(commit);
+  if (!same && !(await contains(root, commit)))
+    return stop(
+      `This copy is behind or has diverged: it does not contain commit ${commit}.${state.dirty ? " It also has uncommitted changes." : ""}`,
+    );
   if (state.dirty) return stop("This copy has uncommitted changes.");
   if (saved.branch && saved.branch !== state.branch)
     return stop(
       `The record is on branch ${saved.branch}, this copy is on branch ${state.branch ?? "(none)"}.`,
     );
-  if (state.head === commit || state.head.startsWith(commit))
-    return {
-      proceed: true,
-      message: "Continue. Same commit, nothing changed.",
-    };
-  if (await contains(root, commit))
-    return {
-      proceed: true,
-      message: `Continue. Commits added since the record:\n${await commitsSince(root, commit)}`,
-    };
-  return stop(
-    `This copy is behind or has diverged: it does not contain commit ${commit}.`,
-  );
+  return {
+    proceed: true,
+    message: same
+      ? "Continue. Same commit, nothing changed."
+      : `Continue. Commits added since the record:\n${await commitsSince(root, commit)}`,
+  };
 }

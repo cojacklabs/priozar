@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import path from "node:path";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
@@ -45,3 +46,37 @@ export const contains = async (root: string, commit: string) =>
 export const commitsSince = async (root: string, commit: string) =>
   (await git(root, "log", "--oneline", "--max-count=50", `${commit}..HEAD`)) ??
   "";
+
+/**
+ * Files in one folder as the fetched remote branches hold them. A copy that is
+ * behind does not have the newest records in its working tree.
+ */
+export async function fetchedFiles(root: string, folder: string) {
+  const refs = await git(
+    root,
+    "for-each-ref",
+    "--sort=-committerdate",
+    "--count=20",
+    "--format=%(refname)",
+    "refs/remotes",
+  );
+  const blobs = new Set<string>();
+  for (const ref of refs ? refs.split("\n") : []) {
+    const listed = await git(root, "ls-tree", ref, "--", `${folder}/`);
+    for (const line of listed ? listed.split("\n") : []) {
+      const found = /^100\d+ blob ([0-9a-f]+)\t.*\.json$/.exec(line);
+      if (found) blobs.add(found[1]!);
+    }
+  }
+  // ponytail: one git process per record; batch them if projects hold thousands.
+  const files = await Promise.all(
+    [...blobs].map((blob) => git(root, "cat-file", "blob", blob)),
+  );
+  return files.filter((file) => file !== undefined);
+}
+
+/** A file of this working copy that Git never commits. */
+export async function privatePath(root: string, name: string) {
+  const found = await git(root, "rev-parse", "--git-path", name);
+  return found === undefined ? undefined : path.resolve(root, found);
+}
