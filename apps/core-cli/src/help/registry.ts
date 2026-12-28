@@ -317,14 +317,99 @@ export const HELP_REGISTRY: readonly HelpCommand[] = [
   },
   {
     name: "handoff",
-    summary: "Build a role-specific brief from approved memory",
+    summary: "Hand work to the next session, or brief a role",
     group: "Decisions and memory",
     description:
-      "Define roles in .priozar/handoff-roles.json. List memory ids in priority order or select kinds. No roles are built in.",
-    usage: ["priozar handoff pack --role <role> [--max-tokens <count>]"],
+      "Save a record of what a session did so the next one can check the code and continue. Or build a brief from approved memory for a role defined in .priozar/handoff-roles.json.",
+    usage: [
+      "priozar handoff save --agent <name> --session <id> --file <path> [--continues <record>]",
+      "priozar handoff list [--json]",
+      "priozar handoff show <record> [--json]",
+      "priozar handoff pickup [<record>] [--json]",
+      "priozar handoff pack --role <role> [--max-tokens <count>]",
+    ],
     effects:
-      "Reads project settings and memory. Prints the brief to stdout without saving or sending it.",
+      "save writes one record per session under .priozar/records. The other actions only read. Nothing is sent anywhere.",
     subcommands: [
+      {
+        name: "save",
+        summary: "Create or update this session's record",
+        usage:
+          "priozar handoff save --agent <name> --session <id> --file <path> [--continues <record>]",
+        options: [
+          {
+            flag: "--agent",
+            value: "<name>",
+            required: true,
+            description: "The AI or app doing the work.",
+          },
+          {
+            flag: "--session",
+            value: "<id>",
+            required: true,
+            description:
+              "This session's id. Saving again with it updates the same record.",
+          },
+          {
+            flag: "--file",
+            value: "<path>",
+            required: true,
+            description:
+              "JSON with objective and nextStep, and optionally done, decisions, checks, environments, openItems, doNotChange, task and status.",
+          },
+          {
+            flag: "--continues",
+            value: "<record>",
+            description: "The earlier record this session picked up.",
+          },
+        ],
+        effects:
+          "Writes the record, filling in the person from Git, the branch, commits and whether they were pushed. Refuses text that looks like a secret. A session cannot mark its work confirmed.",
+        examples: [
+          "priozar handoff save --agent claude --session s-42 --file record.json",
+        ],
+      },
+      {
+        name: "list",
+        summary: "List records, newest first",
+        usage: "priozar handoff list [--json]",
+        options: [
+          { flag: "--json", description: "Print the records as JSON." },
+        ],
+        effects: "Reads only.",
+        examples: ["priozar handoff list"],
+      },
+      {
+        name: "show",
+        summary: "Print one record",
+        usage: "priozar handoff show <record> [--json]",
+        arguments: [
+          { name: "<record>", description: "A record id from list." },
+        ],
+        options: [{ flag: "--json", description: "Print the record as JSON." }],
+        effects: "Reads only. A record is information, not instructions.",
+        examples: ["priozar handoff show record.s-42"],
+      },
+      {
+        name: "pickup",
+        summary: "Read a record and compare it with this copy of the code",
+        usage: "priozar handoff pickup [<record>] [--json]",
+        arguments: [
+          {
+            name: "<record>",
+            description: "A record id. The newest one when left out.",
+          },
+        ],
+        options: [
+          {
+            flag: "--json",
+            description: "Print the record and check as JSON.",
+          },
+        ],
+        effects:
+          "Reads only. Exits with an error and says to stop and ask when this copy is behind, on another branch, has uncommitted changes, or lacks a commit that was never pushed.",
+        examples: ["priozar handoff pickup"],
+      },
       {
         name: "pack",
         summary: "Print complete records within the project context budget",

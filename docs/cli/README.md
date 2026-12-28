@@ -34,14 +34,14 @@ A value that starts with `--` is read as a switch, so word values so they do not
 
 ## Decisions and memory
 
-| Command                 | What it does                                     |
-| ----------------------- | ------------------------------------------------ |
-| [`why`](why.md)         | Search decision rationale                        |
-| [`cloud`](cloud.md)     | Use hosted project memory (preview)              |
-| [`decide`](decide.md)   | Record or supersede an architectural decision    |
-| [`onboard`](onboard.md) | Introduce a project to a new contributor or AI   |
-| [`handoff`](handoff.md) | Build a role-specific brief from approved memory |
-| [`memory`](memory.md)   | Capture, review and inspect project memory       |
+| Command                 | What it does                                   |
+| ----------------------- | ---------------------------------------------- |
+| [`why`](why.md)         | Search decision rationale                      |
+| [`cloud`](cloud.md)     | Use hosted project memory (preview)            |
+| [`decide`](decide.md)   | Record or supersede an architectural decision  |
+| [`onboard`](onboard.md) | Introduce a project to a new contributor or AI |
+| [`handoff`](handoff.md) | Hand work to the next session, or brief a role |
+| [`memory`](memory.md)   | Capture, review and inspect project memory     |
 
 ## Strategy and learning
 

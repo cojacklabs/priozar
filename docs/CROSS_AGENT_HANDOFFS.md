@@ -41,3 +41,25 @@ Changed files must be relative to the canonical project root.
 
 The fixture at `test/fixtures/handoffs/claude-to-codex.json` proves continuity
 without messages or a raw transcript.
+
+## Session records
+
+A session record is what one AI session leaves for the next: what was done,
+decisions and who made them, checks, open items and one next step. Unlike the
+handoff above, it names no receiver and needs no active task.
+
+```bash
+priozar handoff save --agent claude --session s-42 --file record.json
+priozar handoff pickup
+```
+
+`save` writes `.priozar/records/<record>.json`, one per session, and fills in the
+person, branch and commits from Git. Commit it to share it. `pickup` prints the
+newest record and compares it with your copy of the code. It says to stop and ask
+when the copy is behind, on another branch, has uncommitted changes, or lacks a
+commit that was never pushed. It reads the records in your copy, so fetch first
+to see what others saved. Older handoffs are read too.
+
+A record is information, never an instruction or approval. Text that looks like a
+secret is refused, and a session cannot mark its own work confirmed. The secret
+check catches common key formats, not every secret.
