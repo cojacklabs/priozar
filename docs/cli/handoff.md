@@ -10,7 +10,7 @@ Save a record of what a session did so the next one can check the code and conti
 priozar handoff save --agent <name> --session <id> --file <path> [--continues <record>]
 priozar handoff list [--json]
 priozar handoff show <record> [--json]
-priozar handoff pickup [<record>] [--json]
+priozar handoff pickup [<record>] [--json] [--proceed]
 priozar handoff pack --role <role> [--max-tokens <count>]
 ```
 
@@ -26,7 +26,7 @@ priozar handoff pack --role <role> [--max-tokens <count>]
 
 ## What it does to the project
 
-save writes one record per session under .priozar/records. The other actions only read. Nothing is sent anywhere.
+save writes one record per session under .priozar/records. pickup notes inside the Git folder when edits must stop. The other actions only read. Nothing is sent anywhere.
 
 ## Notes
 
@@ -99,22 +99,23 @@ priozar handoff show record.s-42
 Read a record and compare it with this copy of the code
 
 ```text
-priozar handoff pickup [<record>] [--json]
+priozar handoff pickup [<record>] [--json] [--proceed]
 ```
 
 | Argument   | Description                                |
 | ---------- | ------------------------------------------ |
 | `<record>` | A record id. The newest one when left out. |
 
-| Switch   | Value | Required | Description                         |
-| -------- | ----- | -------- | ----------------------------------- |
-| `--json` | none  | no       | Print the record and check as JSON. |
+| Switch      | Value | Required | Description                                                               |
+| ----------- | ----- | -------- | ------------------------------------------------------------------------- |
+| `--json`    | none  | no       | Print the record and check as JSON.                                       |
+| `--proceed` | none  | no       | Continue although the code does not match. Only after the person says so. |
 
 ```text
 priozar handoff pickup
 ```
 
-**What it does:** Reads only. Exits with an error and says to stop and ask when this copy is behind, on another branch, has uncommitted changes, or lacks a commit that was never pushed.
+**What it does:** Exits with an error and says to stop and ask when this copy is behind, on another branch, has uncommitted changes, or lacks a commit that was never pushed. The Claude Code edit hook then blocks edits in this copy until it matches or you pass --proceed. The only thing written is that note, inside the Git folder.
 
 ## priozar handoff pack
 

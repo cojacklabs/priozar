@@ -15,13 +15,14 @@ import { discoverProjectRoot } from "../core/project.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
 import { checkCode } from "../records/check.js";
 import { repositoryState } from "../records/git.js";
+import { holdEdits, releaseEdits } from "../records/stop.js";
 import { loadRecords, recordId, writeRecord } from "../records/store.js";
 
 const USAGE = `Usage:
   priozar handoff save --agent <name> --session <id> --file <path> [--continues <record>]
   priozar handoff list [--json]
   priozar handoff show <record> [--json]
-  priozar handoff pickup [<record>]`;
+  priozar handoff pickup [<record>] [--json] [--proceed]`;
 
 // What the person or AI writes. Who, where and when are filled in here.
 const CONTENT = [
@@ -196,7 +197,10 @@ export async function runRecordCommand({
               file: { type: "string" },
               continues: { type: "string" },
             }
-          : { json: { type: "boolean" } },
+          : {
+              json: { type: "boolean" },
+              ...(action === "pickup" && { proceed: { type: "boolean" } }),
+            },
     });
   } catch {
     output.stderr(USAGE);
@@ -256,10 +260,20 @@ export async function runRecordCommand({
     return EXIT_CODE.success;
   }
   const check = await checkCode(root, record);
+  const proceed = check.proceed || values.proceed === true;
+  if (proceed) await releaseEdits(root);
+  else await holdEdits(root, record);
+  const held = proceed
+    ? ""
+    : "\nClaude Code edits are blocked until this copy matches.";
+  const told =
+    !check.proceed && values.proceed
+      ? "\nContinuing because the person said to."
+      : "";
   output.stdout(
     values.json
       ? JSON.stringify({ record, check }, null, 2)
-      : `${describe(record)}\n\n## Code check\n${check.message}`,
+      : `${describe(record)}\n\n## Code check\n${check.message}${held}${told}`,
   );
-  return check.proceed ? EXIT_CODE.success : EXIT_CODE.invalidState;
+  return proceed ? EXIT_CODE.success : EXIT_CODE.invalidState;
 }
