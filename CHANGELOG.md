@@ -7,11 +7,23 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.5-beta.2] - 2026-12-30
+
+**Handoffs from Claude Code** — Save a record while the edit block is installed.
+
 ### Fixed
 
 - With the Claude Code edit block installed, a session can save a record without
   an active task: it writes the draft to `.priozar/drafts/`, which the hook
   allows and `priozar handoff save` cleans up.
+
+### Upgrade
+
+- **Recommended:** If the edit block is installed, run
+  `priozar check --install --agent claude` again. It adds the instruction on how
+  to save a record.
+
+This is a beta. Install it with `npm install --global @cojacklabs/priozar@beta`.
 
 ## [0.4.5-beta.1] - 2026-12-28
 

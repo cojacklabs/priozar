@@ -1,5 +1,5 @@
 {
-  "hash": "1b137900068924735ee542539dbc475c0794f9bfe514caf597e6707af967bd8b",
+  "hash": "9f87883496794fa535a8fe0f91f5e61bde746faa97f224576111f514e94bb7f1",
   "doctrines": [
     {
       "name": "router",
@@ -2182,6 +2182,16 @@
         {
           "level": "recommended",
           "text": "To use the edit block in Claude Code, run `priozar check --install --agent claude` again. It adds the instruction to pick up at the start of a session."
+        }
+      ]
+    },
+    {
+      "version": "0.4.5-beta.2",
+      "date": "2026-12-30",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "If the edit block is installed, run `priozar check --install --agent claude` again. It adds the instruction on how to save a record."
         }
       ]
     }
