@@ -14,6 +14,22 @@ import { fetchedFiles } from "./git.js";
 const directory = (root: string) =>
   path.join(resolveStateDirectoryPath(root), "records");
 
+// Where a session writes what it wants saved. The edit hook leaves it open, so
+// saving a record needs no active task.
+export const DRAFTS_DIRECTORY = ".priozar/drafts";
+
+/** True for a JSON file in the drafts folder that stays inside the project. */
+export async function isDraft(root: string, file: string): Promise<boolean> {
+  const folder = path.join(root, DRAFTS_DIRECTORY);
+  if (path.dirname(file) !== folder || !file.endsWith(".json")) return false;
+  try {
+    await resolveContainedProjectPath(root, file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export const recordId = (session: string) =>
   `record.${session
     .toLowerCase()

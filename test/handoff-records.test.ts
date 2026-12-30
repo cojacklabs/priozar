@@ -298,4 +298,44 @@ describe("handoff records", () => {
     expect(told.code).toBe(EXIT_CODE.success);
     expect(await heldBecause(root)).toBeUndefined();
   });
+
+  it("lets Claude write a draft without a task, and only a draft", async () => {
+    const edit = (file: string) =>
+      runCheckCommand({
+        args: ["--hook", "claude"],
+        startDirectory: root,
+        output: { stdout: () => {}, stderr: () => {} },
+        readStdin: async () =>
+          JSON.stringify({
+            cwd: root,
+            hook_event_name: "PreToolUse",
+            tool_name: "Write",
+            tool_input: { file_path: file },
+          }),
+      });
+    expect(await edit(".priozar/drafts/handoff.json")).toBe(EXIT_CODE.success);
+    for (const file of [
+      ".priozar/drafts/../config.json",
+      ".priozar/drafts/handoff.sh",
+      ".priozar/records/record.s-1.json",
+      "one",
+    ]) {
+      expect(await edit(file)).not.toBe(EXIT_CODE.success);
+    }
+
+    await mkdir(path.join(root, ".priozar", "drafts"));
+    const draft = path.join(root, ".priozar", "drafts", "handoff.json");
+    await writeFile(draft, JSON.stringify({ objective: "o", nextStep: "n" }));
+    const saved = await run(
+      "save",
+      "--agent",
+      "claude",
+      "--session",
+      "s-1",
+      "--file",
+      draft,
+    );
+    expect(saved.code).toBe(EXIT_CODE.success);
+    await expect(readFile(draft)).rejects.toThrow();
+  });
 });

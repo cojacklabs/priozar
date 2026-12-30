@@ -7,6 +7,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- With the Claude Code edit block installed, a session can save a record without
+  an active task: it writes the draft to `.priozar/drafts/`, which the hook
+  allows and `priozar handoff save` cleans up.
+
 ## [0.4.5-beta.1] - 2026-12-28
 
 **Session handoffs** — Leave a record at the end of an AI session, and have the
