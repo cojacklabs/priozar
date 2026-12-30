@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
@@ -16,7 +16,12 @@ import { resolveStateDirectoryPath } from "../core/state-directory.js";
 import { checkCode } from "../records/check.js";
 import { repositoryState } from "../records/git.js";
 import { holdEdits, releaseEdits } from "../records/stop.js";
-import { loadRecords, recordId, writeRecord } from "../records/store.js";
+import {
+  isDraft,
+  loadRecords,
+  recordId,
+  writeRecord,
+} from "../records/store.js";
 
 const USAGE = `Usage:
   priozar handoff save --agent <name> --session <id> --file <path> [--continues <record>]
@@ -135,6 +140,9 @@ async function save(
         .join("\n"),
     );
   await writeRecord(root, record.data as SessionRecord);
+  // A saved draft has done its job and must not be committed by accident.
+  const draft = path.resolve(startDirectory, file);
+  if (await isDraft(root, draft)) await rm(draft, { force: true });
   return record.data as SessionRecord;
 }
 
