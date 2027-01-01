@@ -1,5 +1,11 @@
 # @cojacklabs/priozar-mcp
 
+## 0.4.5-beta.2
+
+### Patch Changes
+
+- Released with Priozar 0.4.5-beta.2. See the root `CHANGELOG.md`.
+
 ## 0.4.5-beta.1
 
 ### Patch Changes

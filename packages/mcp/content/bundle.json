@@ -1,5 +1,5 @@
 {
-  "hash": "4d658dd81965dc83b41386bd7030eb095dba6f210c70de417075bfa855688583",
+  "hash": "9f87883496794fa535a8fe0f91f5e61bde746faa97f224576111f514e94bb7f1",
   "doctrines": [
     {
       "name": "router",
@@ -2184,6 +2184,16 @@
           "text": "To use the edit block in Claude Code, run `priozar check --install --agent claude` again. It adds the instruction to pick up at the start of a session."
         }
       ]
+    },
+    {
+      "version": "0.4.5-beta.2",
+      "date": "2026-12-30",
+      "actions": [
+        {
+          "level": "recommended",
+          "text": "If the edit block is installed, run `priozar check --install --agent claude` again. It adds the instruction on how to save a record."
+        }
+      ]
     }
   ],
   "instructions": [
@@ -2193,7 +2203,7 @@
       "files": [
         {
           "path": "CLAUDE.md",
-          "content": "<!-- priozar:claude:start -->\n## Priozar Context\n\nBefore starting implementation, read `.priozar/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Priozar's managed Claude hook blocks native file edits without active, in-scope, current context.\n\nAt the start of a session, run `git fetch` and then `priozar handoff pickup` to read what the last session left. If it says to stop, ask the person before you change anything. The hook blocks native file edits until this copy matches the record or the person says to continue.\n<!-- priozar:claude:end -->\n"
+          "content": "<!-- priozar:claude:start -->\n## Priozar Context\n\nBefore starting implementation, read `.priozar/context/current.md` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Priozar's managed Claude hook blocks native file edits without active, in-scope, current context.\n\nWhen you finish a piece of work, write a JSON file with `objective` and `nextStep` (and `done`, `openItems` if useful) to `.priozar/drafts/handoff.json`, then run `priozar handoff save --agent claude --session <your session id> --file .priozar/drafts/handoff.json`. Writing that draft needs no active task.\n\nAt the start of a session, run `git fetch` and then `priozar handoff pickup` to read what the last session left. If it says to stop, ask the person before you change anything. The hook blocks native file edits until this copy matches the record or the person says to continue.\n<!-- priozar:claude:end -->\n"
         }
       ]
     },

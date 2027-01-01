@@ -10,6 +10,7 @@ import type { LogWriter } from "../core/logger.js";
 import { discoverProjectRoot } from "../core/project.js";
 import { SessionRecoveryService } from "../guardrails/recovery.js";
 import { heldBecause } from "../records/stop.js";
+import { isDraft } from "../records/store.js";
 import { GuardrailService } from "../guardrails/service.js";
 import type {
   GuardrailEnforcement,
@@ -213,6 +214,8 @@ export async function runCheckCommand(
   try {
     const project = await discoverProjectRoot({ startDirectory });
     if (parsed.hook === "claude") {
+      if (hookPath && (await isDraft(project.path, hookPath)))
+        return EXIT_CODE.success;
       const held = await heldBecause(project.path);
       if (held) {
         options.output.stderr(`Priozar guardrail denied edit: ${held}`);
